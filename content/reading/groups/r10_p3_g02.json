@@ -1,0 +1,63 @@
+{
+  "id": "r10_p3_g02",
+  "passage_id": "r10_p3",
+  "source_group_id": "35-37",
+  "question_range": "35-37",
+  "question_type": "true_false_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements agree with the information in Reading Passage 3? In boxes 35-37 on your answer sheet write:\nTRUE if the statement is true according to the passage\nFALSE if the statement is false according to the passage\nNOT GIVEN if the information is not given in the passage",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r10_q35",
+      "question_number": 35,
+      "text": "Isaac Newton regretted publishing Opticks in English rather than Latin.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Newton's personal regret regarding Opticks language choice is not recorded",
+      "cefr_level": "C1",
+      "difficulty_elo": 1730
+    },
+    {
+      "id": "r10_q36",
+      "question_number": 36,
+      "text": "The Royal Society encouraged elaborate rhetorical metaphors in research papers.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": null,
+      "location_in_text": "resolved to reject florid rhetorical ornament demanding a close, naked way of speaking",
+      "cefr_level": "C1",
+      "difficulty_elo": 1730
+    },
+    {
+      "id": "r10_q37",
+      "question_number": 37,
+      "text": "English emerged as the foremost international language of technology during the Industrial Revolution.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": null,
+      "location_in_text": "Britain's industrial pre-eminence ensured English terminology was adopted worldwide",
+      "cefr_level": "C1",
+      "difficulty_elo": 1730
+    }
+  ]
+}

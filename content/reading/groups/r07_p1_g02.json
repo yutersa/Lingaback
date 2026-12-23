@@ -1,0 +1,107 @@
+{
+  "id": "r07_p1_g02",
+  "passage_id": "r07_p1",
+  "source_group_id": "7-12",
+  "question_range": "7-12",
+  "question_type": "matching_features",
+  "selection_mode": "single",
+  "instruction": "Some of the exhibits at the Department of Ethnography are listed below (Questions 7-12). Match each exhibit with the collection type with which it is associated in Reading Passage 1. Write the appropriate letters in boxes 7-12 on your answer sheet.\nNB You may use any collection type more than once.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "AT Artefact Types",
+    "EC Evolution of Ceremony",
+    "FA Field Assemblages",
+    "SE Social Experience",
+    "TS Technical Series"
+  ],
+  "questions": [
+    {
+      "id": "r07_q07",
+      "question_number": 7,
+      "text": "Bolivian textiles",
+      "options": null,
+      "correct_answer": "SE",
+      "acceptable_answers": [
+        "SE"
+      ],
+      "explanation": null,
+      "location_in_text": "textiles from a Bolivian village illustrating changing social experience",
+      "cefr_level": "C1",
+      "difficulty_elo": 1760
+    },
+    {
+      "id": "r07_q08",
+      "question_number": 8,
+      "text": "Indian coracles",
+      "options": null,
+      "correct_answer": "AT",
+      "acceptable_answers": [
+        "AT"
+      ],
+      "explanation": null,
+      "location_in_text": "classified under watercraft and boat artefact types",
+      "cefr_level": "C1",
+      "difficulty_elo": 1760
+    },
+    {
+      "id": "r07_q09",
+      "question_number": 9,
+      "text": "airport art",
+      "options": null,
+      "correct_answer": "SE",
+      "acceptable_answers": [
+        "SE"
+      ],
+      "explanation": null,
+      "location_in_text": "souvenirs and commercial crafts reflecting social encounters",
+      "cefr_level": "C1",
+      "difficulty_elo": 1760
+    },
+    {
+      "id": "r07_q10",
+      "question_number": 10,
+      "text": "Arctic kayaks",
+      "options": null,
+      "correct_answer": "AT",
+      "acceptable_answers": [
+        "AT"
+      ],
+      "explanation": null,
+      "location_in_text": "Arctic watercraft categorized under artefact types",
+      "cefr_level": "C1",
+      "difficulty_elo": 1760
+    },
+    {
+      "id": "r07_q11",
+      "question_number": 11,
+      "text": "necessities of life of an Arabian farmer",
+      "options": null,
+      "correct_answer": "FA",
+      "acceptable_answers": [
+        "FA"
+      ],
+      "explanation": null,
+      "location_in_text": "comprehensive field assemblages gathered on site",
+      "cefr_level": "C1",
+      "difficulty_elo": 1760
+    },
+    {
+      "id": "r07_q12",
+      "question_number": 12,
+      "text": "tents from the Middle East",
+      "options": null,
+      "correct_answer": "EC",
+      "acceptable_answers": [
+        "EC"
+      ],
+      "explanation": null,
+      "location_in_text": "nomadic pavilions highlighting ceremonial evolutions",
+      "cefr_level": "C1",
+      "difficulty_elo": 1760
+    }
+  ]
+}

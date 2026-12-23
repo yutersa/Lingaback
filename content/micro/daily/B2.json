@@ -1,0 +1,119 @@
+[
+  {
+    "id": "ex_exp_041",
+    "source": "micro_expansion:ex_exp_041",
+    "exercise_type": "translation",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "lifestyle",
+      "time_management"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1465,
+    "question": "Translate into English: Если бы у меня было больше времени, я бы выучил итальянский.",
+    "options": null,
+    "correct_answer": "If I had more time, I would learn Italian.",
+    "acceptable_answers": [
+      "If I had more time, I would learn Italian.",
+      "If I had more time, I'd learn Italian.",
+      "I would learn Italian if I had more time."
+    ],
+    "distractors": [
+      "If I would have more time, I learned Italian."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Во втором типе условных предложений для воображаемой ситуации в настоящем: if + Past Simple (had), в главной части — would + глагол.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_046",
+    "source": "micro_expansion:ex_exp_046",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "wellbeing",
+      "habits"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B2",
+    "difficulty_elo": 1550,
+    "question": "Match the everyday abstract nouns with their Russian translations.",
+    "options": null,
+    "correct_answer": "habit:привычка,patience:терпение,compromise:компромисс",
+    "acceptable_answers": [
+      "habit:привычка,patience:терпение,compromise:компромисс"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "habit",
+        "right": "привычка"
+      },
+      {
+        "left": "patience",
+        "right": "терпение"
+      },
+      {
+        "left": "compromise",
+        "right": "компромисс"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Слова для описания характера и повседневных решений: habit — привычка, patience — терпение, compromise — компромисс.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_051",
+    "source": "micro_expansion:ex_exp_051",
+    "exercise_type": "fill_blank",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "housing",
+      "city"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1630,
+    "question": "If the rent were lower, we ___ to a quieter neighbourhood.",
+    "options": [
+      "would move",
+      "has moved",
+      "is moving",
+      "will move"
+    ],
+    "correct_answer": "would move",
+    "acceptable_answers": [
+      "would move"
+    ],
+    "distractors": [
+      "has moved",
+      "is moving",
+      "will move"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Конструкция If ... were в придаточном задаёт нереальное настоящее, поэтому в главной части нужен would + инфинитив без to.",
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

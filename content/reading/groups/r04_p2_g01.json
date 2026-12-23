@@ -1,0 +1,109 @@
+{
+  "id": "r04_p2_g01",
+  "passage_id": "r04_p2",
+  "source_group_id": "14-19",
+  "question_range": "14-19",
+  "question_type": "matching_information",
+  "selection_mode": "single",
+  "instruction": "Reading Passage 2 has 7 paragraphs (A-G). State which paragraph discusses each of the points below. Write the appropriate letter (A-G) in boxes 14-19 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "questions": [
+    {
+      "id": "r04_q14",
+      "question_number": 14,
+      "text": "The drawbacks of current company restructuring patterns.",
+      "options": null,
+      "correct_answer": "E",
+      "acceptable_answers": [
+        "E"
+      ],
+      "explanation": null,
+      "location_in_text": "corporate downsizing and de-layering impacting female promotions",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    },
+    {
+      "id": "r04_q15",
+      "question_number": 15,
+      "text": "Associations that help women establish professional networks.",
+      "options": null,
+      "correct_answer": "G",
+      "acceptable_answers": [
+        "G"
+      ],
+      "explanation": null,
+      "location_in_text": "support groups and female mentoring associations",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    },
+    {
+      "id": "r04_q16",
+      "question_number": 16,
+      "text": "Statistical evidence of women achieving top corporate directorships.",
+      "options": null,
+      "correct_answer": "A",
+      "acceptable_answers": [
+        "A"
+      ],
+      "explanation": null,
+      "location_in_text": "doubling in the number of female non-executive board directors",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    },
+    {
+      "id": "r04_q17",
+      "question_number": 17,
+      "text": "The distinctive management and leadership styles favored by women.",
+      "options": null,
+      "correct_answer": "C",
+      "acceptable_answers": [
+        "C"
+      ],
+      "explanation": null,
+      "location_in_text": "consensus building, empathetic listening, flatter teams",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    },
+    {
+      "id": "r04_q18",
+      "question_number": 18,
+      "text": "Attitudinal barriers and prejudice held by male employers.",
+      "options": null,
+      "correct_answer": "F",
+      "acceptable_answers": [
+        "F"
+      ],
+      "explanation": null,
+      "location_in_text": "ingrained male culture and reluctance to accept female leadership",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    },
+    {
+      "id": "r04_q19",
+      "question_number": 19,
+      "text": "Demographic changes expanding the female workforce.",
+      "options": null,
+      "correct_answer": "D",
+      "acceptable_answers": [
+        "D"
+      ],
+      "explanation": null,
+      "location_in_text": "demographic trends showing growing numbers of female graduates",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    }
+  ]
+}

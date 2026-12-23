@@ -1,0 +1,95 @@
+{
+  "id": "r08_p1_g01",
+  "passage_id": "r08_p1",
+  "source_group_id": "1-5",
+  "question_range": "1-5",
+  "question_type": "matching_features",
+  "selection_mode": "single",
+  "instruction": "Look at the following solutions (Questions 1-5) and locations. Match each solution with one location. Write the appropriate locations in boxes 1-5 on your answer sheet.\nNB You may use any location more than once.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "Singapore",
+    "Tokyo",
+    "London",
+    "New York",
+    "Mexico City",
+    "Cambridge",
+    "Los Angeles"
+  ],
+  "questions": [
+    {
+      "id": "r08_q01",
+      "question_number": 1,
+      "text": "Manufacturers must sell cleaner cars.",
+      "options": null,
+      "correct_answer": "Tokyo",
+      "acceptable_answers": [
+        "Tokyo"
+      ],
+      "explanation": null,
+      "location_in_text": "Tokyo mandates zero-emission and ultra-clean vehicle quotas on automakers",
+      "cefr_level": "C1",
+      "difficulty_elo": 1750
+    },
+    {
+      "id": "r08_q02",
+      "question_number": 2,
+      "text": "Authorities want to have power to enforce anti-pollution laws.",
+      "options": null,
+      "correct_answer": "London",
+      "acceptable_answers": [
+        "London"
+      ],
+      "explanation": null,
+      "location_in_text": "London municipal councils seeking statutory roadside emissions enforcement powers",
+      "cefr_level": "C1",
+      "difficulty_elo": 1750
+    },
+    {
+      "id": "r08_q03",
+      "question_number": 3,
+      "text": "Drivers will be charged according to the roads they use.",
+      "options": null,
+      "correct_answer": "Cambridge",
+      "acceptable_answers": [
+        "Cambridge"
+      ],
+      "explanation": null,
+      "location_in_text": "Cambridge congestion electronic road-pricing proposals",
+      "cefr_level": "C1",
+      "difficulty_elo": 1750
+    },
+    {
+      "id": "r08_q04",
+      "question_number": 4,
+      "text": "Moving vehicles will be monitored for their exhaust emissions.",
+      "options": null,
+      "correct_answer": "Mexico City",
+      "acceptable_answers": [
+        "Mexico City"
+      ],
+      "explanation": null,
+      "location_in_text": "remote-sensing infra-red monitoring of moving cars in Mexico City",
+      "cefr_level": "C1",
+      "difficulty_elo": 1750
+    },
+    {
+      "id": "r08_q05",
+      "question_number": 5,
+      "text": "Commuters are encouraged to share their vehicles with others.",
+      "options": null,
+      "correct_answer": "Los Angeles",
+      "acceptable_answers": [
+        "Los Angeles"
+      ],
+      "explanation": null,
+      "location_in_text": "car-pooling diamond lanes promoted across Southern California",
+      "cefr_level": "C1",
+      "difficulty_elo": 1750
+    }
+  ]
+}

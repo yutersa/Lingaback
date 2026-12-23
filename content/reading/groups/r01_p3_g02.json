@@ -1,0 +1,96 @@
+{
+  "id": "r01_p3_g02",
+  "passage_id": "r01_p3",
+  "source_group_id": "36-40",
+  "question_range": "36-40",
+  "question_type": "matching_features",
+  "selection_mode": "single",
+  "instruction": "Reading Passage 3 describes a number of cause and effect relationships. Match each Cause (36-40) in List A with its Effect (A-H) in List B. Write your answers (A-H) in boxes 36-40 on your answer sheet.\nNB There are more effects in List B than you will need.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "A Windows and doors in pre-modern buildings had to remain small",
+    "B Buildings required heavy external buttresses",
+    "C Architects embraced energy efficiency and thermal insulation",
+    "D Glass curtain walls could replace load-bearing exterior walls",
+    "E The complete collapse of inner city residential quarters",
+    "F Skyscrapers became practical and safe for everyday passenger use",
+    "G Traditional stone masons abandoned the construction trade",
+    "H Rejection of classical ornament in favour of pure geometric form"
+  ],
+  "questions": [
+    {
+      "id": "r01_q36",
+      "question_number": 36,
+      "text": "The emergence of the Modernist 'form follows function' ethos in the 1920s",
+      "options": null,
+      "correct_answer": "H",
+      "acceptable_answers": [
+        "H"
+      ],
+      "explanation": null,
+      "location_in_text": "rejected historical ornament... form follows function became guiding dogma",
+      "cefr_level": "B2",
+      "difficulty_elo": 1620
+    },
+    {
+      "id": "r01_q37",
+      "question_number": 37,
+      "text": "The invention of the passenger safety elevator and steel skeleton frames",
+      "options": null,
+      "correct_answer": "F",
+      "acceptable_answers": [
+        "F"
+      ],
+      "explanation": null,
+      "location_in_text": "passenger safety elevator... combined with steel skeletal frames, made tall skyscrapers feasible",
+      "cefr_level": "B2",
+      "difficulty_elo": 1620
+    },
+    {
+      "id": "r01_q38",
+      "question_number": 38,
+      "text": "The physical weakness of masonry and stone under tension",
+      "options": null,
+      "correct_answer": "A",
+      "acceptable_answers": [
+        "A"
+      ],
+      "explanation": null,
+      "location_in_text": "Because stone and masonry are strong in compression but weak in tension, openings... had to be relatively small",
+      "cefr_level": "B2",
+      "difficulty_elo": 1620
+    },
+    {
+      "id": "r01_q39",
+      "question_number": 39,
+      "text": "Adoption of strong interior steel columns bearing the structural load",
+      "options": null,
+      "correct_answer": "D",
+      "acceptable_answers": [
+        "D"
+      ],
+      "explanation": null,
+      "location_in_text": "Steel frames carried the building's weight, allowing external walls to become thin curtain walls",
+      "cefr_level": "B2",
+      "difficulty_elo": 1620
+    },
+    {
+      "id": "r01_q40",
+      "question_number": 40,
+      "text": "The global energy crises occurring in the 1970s",
+      "options": null,
+      "correct_answer": "C",
+      "acceptable_answers": [
+        "C"
+      ],
+      "explanation": null,
+      "location_in_text": "global energy crises of the 1970s forced architects to rethink building physics... green architecture",
+      "cefr_level": "B2",
+      "difficulty_elo": 1620
+    }
+  ]
+}

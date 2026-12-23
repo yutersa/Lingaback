@@ -1,0 +1,77 @@
+{
+  "id": "r04_p2_g03",
+  "passage_id": "r04_p2",
+  "source_group_id": "24-27",
+  "question_range": "24-27",
+  "question_type": "short_answer",
+  "selection_mode": "single",
+  "instruction": "Answer the questions below. Choose NO MORE THAN THREE WORDS from the passage for each answer. Write your answers in boxes 24-27 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r04_q24",
+      "question_number": 24,
+      "text": "What significant change occurred in the number of female non-executive directors?",
+      "options": null,
+      "correct_answer": "it has doubled",
+      "acceptable_answers": [
+        "it has doubled",
+        "it has double",
+        "doubled",
+        "double",
+        "doubling"
+      ],
+      "explanation": null,
+      "location_in_text": "survey shows a doubling of the number of women",
+      "cefr_level": "B2",
+      "difficulty_elo": 1590
+    },
+    {
+      "id": "r04_q25",
+      "question_number": 25,
+      "text": "What corporate practice has negatively affected women's career advancement?",
+      "options": null,
+      "correct_answer": "de-layering",
+      "acceptable_answers": [
+        "de-layering"
+      ],
+      "explanation": null,
+      "location_in_text": "this (de-layering) has halted progress for women",
+      "cefr_level": "B2",
+      "difficulty_elo": 1590
+    },
+    {
+      "id": "r04_q26",
+      "question_number": 26,
+      "text": "What wider social factor indicates women's entry into employment will continue rising?",
+      "options": null,
+      "correct_answer": "demographic trends",
+      "acceptable_answers": [
+        "demographic trends"
+      ],
+      "explanation": null,
+      "location_in_text": "Demographic trends suggest that the number of women going into employment is steadily increasing",
+      "cefr_level": "B2",
+      "difficulty_elo": 1590
+    },
+    {
+      "id": "r04_q27",
+      "question_number": 27,
+      "text": "Who must fundamentally value gender differences before lasting workplace change occurs?",
+      "options": null,
+      "correct_answer": "employers",
+      "acceptable_answers": [
+        "employers"
+      ],
+      "explanation": null,
+      "location_in_text": "Until there is a belief among employers until they value the difference",
+      "cefr_level": "B2",
+      "difficulty_elo": 1590
+    }
+  ]
+}

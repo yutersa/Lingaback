@@ -1,0 +1,129 @@
+{
+  "id": "r10_p1_g01",
+  "passage_id": "r10_p1",
+  "source_group_id": "1-8",
+  "question_range": "1-8",
+  "question_type": "summary_completion",
+  "selection_mode": "single",
+  "instruction": "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer. Write your answers in boxes 1-8 on your answer sheet.",
+  "context_title": "THE PRODUCTION OF BAKELITE",
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r10_q01",
+      "question_number": 1,
+      "text": "Thermoplastics resemble ... (1) ... because they melt when subjected to heat.",
+      "options": null,
+      "correct_answer": "candlewax",
+      "acceptable_answers": [
+        "candlewax"
+      ],
+      "explanation": null,
+      "location_in_text": "like candlewax, they melt when heated",
+      "cefr_level": "C1",
+      "difficulty_elo": 1700
+    },
+    {
+      "id": "r10_q02",
+      "question_number": 2,
+      "text": "Bakelite was revolutionary because it was the first completely ... (2) ... thermosetting plastic.",
+      "options": null,
+      "correct_answer": "synthetic",
+      "acceptable_answers": [
+        "synthetic"
+      ],
+      "explanation": null,
+      "location_in_text": "first totally synthetic thermosetting plastic",
+      "cefr_level": "C1",
+      "difficulty_elo": 1700
+    },
+    {
+      "id": "r10_q03",
+      "question_number": 3,
+      "text": "Early plastic inventions were driven by advances in the field of ... (3) ... .",
+      "options": null,
+      "correct_answer": "chemistry",
+      "acceptable_answers": [
+        "chemistry"
+      ],
+      "explanation": null,
+      "location_in_text": "immense technological progress in the domain of chemistry",
+      "cefr_level": "C1",
+      "difficulty_elo": 1700
+    },
+    {
+      "id": "r10_q04",
+      "question_number": 4,
+      "text": "The intermediate soluble resin created in the process was named ... (4) ... .",
+      "options": null,
+      "correct_answer": "Novalak",
+      "acceptable_answers": [
+        "Novalak"
+      ],
+      "explanation": null,
+      "location_in_text": "soluble resin termed Novalak",
+      "cefr_level": "C1",
+      "difficulty_elo": 1700
+    },
+    {
+      "id": "r10_q05",
+      "question_number": 5,
+      "text": "Substances such as wood flour or cotton fibres were incorporated as ... (5) ... .",
+      "options": null,
+      "correct_answer": "fillers",
+      "acceptable_answers": [
+        "fillers"
+      ],
+      "explanation": null,
+      "location_in_text": "combined with fillers such as wood flour",
+      "cefr_level": "C1",
+      "difficulty_elo": 1700
+    },
+    {
+      "id": "r10_q06",
+      "question_number": 6,
+      "text": "The chemical catalyst used to cross-link the polymer was nicknamed ... (6) ... .",
+      "options": null,
+      "correct_answer": "hexa",
+      "acceptable_answers": [
+        "hexa"
+      ],
+      "explanation": null,
+      "location_in_text": "using hexamethylenetetramine ('hexa')",
+      "cefr_level": "C1",
+      "difficulty_elo": 1700
+    },
+    {
+      "id": "r10_q07",
+      "question_number": 7,
+      "text": "The compound was prepared from cheap petrochemical and coal-derived ... (7) ... materials.",
+      "options": null,
+      "correct_answer": "raw",
+      "acceptable_answers": [
+        "raw"
+      ],
+      "explanation": null,
+      "location_in_text": "synthetic materials transformed from raw chemical inputs",
+      "cefr_level": "C1",
+      "difficulty_elo": 1700
+    },
+    {
+      "id": "r10_q08",
+      "question_number": 8,
+      "text": "The reaction in the Bakelizer chamber required precisely regulated heat and ... (8) ... .",
+      "options": null,
+      "correct_answer": "pressure",
+      "acceptable_answers": [
+        "pressure"
+      ],
+      "explanation": null,
+      "location_in_text": "subjected phenol and formaldehyde to heat and pressure",
+      "cefr_level": "C1",
+      "difficulty_elo": 1700
+    }
+  ]
+}

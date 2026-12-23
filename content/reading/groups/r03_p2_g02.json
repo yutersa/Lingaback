@@ -1,0 +1,106 @@
+{
+  "id": "r03_p2_g02",
+  "passage_id": "r03_p2",
+  "source_group_id": "21-26",
+  "question_range": "21-26",
+  "question_type": "sentence_completion",
+  "selection_mode": "single",
+  "instruction": "Complete the sentences below. Choose NO MORE THAN THREE WORDS from the passage for each answer. Write your answers in boxes 21-26 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r03_q21",
+      "question_number": 21,
+      "text": "Developers prefer conventional housing because they ...",
+      "options": null,
+      "correct_answer": "sell more quickly",
+      "acceptable_answers": [
+        "sell more quickly",
+        "sell quickly"
+      ],
+      "explanation": null,
+      "location_in_text": "prefer to ensure quick sales with conventional mass produced housing",
+      "cefr_level": "B2",
+      "difficulty_elo": 1580
+    },
+    {
+      "id": "r03_q22",
+      "question_number": 22,
+      "text": "The pioneering Dutch project was welcomed with relief by ...",
+      "options": null,
+      "correct_answer": "South Limberg planners",
+      "acceptable_answers": [
+        "South Limberg planners",
+        "planners"
+      ],
+      "explanation": null,
+      "location_in_text": "greeted with undisguised relief by South Limburg planners",
+      "cefr_level": "B2",
+      "difficulty_elo": 1580
+    },
+    {
+      "id": "r03_q23",
+      "question_number": 23,
+      "text": "Hurkmans designed earth-sheltered homes inside ...",
+      "options": null,
+      "correct_answer": "road embankments",
+      "acceptable_answers": [
+        "road embankments",
+        "noise embankments",
+        "embankments"
+      ],
+      "explanation": null,
+      "location_in_text": "hit on the idea of making use of noise embankments",
+      "cefr_level": "B2",
+      "difficulty_elo": 1580
+    },
+    {
+      "id": "r03_q24",
+      "question_number": 24,
+      "text": "The subterranean complex in Ivrea serves as housing for ...",
+      "options": null,
+      "correct_answer": "Olivetti employees",
+      "acceptable_answers": [
+        "Olivetti employees"
+      ],
+      "explanation": null,
+      "location_in_text": "forms a house/hotel for Olivetti employees",
+      "cefr_level": "B2",
+      "difficulty_elo": 1580
+    },
+    {
+      "id": "r03_q25",
+      "question_number": 25,
+      "text": "Some individuals find it difficult to ... underground living.",
+      "options": null,
+      "correct_answer": "adapt to",
+      "acceptable_answers": [
+        "adapt to"
+      ],
+      "explanation": null,
+      "location_in_text": "Not everyone adapts so well",
+      "cefr_level": "B2",
+      "difficulty_elo": 1580
+    },
+    {
+      "id": "r03_q26",
+      "question_number": 26,
+      "text": "Siegmund's subterranean home originated from a need for ...",
+      "options": null,
+      "correct_answer": "his bakery business",
+      "acceptable_answers": [
+        "his bakery business",
+        "a cool room"
+      ],
+      "explanation": null,
+      "location_in_text": "dug a cool room for his bakery business",
+      "cefr_level": "B2",
+      "difficulty_elo": 1580
+    }
+  ]
+}

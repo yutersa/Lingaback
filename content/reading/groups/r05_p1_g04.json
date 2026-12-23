@@ -1,0 +1,73 @@
+{
+  "id": "r05_p1_g04",
+  "passage_id": "r05_p1",
+  "source_group_id": "11-14",
+  "question_range": "11-14",
+  "question_type": "summary_completion",
+  "selection_mode": "single",
+  "instruction": "Complete the summary below. Choose ONE OR TWO WORDS from the passage for each answer. Write your answers in boxes 11-14 on your answer sheet.",
+  "context_title": "EARLY CHINESE ROCKETRY",
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r05_q11",
+      "question_number": 11,
+      "text": "The discovery of ... (11) ... enabled the creation of the first incendiary weapons.",
+      "options": null,
+      "correct_answer": "gunpowder",
+      "acceptable_answers": [
+        "gunpowder"
+      ],
+      "explanation": null,
+      "location_in_text": "discovery of black powder / gunpowder by Chinese alchemists",
+      "cefr_level": "C1",
+      "difficulty_elo": 1790
+    },
+    {
+      "id": "r05_q12",
+      "question_number": 12,
+      "text": "Tubes packed with propellant were the earliest true ... (12) ... .",
+      "options": null,
+      "correct_answer": "rockets",
+      "acceptable_answers": [
+        "rockets"
+      ],
+      "explanation": null,
+      "location_in_text": "crude bamboo tubes containing gunpowder were the earliest rockets",
+      "cefr_level": "C1",
+      "difficulty_elo": 1790
+    },
+    {
+      "id": "r05_q13",
+      "question_number": 13,
+      "text": "Soldiers attached these devices to projectiles known as ... (13) ... .",
+      "options": null,
+      "correct_answer": "fire arrows",
+      "acceptable_answers": [
+        "fire arrows"
+      ],
+      "explanation": null,
+      "location_in_text": "fastened to arrows to form fire arrows",
+      "cefr_level": "C1",
+      "difficulty_elo": 1790
+    },
+    {
+      "id": "r05_q14",
+      "question_number": 14,
+      "text": "Trajectory stability was maintained through long wooden ... (14) ... .",
+      "options": null,
+      "correct_answer": "sticks",
+      "acceptable_answers": [
+        "sticks"
+      ],
+      "explanation": null,
+      "location_in_text": "balanced with long stabilizing guide sticks",
+      "cefr_level": "C1",
+      "difficulty_elo": 1790
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "r06_p1_g02",
+  "passage_id": "r06_p1",
+  "source_group_id": "6-8",
+  "question_range": "6-8",
+  "question_type": "diagram_labelling",
+  "selection_mode": "single",
+  "instruction": "Label the tunnels on the diagram below. Choose your labels from the box below the diagram. Write your answers in boxes 6-8 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": true,
+  "requires_media": true,
+  "media_status": "missing_image_text_only",
+  "options": [
+    "French",
+    "Spanish",
+    "Mediterranean",
+    "South African",
+    "Australian native",
+    "South African ball roller"
+  ],
+  "questions": [
+    {
+      "id": "r06_q06",
+      "question_number": 6,
+      "text": "Shallowest hanging brood chambers (pear tree formation)",
+      "options": null,
+      "correct_answer": "Spanish",
+      "acceptable_answers": [
+        "Spanish"
+      ],
+      "explanation": null,
+      "location_in_text": "shallowest tunnels belong to a much smaller Spanish species that buries dung in chambers that hang like fruit",
+      "cefr_level": "B2",
+      "difficulty_elo": 1600
+    },
+    {
+      "id": "r06_q07",
+      "question_number": 7,
+      "text": "Narrow vertical burrows down to 20 cm below pat surface",
+      "options": null,
+      "correct_answer": "South African",
+      "acceptable_answers": [
+        "South African"
+      ],
+      "explanation": null,
+      "location_in_text": "South African beetles dig narrow tunnels of approximately 20 cm below the surface",
+      "cefr_level": "B2",
+      "difficulty_elo": 1600
+    },
+    {
+      "id": "r06_q08",
+      "question_number": 8,
+      "text": "Deepest excavated tunnels descending approximately 30 cm below dung pat",
+      "options": null,
+      "correct_answer": "French",
+      "acceptable_answers": [
+        "French"
+      ],
+      "explanation": null,
+      "location_in_text": "Some large species originating from France excavate tunnels to a depth of approximately 30 cm",
+      "cefr_level": "B2",
+      "difficulty_elo": 1600
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+[
+  {
+    "id": "ex_exp_072",
+    "source": "micro_expansion:ex_exp_072",
+    "exercise_type": "fill_blank",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "customs",
+      "border"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 1960,
+    "question": "Every transit visa is thoroughly ___ before diplomatic clearance is granted.",
+    "options": [
+      "scrutinized",
+      "granting",
+      "departs",
+      "to waive"
+    ],
+    "correct_answer": "scrutinized",
+    "acceptable_answers": [
+      "scrutinized"
+    ],
+    "distractors": [
+      "granting",
+      "departs",
+      "to waive"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "В страдательном залоге (is ... scrutinized) глагол scrutinize означает «подвергается тщательной проверке».",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_077",
+    "source": "micro_expansion:ex_exp_077",
+    "exercise_type": "speaking",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "conservation",
+      "tourism"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2040,
+    "question": "Read aloud: Unchecked foot traffic has steadily undermined the fragile coastal dunes.",
+    "options": null,
+    "correct_answer": "Unchecked foot traffic has steadily undermined the fragile coastal dunes",
+    "acceptable_answers": [
+      "Unchecked foot traffic has steadily undermined the fragile coastal dunes",
+      "Unchecked foot traffic has steadily undermined the fragile coastal dunes."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Unchecked foot traffic has steadily undermined the fragile coastal dunes",
+    "required_morpheme_suffix": null,
+    "explanation": "Сочетание has steadily undermined подчёркивает длительный разрушительный процесс, последствия которого видны сейчас.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_082",
+    "source": "micro_expansion:ex_exp_082",
+    "exercise_type": "listening",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "history",
+      "maritime"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2115,
+    "question": "Type the documentary line you hear about the expedition.",
+    "options": null,
+    "correct_answer": "Scarcely had the icebreaker cleared the strait when gales closed in",
+    "acceptable_answers": [
+      "Scarcely had the icebreaker cleared the strait when gales closed in",
+      "Scarcely had the icebreaker cleared the strait when gales closed in."
+    ],
+    "distractors": [
+      "Scarcely the icebreaker cleared the strait than gales closed in"
+    ],
+    "audio_text": "Scarcely had the icebreaker cleared the strait when gales closed in",
+    "matching_pairs": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "После Scarcely ставится инверсия в Past Perfect (had the icebreaker cleared), а придаточная часть вводится союзом when.",
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

@@ -1,0 +1,105 @@
+{
+  "id": "r07_p1_g01",
+  "passage_id": "r07_p1",
+  "source_group_id": "1-6",
+  "question_range": "1-6",
+  "question_type": "true_false_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements agree with the information given in Reading Passage 1? In boxes 1-6 on your answer sheet write:\nTRUE if the statement is true according to the passage\nFALSE if the statement is false according to the passage\nNOT GIVEN if the information is not given in the passage",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r07_q01",
+      "question_number": 1,
+      "text": "The twentieth-century collections come mainly from mainstream societies such as the US and Europe.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": null,
+      "location_in_text": "concerned with the entire world, but with emphasis on non-Western societies",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    },
+    {
+      "id": "r07_q02",
+      "question_number": 2,
+      "text": "The Department of Ethnography focuses mainly on modern societies.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": null,
+      "location_in_text": "concentrates on material from people without written histories",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    },
+    {
+      "id": "r07_q03",
+      "question_number": 3,
+      "text": "The Department concentrates on collecting single unrelated objects of great value.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": null,
+      "location_in_text": "not single curiosities, but collections that make sense together",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    },
+    {
+      "id": "r07_q04",
+      "question_number": 4,
+      "text": "The textile collection of the Department of Ethnography is the largest in the world.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Immense collection size praised, but superlative world ranking is not stated",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    },
+    {
+      "id": "r07_q05",
+      "question_number": 5,
+      "text": "Traditional societies are highly inventive in terms of technology.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": null,
+      "location_in_text": "inventiveness with which traditional societies have managed their resources",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    },
+    {
+      "id": "r07_q06",
+      "question_number": 6,
+      "text": "Many small-scale societies have survived and adapted in spite of predictions to the contrary.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": null,
+      "location_in_text": "many such societies have proved remarkably resilient",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "r09_p3_g02",
+  "passage_id": "r09_p3",
+  "source_group_id": "33-36",
+  "question_range": "33-36",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the appropriate letters A-D and write them in boxes 33-36 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r09_q33",
+      "question_number": 33,
+      "text": "According to the text, the Club of Rome's 1972 predictions regarding natural resources were",
+      "options": [
+        "remarkably prescient and accurate.",
+        "confirmed by rising oil prices in the 1990s.",
+        "proven wrong as reserves became more abundant.",
+        "universally praised by corporate economists."
+      ],
+      "correct_answer": "proven wrong as reserves became more abundant.",
+      "acceptable_answers": [
+        "proven wrong as reserves became more abundant."
+      ],
+      "explanation": null,
+      "location_in_text": "resources have become more abundant, not scarcer, since The Limits to Growth warned",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    },
+    {
+      "id": "r09_q34",
+      "question_number": 34,
+      "text": "The environmental Kuznets curve demonstrates that economic growth",
+      "options": [
+        "always results in permanent irreversible biosphere collapse.",
+        "only benefits multinational corporations.",
+        "has zero effect on government environmental policy.",
+        "eventually enables societies to invest heavily in pollution abatement."
+      ],
+      "correct_answer": "eventually enables societies to invest heavily in pollution abatement.",
+      "acceptable_answers": [
+        "eventually enables societies to invest heavily in pollution abatement."
+      ],
+      "explanation": null,
+      "location_in_text": "as nations grow wealthier, they increasingly afford and demand stringent protections",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    },
+    {
+      "id": "r09_q35",
+      "question_number": 35,
+      "text": "Why do non-governmental environmental groups often emphasize crisis scenarios?",
+      "options": [
+        "They are required to do so by United Nations charters.",
+        "They have no access to historical statistics.",
+        "Alarmist appeals are vital for securing public donations and media prominence.",
+        "Most conservation biologists are corrupt."
+      ],
+      "correct_answer": "Alarmist appeals are vital for securing public donations and media prominence.",
+      "acceptable_answers": [
+        "Alarmist appeals are vital for securing public donations and media prominence."
+      ],
+      "explanation": null,
+      "location_in_text": "depend on apocalyptic fundraising appeals to maintain donor urgency and media attention",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    },
+    {
+      "id": "r09_q36",
+      "question_number": 36,
+      "text": "What is the author's primary recommendation regarding environmental policy?",
+      "options": [
+        "Cease all environmental protection spending immediately.",
+        "Base environmental spending on objective cost-benefit analyses rather than panic.",
+        "Rely entirely on emotional public appeals.",
+        "Ban all fossil fuel consumption overnight."
+      ],
+      "correct_answer": "Base environmental spending on objective cost-benefit analyses rather than panic.",
+      "acceptable_answers": [
+        "Base environmental spending on objective cost-benefit analyses rather than panic."
+      ],
+      "explanation": null,
+      "location_in_text": "dispassionate cost-benefit analysis rather than prioritizing emotional panic",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    }
+  ]
+}

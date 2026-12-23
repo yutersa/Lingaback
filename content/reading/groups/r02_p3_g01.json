@@ -1,0 +1,96 @@
+{
+  "id": "r02_p3_g01",
+  "passage_id": "r02_p3",
+  "source_group_id": "28-32",
+  "question_range": "28-32",
+  "question_type": "matching_headings",
+  "selection_mode": "single",
+  "instruction": "Reading Passage 3 has five paragraphs (A-E). Choose the most suitable heading for each paragraph from the list of headings below. Write the appropriate numbers (i-viii) in boxes 28-32 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "i The politics of tourism",
+    "ii The costs of tourism",
+    "iii The conceptualisation of tourism",
+    "iv The tourist gaze and everyday life",
+    "v Social practices and expectations in tourism",
+    "vi Environmental impacts of travel",
+    "vii Tourism as a modern industry",
+    "viii Mass tourism and guided experiences"
+  ],
+  "questions": [
+    {
+      "id": "r02_q28",
+      "question_number": 28,
+      "text": "Paragraph A",
+      "options": null,
+      "correct_answer": "iii",
+      "acceptable_answers": [
+        "iii"
+      ],
+      "explanation": null,
+      "location_in_text": "conceptual framework of tourism",
+      "cefr_level": "C1",
+      "difficulty_elo": 1840
+    },
+    {
+      "id": "r02_q29",
+      "question_number": 29,
+      "text": "Paragraph B",
+      "options": null,
+      "correct_answer": "v",
+      "acceptable_answers": [
+        "v"
+      ],
+      "explanation": null,
+      "location_in_text": "work and leisure separated, tourist expectations",
+      "cefr_level": "C1",
+      "difficulty_elo": 1840
+    },
+    {
+      "id": "r02_q30",
+      "question_number": 30,
+      "text": "Paragraph C",
+      "options": null,
+      "correct_answer": "iv",
+      "acceptable_answers": [
+        "iv"
+      ],
+      "explanation": null,
+      "location_in_text": "the tourist gaze contrasting with everyday life",
+      "cefr_level": "C1",
+      "difficulty_elo": 1840
+    },
+    {
+      "id": "r02_q31",
+      "question_number": 31,
+      "text": "Paragraph D",
+      "options": null,
+      "correct_answer": "vii",
+      "acceptable_answers": [
+        "vii"
+      ],
+      "explanation": null,
+      "location_in_text": "scale and growth of tourism as global industry",
+      "cefr_level": "C1",
+      "difficulty_elo": 1840
+    },
+    {
+      "id": "r02_q32",
+      "question_number": 32,
+      "text": "Paragraph E",
+      "options": null,
+      "correct_answer": "viii",
+      "acceptable_answers": [
+        "viii"
+      ],
+      "explanation": null,
+      "location_in_text": "guided tours, mass tourism, contrived attractions",
+      "cefr_level": "C1",
+      "difficulty_elo": 1840
+    }
+  ]
+}

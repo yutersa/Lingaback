@@ -1,0 +1,77 @@
+{
+  "id": "r05_p3_g03",
+  "passage_id": "r05_p3",
+  "source_group_id": "37-40",
+  "question_range": "37-40",
+  "question_type": "true_false_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements agree with the information in Reading Passage 3? In boxes 37-40 on your answer sheet write:\nTRUE if the statement is true according to the passage\nFALSE if the statement is false according to the passage\nNOT GIVEN if the information is not given in the passage",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r05_q37",
+      "question_number": 37,
+      "text": "Pure inductive accumulation of facts without a prior hypothesis is practically impossible.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": null,
+      "location_in_text": "every observation is already guided by some implicit question or perspective",
+      "cefr_level": "C1",
+      "difficulty_elo": 1800
+    },
+    {
+      "id": "r05_q38",
+      "question_number": 38,
+      "text": "A scientific hypothesis can be permanently established as absolute truth with enough positive results.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": null,
+      "location_in_text": "no number of confirming instances can prove a universal statement true",
+      "cefr_level": "C1",
+      "difficulty_elo": 1800
+    },
+    {
+      "id": "r05_q39",
+      "question_number": 39,
+      "text": "Francis Bacon conducted extensive laboratory trials on nuclear physics.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Bacon lived in 17th century, nuclear physics is not part of his historical record",
+      "cefr_level": "C1",
+      "difficulty_elo": 1800
+    },
+    {
+      "id": "r05_q40",
+      "question_number": 40,
+      "text": "A single reliable contradictory experimental finding is sufficient to falsify a hypothesis.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": null,
+      "location_in_text": "a single counter-example refutes a universal law logically",
+      "cefr_level": "C1",
+      "difficulty_elo": 1800
+    }
+  ]
+}

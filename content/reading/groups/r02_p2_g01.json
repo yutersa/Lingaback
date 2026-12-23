@@ -1,0 +1,134 @@
+{
+  "id": "r02_p2_g01",
+  "passage_id": "r02_p2",
+  "source_group_id": "13-19",
+  "question_range": "13-19",
+  "question_type": "flowchart_completion",
+  "selection_mode": "single",
+  "instruction": "The flow chart below outlines the movements of the migratory beekeeper as described in Reading Passage 2. Complete the flow chart. Choose your answers from the box at the bottom of the page and write your answers in boxes 13-19 on your answer sheet.",
+  "context_title": "BEEKEEPER MOVEMENTS",
+  "context_text": null,
+  "has_word_bank": true,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "smoke",
+    "chemicals",
+    "pay",
+    "barrels",
+    "protection",
+    "charge",
+    "set off",
+    "light",
+    "split",
+    "pollinate",
+    "machines",
+    "supers",
+    "combs",
+    "screen",
+    "prepare",
+    "full",
+    "empty",
+    "queens"
+  ],
+  "questions": [
+    {
+      "id": "r02_q13",
+      "question_number": 13,
+      "text": "In March, beekeepers ... (13) ... for migration",
+      "options": null,
+      "correct_answer": "prepare",
+      "acceptable_answers": [
+        "prepare"
+      ],
+      "explanation": null,
+      "location_in_text": "gist of paragraph 4",
+      "cefr_level": "B2",
+      "difficulty_elo": 1570
+    },
+    {
+      "id": "r02_q14",
+      "question_number": 14,
+      "text": "at night when the hives are ... (14) ... and the bees are generally tranquil",
+      "options": null,
+      "correct_answer": "full",
+      "acceptable_answers": [
+        "full"
+      ],
+      "explanation": null,
+      "location_in_text": "These are not moved in the middle of the day because too many of the bees would end up homeless",
+      "cefr_level": "B2",
+      "difficulty_elo": 1570
+    },
+    {
+      "id": "r02_q15",
+      "question_number": 15,
+      "text": "A little ... (15) ... can ensure that this is the case.",
+      "options": null,
+      "correct_answer": "smoke",
+      "acceptable_answers": [
+        "smoke"
+      ],
+      "explanation": null,
+      "location_in_text": "bees can be pacified with a few puffs of smoke",
+      "cefr_level": "B2",
+      "difficulty_elo": 1570
+    },
+    {
+      "id": "r02_q16",
+      "question_number": 16,
+      "text": "where farmers ... (16) ... beekeepers for placing them on their land",
+      "options": null,
+      "correct_answer": "charge",
+      "acceptable_answers": [
+        "charge"
+      ],
+      "explanation": null,
+      "location_in_text": "the beekeeper will pay the farmer to allow his bees to feed",
+      "cefr_level": "B2",
+      "difficulty_elo": 1570
+    },
+    {
+      "id": "r02_q17",
+      "question_number": 17,
+      "text": "where ... (17) ... are used to remove the wax",
+      "options": null,
+      "correct_answer": "machines",
+      "acceptable_answers": [
+        "machines"
+      ],
+      "explanation": null,
+      "location_in_text": "paraphrase of uncapper and carousel",
+      "cefr_level": "B2",
+      "difficulty_elo": 1570
+    },
+    {
+      "id": "r02_q18",
+      "question_number": 18,
+      "text": "and extract the honey from the ... (18) ...",
+      "options": null,
+      "correct_answer": "combs",
+      "acceptable_answers": [
+        "combs"
+      ],
+      "explanation": null,
+      "location_in_text": "centrifugal force throws the honey out of the combs",
+      "cefr_level": "B2",
+      "difficulty_elo": 1570
+    },
+    {
+      "id": "r02_q19",
+      "question_number": 19,
+      "text": "Good double hives are ... (19) ... and re-queened",
+      "options": null,
+      "correct_answer": "split",
+      "acceptable_answers": [
+        "split"
+      ],
+      "explanation": null,
+      "location_in_text": "a healthy double hive can be separated into two boxes",
+      "cefr_level": "B2",
+      "difficulty_elo": 1570
+    }
+  ]
+}

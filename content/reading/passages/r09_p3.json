@@ -1,0 +1,56 @@
+{
+  "id": "r09_p3",
+  "source_test_id": "reading_09",
+  "passage_number": 3,
+  "title": "The Truth about the Environment",
+  "subtitle": "Bjørn Lomborg examines environmental doomsday claims versus long-term global statistical realities.",
+  "text": "For many environmentalists, the world seems to be getting steadily worse. They have developed a hit-list of our main fears: that natural resources are running out; that the population is ever growing, leaving less and less to eat; that species are becoming extinct in vast numbers; and that our air and water are more and more polluted.\n\nYet, a comprehensive examination of global empirical data suggests an astonishingly different picture. Energy and other natural resources have become more abundant, not scarcer, since the Club of Rome's 1972 publication The Limits to Growth warned that society would run out of oil by 1992. Food production per capita has increased by more than 23 per cent globally over the past half-century. In the developing world, daily calorie intake has risen by over 38 per cent since 1960.\n\nWhat about human health and life expectancy? Life expectancy in the developing world has increased from 30 years in 1900 to over 64 years today. Child mortality has halved. Clean drinking water and sanitised wastewater systems now serve billions more people than ever before.\n\nOn pollution, the historical record contradicts the popular narrative. Air pollution in industrialized cities like London has fallen to levels not seen since the Middle Ages. Rivers like the Thames and Hudson have seen aquatic life return after decades of absence. While environmental problems remain severe in rapidly industrializing nations like China and India, the well-documented environmental Kuznets curve shows that as nations grow wealthier, they increasingly afford and demand stringent environmental protections.\n\nWhy, then, is public perception so profoundly pessimistic? The answer lies in the institutional incentives governing the environmental debate. Environmental advocacy organizations depend on apocalyptic fundraising appeals to maintain donor urgency and media attention. The news media operates under the adage 'if it bleeds, it leads', preferentially reporting alarming catastrophic forecasts while ignoring gradual, quiet decades of global progress. Furthermore, scientific researchers frequently overemphasize worst-case scenarios to secure competitive government grants.\n\nNone of this means that human civilization faces no genuine ecological challenges. Global climate change driven by greenhouse gas emissions is real and demands intelligent, cost-effective economic responses. But by prioritizing emotional panic over dispassionate cost-benefit analysis, society risks wasting billions of dollars on inefficient symbolic gestures rather than addressing tractable, high-priority humanitarian needs.",
+  "paragraphs": [
+    {
+      "id": "P1",
+      "text": "For many environmentalists, the world seems to be getting steadily worse. They have developed a hit-list of our main fears: that natural resources are running out; that the population is ever growing, leaving less and less to eat; that species are becoming extinct in vast numbers; and that our air and water are more and more polluted."
+    },
+    {
+      "id": "P2",
+      "text": "Yet, a comprehensive examination of global empirical data suggests an astonishingly different picture. Energy and other natural resources have become more abundant, not scarcer, since the Club of Rome's 1972 publication The Limits to Growth warned that society would run out of oil by 1992. Food production per capita has increased by more than 23 per cent globally over the past half-century. In the developing world, daily calorie intake has risen by over 38 per cent since 1960."
+    },
+    {
+      "id": "P3",
+      "text": "What about human health and life expectancy? Life expectancy in the developing world has increased from 30 years in 1900 to over 64 years today. Child mortality has halved. Clean drinking water and sanitised wastewater systems now serve billions more people than ever before."
+    },
+    {
+      "id": "P4",
+      "text": "On pollution, the historical record contradicts the popular narrative. Air pollution in industrialized cities like London has fallen to levels not seen since the Middle Ages. Rivers like the Thames and Hudson have seen aquatic life return after decades of absence. While environmental problems remain severe in rapidly industrializing nations like China and India, the well-documented environmental Kuznets curve shows that as nations grow wealthier, they increasingly afford and demand stringent environmental protections."
+    },
+    {
+      "id": "P5",
+      "text": "Why, then, is public perception so profoundly pessimistic? The answer lies in the institutional incentives governing the environmental debate. Environmental advocacy organizations depend on apocalyptic fundraising appeals to maintain donor urgency and media attention. The news media operates under the adage 'if it bleeds, it leads', preferentially reporting alarming catastrophic forecasts while ignoring gradual, quiet decades of global progress. Furthermore, scientific researchers frequently overemphasize worst-case scenarios to secure competitive government grants."
+    },
+    {
+      "id": "P6",
+      "text": "None of this means that human civilization faces no genuine ecological challenges. Global climate change driven by greenhouse gas emissions is real and demands intelligent, cost-effective economic responses. But by prioritizing emotional panic over dispassionate cost-benefit analysis, society risks wasting billions of dollars on inefficient symbolic gestures rather than addressing tractable, high-priority humanitarian needs."
+    }
+  ],
+  "word_count": 377,
+  "estimated_minutes": 20,
+  "primary_interest": "science",
+  "interest_codes": [
+    "science",
+    "business"
+  ],
+  "subtopics": [
+    "environment",
+    "economics",
+    "media"
+  ],
+  "cefr_level": "C1",
+  "difficulty_elo": 1810,
+  "group_ids": [
+    "r09_p3_g01",
+    "r09_p3_g02",
+    "r09_p3_g03"
+  ],
+  "session_modes": [
+    "long_reading"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "r06_p2_g02",
+  "passage_id": "r06_p2",
+  "source_group_id": "19-22",
+  "question_range": "19-22",
+  "question_type": "matching_features",
+  "selection_mode": "single",
+  "instruction": "Complete the table below using information in sections B and C of Reading Passage 2. Choose your answers A-G from the box below the table and write them in boxes 19-22 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "A Abandonment of fallow period",
+    "B Disappearance of old plant varieties",
+    "C Increased use of chemical inputs",
+    "D Increased irrigation",
+    "E Insurance against pests and diseases",
+    "F Soil erosion",
+    "G Clearing land for cultivation"
+  ],
+  "questions": [
+    {
+      "id": "r06_q19",
+      "question_number": 19,
+      "text": "Agricultural practice leading to Deforestation: ... (19) ...",
+      "options": null,
+      "correct_answer": "G",
+      "acceptable_answers": [
+        "G"
+      ],
+      "explanation": null,
+      "location_in_text": "Clearing land for cultivation causes deforestation",
+      "cefr_level": "C1",
+      "difficulty_elo": 1820
+    },
+    {
+      "id": "r06_q20",
+      "question_number": 20,
+      "text": "Agricultural practice leading to Degraded water supply: ... (20) ...",
+      "options": null,
+      "correct_answer": "D",
+      "acceptable_answers": [
+        "D"
+      ],
+      "explanation": null,
+      "location_in_text": "Increased irrigation drains aquifers and salinates water",
+      "cefr_level": "C1",
+      "difficulty_elo": 1820
+    },
+    {
+      "id": "r06_q21",
+      "question_number": 21,
+      "text": "Environmental damage resulting from More intensive farming: ... (21) ...",
+      "options": null,
+      "correct_answer": "F",
+      "acceptable_answers": [
+        "F"
+      ],
+      "explanation": null,
+      "location_in_text": "Intensive tillage depletes topsoil causing severe soil erosion",
+      "cefr_level": "C1",
+      "difficulty_elo": 1820
+    },
+    {
+      "id": "r06_q22",
+      "question_number": 22,
+      "text": "Environmental damage resulting from Expansion of monoculture: ... (22) ...",
+      "options": null,
+      "correct_answer": "B",
+      "acceptable_answers": [
+        "B"
+      ],
+      "explanation": null,
+      "location_in_text": "Replacing diverse crops leads to disappearance of old plant varieties",
+      "cefr_level": "C1",
+      "difficulty_elo": 1820
+    }
+  ]
+}

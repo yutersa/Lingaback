@@ -1,0 +1,91 @@
+{
+  "id": "r14_p3_g02",
+  "passage_id": "r14_p3",
+  "source_group_id": "32-36",
+  "question_range": "32-36",
+  "question_type": "yes_no_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements reflect the claims of the writer in Reading Passage 3?\nIn boxes 32–36 on your answer sheet, write\nYES if the statement reflects the claims of the writer\nNO if the statement contradicts the claims of the writer\nNOT GIVEN if it is impossible to say what the writer thinks about this",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r14_q32",
+      "question_number": 32,
+      "text": "Britain remained geographically connected to mainland Europe throughout the entire Mesolithic period.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": "Paragraph 1 and 6 indicate that the land bridge was severed around 6200 BCE, meaning Britain was permanently cut off before the Mesolithic period concluded.",
+      "location_in_text": "Paragraph 1: 'Between roughly 18,000 and 6,000 BCE, a vast, fertile territory linked eastern Britain...' and Paragraph 6: 'permanently sundering the land bridge between Britain and the continent.'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    },
+    {
+      "id": "r14_q33",
+      "question_number": 33,
+      "text": "Commercial oil corporations originally resisted sharing their confidential seismic files with university researchers.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": "The text states that the team negotiated access to data archives from oil and gas corporations, but makes no mention of corporations resisting or showing reluctance.",
+      "location_in_text": "Paragraph 4 mentions negotiating access, but gives no information on whether companies initially resisted.",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    },
+    {
+      "id": "r14_q34",
+      "question_number": 34,
+      "text": "Acoustic sound pulses allow researchers to differentiate between varying layers of sub-seabed sediment.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": "Paragraph 4 explains that sound waves reflect back at different velocities depending on the acoustic impedance of subsurface geological strata, allowing researchers to distinguish marine deposits from buried terrain.",
+      "location_in_text": "Paragraph 4: 'as these sound waves propagate downward, they reflect back at different velocities depending on the acoustic impedance of the various subsurface geological strata.'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    },
+    {
+      "id": "r14_q35",
+      "question_number": 35,
+      "text": "Sedimentary ancient DNA enables the identification of animal species without discovering fossil bones.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": "Paragraph 5 explicitly states that sedaDNA enables researchers to reconstruct ecosystems even without macro-fossils or skeletal bones.",
+      "location_in_text": "Paragraph 5: 'sedimentary ancient DNA (sedaDNA) permitted the detection of genetic material shed into soils... enabling researchers to reconstruct local ecosystems even in the absence of identifiable macro-fossils or skeletal bones.'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    },
+    {
+      "id": "r14_q36",
+      "question_number": 36,
+      "text": "Surviving hunter-gatherer populations were able to recolonize Dogger Bank after the Storegga tsunami.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": "Paragraph 6 explains that the tsunami wiped out coastal communities and permanently severed the land bridge, with Doggerland being permanently submerged rather than recolonized.",
+      "location_in_text": "Paragraph 6: 'pulverized the remaining low-lying marshlands of Dogger Bank, wiping out vulnerable coastal communities and permanently sundering the land bridge between Britain and the continent.'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    }
+  ]
+}

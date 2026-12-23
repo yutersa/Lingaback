@@ -1,0 +1,83 @@
+{
+  "id": "r05_p1_g01",
+  "passage_id": "r05_p1",
+  "source_group_id": "1-4",
+  "question_range": "1-4",
+  "question_type": "matching_headings",
+  "selection_mode": "single",
+  "instruction": "Reading Passage 1 has six paragraphs A-F. Choose the most suitable headings for paragraphs B-E from the list of headings below. Write the appropriate numbers i-ix in boxes 1-4 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "i How the reaction principle works",
+    "ii The impact of the space race",
+    "iii Early scientific experiments in Europe",
+    "iv Undeveloped for centuries",
+    "v The first rockets",
+    "vi The recovery of abandoned war designs",
+    "vii Rockets for military use",
+    "viii Modern space exploration",
+    "ix Theoretical physics behind propulsion"
+  ],
+  "questions": [
+    {
+      "id": "r05_q01",
+      "question_number": 1,
+      "text": "Paragraph B",
+      "options": null,
+      "correct_answer": "iv",
+      "acceptable_answers": [
+        "iv"
+      ],
+      "explanation": null,
+      "location_in_text": "remained essentially unchanged and undeveloped for centuries",
+      "cefr_level": "C1",
+      "difficulty_elo": 1810
+    },
+    {
+      "id": "r05_q02",
+      "question_number": 2,
+      "text": "Paragraph C",
+      "options": null,
+      "correct_answer": "i",
+      "acceptable_answers": [
+        "i"
+      ],
+      "explanation": null,
+      "location_in_text": "Newton's third law of motion explains the reaction principle",
+      "cefr_level": "C1",
+      "difficulty_elo": 1810
+    },
+    {
+      "id": "r05_q03",
+      "question_number": 3,
+      "text": "Paragraph D",
+      "options": null,
+      "correct_answer": "v",
+      "acceptable_answers": [
+        "v"
+      ],
+      "explanation": null,
+      "location_in_text": "first recorded fire arrows utilized by the Chinese",
+      "cefr_level": "C1",
+      "difficulty_elo": 1810
+    },
+    {
+      "id": "r05_q04",
+      "question_number": 4,
+      "text": "Paragraph E",
+      "options": null,
+      "correct_answer": "vii",
+      "acceptable_answers": [
+        "vii"
+      ],
+      "explanation": null,
+      "location_in_text": "Congreve rockets deployed on European battlefields",
+      "cefr_level": "C1",
+      "difficulty_elo": 1810
+    }
+  ]
+}

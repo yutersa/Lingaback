@@ -1,0 +1,77 @@
+{
+  "id": "r05_p1_g03",
+  "passage_id": "r05_p1",
+  "source_group_id": "7-10",
+  "question_range": "7-10",
+  "question_type": "true_false_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements agree with the information in Reading Passage 1? In boxes 7-10 write:\nTRUE if the statement is true according to the passage\nFALSE if the statement is false according to the passage\nNOT GIVEN if the information is not given in the passage",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r05_q07",
+      "question_number": 7,
+      "text": "The Chinese used gunpowder exclusively for entertainment fireworks.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": null,
+      "location_in_text": "Chinese rapidly adapted gunpowder for military fire arrows against Mongols",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    },
+    {
+      "id": "r05_q08",
+      "question_number": 8,
+      "text": "William Congreve became the wealthiest weapon inventor in Britain.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Congreve's personal wealth or comparative financial standing is not mentioned",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    },
+    {
+      "id": "r05_q09",
+      "question_number": 9,
+      "text": "Tsiolkovsky proposed using liquid fuel for space travel before Goddard launched his first liquid-fuel rocket.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": null,
+      "location_in_text": "Tsiolkovsky published liquid-propellant calculations in 1903, prior to Goddard's 1926 launch",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    },
+    {
+      "id": "r05_q10",
+      "question_number": 10,
+      "text": "German V-2 rockets were direct precursors to the Saturn V moon rocket.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": null,
+      "location_in_text": "Wernher von Braun's V-2 team later designed NASA's Saturn V",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    }
+  ]
+}

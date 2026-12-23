@@ -1,0 +1,784 @@
+{
+  "@@locale": "ru",
+  "appTitle": "Языковед",
+  "@appTitle": {
+    "description": "Название приложения"
+  },
+  "navLearn": "Обучение",
+  "navVocab": "Словарь",
+  "navLeague": "Лига и квесты",
+  "navProfile": "Профиль",
+  "authTitle": "Вход и регистрация",
+  "authSubtitle": "Войдите или создайте аккаунт, чтобы сохранять прогресс",
+  "placementTitle": "Тест на определение уровня",
+  "placementSubtitle": "Быстрый подбор заданий под ваши знания",
+  "learnTitle": "Обучение",
+  "learnSubtitle": "Ежедневные уроки и темы грамматики",
+  "lessonTitle": "Ежедневный урок",
+  "lessonSubtitle": "7 заданий по вашему уровню",
+  "vocabTitle": "Словарь",
+  "vocabSubtitle": "Личный словарь и интервальное повторение слов",
+  "vocabReviewTitle": "Повторение слов",
+  "vocabReviewSubtitle": "Карточки для закрепления изученных слов",
+  "leagueTitle": "Лига и квесты",
+  "leagueSubtitle": "Ежедневные задания, недельная лига и магазин",
+  "profileTitle": "Профиль",
+  "profileSubtitle": "Уровень владения, ударный режим и настройки",
+  "profileLedgerTitle": "История кристаллов",
+  "profileLedgerSubtitle": "Все начисления и списания кристаллов",
+  "actionClose": "Закрыть",
+  "actionRetry": "Повторить",
+  "offlineBannerText": "Нет сети · прогресс сохраняется на устройстве",
+  "syncingBannerText": "Отправляем сохранённый прогресс…",
+  "errorGeneric": "Не удалось выполнить запрос. Попробуйте ещё раз.",
+  "errorNetworkOffline": "Нет подключения к интернету. Проверьте сеть.",
+  "errorSessionExpired": "Сессия завершена. Войдите в аккаунт снова.",
+  "dateToday": "Сегодня",
+  "dateTomorrow": "Завтра",
+  "dateYesterday": "Вчера",
+  "dateInDays": "{count, plural, one{Через {count} день} few{Через {count} дня} many{Через {count} дней} other{Через {count} дней}}",
+  "@dateInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countdownMinutes": "+1 через {time}",
+  "@countdownMinutes": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "authTabLogin": "Вход",
+  "authTabRegister": "Регистрация",
+  "authEmailLabel": "Электронная почта",
+  "authEmailHint": "name@example.com",
+  "authPasswordLabel": "Пароль",
+  "authPasswordHint": "Минимум 8 символов",
+  "authShowPassword": "Показать пароль",
+  "authHidePassword": "Скрыть пароль",
+  "authDisplayNameLabel": "Имя",
+  "authDisplayNameHint": "Как к вам обращаться",
+  "authInterestsTitle": "Интересные темы",
+  "authInterestDaily": "Повседневное общение",
+  "authInterestTravel": "Путешествия",
+  "authInterestBusiness": "Работа и бизнес",
+  "authInterestCulture": "Культура",
+  "authInterestScience": "Наука и технологии",
+  "authSubmitLogin": "Войти",
+  "authSubmitRegister": "Создать аккаунт",
+  "authSocialDivider": "или",
+  "authContinueWithGoogle": "Продолжить с Google",
+  "authContinueWithVk": "Войти через VK",
+  "authValidationEmailEmpty": "Введите электронную почту.",
+  "authValidationEmailInvalid": "Проверьте формат электронной почты.",
+  "authValidationPasswordLength": "Пароль должен содержать от 8 до 128 символов.",
+  "authValidationDisplayNameEmpty": "Введите ваше имя.",
+  "authValidationDisplayNameLength": "Имя не должно превышать 120 символов.",
+  "authOnboardingTitle": "Аккаунт создан",
+  "authOnboardingSubtitle": "Пройдите короткий тест, чтобы подобрать задания под ваш уровень, или начните с базового уровня A1.",
+  "authOnboardingStartPlacement": "Определить уровень",
+  "authOnboardingSkipToA1": "Начать с A1",
+  "placementIntroTitle": "Подберём уровень под ваши знания",
+  "placementIntroBody": "Короткий тест из 15 вопросов поможет определить ваш текущий уровень и подобрать подходящие задания.",
+  "placementStartButton": "Начать тест",
+  "placementSkipButton": "Пропустить",
+  "placementCloseTooltip": "Выйти из теста",
+  "placementExitDialogTitle": "Выйти из теста?",
+  "placementExitDialogBody": "Текущий прогресс теста не будет завершён. Вы сможете вернуться позже из профиля.",
+  "placementExitStay": "Остаться",
+  "placementExitLeave": "Выйти",
+  "placementProgressLabel": "Вопрос {current} из {total}",
+  "@placementProgressLabel": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "exerciseTypeMultipleChoice": "Выберите перевод",
+  "exerciseTypeWordOrder": "Составьте фразу",
+  "exerciseTypeMatchingPairs": "Сопоставьте пары",
+  "exerciseTypeFillBlank": "Заполните пропуск",
+  "exerciseTypeListening": "Прослушайте и ответьте",
+  "exerciseTypeTranslation": "Переведите фразу",
+  "exerciseTypeSpeaking": "Произнесите вслух",
+  "placementPlayAudio": "Прослушать",
+  "placementReplayAudio": "Повторить запись",
+  "placementMicListen": "Нажмите и произнесите",
+  "placementMicStop": "Остановить запись",
+  "placementMicListeningStatus": "Слушаем… произнесите фразу",
+  "placementMicUnavailableStatus": "Микрофон недоступен — введите ответ текстом",
+  "placementMicRetryHint": "Не удалось расслышать — попробуйте ещё раз или введите ответ ниже",
+  "placementSpeakingFallbackHint": "Или введите фразу текстом",
+  "placementAnswerInputHint": "Введите ваш ответ",
+  "placementWordOrderSelectedHint": "Нажимайте на слова ниже, чтобы собрать фразу",
+  "placementMatchingPairsHint": "Выберите пару по порядку",
+  "placementSubmitAnswer": "Ответить",
+  "placementValidationAnswerEmpty": "Введите или выберите ответ.",
+  "placementValidationAnswerTooLong": "Ответ не должен превышать 500 символов.",
+  "placementCompletedTitle": "Ваш стартовый уровень",
+  "placementCompletedSubtitle": "Программа обучения настроена под ваши результаты.",
+  "placementCompletedCountSummary": "Отвечено на {count} из {total}",
+  "@placementCompletedCountSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "placementCefrA1Title": "A1 · Начальный",
+  "placementCefrA1Description": "Знакомые базовые фразы и простые диалоги в повседневных ситуациях.",
+  "placementCefrA2Title": "A2 · Элементарный",
+  "placementCefrA2Description": "Понимание частых выражений и простое общение на знакомые темы.",
+  "placementCefrB1Title": "B1 · Уверенный базовый",
+  "placementCefrB1Description": "Понимаете главные мысли в повседневных темах и можете поддержать разговор.",
+  "placementCefrB2Title": "B2 · Выше среднего",
+  "placementCefrB2Description": "Свободное общение и понимание сложных текстов и аргументов.",
+  "placementCefrC1Title": "C1 · Продвинутый",
+  "placementCefrC1Description": "Гибкое и точное владение языком в работе, учёбе и сложных обсуждениях.",
+  "placementCefrC2Title": "C2 · Профессиональный",
+  "placementCefrC2Description": "Свободное понимание практически любого устного и письменного материала.",
+  "placementGoToLearn": "Перейти к обучению",
+  "placementErrorTitle": "Не удалось загрузить тест",
+  "learnStartLesson": "Начать урок",
+  "learnHeartsEmptyTitle": "Сердца закончились",
+  "learnHeartsEmptyCountdown": "Следующее сердце через {time}",
+  "@learnHeartsEmptyCountdown": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "learnRefillHeartsButton": "Восстановить за 100 кристаллов",
+  "learnGrammarSectionTitle": "Темы и грамматика",
+  "learnGrammarEmpty": "Темы грамматики появятся после загрузки программы.",
+  "learnRefreshTopicHint": "Сначала лучше освежить: {topicTitle}",
+  "@learnRefreshTopicHint": {
+    "placeholders": {
+      "topicTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "learnErrorTitle": "Не удалось загрузить обучение",
+  "learnHeartsValue": "{current}/{max}",
+  "@learnHeartsValue": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "learnStreakDays": "{count, plural, one{{count} день} few{{count} дня} many{{count} дней} other{{count} дней}}",
+  "@learnStreakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "learnGemsCount": "{count, plural, one{{count} кристалл} few{{count} кристалла} many{{count} кристаллов} other{{count} кристаллов}}",
+  "@learnGemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "learnGemsLedgerTooltip": "История кристаллов",
+  "learnDailyGoalLabel": "Цель дня: {earned} из {goal} XP",
+  "@learnDailyGoalLabel": {
+    "placeholders": {
+      "earned": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonCloseTooltip": "Выйти из урока",
+  "lessonExitDialogTitle": "Выйти из урока?",
+  "lessonExitDialogBody": "Текущий урок будет прерван. Вы сможете вернуться к нему позже.",
+  "lessonExitStay": "Остаться",
+  "lessonExitLeave": "Выйти",
+  "lessonErrorTitle": "Не удалось загрузить урок",
+  "lessonProgressLabel": "Задание {current} из {total}",
+  "@lessonProgressLabel": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonComboBadge": "Серия {count}",
+  "@lessonComboBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonCheckAnswer": "Проверить",
+  "lessonNextButton": "Дальше",
+  "lessonContinueButton": "Продолжить",
+  "lessonBackToLearn": "Вернуться на главную",
+  "lessonFeedbackCorrect": "Верно!",
+  "lessonTypoAcceptedHint": "Почти точно — небольшая опечатка, ответ засчитан",
+  "lessonFeedbackWrong": "Неверный ответ",
+  "lessonCorrectAnswerLabel": "Правильный ответ: {answer}",
+  "@lessonCorrectAnswerLabel": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonXpAwarded": "+{xp} XP",
+  "@lessonXpAwarded": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonSilenceRetryHint": "Не удалось расслышать — попробуйте произнести ещё раз",
+  "lessonPlayAudioNormal": "Прослушать",
+  "lessonPlayAudioSlow": "Медленно",
+  "lessonMicRecord": "Произнести",
+  "lessonMicStop": "Остановить запись",
+  "lessonMicListeningStatus": "Слушаем… произнесите фразу",
+  "lessonMicUnavailableStatus": "Микрофон недоступен — введите ответ текстом",
+  "lessonSpeakingFallbackHint": "Или введите фразу текстом",
+  "lessonDebugSilenceButton": "Проверить тишину",
+  "lessonAnswerInputHint": "Введите ваш ответ",
+  "lessonWordOrderHint": "Нажимайте на слова ниже, чтобы собрать фразу",
+  "lessonWordOrderClear": "Очистить",
+  "lessonMatchingPairsHint": "Сопоставьте пары из левого и правого столбцов",
+  "lessonMatchingPairsProgress": "Сопоставлено {matched} из {total}",
+  "@lessonMatchingPairsProgress": {
+    "placeholders": {
+      "matched": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonFillBlankHint": "Заполните пропуск или выберите вариант",
+  "lessonValidationAnswerEmpty": "Введите или выберите ответ.",
+  "lessonValidationAnswerTooLong": "Ответ не должен превышать 500 символов.",
+  "lessonGameOverTitle": "Сердца закончились",
+  "lessonGameOverBody": "Восстановите сердца за кристаллы, чтобы продолжить урок сейчас, или дождитесь восстановления.",
+  "lessonGameOverRefillButton": "Восстановить 5 сердец за 100 кристаллов",
+  "lessonGameOverCountdown": "Бесплатное продолжение через {time}",
+  "@lessonGameOverCountdown": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonGameOverContinueFree": "Продолжить бесплатно",
+  "lessonCompletedTitle": "Урок завершён",
+  "lessonCompletedSubtitle": "Отличная работа! Прогресс сохранён.",
+  "lessonCompletedXpLabel": "Опыт",
+  "lessonCompletedGemsLabel": "Кристаллы",
+  "lessonCompletedAccuracyLabel": "Точность",
+  "lessonCompletedXpValue": "+{count} XP",
+  "@lessonCompletedXpValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonCompletedGemsValue": "+{count}",
+  "@lessonCompletedGemsValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonCompletedAccuracyValue": "{percent}%",
+  "@lessonCompletedAccuracyValue": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "vocabFilterDue": "К повторению",
+  "vocabFilterAll": "Все",
+  "vocabFilterHard": "Сложные",
+  "vocabAddWordTooltip": "Добавить слово",
+  "vocabAddWordTitle": "Добавить слово",
+  "vocabWordLabel": "Слово на английском",
+  "vocabWordHint": "Например, journey",
+  "vocabTranslationLabel": "Перевод",
+  "vocabTranslationHint": "Например, путешествие",
+  "vocabSaveButton": "Сохранить",
+  "vocabValidationWordEmpty": "Введите слово.",
+  "vocabValidationWordTooLong": "Слово не должно превышать 120 символов.",
+  "vocabValidationTranslationEmpty": "Введите перевод.",
+  "vocabValidationTranslationTooLong": "Перевод не должен превышать 200 символов.",
+  "vocabReviewNowCta": "{count, plural, one{Повторить сейчас ({count} слово)} few{Повторить сейчас ({count} слова)} many{Повторить сейчас ({count} слов)} other{Повторить сейчас ({count} слов)}}",
+  "@vocabReviewNowCta": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vocabStatusHard": "Сложное",
+  "vocabStatusNew": "Новое",
+  "vocabStatusMastered": "Закреплено",
+  "vocabStatusLearning": "Повторяется",
+  "vocabEmptyAll": "Словарь пока пуст. Добавьте первое слово, чтобы начать повторение.",
+  "vocabEmptyDue": "Все слова повторены на сегодня.",
+  "vocabEmptyHard": "Сложных слов пока нет.",
+  "vocabErrorTitle": "Не удалось загрузить словарь",
+  "vocabReviewCloseTooltip": "Закрыть повторение",
+  "vocabReviewProgress": "{current} из {total}",
+  "@vocabReviewProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "vocabReviewShowTranslation": "Показать перевод",
+  "vocabReviewRateAgain": "Не помню",
+  "vocabReviewRateHard": "Трудно",
+  "vocabReviewRateGood": "Хорошо",
+  "vocabReviewRateEasy": "Легко",
+  "vocabReviewCompletedTitle": "Повторение завершено",
+  "vocabReviewCompletedSummary": "{count, plural, one{Повторено {count} слово} few{Повторено {count} слова} many{Повторено {count} слов} other{Повторено {count} слов}}",
+  "@vocabReviewCompletedSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vocabReviewBackToVocab": "Вернуться в словарь",
+  "vocabReviewEmptyTitle": "На сегодня всё повторено",
+  "vocabReviewEmptyBody": "Новые слова для повторения появятся по расписанию.",
+  "leagueQuestsSectionTitle": "Ежедневные задания",
+  "leagueQuestsEmpty": "На сегодня заданий пока нет.",
+  "questEarnXp": "Заработать {target} XP",
+  "@questEarnXp": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "questCompleteLessons": "{target, plural, one{Пройти {target} урок} few{Пройти {target} урока} many{Пройти {target} уроков} other{Пройти {target} уроков}}",
+  "@questCompleteLessons": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "questPerfectAnswers": "{target, plural, one{Дать {target} точный ответ} few{Дать {target} точных ответа} many{Дать {target} точных ответов} other{Дать {target} точных ответов}}",
+  "@questPerfectAnswers": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "questSpeakWords": "{target, plural, one{Выполнить {target} устное задание} few{Выполнить {target} устных задания} many{Выполнить {target} устных заданий} other{Выполнить {target} устных заданий}}",
+  "@questSpeakWords": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "questProgressCount": "{current} из {target}",
+  "@questProgressCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "questCompletedBadge": "Выполнено",
+  "leagueSectionTitle": "Недельная лига",
+  "leagueTierBronze": "Бронзовая лига",
+  "leagueTierSilver": "Серебряная лига",
+  "leagueTierGold": "Золотая лига",
+  "leagueTierSapphire": "Сапфировая лига",
+  "leagueTierRuby": "Рубиновая лига",
+  "leagueTierEmerald": "Изумрудная лига",
+  "leagueTierAmethyst": "Аметистовая лига",
+  "leagueTierPearl": "Жемчужная лига",
+  "leagueTierObsidian": "Обсидиановая лига",
+  "leagueTierDiamond": "Алмазная лига",
+  "leagueEndsInDaysHours": "До конца недели: {days} д {hours} ч",
+  "@leagueEndsInDaysHours": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "leagueEndsInHoursMinutes": "До конца недели: {hours} ч {minutes} мин",
+  "@leagueEndsInHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "leagueEndedLabel": "Недельный цикл завершается",
+  "leagueZonePromotion": "Зона повышения",
+  "leagueZoneSafe": "Сохранение лиги",
+  "leagueZoneRelegation": "Зона понижения",
+  "leagueUnavailableMessage": "Пройдите первый урок на этой неделе, чтобы попасть в таблицу лиги.",
+  "leagueXpValue": "{xp} XP",
+  "@leagueXpValue": {
+    "placeholders": {
+      "xp": {
+        "type": "String"
+      }
+    }
+  },
+  "leagueShopSectionTitle": "Магазин",
+  "leagueShopHeartsTitle": "Восстановить 5 сердец",
+  "leagueShopHeartsSubtitle": "Пополнить запас сердец до максимума",
+  "leagueShopHeartsFull": "Запас полон",
+  "leagueShopFreezeTitle": "Заморозка ударного режима",
+  "leagueShopFreezeSubtitle": "Сохранит серию дней, если вы пропустите день (в запасе: {count} из 2)",
+  "@leagueShopFreezeSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leagueShopFreezeMax": "Максимум 2",
+  "leagueErrorTitle": "Не удалось загрузить лигу и задания",
+  "profileDirectionLabel": "Русский → Английский",
+  "profileLevelSectionTitle": "Уровень владения",
+  "profileLevelBandProgress": "До уровня {nextLevel}",
+  "@profileLevelBandProgress": {
+    "placeholders": {
+      "nextLevel": {
+        "type": "String"
+      }
+    }
+  },
+  "profileLevelMaxReached": "Максимальный уровень достигнут",
+  "profileRetakePlacement": "Пройти тест уровня заново",
+  "profileCurrentStreakLabel": "Текущая серия",
+  "profileLongestStreakLabel": "Лучший результат",
+  "profileFreezesLabel": "Заморозки",
+  "profileFreezesValue": "{count} из 2",
+  "@profileFreezesValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileSettingsSectionTitle": "Кристаллы и настройки",
+  "profileDailyGoalTitle": "Дневная цель XP",
+  "profileDailyGoalOption": "{xp} XP",
+  "@profileDailyGoalOption": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "profileInterestsTitle": "Темы интересов",
+  "profileInterestsEmpty": "Темы не выбраны",
+  "profileAccountSectionTitle": "Аккаунт",
+  "profileLogoutAction": "Выйти из аккаунта",
+  "profileLogoutDialogTitle": "Выйти из аккаунта?",
+  "profileLogoutDialogBody": "Локальные данные на этом устройстве будут очищены. Вы сможете снова войти позже.",
+  "profileLogoutConfirm": "Выйти",
+  "profileDeleteAction": "Удалить аккаунт",
+  "profileDeleteDialogTitle": "Удалить аккаунт навсегда?",
+  "profileDeleteDialogBody": "Весь прогресс, словарь и история будут безвозвратно удалены. Это действие нельзя отменить.",
+  "profileDeleteConfirm": "Удалить",
+  "profileCancelAction": "Отмена",
+  "profileErrorTitle": "Не удалось загрузить профиль",
+  "ledgerBalanceLabel": "Текущий баланс",
+  "ledgerEmptyMessage": "Операций с кристаллами пока нет.",
+  "ledgerLoadMore": "Показать ещё",
+  "ledgerErrorTitle": "Не удалось загрузить историю",
+  "ledgerOpLessonReward": "Награда за урок",
+  "ledgerOpQuestReward": "Награда за ежедневное задание",
+  "ledgerOpShopHeartRefill": "Восстановление сердец",
+  "ledgerOpShopStreakFreeze": "Заморозка ударного режима",
+  "ledgerOpStreakFreezeConsumed": "Сработала заморозка серии",
+  "ledgerOpOfflineSync": "Синхронизация офлайн-прогресса",
+  "ledgerOpAdminAdjustment": "Корректировка баланса",
+  "ledgerDateWithTime": "{day}, {time}",
+  "@ledgerDateWithTime": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonFeedbackTypoDetail": "Засчитано с опечаткой. Правильный вариант: {matched}",
+  "@lessonFeedbackTypoDetail": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonFeedbackExpectedAnswer": "Правильный ответ: {expected}",
+  "@lessonFeedbackExpectedAnswer": {
+    "placeholders": {
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonFeedbackPronunciationAccepted": "Произношение засчитано!",
+  "lessonFeedbackPronunciationBelow": "Произнесите чётче: {expected}",
+  "@lessonFeedbackPronunciationBelow": {
+    "placeholders": {
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "learnHeartsUnlimited": "Безлимит",
+  "learnPresetsSectionTitle": "Подборки по темам",
+  "learnPresetDurationMinutes": "{minutes} мин",
+  "@learnPresetDurationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "learnLongReadingCardTitle": "Углублённое чтение",
+  "learnLongReadingCardSubtitle": "Длинные тексты на английском с вопросами и разбором ответов.",
+  "learnLongReadingCardButton": "Выбрать текст",
+  "questClaimedBadge": "Получено",
+  "leagueQuestClaimButton": "Забрать +{gems}",
+  "@leagueQuestClaimButton": {
+    "placeholders": {
+      "gems": {
+        "type": "int"
+      }
+    }
+  },
+  "profileSessionModeTitle": "Формат занятий",
+  "profileSessionModeAuto": "Автовыбор",
+  "profileSessionModeMicro": "Короткие уроки",
+  "profileSessionModeReading": "Длинное чтение",
+  "ledgerXpDelta": "{delta} XP",
+  "@ledgerXpDelta": {
+    "placeholders": {
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "ledgerFreezeDelta": "Заморозка: {delta}",
+  "@ledgerFreezeDelta": {
+    "placeholders": {
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "readingListTitle": "Чтение текстов",
+  "readingListEmpty": "Тексты по выбранной теме пока недоступны.",
+  "readingListErrorTitle": "Не удалось загрузить тексты",
+  "readingPassageMeta": "{minutes} мин · {words, plural, one{{words} слово} few{{words} слова} many{{words} слов} other{{words} слов}} · {questions, plural, one{{questions} вопрос} few{{questions} вопроса} many{{questions} вопросов} other{{questions} вопросов}}",
+  "@readingPassageMeta": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "words": {
+        "type": "int"
+      },
+      "questions": {
+        "type": "int"
+      }
+    }
+  },
+  "readingStartButton": "Начать чтение",
+  "readingTabPassage": "Текст",
+  "readingTabQuestions": "Вопросы",
+  "readingSubmitButton": "Проверить ответы",
+  "readingSubmittedTitle": "Чтение завершено",
+  "readingScoreSummary": "Верно: {correct} из {total}",
+  "@readingScoreSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "readingRewardsSummary": "+{xp} XP · +{gems} кристаллов",
+  "@readingRewardsSummary": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "gems": {
+        "type": "int"
+      }
+    }
+  },
+  "readingAnswerHint": "Введите ответ",
+  "readingCorrectAnswerLabel": "Верный ответ: {answer}",
+  "@readingCorrectAnswerLabel": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "readingExplanationLabel": "Пояснение",
+  "readingLocationLabel": "Фрагмент: {location}",
+  "@readingLocationLabel": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "readingFilterAll": "Все темы",
+  "readingDoneButton": "Готово",
+  "readingErrorTitle": "Не удалось открыть текст",
+  "readingBackTooltip": "Назад",
+  "readingAnsweredCount": "{answered} из {total}",
+  "@readingAnsweredCount": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "authInterestTechnology": "Технологии",
+  "vocabReviewGuideTitle": "Как повторять слова",
+  "vocabReviewGuideTapBody": "Нажмите на карточку, чтобы открыть перевод и пример в контексте.",
+  "vocabReviewGuideRateBody": "Оцените, насколько легко вспомнили слово, или свайпните карточку влево (не помню) и вправо (помню) — так расписание подстроится под вас.",
+  "vocabReviewGuideClose": "Понятно",
+  "vocabReviewHelpTooltip": "Подсказка",
+  "profileDeleteDisclaimer": "Аккаунт и весь прогресс будут удалены без возможности восстановления.",
+  "weekDayMon": "Пн",
+  "weekDayTue": "Вт",
+  "weekDayWed": "Ср",
+  "weekDayThu": "Чт",
+  "weekDayFri": "Пт",
+  "weekDaySat": "Сб",
+  "weekDaySun": "Вс",
+  "learnHeroHeadlinePrefix": "Ежедневный ",
+  "learnHeroHeadlineAccent": "урок",
+  "learnStreakDaysSuffix": "{count, plural, one{день} few{дня} many{дней} other{дней}}",
+  "@learnStreakDaysSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leagueRotatingLine1": "задания на сегодня",
+  "leagueRotatingLine2": "гонка недели",
+  "leagueRotatingLine3": "награды и запасы",
+  "vocabNoContextHint": "Пример появится после повторения в уроке",
+  "onboardingSlide1Title": "Учи язык в своём\nритме",
+  "onboardingSlide1Subtitle": "Подбираем слова и грамматику под ваш уровень и интересы",
+  "onboardingSlide2Title": "Видимый прогресс\nкаждый день",
+  "onboardingSlide2Subtitle": "Короткие уроки, повторение слов и углублённое чтение",
+  "onboardingSlide3Title": "Живая речь\nи понимание",
+  "onboardingSlide3Subtitle": "Тренируйте аудирование, произношение и живой контекст",
+  "onboardingNextButton": "Далее",
+  "onboardingStartButton": "Начать",
+  "onboardingSkipButton": "Пропустить",
+  "onboardingHaveAccountPrompt": "Уже есть аккаунт?",
+  "onboardingSignInAction": "Войти",
+  "learnHabitPromoTitle": "Привычка без перегрузки",
+  "learnHabitPromoBody": "Один короткий урок в день собирает устойчивый ритм и укрепляет память.",
+  "learnHabitPromoCta": "Заниматься сейчас",
+  "learnRecentSectionTitle": "Недавние уроки",
+  "learnRecentLessonMeta": "{when} · +{xp} XP",
+  "@learnRecentLessonMeta": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "learnRecentLessonFallbackTitle": "Ежедневный урок",
+  "readingStatusInProgress": "В процессе",
+  "readingStatusCompleted": "Пройдено · {percent}%",
+  "@readingStatusCompleted": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "readingContinueButton": "Продолжить чтение",
+  "readingRetryButton": "Пройти снова",
+  "learnShareProgress": "Поделиться",
+  "learnShareCopied": "Прогресс скопирован",
+  "leagueAmbientBubble1": "Так держать!",
+  "leagueAmbientBubble2": "Отличная серия",
+  "leagueAmbientBubble3": "Вперёд к цели",
+  "startupConfigErrorTitle": "Не удалось запустить приложение",
+  "startupConfigErrorBody": "Сборка не настроена для подключения к серверу. Переустановите официальную версию или свяжитесь с поддержкой.",
+  "lessonMicPermissionDeniedHint": "Разрешите доступ к микрофону, чтобы записать произношение. Вы также можете ввести фразу вручную ниже.",
+  "lessonMicPermissionPermanentlyDeniedHint": "Доступ к микрофону отключён в настройках устройства. Откройте настройки приложения или введите фразу вручную.",
+  "lessonMicOpenSettingsButton": "Открыть настройки"
+}

@@ -1,0 +1,77 @@
+{
+  "id": "r05_p2_g02",
+  "passage_id": "r05_p2",
+  "source_group_id": "18-21",
+  "question_range": "18-21",
+  "question_type": "yes_no_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements reflect the claims of the writer in Reading Passage 2? In boxes 18-21 write:\nYES if the statement reflects the claims of the writer\nNO if the statement contradicts the claims of the writer\nNOT GIVEN if it is impossible to say what the writer thinks about this",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r05_q18",
+      "question_number": 18,
+      "text": "Non-smokers married to heavy smokers show identical cardiovascular health to unexposed spouses.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "spouses of smokers suffer 20-30% higher incidence of heart disease",
+      "cefr_level": "C1",
+      "difficulty_elo": 1750
+    },
+    {
+      "id": "r05_q19",
+      "question_number": 19,
+      "text": "Air filters in offices eliminate all carcinogenic compounds from tobacco smoke.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Office air filters are not mentioned in this section",
+      "cefr_level": "C1",
+      "difficulty_elo": 1750
+    },
+    {
+      "id": "r05_q20",
+      "question_number": 20,
+      "text": "Children exposed to household smoke suffer significantly higher rates of respiratory infections.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "infants and young children show heightened bronchitis and asthma admissions",
+      "cefr_level": "C1",
+      "difficulty_elo": 1750
+    },
+    {
+      "id": "r05_q21",
+      "question_number": 21,
+      "text": "Workplace smoking bans lead to measurable reductions in employee heart attack admissions.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "statistically verified declines in hospital cardiac admissions following public bans",
+      "cefr_level": "C1",
+      "difficulty_elo": 1750
+    }
+  ]
+}

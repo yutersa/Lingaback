@@ -1,0 +1,60 @@
+{
+  "id": "r09_p2",
+  "source_test_id": "reading_09",
+  "passage_number": 2,
+  "title": "Nature or Nurture?",
+  "subtitle": "Stanley Milgram's classic psychological experiments on obedience to authority.",
+  "text": "A few years ago, in one of the most fascinating and disturbing experiments in behavioural psychology, Stanley Milgram of Yale University tested 40 subjects from all walks of life for their willingness to obey instructions from an authority figure.\n\nMilgram's setup involved three participants: the Experimenter (an actor wearing a gray laboratory technician coat), the Learner (an actor wired up to what looked like an electric shock apparatus in an adjacent room), and the Teacher (the genuine experimental subject). The Teacher was instructed by the Experimenter to administer an electric shock whenever the Learner made an error in a memory pairing task. With each subsequent mistake, the shock level was increased by 15 volts, up to a maximum of 450 volts, clearly marked with ominous labels ending in 'Danger: Severe Shock' and 'XXX'.\n\nIn reality, no shocks were delivered. The Learner responded according to a rehearsed script: at 75 volts he grunted; at 120 volts he complained of pain; at 150 volts he shouted that his heart was bothering him and demanded to be released; at 285 volts he screamed in agony; beyond 330 volts he went completely silent.\n\nWhenever the Teacher hesitated or expressed a desire to stop, the Experimenter delivered standard verbal prods: 'Please continue', 'The experiment requires that you continue', 'It is absolutely essential that you continue', and 'You have no other choice, you must go on'.\n\nBefore conducting the experiment, Milgram surveyed a panel of 39 psychiatrists, asking them to predict what percentage of ordinary citizens would administer the maximum 450-volt shock. The psychiatrists predicted that fewer than one percent (roughly one in a thousand) would go all the way, suggesting only psychopaths would obey such extreme orders.\n\nThe actual results were staggering: 26 out of the 40 subjects (65 per cent) complied fully with the Experimenter's instructions, pressing the switches right up to the maximum 450 volts. Although many subjects exhibited extreme emotional distress—sweating, trembling, groaning, and stuttering—they nevertheless obeyed the malevolent commands.\n\nMilgram argued that the experiment revealed an innate, powerful psychological propensity toward obedience. When an individual enters an 'agentic state', viewing himself as an instrument carrying out another person's wishes, he no longer regards himself as morally accountable for the consequences of his actions. This profound psychological surrender provides a chilling insight into how ordinary citizens can participate in mass atrocities and totalitarian violence under the guise of duty.",
+  "paragraphs": [
+    {
+      "id": "P1",
+      "text": "A few years ago, in one of the most fascinating and disturbing experiments in behavioural psychology, Stanley Milgram of Yale University tested 40 subjects from all walks of life for their willingness to obey instructions from an authority figure."
+    },
+    {
+      "id": "P2",
+      "text": "Milgram's setup involved three participants: the Experimenter (an actor wearing a gray laboratory technician coat), the Learner (an actor wired up to what looked like an electric shock apparatus in an adjacent room), and the Teacher (the genuine experimental subject). The Teacher was instructed by the Experimenter to administer an electric shock whenever the Learner made an error in a memory pairing task. With each subsequent mistake, the shock level was increased by 15 volts, up to a maximum of 450 volts, clearly marked with ominous labels ending in 'Danger: Severe Shock' and 'XXX'."
+    },
+    {
+      "id": "P3",
+      "text": "In reality, no shocks were delivered. The Learner responded according to a rehearsed script: at 75 volts he grunted; at 120 volts he complained of pain; at 150 volts he shouted that his heart was bothering him and demanded to be released; at 285 volts he screamed in agony; beyond 330 volts he went completely silent."
+    },
+    {
+      "id": "P4",
+      "text": "Whenever the Teacher hesitated or expressed a desire to stop, the Experimenter delivered standard verbal prods: 'Please continue', 'The experiment requires that you continue', 'It is absolutely essential that you continue', and 'You have no other choice, you must go on'."
+    },
+    {
+      "id": "P5",
+      "text": "Before conducting the experiment, Milgram surveyed a panel of 39 psychiatrists, asking them to predict what percentage of ordinary citizens would administer the maximum 450-volt shock. The psychiatrists predicted that fewer than one percent (roughly one in a thousand) would go all the way, suggesting only psychopaths would obey such extreme orders."
+    },
+    {
+      "id": "P6",
+      "text": "The actual results were staggering: 26 out of the 40 subjects (65 per cent) complied fully with the Experimenter's instructions, pressing the switches right up to the maximum 450 volts. Although many subjects exhibited extreme emotional distress—sweating, trembling, groaning, and stuttering—they nevertheless obeyed the malevolent commands."
+    },
+    {
+      "id": "P7",
+      "text": "Milgram argued that the experiment revealed an innate, powerful psychological propensity toward obedience. When an individual enters an 'agentic state', viewing himself as an instrument carrying out another person's wishes, he no longer regards himself as morally accountable for the consequences of his actions. This profound psychological surrender provides a chilling insight into how ordinary citizens can participate in mass atrocities and totalitarian violence under the guise of duty."
+    }
+  ],
+  "word_count": 397,
+  "estimated_minutes": 20,
+  "primary_interest": "science",
+  "interest_codes": [
+    "science",
+    "daily"
+  ],
+  "subtopics": [
+    "psychology",
+    "genetics",
+    "behaviour"
+  ],
+  "cefr_level": "C1",
+  "difficulty_elo": 1800,
+  "group_ids": [
+    "r09_p2_g01",
+    "r09_p2_g02",
+    "r09_p2_g03"
+  ],
+  "session_modes": [
+    "long_reading"
+  ]
+}

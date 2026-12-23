@@ -1,0 +1,96 @@
+{
+  "id": "r05_p3_g01",
+  "passage_id": "r05_p3",
+  "source_group_id": "29-33",
+  "question_range": "29-33",
+  "question_type": "matching_headings",
+  "selection_mode": "single",
+  "instruction": "Reading Passage 3 has five sections A-E. Choose the most suitable heading for each section from the list of headings below. Write the appropriate numbers i-viii in boxes 29-33 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "i The conflict between faith and reason",
+    "ii The economics of corporate laboratory research",
+    "iii The testing of hypotheses",
+    "iv Explaining the inductive method",
+    "v Anticipating results before data is collected",
+    "vi The role of falsification in scientific progress",
+    "vii The role of hypotheses in scientific research",
+    "viii Historical biographies of early inventors"
+  ],
+  "questions": [
+    {
+      "id": "r05_q29",
+      "question_number": 29,
+      "text": "Section A",
+      "options": null,
+      "correct_answer": "iv",
+      "acceptable_answers": [
+        "iv"
+      ],
+      "explanation": null,
+      "location_in_text": "Explaining the inductive method",
+      "cefr_level": "C1",
+      "difficulty_elo": 1900
+    },
+    {
+      "id": "r05_q30",
+      "question_number": 30,
+      "text": "Section B",
+      "options": null,
+      "correct_answer": "vii",
+      "acceptable_answers": [
+        "vii"
+      ],
+      "explanation": null,
+      "location_in_text": "The role of hypotheses in scientific research",
+      "cefr_level": "C1",
+      "difficulty_elo": 1900
+    },
+    {
+      "id": "r05_q31",
+      "question_number": 31,
+      "text": "Section C",
+      "options": null,
+      "correct_answer": "iii",
+      "acceptable_answers": [
+        "iii"
+      ],
+      "explanation": null,
+      "location_in_text": "The testing of hypotheses",
+      "cefr_level": "C1",
+      "difficulty_elo": 1900
+    },
+    {
+      "id": "r05_q32",
+      "question_number": 32,
+      "text": "Section D",
+      "options": null,
+      "correct_answer": "v",
+      "acceptable_answers": [
+        "v"
+      ],
+      "explanation": null,
+      "location_in_text": "Anticipating results before data is collected",
+      "cefr_level": "C1",
+      "difficulty_elo": 1900
+    },
+    {
+      "id": "r05_q33",
+      "question_number": 33,
+      "text": "Section E",
+      "options": null,
+      "correct_answer": "vi",
+      "acceptable_answers": [
+        "vi"
+      ],
+      "explanation": null,
+      "location_in_text": "Popperian falsification demarcating genuine science",
+      "cefr_level": "C1",
+      "difficulty_elo": 1900
+    }
+  ]
+}

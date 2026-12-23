@@ -1,0 +1,54 @@
+{
+  "id": "r01_p3",
+  "source_test_id": "reading_01",
+  "passage_number": 3,
+  "title": "ARCHITECTURE: Reaching for the Sky",
+  "subtitle": "Architecture is the art and science of designing buildings and structures.",
+  "text": "Architecture is the art and science of designing buildings and structures. A building reflects the scientific and engineering achievements of its time, as well as the socio-economic conditions and cultural values of the society that built it.\n\nBefore the 18th century, building design was largely determined by tradition and the availability of local materials. Structures were constructed using traditional timber, stone, brick, and lime mortar. Thick stone walls and massive piers supported arches and vaulted roofs. Because stone and masonry are strong in compression but weak in tension, openings for windows and doors had to be relatively small. Buildings were heavy and tied closely to classical architectural orders.\n\nThe Industrial Revolution dramatically changed building technology. In the 19th century, iron and steel became readily available in structural quantities, alongside sheet glass. The invention of the passenger safety elevator by Elisha Otis in 1853, combined with steel skeletal frames, made tall skyscrapers feasible. Steel frames carried the building's weight, allowing external walls to become thin 'curtain walls' made almost entirely of glass.\n\nIn the 1920s, the Modern Movement emerged, pioneering an architecture characterised by minimalism, functionalism, and geometric clarity. Leading figures like Le Corbusier, Walter Gropius, and Mies van der Rohe rejected historical ornament. Buildings were stripped of decorative columns, mouldings, and pediments. 'Form follows function' became the guiding dogma. Reinforced concrete, structural steel, and vast expanses of plate glass allowed architects to design open, fluid interior spaces and cantilevered terraces.\n\nFrom the 1930s to the 1960s, this approach evolved into the International Style, dominating city skylines across the globe. Skyscrapers of rectangular, box-like appearance with uniform glass curtain facades were constructed in London, Tokyo, and New York. While these buildings were celebrated for their efficiency and modern elegance, critics increasingly argued that they were sterile, impersonal, and disconnected from human scale and local character.\n\nBy the 1970s, reaction against the cold monotony of the International Style gave rise to Post-Modernism. Architects began reintroducing colour, decorative features, historical motifs, and playful classical references to skyscraper design. In addition, the global energy crises of the 1970s forced architects to rethink building physics, initiating the modern green architecture movement with an emphasis on thermal insulation, passive ventilation, and environmental integration.",
+  "paragraphs": [
+    {
+      "id": "P1",
+      "text": "Architecture is the art and science of designing buildings and structures. A building reflects the scientific and engineering achievements of its time, as well as the socio-economic conditions and cultural values of the society that built it."
+    },
+    {
+      "id": "P2",
+      "text": "Before the 18th century, building design was largely determined by tradition and the availability of local materials. Structures were constructed using traditional timber, stone, brick, and lime mortar. Thick stone walls and massive piers supported arches and vaulted roofs. Because stone and masonry are strong in compression but weak in tension, openings for windows and doors had to be relatively small. Buildings were heavy and tied closely to classical architectural orders."
+    },
+    {
+      "id": "P3",
+      "text": "The Industrial Revolution dramatically changed building technology. In the 19th century, iron and steel became readily available in structural quantities, alongside sheet glass. The invention of the passenger safety elevator by Elisha Otis in 1853, combined with steel skeletal frames, made tall skyscrapers feasible. Steel frames carried the building's weight, allowing external walls to become thin 'curtain walls' made almost entirely of glass."
+    },
+    {
+      "id": "P4",
+      "text": "In the 1920s, the Modern Movement emerged, pioneering an architecture characterised by minimalism, functionalism, and geometric clarity. Leading figures like Le Corbusier, Walter Gropius, and Mies van der Rohe rejected historical ornament. Buildings were stripped of decorative columns, mouldings, and pediments. 'Form follows function' became the guiding dogma. Reinforced concrete, structural steel, and vast expanses of plate glass allowed architects to design open, fluid interior spaces and cantilevered terraces."
+    },
+    {
+      "id": "P5",
+      "text": "From the 1930s to the 1960s, this approach evolved into the International Style, dominating city skylines across the globe. Skyscrapers of rectangular, box-like appearance with uniform glass curtain facades were constructed in London, Tokyo, and New York. While these buildings were celebrated for their efficiency and modern elegance, critics increasingly argued that they were sterile, impersonal, and disconnected from human scale and local character."
+    },
+    {
+      "id": "P6",
+      "text": "By the 1970s, reaction against the cold monotony of the International Style gave rise to Post-Modernism. Architects began reintroducing colour, decorative features, historical motifs, and playful classical references to skyscraper design. In addition, the global energy crises of the 1970s forced architects to rethink building physics, initiating the modern green architecture movement with an emphasis on thermal insulation, passive ventilation, and environmental integration."
+    }
+  ],
+  "word_count": 367,
+  "estimated_minutes": 20,
+  "primary_interest": "travel",
+  "interest_codes": [
+    "travel",
+    "culture"
+  ],
+  "subtopics": [
+    "architecture",
+    "engineering"
+  ],
+  "cefr_level": "B2",
+  "difficulty_elo": 1620,
+  "group_ids": [
+    "r01_p3_g01",
+    "r01_p3_g02"
+  ],
+  "session_modes": [
+    "long_reading"
+  ]
+}

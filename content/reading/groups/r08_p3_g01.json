@@ -1,0 +1,74 @@
+{
+  "id": "r08_p3_g01",
+  "passage_id": "r08_p3",
+  "source_group_id": "28-30",
+  "question_range": "28-30",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the appropriate letters A-D and write them in boxes 28-30 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r08_q28",
+      "question_number": 28,
+      "text": "The experiment was designed to",
+      "options": [
+        "establish whether increased productivity should be sought at any cost.",
+        "show that four divisions could use the same technology.",
+        "perfect a system for processing accounts.",
+        "exploit the human organisation of a company in order to increase profits."
+      ],
+      "correct_answer": "establish whether increased productivity should be sought at any cost.",
+      "acceptable_answers": [
+        "establish whether increased productivity should be sought at any cost."
+      ],
+      "explanation": null,
+      "location_in_text": "evaluate the hidden human and institutional costs of driving short-term output",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    },
+    {
+      "id": "r08_q29",
+      "question_number": 29,
+      "text": "The four divisions",
+      "options": [
+        "each employed a staff of 500 clerks.",
+        "each had equal levels of productivity.",
+        "had identical patterns of organisation.",
+        "were randomly chosen for the experiment."
+      ],
+      "correct_answer": "had identical patterns of organisation.",
+      "acceptable_answers": [
+        "had identical patterns of organisation."
+      ],
+      "explanation": null,
+      "location_in_text": "structurally and technologically matched departments doing identical routine clerical tasks",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    },
+    {
+      "id": "r08_q30",
+      "question_number": 30,
+      "text": "Before the experiment",
+      "options": [
+        "the four divisions were carefully selected to suit a specific programme.",
+        "each division was told to reduce its level of productivity.",
+        "the staff involved spent a number of months preparing for the study.",
+        "the employees were questioned about their feelings towards the study."
+      ],
+      "correct_answer": "the employees were questioned about their feelings towards the study.",
+      "acceptable_answers": [
+        "the employees were questioned about their feelings towards the study."
+      ],
+      "explanation": null,
+      "location_in_text": "extensive baseline attitude surveys administered to establish pre-study morale",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "r04_p3_g03",
+  "passage_id": "r04_p3",
+  "source_group_id": "36-38",
+  "question_range": "36-38",
+  "question_type": "sentence_completion",
+  "selection_mode": "single",
+  "instruction": "Complete the sentences below. Choose NO MORE THAN THREE WORDS from the passage for each answer. Write your answers in boxes 36-38 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r04_q36",
+      "question_number": 36,
+      "text": "Without adequate habitat corridors, isolated leadbeater's possums ...",
+      "options": null,
+      "correct_answer": "will not survive",
+      "acceptable_answers": [
+        "will not survive",
+        "may not survive",
+        "will become extinct",
+        "may become extinct",
+        "could become extinct"
+      ],
+      "explanation": null,
+      "location_in_text": "isolated populations face extinction within decades",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    },
+    {
+      "id": "r04_q37",
+      "question_number": 37,
+      "text": "PVA calculations must account for the specific geographic ... of the animal.",
+      "options": null,
+      "correct_answer": "locality",
+      "acceptable_answers": [
+        "locality",
+        "distnbution",
+        "distribution"
+      ],
+      "explanation": null,
+      "location_in_text": "depends on the spatial distribution and locality of old-growth trees",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    },
+    {
+      "id": "r04_q38",
+      "question_number": 38,
+      "text": "Possum mortality spikes severely in mountain ash forests where ...",
+      "options": null,
+      "correct_answer": "logging takes place",
+      "acceptable_answers": [
+        "logging takes place",
+        "logging occurs"
+      ],
+      "explanation": null,
+      "location_in_text": "hollow bearing trees are destroyed where intensive logging occurs",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    }
+  ]
+}

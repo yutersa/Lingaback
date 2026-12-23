@@ -1,0 +1,105 @@
+{
+  "id": "r03_p3_g01",
+  "passage_id": "r03_p3",
+  "source_group_id": "27-32",
+  "question_range": "27-32",
+  "question_type": "yes_no_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements agree with the views of the writer in Reading Passage 3? In boxes 27-32 write:\nYES if the statement agrees with the views of the writer\nNO if the statement contradicts the views of the writer\nNOT GIVEN if it is impossible to say what the writer thinks about this",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r03_q27",
+      "question_number": 27,
+      "text": "Employees have fewer working hours today compared with the past.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "working hours have increased noticeably since 1970",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    },
+    {
+      "id": "r03_q28",
+      "question_number": 28,
+      "text": "American companies offer more generous leave than European ones.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "No direct comparison of holiday leave packages between US and European firms",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    },
+    {
+      "id": "r03_q29",
+      "question_number": 29,
+      "text": "Real wages in the United States have remained largely flat since 1970.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "real wages have stagnated since that year (1970)",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    },
+    {
+      "id": "r03_q30",
+      "question_number": 30,
+      "text": "The recent economic expansion created abundant high-paying manufacturing jobs.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "the current economic recovery has gained a certain amount of notoriety for its jobless nature",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    },
+    {
+      "id": "r03_q31",
+      "question_number": 31,
+      "text": "Part-time workers can exhibit greater productivity per hour than full-time staff.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "studies that show increased productivity for part time workers",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    },
+    {
+      "id": "r03_q32",
+      "question_number": 32,
+      "text": "Trade unions strongly supported reducing the standard working week.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Union actions on working week reductions are not mentioned",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    }
+  ]
+}

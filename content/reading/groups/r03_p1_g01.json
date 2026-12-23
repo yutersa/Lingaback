@@ -1,0 +1,113 @@
+{
+  "id": "r03_p1_g01",
+  "passage_id": "r03_p1",
+  "source_group_id": "1-6",
+  "question_range": "1-6",
+  "question_type": "matching_headings",
+  "selection_mode": "single",
+  "instruction": "Reading Passage 1 has seven paragraphs (A-G). Choose the most suitable heading for each paragraph from the list of headings below. Write the appropriate numbers (i-xi) in boxes 1-6 on your answer sheet. Paragraph C has been done for you as an example.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "i Grammar is making a comeback",
+    "ii The way real English works",
+    "iii Developing a written corpus",
+    "iv A new look for old definitions",
+    "v Capturing real spoken language",
+    "vi The history of dictionary making",
+    "vii Traditional dictionary users",
+    "viii A comprehensive spoken corpus",
+    "ix A revolution in language study",
+    "x Compiling written evidence",
+    "xi Academic theories about language"
+  ],
+  "questions": [
+    {
+      "id": "r03_q01",
+      "question_number": 1,
+      "text": "Paragraph A",
+      "options": null,
+      "correct_answer": "vi",
+      "acceptable_answers": [
+        "vi"
+      ],
+      "explanation": null,
+      "location_in_text": "compiling of dictionaries has been historically the provenance of professorial types",
+      "cefr_level": "C1",
+      "difficulty_elo": 1800
+    },
+    {
+      "id": "r03_q02",
+      "question_number": 2,
+      "text": "Paragraph B",
+      "options": null,
+      "correct_answer": "ii",
+      "acceptable_answers": [
+        "ii"
+      ],
+      "explanation": null,
+      "location_in_text": "real English reveals very different patterns",
+      "cefr_level": "C1",
+      "difficulty_elo": 1800
+    },
+    {
+      "id": "r03_q03",
+      "question_number": 3,
+      "text": "Paragraph D",
+      "options": null,
+      "correct_answer": "x",
+      "acceptable_answers": [
+        "x"
+      ],
+      "explanation": null,
+      "location_in_text": "assembling citations and written evidence",
+      "cefr_level": "C1",
+      "difficulty_elo": 1800
+    },
+    {
+      "id": "r03_q04",
+      "question_number": 4,
+      "text": "Paragraph E",
+      "options": null,
+      "correct_answer": "viii",
+      "acceptable_answers": [
+        "viii"
+      ],
+      "explanation": null,
+      "location_in_text": "building a multi-million-word spoken corpus",
+      "cefr_level": "C1",
+      "difficulty_elo": 1800
+    },
+    {
+      "id": "r03_q05",
+      "question_number": 5,
+      "text": "Paragraph F",
+      "options": null,
+      "correct_answer": "iv",
+      "acceptable_answers": [
+        "iv"
+      ],
+      "explanation": null,
+      "location_in_text": "definitions rewritten based on natural frequency",
+      "cefr_level": "C1",
+      "difficulty_elo": 1800
+    },
+    {
+      "id": "r03_q06",
+      "question_number": 6,
+      "text": "Paragraph G",
+      "options": null,
+      "correct_answer": "ix",
+      "acceptable_answers": [
+        "ix"
+      ],
+      "explanation": null,
+      "location_in_text": "reshaping our view of grammar and communication",
+      "cefr_level": "C1",
+      "difficulty_elo": 1800
+    }
+  ]
+}

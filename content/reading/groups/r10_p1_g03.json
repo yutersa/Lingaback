@@ -1,0 +1,63 @@
+{
+  "id": "r10_p1_g03",
+  "passage_id": "r10_p1",
+  "source_group_id": "11-13",
+  "question_range": "11-13",
+  "question_type": "true_false_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements agree with the information given in Reading Passage 1? In boxes 11-13 write:\nTRUE if the statement is true according to the passage\nFALSE if the statement is false according to the passage\nNOT GIVEN if the information is not given in the passage",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r10_q11",
+      "question_number": 11,
+      "text": "Thermosetting plastics retain their cured form permanently once heated.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": null,
+      "location_in_text": "their shape is thus fixed forever",
+      "cefr_level": "B2",
+      "difficulty_elo": 1620
+    },
+    {
+      "id": "r10_q12",
+      "question_number": 12,
+      "text": "Bakelite was primarily designed as an edible packaging film for groceries.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": null,
+      "location_in_text": "moulded into electrical insulators, radio casings, and telephone handsets",
+      "cefr_level": "B2",
+      "difficulty_elo": 1620
+    },
+    {
+      "id": "r10_q13",
+      "question_number": 13,
+      "text": "Baekeland's Bakelizer was constructed out of transparent glass tubes.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": null,
+      "location_in_text": "constructed a heavy, sealed iron vessel",
+      "cefr_level": "B2",
+      "difficulty_elo": 1620
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "r14_p3_g01",
+  "passage_id": "r14_p3",
+  "source_group_id": "27-31",
+  "question_range": "27-31",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the correct letter, A, B, C or D.\nWrite the correct letter in boxes 27–31 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r14_q27",
+      "question_number": 27,
+      "text": "What first alerted researchers to the prehistoric human occupation of Doggerland?",
+      "options": [
+        "Controlled archaeological excavations conducted along European coastlines",
+        "Prehistoric artifacts and skeletal remains caught in commercial fishing gear",
+        "Satellite photographs indicating the outlines of submerged rivers",
+        "Ancient geological records compiled by early Dutch merchant ships"
+      ],
+      "correct_answer": "Prehistoric artifacts and skeletal remains caught in commercial fishing gear",
+      "acceptable_answers": [
+        "Prehistoric artifacts and skeletal remains caught in commercial fishing gear"
+      ],
+      "explanation": "Paragraph 2 states that the first physical clues came when steam trawlers equipped with deep-sea bottom-trawling nets dredged up animal fossils and prehistoric antler weapons.",
+      "location_in_text": "Paragraph 2: 'The first physical clues to the existence of this lost territory emerged not from deliberate archaeological investigations, but from the industrialization of the fishing industry. Beginning in the late nineteenth and early twentieth centuries, steam trawlers equipped with deep-sea bottom-trawling nets dragged the North Sea floor. Entangled in their nets were extraordinary prehistoric relics'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1850
+    },
+    {
+      "id": "r14_q28",
+      "question_number": 28,
+      "text": "The author describes Mesolithic Doggerland as an environment that",
+      "options": [
+        "was too cold and barren to support diverse mammal populations.",
+        "suffered from chronic shortages of edible plant resources.",
+        "was rich in varied habitats that supported thriving hunter-gatherer groups.",
+        "consisted predominantly of arid, open steppes with little fresh water."
+      ],
+      "correct_answer": "was rich in varied habitats that supported thriving hunter-gatherer groups.",
+      "acceptable_answers": [
+        "was rich in varied habitats that supported thriving hunter-gatherer groups."
+      ],
+      "explanation": "Paragraph 3 describes Doggerland as an ecologically bountiful paradise with river systems, wetlands, and forests that provided Mesolithic populations with abundant food resources.",
+      "location_in_text": "Paragraph 3: 'Far from being a bleak, uninhabitable wasteland, Mesolithic Doggerland was an ecologically bountiful paradise... This mosaic of habitats provided Mesolithic populations with an extraordinary abundance of subsistence resources'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1850
+    },
+    {
+      "id": "r14_q29",
+      "question_number": 29,
+      "text": "Vince Gaffney’s team obtained the seismic information required to map Doggerland by",
+      "options": [
+        "operating acoustic survey ships financed by the British government.",
+        "repurposing geological data gathered by commercial energy firms.",
+        "deploying automated robotic vessels to photograph the ocean floor.",
+        "analyzing historical sonar records from military naval archives."
+      ],
+      "correct_answer": "repurposing geological data gathered by commercial energy firms.",
+      "acceptable_answers": [
+        "repurposing geological data gathered by commercial energy firms."
+      ],
+      "explanation": "Paragraph 4 explains that researchers collaborated with the petroleum industry and gained access to 3D seismic reflection archives originally collected by oil and gas corporations.",
+      "location_in_text": "Paragraph 4: 'collaboration between academic archaeologists and the petroleum industry. Led by Professor Vincent Gaffney... negotiated access to vast archives of 3D seismic reflection data originally collected by oil and gas corporations prospecting for fossil fuels.'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1850
+    },
+    {
+      "id": "r14_q30",
+      "question_number": 30,
+      "text": "Why was the collection of sediment cores essential to the investigation?",
+      "options": [
+        "It located physical biological traces to complement the seismic topography.",
+        "It proved that prehistoric inhabitants possessed advanced metal tools.",
+        "It demonstrated that Doggerland had been submerged by sudden tectonic shifts.",
+        "It recovered large architectural remains intact beneath ocean silt."
+      ],
+      "correct_answer": "It located physical biological traces to complement the seismic topography.",
+      "acceptable_answers": [
+        "It located physical biological traces to complement the seismic topography."
+      ],
+      "explanation": "Paragraph 5 states that sediment cores provided biological data through pollen analysis and ancient environmental DNA, validating and bringing life to the seismic elevation maps.",
+      "location_in_text": "Paragraph 5: 'To validate and enrich these geophysical images, marine research vessels subsequently extracted cylindrical sediment cores... Analysis of these cores yielded crucial biological data. Palynological analysis... sedimentary ancient DNA (sedaDNA)'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1850
+    },
+    {
+      "id": "r14_q31",
+      "question_number": 31,
+      "text": "What direct impact did the Storegga Slide have upon Doggerland?",
+      "options": [
+        "It caused a temporary drop in ocean temperatures across the region.",
+        "It elevated the seabed, briefly recreating a dry land corridor.",
+        "It generated a massive tsunami that overwhelmed remaining lowlands.",
+        "It introduced predatory marine species that depleted coastal fisheries."
+      ],
+      "correct_answer": "It generated a massive tsunami that overwhelmed remaining lowlands.",
+      "acceptable_answers": [
+        "It generated a massive tsunami that overwhelmed remaining lowlands."
+      ],
+      "explanation": "Paragraph 6 explains that the Storegga Slide was a massive submarine landslide that triggered a colossal tsunami with waves exceeding 10 meters, pulverizing remaining low-lying marshes.",
+      "location_in_text": "Paragraph 6: 'precipitated by the Storegga Slide—a gargantuan submarine landslide off the southwestern coast of Norway... The collapse triggered a devastating tsunami. Colossal waves, exceeding ten meters in height, pulverized the remaining low-lying marshlands'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1850
+    }
+  ]
+}

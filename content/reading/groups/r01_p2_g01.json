@@ -1,0 +1,119 @@
+{
+  "id": "r01_p2_g01",
+  "passage_id": "r01_p2",
+  "source_group_id": "16-22",
+  "question_range": "16-22",
+  "question_type": "yes_no_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements agree with the views of the writer in Reading Passage 2? In boxes 16-22 on your answer sheet write:\nYES if the statement agrees with the writer\nNO if the statement contradicts the writer\nNOT GIVEN if it is impossible to say what the writer thinks about this",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r01_q16",
+      "question_number": 16,
+      "text": "London Zoo's advertisements are dishonest.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "so patently did it distort reality... But this is sheer humbug.",
+      "cefr_level": "C1",
+      "difficulty_elo": 1740
+    },
+    {
+      "id": "r01_q17",
+      "question_number": 17,
+      "text": "Zoos made an important contribution to saving the dodo.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "The dodo was wiped out by hunting and introduced pests... zoos did not save it",
+      "cefr_level": "C1",
+      "difficulty_elo": 1740
+    },
+    {
+      "id": "r01_q18",
+      "question_number": 18,
+      "text": "The cheetah is difficult to breed in captivity.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Writer discusses captive breeding difficulties generally, but specific difficulty of cheetah breeding in captivity is not stated.",
+      "cefr_level": "C1",
+      "difficulty_elo": 1740
+    },
+    {
+      "id": "r01_q19",
+      "question_number": 19,
+      "text": "Zoo-bred animals are not suited for release into the wild.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "Animals bred in captivity frequently lose the instincts required to survive in the wild",
+      "cefr_level": "C1",
+      "difficulty_elo": 1740
+    },
+    {
+      "id": "r01_q20",
+      "question_number": 20,
+      "text": "The golden lion tamarin was saved from extinction entirely by zoos.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "survival was achieved primarily by conserving and expanding their native coastal rainforest",
+      "cefr_level": "C1",
+      "difficulty_elo": 1740
+    },
+    {
+      "id": "r01_q21",
+      "question_number": 21,
+      "text": "More money should be spent on zoo breeding programmes.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Writer actually argues funds should go to in situ reserves, not more to zoo programmes.",
+      "cefr_level": "C1",
+      "difficulty_elo": 1740
+    },
+    {
+      "id": "r01_q22",
+      "question_number": 22,
+      "text": "Preserving natural habitat is more effective than captive breeding in zoos.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "If even a fraction of these immense funds were redirected toward preserving in situ natural reserves... saving countless species",
+      "cefr_level": "C1",
+      "difficulty_elo": 1740
+    }
+  ]
+}

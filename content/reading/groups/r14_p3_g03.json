@@ -1,0 +1,77 @@
+{
+  "id": "r14_p3_g03",
+  "passage_id": "r14_p3",
+  "source_group_id": "37-40",
+  "question_range": "37-40",
+  "question_type": "short_answer",
+  "selection_mode": "single",
+  "instruction": "Answer the questions below.\nChoose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.\nWrite your answers in boxes 37–40 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r14_q37",
+      "question_number": 37,
+      "text": "Which commercial activity inadvertently uncovered the first prehistoric artifacts from the North Sea floor?",
+      "options": null,
+      "correct_answer": "fishing",
+      "acceptable_answers": [
+        "fishing",
+        "bottom-trawling"
+      ],
+      "explanation": "Paragraph 2 notes that the first clues came from the industrialization of the fishing industry through steam trawlers bottom-trawling the seabed.",
+      "location_in_text": "Paragraph 2: 'emerged not from deliberate archaeological investigations, but from the industrialization of the fishing industry. Beginning in the late nineteenth and early twentieth centuries, steam trawlers equipped with deep-sea bottom-trawling nets'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    },
+    {
+      "id": "r14_q38",
+      "question_number": 38,
+      "text": "Which scientific technique analyzes fossilized pollen to trace ancient plant communities?",
+      "options": null,
+      "correct_answer": "palynological analysis",
+      "acceptable_answers": [
+        "palynological analysis",
+        "palynology"
+      ],
+      "explanation": "Paragraph 5 mentions palynological analysis of preserved pollen grains.",
+      "location_in_text": "Paragraph 5: 'Palynological analysis of preserved pollen grains allowed scientists to chart shifts in local plant species over successive millennia.'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    },
+    {
+      "id": "r14_q39",
+      "question_number": 39,
+      "text": "At what rate did ocean levels rise per century as post-glacial ice sheets melted?",
+      "options": null,
+      "correct_answer": "one to two meters",
+      "acceptable_answers": [
+        "one to two meters",
+        "1-2 meters"
+      ],
+      "explanation": "Paragraph 6 states that eustatic sea levels surged at a rate of roughly one to two meters per century.",
+      "location_in_text": "Paragraph 6: 'global eustatic sea levels surged at a rate of roughly one to two meters per century.'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    },
+    {
+      "id": "r14_q40",
+      "question_number": 40,
+      "text": "What catastrophic geological event occurred off the Norwegian coast around 6200 BCE?",
+      "options": null,
+      "correct_answer": "Storegga Slide",
+      "acceptable_answers": [
+        "Storegga Slide",
+        "Storegga slide"
+      ],
+      "explanation": "Paragraph 6 identifies the Storegga Slide as the gargantuan submarine landslide off southwestern Norway.",
+      "location_in_text": "Paragraph 6: 'precipitated by the Storegga Slide—a gargantuan submarine landslide off the southwestern coast of Norway'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    }
+  ]
+}

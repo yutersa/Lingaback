@@ -1,0 +1,55 @@
+{
+  "id": "r03_p3_g02",
+  "passage_id": "r03_p3",
+  "source_group_id": "33-34",
+  "question_range": "33-34",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the appropriate letters A-D and write them in boxes 33-34 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r03_q33",
+      "question_number": 33,
+      "text": "What is the primary paradox of the contemporary American economy highlighted by Juliet Schor?",
+      "options": [
+        "Wages are rising rapidly while working hours decline.",
+        "Productivity has crashed while employment reaches record highs.",
+        "Unprecedented productive wealth coexists with longer hours and stagnant incomes.",
+        "Unemployment has disappeared completely."
+      ],
+      "correct_answer": "Unprecedented productive wealth coexists with longer hours and stagnant incomes.",
+      "acceptable_answers": [
+        "Unprecedented productive wealth coexists with longer hours and stagnant incomes."
+      ],
+      "explanation": null,
+      "location_in_text": "capitalist production creates great wealth but traps workers in longer hours without wage growth",
+      "cefr_level": "C1",
+      "difficulty_elo": 1850
+    },
+    {
+      "id": "r03_q34",
+      "question_number": 34,
+      "text": "Why are employers reluctant to hire more workers rather than demand overtime from existing staff?",
+      "options": [
+        "Fixed costs like health insurance make adding new employees significantly more expensive.",
+        "Overtime pay is strictly banned by federal law.",
+        "New workers possess superior technological skills.",
+        "Full-time staff refuse to share office equipment."
+      ],
+      "correct_answer": "Fixed costs like health insurance make adding new employees significantly more expensive.",
+      "acceptable_answers": [
+        "Fixed costs like health insurance make adding new employees significantly more expensive."
+      ],
+      "explanation": null,
+      "location_in_text": "fringe benefits and fixed employment overheads discourage headcount expansion",
+      "cefr_level": "C1",
+      "difficulty_elo": 1850
+    }
+  ]
+}

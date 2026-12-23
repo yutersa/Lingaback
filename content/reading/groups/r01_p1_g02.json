@@ -1,0 +1,123 @@
+{
+  "id": "r01_p1_g02",
+  "passage_id": "r01_p1",
+  "source_group_id": "9-15",
+  "question_range": "9-15",
+  "question_type": "matching_features",
+  "selection_mode": "single",
+  "instruction": "Look at the following notes that have been made about the matches described in Reading Passage 1. Decide which match (A-G) is described in each note. Write your answers in boxes 9-15 on your answer sheet.\nNB You may use any match more than once.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "A The Phosphoric Candle / Ethereal Match",
+    "B Instantaneous Light Box",
+    "C Congreves",
+    "D Lucifers",
+    "E Vestas",
+    "F Quiet Safety Match",
+    "G Book Matches"
+  ],
+  "questions": [
+    {
+      "id": "r01_q09",
+      "question_number": 9,
+      "text": "made using a harmless chemical",
+      "options": null,
+      "correct_answer": "F",
+      "acceptable_answers": [
+        "F"
+      ],
+      "explanation": null,
+      "location_in_text": "the red phosphorus was non toxic",
+      "cefr_level": "B2",
+      "difficulty_elo": 1640
+    },
+    {
+      "id": "r01_q10",
+      "question_number": 10,
+      "text": "a copy of an earlier invention",
+      "options": null,
+      "correct_answer": "D",
+      "acceptable_answers": [
+        "D"
+      ],
+      "explanation": null,
+      "location_in_text": "three years later it was copied",
+      "cefr_level": "B2",
+      "difficulty_elo": 1640
+    },
+    {
+      "id": "r01_q11",
+      "question_number": 11,
+      "text": "caused a deadly illness",
+      "options": null,
+      "correct_answer": "E",
+      "acceptable_answers": [
+        "E"
+      ],
+      "explanation": null,
+      "location_in_text": "since white phosphorus is a deadly poison... phossy jaw",
+      "cefr_level": "B2",
+      "difficulty_elo": 1640
+    },
+    {
+      "id": "r01_q12",
+      "question_number": 12,
+      "text": "the first matches resembling those used today",
+      "options": null,
+      "correct_answer": "C",
+      "acceptable_answers": [
+        "C"
+      ],
+      "explanation": null,
+      "location_in_text": "The first matches resembling those used today were made in 1827",
+      "cefr_level": "B2",
+      "difficulty_elo": 1640
+    },
+    {
+      "id": "r01_q13",
+      "question_number": 13,
+      "text": "used for advertising purposes",
+      "options": null,
+      "correct_answer": "G",
+      "acceptable_answers": [
+        "G"
+      ],
+      "explanation": null,
+      "location_in_text": "a brewery had the novel idea of advertising",
+      "cefr_level": "B2",
+      "difficulty_elo": 1640
+    },
+    {
+      "id": "r01_q14",
+      "question_number": 14,
+      "text": "relied on an airtight glass container",
+      "options": null,
+      "correct_answer": "A",
+      "acceptable_answers": [
+        "A"
+      ],
+      "explanation": null,
+      "location_in_text": "a sealed glass tube containing a twist of paper",
+      "cefr_level": "B2",
+      "difficulty_elo": 1640
+    },
+    {
+      "id": "r01_q15",
+      "question_number": 15,
+      "text": "made with the help of an army design",
+      "options": null,
+      "correct_answer": "C",
+      "acceptable_answers": [
+        "C"
+      ],
+      "explanation": null,
+      "location_in_text": "borrowed the formula from a military rocket-maker",
+      "cefr_level": "B2",
+      "difficulty_elo": 1640
+    }
+  ]
+}

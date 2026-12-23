@@ -1,0 +1,91 @@
+{
+  "id": "r02_p3_g02",
+  "passage_id": "r02_p3",
+  "source_group_id": "33-37",
+  "question_range": "33-37",
+  "question_type": "yes_no_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements agree with the views of the writer in Reading Passage 3? In boxes 33-37 write:\nYES if the statement agrees with the writer\nNO if the statement contradicts the writer\nNOT GIVEN if it is impossible to say what the writer thinks about this",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r02_q33",
+      "question_number": 33,
+      "text": "Tourism is a trivial subject.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "far from being trivial, tourism is a major social phenomenon",
+      "cefr_level": "C1",
+      "difficulty_elo": 1860
+    },
+    {
+      "id": "r02_q34",
+      "question_number": 34,
+      "text": "An analysis of deviance can act as a model for the analysis of tourism.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "sociological study of deviance provides a useful analogue",
+      "cefr_level": "C1",
+      "difficulty_elo": 1860
+    },
+    {
+      "id": "r02_q35",
+      "question_number": 35,
+      "text": "Tourists usually choose to travel overseas.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "No comparison made between overseas and domestic travel frequencies",
+      "cefr_level": "C1",
+      "difficulty_elo": 1860
+    },
+    {
+      "id": "r02_q36",
+      "question_number": 36,
+      "text": "Tourists focus more on places they visit than those at home.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "greater sensitivity to visual elements than in daily life",
+      "cefr_level": "C1",
+      "difficulty_elo": 1860
+    },
+    {
+      "id": "r02_q37",
+      "question_number": 37,
+      "text": "Tour operators try to cheat tourists.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Contrived sights mentioned, but deliberate cheating not asserted",
+      "cefr_level": "C1",
+      "difficulty_elo": 1860
+    }
+  ]
+}

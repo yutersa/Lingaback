@@ -1,0 +1,15 @@
+{
+  "id": "long_reading_b2_c1",
+  "title_ru": "Чтение и разбор текста",
+  "title_en": "Reading & Comprehension",
+  "session_mode": "long_reading",
+  "min_cefr_level": "B2",
+  "recommended_for_levels": ["B2", "C1", "C2"],
+  "interest_codes": ["daily", "travel", "business", "culture", "science"],
+  "target_duration_minutes": 20,
+  "item_selection": {
+    "kind": "reading_passage",
+    "passages_per_session": 1,
+    "exclude_media_status": ["missing_image_text_only"]
+  }
+}

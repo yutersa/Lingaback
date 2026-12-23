@@ -1,0 +1,116 @@
+[
+  {
+    "id": "ex_exp_025",
+    "source": "micro_expansion:ex_exp_025",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "physics",
+      "lab"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B1",
+    "difficulty_elo": 1210,
+    "question": "Match the lab equipment terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "scale:весы,beaker:мензурка,lens:линза",
+    "acceptable_answers": [
+      "scale:весы,beaker:мензурка,lens:линза"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "scale",
+        "right": "весы"
+      },
+      {
+        "left": "beaker",
+        "right": "мензурка"
+      },
+      {
+        "left": "lens",
+        "right": "линза"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Полезные названия приборов: scale — весы, beaker — мензурка или химический стакан, lens — линза.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_030",
+    "source": "micro_expansion:ex_exp_030",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "chemistry",
+      "research"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1290,
+    "question": "The team has carefully ___ the water temperature three times today.",
+    "options": [
+      "measured",
+      "testing",
+      "collects",
+      "to weigh"
+    ],
+    "correct_answer": "measured",
+    "acceptable_answers": [
+      "measured"
+    ],
+    "distractors": [
+      "testing",
+      "collects",
+      "to weigh"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Слово today обозначает ещё не завершённый период времени, поэтому в Present Perfect (has ... measured) нужна третья форма глагола.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_035",
+    "source": "micro_expansion:ex_exp_035",
+    "exercise_type": "speaking",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "environment",
+      "energy"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1365,
+    "question": "Read aloud: Solar panels are installed on the roof every spring.",
+    "options": null,
+    "correct_answer": "Solar panels are installed on the roof every spring",
+    "acceptable_answers": [
+      "Solar panels are installed on the roof every spring",
+      "Solar panels are installed on the roof every spring."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Solar panels are installed on the roof every spring",
+    "required_morpheme_suffix": null,
+    "explanation": "Пассивный залог в настоящем времени (are installed) применяется, когда важно само регулярное действие над объектом.",
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

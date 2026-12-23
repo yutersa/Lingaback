@@ -1,0 +1,77 @@
+{
+  "id": "r04_p2_g02",
+  "passage_id": "r04_p2",
+  "source_group_id": "20-23",
+  "question_range": "20-23",
+  "question_type": "matching_names",
+  "selection_mode": "single",
+  "instruction": "Match each opinion with the commentator (A, M, or S) who expressed it in the passage. Write the appropriate letter in boxes 20-23 on your answer sheet.\nA Joanna Foster\nM Peter Morgan\nS Marilyn Davidson",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "A Joanna Foster",
+    "M Peter Morgan",
+    "S Marilyn Davidson"
+  ],
+  "questions": [
+    {
+      "id": "r04_q20",
+      "question_number": 20,
+      "text": "Corporate culture remains predominantly designed by men for men.",
+      "options": null,
+      "correct_answer": "A",
+      "acceptable_answers": [
+        "A"
+      ],
+      "explanation": null,
+      "location_in_text": "Foster asserts traditional corporate practices favor masculine norms",
+      "cefr_level": "B2",
+      "difficulty_elo": 1670
+    },
+    {
+      "id": "r04_q21",
+      "question_number": 21,
+      "text": "De-layering management hierarchies has stalled female executive advances.",
+      "options": null,
+      "correct_answer": "S",
+      "acceptable_answers": [
+        "S"
+      ],
+      "explanation": null,
+      "location_in_text": "Davidson observes restructuring cuts middle tiers where women congregate",
+      "cefr_level": "B2",
+      "difficulty_elo": 1670
+    },
+    {
+      "id": "r04_q22",
+      "question_number": 22,
+      "text": "Companies must select leaders strictly on merit rather than gender quotas.",
+      "options": null,
+      "correct_answer": "M",
+      "acceptable_answers": [
+        "M"
+      ],
+      "explanation": null,
+      "location_in_text": "Morgan emphasizes competitive commercial merit",
+      "cefr_level": "B2",
+      "difficulty_elo": 1670
+    },
+    {
+      "id": "r04_q23",
+      "question_number": 23,
+      "text": "Female managers experience higher stress due to isolation at executive levels.",
+      "options": null,
+      "correct_answer": "S",
+      "acceptable_answers": [
+        "S"
+      ],
+      "explanation": null,
+      "location_in_text": "Davidson details isolation and performance pressures",
+      "cefr_level": "B2",
+      "difficulty_elo": 1670
+    }
+  ]
+}

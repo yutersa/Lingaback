@@ -1,0 +1,74 @@
+{
+  "id": "r09_p2_g02",
+  "passage_id": "r09_p2",
+  "source_group_id": "20-22",
+  "question_range": "20-22",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the appropriate letters A-D and write them in boxes 20-22 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r09_q20",
+      "question_number": 20,
+      "text": "Before the trial, the psychiatrists surveyed by Milgram believed that",
+      "options": [
+        "nearly all subjects would refuse to cooperate immediately.",
+        "only a microscopic pathological minority would inflict maximum voltage.",
+        "educated people would obey whereas labourers would rebel.",
+        "subjects would discover the deception within minutes."
+      ],
+      "correct_answer": "only a microscopic pathological minority would inflict maximum voltage.",
+      "acceptable_answers": [
+        "only a microscopic pathological minority would inflict maximum voltage."
+      ],
+      "explanation": null,
+      "location_in_text": "predicted fewer than one per cent (one in a thousand) would administer maximum shock",
+      "cefr_level": "C1",
+      "difficulty_elo": 1860
+    },
+    {
+      "id": "r09_q21",
+      "question_number": 21,
+      "text": "During the experiment, subjects who questioned the procedure were met with",
+      "options": [
+        "immediate financial fines.",
+        "physical threats from laboratory guards.",
+        "sympathetic explanations of the research goals.",
+        "standardized verbal prods insisting on continuation."
+      ],
+      "correct_answer": "standardized verbal prods insisting on continuation.",
+      "acceptable_answers": [
+        "standardized verbal prods insisting on continuation."
+      ],
+      "explanation": null,
+      "location_in_text": "standard verbal prods: 'Please continue', 'The experiment requires that you continue'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1860
+    },
+    {
+      "id": "r09_q22",
+      "question_number": 22,
+      "text": "Milgram explains the high rate of obedience through the concept of",
+      "options": [
+        "sheer sadism among the American working class.",
+        "peer group intimidation.",
+        "the agentic state where individuals surrender personal moral responsibility.",
+        "biological predispositions to aggression."
+      ],
+      "correct_answer": "the agentic state where individuals surrender personal moral responsibility.",
+      "acceptable_answers": [
+        "the agentic state where individuals surrender personal moral responsibility."
+      ],
+      "explanation": null,
+      "location_in_text": "agentic state: viewing oneself as an instrument carrying out another's wishes",
+      "cefr_level": "C1",
+      "difficulty_elo": 1860
+    }
+  ]
+}

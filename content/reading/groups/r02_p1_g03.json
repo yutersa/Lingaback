@@ -1,0 +1,55 @@
+{
+  "id": "r02_p1_g03",
+  "passage_id": "r02_p1",
+  "source_group_id": "11-12",
+  "question_range": "11-12",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the appropriate letters A-D and write them in boxes 11 and 12 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r02_q11",
+      "question_number": 11,
+      "text": "A study of monkeys has shown that",
+      "options": [
+        "monkeys are not usually right-handed.",
+        "monkeys display a capacity for speech.",
+        "monkey brains are smaller than human brains.",
+        "monkey brains are asymmetric."
+      ],
+      "correct_answer": "monkey brains are asymmetric.",
+      "acceptable_answers": [
+        "monkey brains are asymmetric."
+      ],
+      "explanation": null,
+      "location_in_text": "monkey brains show anatomical asymmetry",
+      "cefr_level": "C1",
+      "difficulty_elo": 1820
+    },
+    {
+      "id": "r02_q12",
+      "question_number": 12,
+      "text": "According to the writer, left-handed people",
+      "options": [
+        "will often develop a stammer.",
+        "have undergone hardship for years.",
+        "are untrustworthy.",
+        "are good tennis players."
+      ],
+      "correct_answer": "have undergone hardship for years.",
+      "acceptable_answers": [
+        "have undergone hardship for years."
+      ],
+      "explanation": null,
+      "location_in_text": "centuries of prejudice and discrimination",
+      "cefr_level": "C1",
+      "difficulty_elo": 1820
+    }
+  ]
+}

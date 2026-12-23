@@ -1,0 +1,74 @@
+{
+  "id": "r05_p2_g01",
+  "passage_id": "r05_p2",
+  "source_group_id": "15-17",
+  "question_range": "15-17",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the appropriate letters A-D and write them in boxes 15-17 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r05_q15",
+      "question_number": 15,
+      "text": "Medical research indicates that elevated rates of coronary disease",
+      "options": [
+        "only occur in elderly populations.",
+        "are strongly linked to cigarette smoking.",
+        "have declined across all developed nations.",
+        "result exclusively from dietary cholesterol."
+      ],
+      "correct_answer": "are strongly linked to cigarette smoking.",
+      "acceptable_answers": [
+        "are strongly linked to cigarette smoking."
+      ],
+      "explanation": null,
+      "location_in_text": "are strongly linked to cigarette smoking",
+      "cefr_level": "C1",
+      "difficulty_elo": 1730
+    },
+    {
+      "id": "r05_q16",
+      "question_number": 16,
+      "text": "Carbon monoxide inhaled from environmental tobacco smoke",
+      "options": [
+        "inhibits the flow of oxygen to the heart.",
+        "improves vascular elasticity.",
+        "destroys respiratory cilia instantaneously.",
+        "produces harmless carbon deposits."
+      ],
+      "correct_answer": "inhibits the flow of oxygen to the heart.",
+      "acceptable_answers": [
+        "inhibits the flow of oxygen to the heart."
+      ],
+      "explanation": null,
+      "location_in_text": "inhibits the flow of oxygen to the heart",
+      "cefr_level": "C1",
+      "difficulty_elo": 1730
+    },
+    {
+      "id": "r05_q17",
+      "question_number": 17,
+      "text": "Nicotine absorbed through secondhand smoke accelerates the",
+      "options": [
+        "production of white blood cells.",
+        "absorption of vitamin C.",
+        "formation of blood clots.",
+        "regeneration of damaged lung tissue."
+      ],
+      "correct_answer": "formation of blood clots.",
+      "acceptable_answers": [
+        "formation of blood clots."
+      ],
+      "explanation": null,
+      "location_in_text": "formation of blood clots",
+      "cefr_level": "C1",
+      "difficulty_elo": 1730
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+[
+  {
+    "id": "ex_exp_058",
+    "source": "micro_expansion:ex_exp_058",
+    "exercise_type": "fill_blank",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "legal",
+      "strategy"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1740,
+    "question": "Hardly had counsel ___ the clause when stakeholders requested further revisions.",
+    "options": [
+      "drafted",
+      "signing",
+      "reviews",
+      "to file"
+    ],
+    "correct_answer": "drafted",
+    "acceptable_answers": [
+      "drafted"
+    ],
+    "distractors": [
+      "signing",
+      "reviews",
+      "to file"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Инверсия Hardly had + подлежащее + третья форма глагола (drafted) передаёт два мгновенно сменивших друг друга действия в прошлом.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_063",
+    "source": "micro_expansion:ex_exp_063",
+    "exercise_type": "speaking",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "governance",
+      "compliance"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1820,
+    "question": "Read aloud: All procurement requests are expected to be logged before approval.",
+    "options": null,
+    "correct_answer": "All procurement requests are expected to be logged before approval",
+    "acceptable_answers": [
+      "All procurement requests are expected to be logged before approval",
+      "All procurement requests are expected to be logged before approval."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "All procurement requests are expected to be logged before approval",
+    "required_morpheme_suffix": null,
+    "explanation": "Двойная пассивная структура (are expected to be logged) типична для деловых регламентов и инструкций.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_068",
+    "source": "micro_expansion:ex_exp_068",
+    "exercise_type": "listening",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "economics",
+      "policy"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1905,
+    "question": "Type the analyst commentary you hear on supply chains.",
+    "options": null,
+    "correct_answer": "Freight volatility has steadily eroded margins across midsize suppliers",
+    "acceptable_answers": [
+      "Freight volatility has steadily eroded margins across midsize suppliers",
+      "Freight volatility has steadily eroded margins across mid-size suppliers.",
+      "Freight volatility has steadily eroded margins across midsize suppliers."
+    ],
+    "distractors": [
+      "Freight volatility steadily erodes margin across midsize suppliers"
+    ],
+    "audio_text": "Freight volatility has steadily eroded margins across midsize suppliers",
+    "matching_pairs": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Present Perfect (has steadily eroded) показывает накопительный эффект прошлого процесса на текущее состояние бизнеса.",
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

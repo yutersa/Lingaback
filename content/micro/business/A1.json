@@ -1,0 +1,79 @@
+[
+  {
+    "id": "ex_exp_003",
+    "source": "micro_expansion:ex_exp_003",
+    "exercise_type": "word_order",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "office"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 710,
+    "question": "Arrange the words: opens / office / at / nine / The",
+    "options": [
+      "opens",
+      "office",
+      "at",
+      "nine",
+      "The"
+    ],
+    "correct_answer": "The office opens at nine",
+    "acceptable_answers": [
+      "The office opens at nine",
+      "The office opens at nine."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "В английском утвердительном предложении порядок слов фиксированный: подлежащее, сказуемое, затем обстоятельство времени.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_008",
+    "source": "micro_expansion:ex_exp_008",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "email",
+      "office"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 860,
+    "question": "He ___ short notes to his manager every Friday.",
+    "options": [
+      "sends",
+      "wrote",
+      "typing",
+      "to read"
+    ],
+    "correct_answer": "sends",
+    "acceptable_answers": [
+      "sends"
+    ],
+    "distractors": [
+      "wrote",
+      "typing",
+      "to read"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "Маркер every Friday указывает на повторяющееся действие, поэтому с he используется форма sends.",
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

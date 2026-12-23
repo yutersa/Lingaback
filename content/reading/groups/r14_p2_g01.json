@@ -1,0 +1,125 @@
+{
+  "id": "r14_p2_g01",
+  "passage_id": "r14_p2",
+  "source_group_id": "14-20",
+  "question_range": "14-20",
+  "question_type": "matching_headings",
+  "selection_mode": "single",
+  "instruction": "Reading Passage 2 has seven paragraphs, A–G.\nChoose the correct heading for each paragraph from the list of headings below.\nWrite the correct number, i–ix, in boxes 14–20 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "i Conflicting theories regarding the linguistic nature of Indus inscriptions",
+    "ii The environmental and hydrological causes of urban dissolution",
+    "iii Unprecedented civic hygiene and wastewater management",
+    "iv A geopolitical expanse rivaling contemporaneous empires",
+    "v An unusual absence of autocratic and militaristic monuments",
+    "vi Strict architectural uniformity across vast geographic territories",
+    "vii Sophisticated mercantile ties and standardized metrology",
+    "viii Technological advances in seafaring vessel construction",
+    "ix Religious dogmas dictating royal succession"
+  ],
+  "questions": [
+    {
+      "id": "r14_q14",
+      "question_number": 14,
+      "text": "Paragraph A",
+      "options": null,
+      "correct_answer": "iv",
+      "acceptable_answers": [
+        "iv"
+      ],
+      "explanation": "Paragraph A emphasizes the geographic scale of the civilization (over one million square kilometers), stating that it dwarfed contemporaneous Egypt and Mesopotamia.",
+      "location_in_text": "Paragraph A: 'occupied a geographic domain of over one million square kilometers... In sheer spatial extent, it dwarfed its contemporaneous counterparts in pharaonic Egypt and dynastic Mesopotamia.'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1890
+    },
+    {
+      "id": "r14_q15",
+      "question_number": 15,
+      "text": "Paragraph B",
+      "options": null,
+      "correct_answer": "vi",
+      "acceptable_answers": [
+        "vi"
+      ],
+      "explanation": "Paragraph B focuses on the rigid standardization across hundreds of settlements, highlighting uniform grid layouts and baked bricks in the ratio 1:2:4.",
+      "location_in_text": "Paragraph B: 'empire-wide standardization of construction materials... identical volumetric ratio of 1:2:4... unyielding adherence to architectural dimensions over hundreds of settlements separated by thousands of kilometers'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1890
+    },
+    {
+      "id": "r14_q16",
+      "question_number": 16,
+      "text": "Paragraph C",
+      "options": null,
+      "correct_answer": "iii",
+      "acceptable_answers": [
+        "iii"
+      ],
+      "explanation": "Paragraph C describes advanced civic sanitation, private bathrooms, covered masonry sewer channels, sediment inspection traps, and the Great Bath.",
+      "location_in_text": "Paragraph C: 'civic sanitation and hydraulic infrastructure—systems that would remain unmatched globally until the classical Roman era... dedicated bathroom... covered masonry conduits... Sump pits and inspection traps'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1890
+    },
+    {
+      "id": "r14_q17",
+      "question_number": 17,
+      "text": "Paragraph D",
+      "options": null,
+      "correct_answer": "v",
+      "acceptable_answers": [
+        "v"
+      ],
+      "explanation": "Paragraph D discusses the conspicuous lack of palaces, temples, royal tombs, and large offensive weaponry, pointing to a non-autocratic social order.",
+      "location_in_text": "Paragraph D: 'contains no demonstrable temples, royal palaces, or dynastic tombs... weapons of mass warfare... are virtually absent... power was distributed among civic councils, merchant guilds... rather than concentrated within an autocratic god-king'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1890
+    },
+    {
+      "id": "r14_q18",
+      "question_number": 18,
+      "text": "Paragraph E",
+      "options": null,
+      "correct_answer": "i",
+      "acceptable_answers": [
+        "i"
+      ],
+      "explanation": "Paragraph E explores the debate between scholars viewing the script as an ancestral Dravidian language versus those arguing it is a non-linguistic sign system.",
+      "location_in_text": "Paragraph E: 'Linguist Asko Parpola has championed the hypothesis that the script represents an agglutinative language belonging to the ancestral Dravidian family... Conversely, revisionist scholars Steve Farmer and Michael Witzel argue that the signs do not constitute a true linguistic script'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1890
+    },
+    {
+      "id": "r14_q19",
+      "question_number": 19,
+      "text": "Paragraph F",
+      "options": null,
+      "correct_answer": "vii",
+      "acceptable_answers": [
+        "vii"
+      ],
+      "explanation": "Paragraph F details extensive international trade with Mesopotamia and the meticulously standardized binary and decimal stone weight system.",
+      "location_in_text": "Paragraph F: 'expansive, highly structured mercantile network... Mesopotamian metropolises... standardized metrological system. Harappan stone weights... conformed to a strict mathematical scale utilizing binary progression... and decimal systems'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1890
+    },
+    {
+      "id": "r14_q20",
+      "question_number": 20,
+      "text": "Paragraph G",
+      "options": null,
+      "correct_answer": "ii",
+      "acceptable_answers": [
+        "ii"
+      ],
+      "explanation": "Paragraph G explains that climate changes, weakened monsoons, tectonic shifts, and drying rivers caused the civilization to disintegrate into rural communities.",
+      "location_in_text": "Paragraph G: 'environmental and hydrological instability is now recognized as the primary catalyst... shifting monsoons triggered prolonged regional droughts... desiccation of the vital Ghaggar-Hakra river system'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1890
+    }
+  ]
+}

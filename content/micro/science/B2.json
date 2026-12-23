@@ -1,0 +1,231 @@
+[
+  {
+    "id": "ex_exp_040",
+    "source": "micro_expansion:ex_exp_040",
+    "exercise_type": "listening",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "biology",
+      "research"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1450,
+    "question": "Type the lab report line you hear.",
+    "options": null,
+    "correct_answer": "Scientists had isolated the compound before winter began",
+    "acceptable_answers": [
+      "Scientists had isolated the compound before winter began",
+      "Scientists had isolated the compound before winter began."
+    ],
+    "distractors": [
+      "Scientists have isolated the compound before winter began"
+    ],
+    "audio_text": "Scientists had isolated the compound before winter began",
+    "matching_pairs": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Связка had isolated указывает на более раннее завершённое действие до момента began в прошлом.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_045",
+    "source": "micro_expansion:ex_exp_045",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "ecology",
+      "climate"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1530,
+    "question": "Arrange the words: rise / sea / would / If / warmed / levels / the / planet",
+    "options": [
+      "rise",
+      "sea",
+      "would",
+      "If",
+      "warmed",
+      "levels",
+      "the",
+      "planet"
+    ],
+    "correct_answer": "If the planet warmed sea levels would rise",
+    "acceptable_answers": [
+      "If the planet warmed sea levels would rise",
+      "If the planet warmed, sea levels would rise."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Во втором типе условных предложений после if используется Past Simple (warmed), а в главной части — would + глагол (rise).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_050",
+    "source": "micro_expansion:ex_exp_050",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "data",
+      "statistics"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1615,
+    "question": "The analysts discovered that another team had already ___ the dataset.",
+    "options": [
+      "verified",
+      "running",
+      "collects",
+      "to prove"
+    ],
+    "correct_answer": "verified",
+    "acceptable_answers": [
+      "verified"
+    ],
+    "distractors": [
+      "running",
+      "collects",
+      "to prove"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Событие до момента discovered передаёт Past Perfect (had already verified), где требуется причастие прошедшего времени.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_055",
+    "source": "micro_expansion:ex_exp_055",
+    "exercise_type": "translation",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "energy",
+      "engineering"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1690,
+    "question": "Translate into English: Если бы батареи служили дольше, электромобили были бы гораздо практичнее.",
+    "options": null,
+    "correct_answer": "If batteries lasted longer, electric cars would be far more practical.",
+    "acceptable_answers": [
+      "If batteries lasted longer, electric cars would be far more practical.",
+      "If batteries lasted longer, electric vehicles would be much more practical."
+    ],
+    "distractors": [
+      "If batteries would last longer, electric cars are more practical."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Гипотеза о настоящем/будущем во втором типе условия строится как If + Past Simple (lasted), затем would be + сравнительная степень.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_seed_15",
+    "source": "schema_yazykoved.sql:01900000-0000-7000-8100-000000000015",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "research"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B2",
+    "difficulty_elo": 1520,
+    "question": "Match the scientific concepts with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "hypothesis:гипотеза,sample:выборка,catalyst:катализатор",
+    "acceptable_answers": [
+      "hypothesis:гипотеза,sample:выборка,catalyst:катализатор"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "hypothesis",
+        "right": "гипотеза"
+      },
+      {
+        "left": "sample",
+        "right": "выборка"
+      },
+      {
+        "left": "catalyst",
+        "right": "катализатор"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": null,
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_seed_16",
+    "source": "schema_yazykoved.sql:01900000-0000-7000-8100-000000000016",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "astronomy"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1600,
+    "question": "Before the observatory opened, researchers had already ___ the orbital drift.",
+    "options": [
+      "calculates",
+      "calculated",
+      "calculate",
+      "calculating"
+    ],
+    "correct_answer": "calculated",
+    "acceptable_answers": [
+      "calculated"
+    ],
+    "distractors": [
+      "calculates",
+      "calculate",
+      "calculating"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": null,
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

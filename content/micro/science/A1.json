@@ -1,0 +1,75 @@
+[
+  {
+    "id": "ex_exp_005",
+    "source": "micro_expansion:ex_exp_005",
+    "exercise_type": "listening",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "nature"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 750,
+    "question": "Type the simple fact you hear about water.",
+    "options": null,
+    "correct_answer": "Water boils at one hundred degrees",
+    "acceptable_answers": [
+      "Water boils at one hundred degrees",
+      "Water boils at 100 degrees",
+      "Water boils at one hundred degrees."
+    ],
+    "distractors": [
+      "Water boils at ten degrees"
+    ],
+    "audio_text": "Water boils at one hundred degrees",
+    "matching_pairs": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "Общеизвестные факты описываются в Present Simple; с неисчисляемым water глагол получает окончание -s.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_010",
+    "source": "micro_expansion:ex_exp_010",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "weather"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency",
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 930,
+    "question": "Arrange the words: rarely / in / snows / desert / the / It",
+    "options": [
+      "rarely",
+      "in",
+      "snows",
+      "desert",
+      "the",
+      "It"
+    ],
+    "correct_answer": "It rarely snows in the desert",
+    "acceptable_answers": [
+      "It rarely snows in the desert",
+      "It rarely snows in the desert."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "Наречие rarely ставится перед глаголом snows; безличные предложения о погоде начинаются с формального подлежащего It.",
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

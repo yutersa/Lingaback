@@ -1,0 +1,67 @@
+{
+  "id": "r07_p3_g04",
+  "passage_id": "r07_p3",
+  "source_group_id": "38-40",
+  "question_range": "38-40",
+  "question_type": "matching_features",
+  "selection_mode": "single",
+  "instruction": "Complete each of the following statements with the best ending from the box below. Write the appropriate letters A-G in boxes 38-40 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "A daylight",
+    "B hot weather",
+    "C melatonin",
+    "D moderate temperatures",
+    "E poor co-ordination",
+    "F time cues",
+    "G impaired performance"
+  ],
+  "questions": [
+    {
+      "id": "r07_q38",
+      "question_number": 38,
+      "text": "It has been established that social tension increases significantly in the United States during ...",
+      "options": null,
+      "correct_answer": "B",
+      "acceptable_answers": [
+        "B"
+      ],
+      "explanation": null,
+      "location_in_text": "urban riots and violent crime rise during hot summer weather",
+      "cefr_level": "C1",
+      "difficulty_elo": 1740
+    },
+    {
+      "id": "r07_q39",
+      "question_number": 39,
+      "text": "Research has shown that a hamster's bodyweight increases according to its exposure to ...",
+      "options": null,
+      "correct_answer": "A",
+      "acceptable_answers": [
+        "A"
+      ],
+      "explanation": null,
+      "location_in_text": "lengthening daylight triggers hormonal changes and weight gain",
+      "cefr_level": "C1",
+      "difficulty_elo": 1740
+    },
+    {
+      "id": "r07_q40",
+      "question_number": 40,
+      "text": "Animals cope with changing weather and food availability because they are influenced by ...",
+      "options": null,
+      "correct_answer": "F",
+      "acceptable_answers": [
+        "F"
+      ],
+      "explanation": null,
+      "location_in_text": "circadian and seasonal time cues allow timely metabolic adjustment",
+      "cefr_level": "C1",
+      "difficulty_elo": 1740
+    }
+  ]
+}

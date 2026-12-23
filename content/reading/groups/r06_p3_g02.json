@@ -1,0 +1,75 @@
+{
+  "id": "r06_p3_g02",
+  "passage_id": "r06_p3",
+  "source_group_id": "36-39",
+  "question_range": "36-39",
+  "question_type": "short_answer",
+  "selection_mode": "single",
+  "instruction": "Choose ONE OR TWO WORDS from Reading Passage 3 for each answer. Write your answers in boxes 36-39 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r06_q36",
+      "question_number": 36,
+      "text": "A new headmaster who enlarges his office and puts in expensive carpeting is using the office as a ...",
+      "options": null,
+      "correct_answer": "role sign",
+      "acceptable_answers": [
+        "role sign"
+      ],
+      "explanation": null,
+      "location_in_text": "office signs and furniture are often used as role signs",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    },
+    {
+      "id": "r06_q37",
+      "question_number": 37,
+      "text": "The graduation ceremony in many universities is an important ...",
+      "options": null,
+      "correct_answer": "ritual",
+      "acceptable_answers": [
+        "ritual",
+        "obvious sign"
+      ],
+      "explanation": null,
+      "location_in_text": "very obvious sign, hence rituals",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    },
+    {
+      "id": "r06_q38",
+      "question_number": 38,
+      "text": "The wig which judges wear in UK courts is a ...",
+      "options": null,
+      "correct_answer": "role sign",
+      "acceptable_answers": [
+        "role sign",
+        "uniform"
+      ],
+      "explanation": null,
+      "location_in_text": "means of doing this are called role signs... simplest is a uniform",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    },
+    {
+      "id": "r06_q39",
+      "question_number": 39,
+      "text": "The parents of students in a school are part of the headmaster's ...",
+      "options": null,
+      "correct_answer": "role set",
+      "acceptable_answers": [
+        "role set"
+      ],
+      "explanation": null,
+      "location_in_text": "group of people with whom he interacts is his role set",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    }
+  ]
+}

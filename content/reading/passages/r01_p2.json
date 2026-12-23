@@ -1,0 +1,59 @@
+{
+  "id": "r01_p2",
+  "source_test_id": "reading_01",
+  "passage_number": 2,
+  "title": "Zoo conservation programmes",
+  "subtitle": "One of London Zoo's recent advertisements caused me some irritation, so patently did it distort reality.",
+  "text": "One of London Zoo's recent advertisements caused me some irritation, so patently did it distort reality. Headlined 'Without zoos you might as well tell these animals to go jump', it was accompanied by a cartoon of a dodo. The dodo, it continued, had been extinguished without human help, and the rhinoceros and cheetah would have followed had not zoos stepped in. But this is sheer humbug. The dodo was wiped out by hunting and introduced pests, not natural obsolescence. Furthermore, the claim that zoos have saved species like the cheetah and rhino from extinction is simply untrue. Zoos have not saved the rhino; habitat conservation has kept some alive, while captive breeding has produced pitifully few births.\n\nToday, modern zoos present themselves as conservation arks, striving to preserve endangered fauna. Captive breeding programmes are proclaimed as their primary raison d'etre. Yet, when one examines the reality behind these assertions, serious doubts arise. Firstly, captive breeding is plagued by immense genetic problems. Breeding small populations in enclosures invariably leads to inbreeding depression, loss of genetic diversity, and behavioural deterioration. Animals bred in captivity frequently lose the instincts required to survive in the wild: hunting skills, predator avoidance, and complex social interactions.\n\nSecondly, reintroduction programmes—returning zoo-bred animals to the wild—are notoriously difficult and rarely successful. Where will reintroduced animals go? Habitat destruction is the primary cause of animal extinction. Until forests, wetlands, and plains are preserved from human encroachment, releasing captive-born animals is futile. In several high-profile cases, zoo-bred animals released into the wild have died rapidly of starvation or disease, or been killed by poachers within weeks.\n\nConsider the golden lion tamarin of Brazil. This programme is frequently cited as a triumph of zoo conservation. Yet, captive breeding of tamarins was an afterthought; the survival of the tamarin was achieved primarily by conserving and expanding their native Atlantic coastal rainforest, and by rigorous anti-poaching enforcement. Reintroducing zoo tamarins was vastly expensive and contributed only marginally to overall population recovery.\n\nMoreover, the economic equation of zoos is deeply problematic. Operating modern zoos requires astronomical financial resources. Millions of pounds are spent building artificial environments, climate-controlled enclosures, and veterinary hospitals in urban centers like London, Paris, and New York. If even a fraction of these immense funds were redirected toward preserving in situ natural reserves in Africa, South America, and Southeast Asia, thousands of square kilometres of intact habitat could be protected, saving countless species simultaneously, rather than a handful of photogenic mammals in cages.\n\nZoos argue that they educate the public and generate sympathy for wildlife. But do visitors to zoos truly learn about ecology and conservation? Surveys reveal that the average zoo visitor spends less than two minutes at any enclosure, mostly seeking entertainment. Seeing an ape behind glass or a pacing polar bear in concrete surroundings does little to foster genuine ecological awareness.\n\nIt is time to discard the myth of the zoo as Noah's Ark. While a few dedicated breeding programmes may serve an emergency role for critically endangered species, the true battlefield for global biodiversity is the natural wild, not metropolitan tourist attractions.",
+  "paragraphs": [
+    {
+      "id": "P1",
+      "text": "One of London Zoo's recent advertisements caused me some irritation, so patently did it distort reality. Headlined 'Without zoos you might as well tell these animals to go jump', it was accompanied by a cartoon of a dodo. The dodo, it continued, had been extinguished without human help, and the rhinoceros and cheetah would have followed had not zoos stepped in. But this is sheer humbug. The dodo was wiped out by hunting and introduced pests, not natural obsolescence. Furthermore, the claim that zoos have saved species like the cheetah and rhino from extinction is simply untrue. Zoos have not saved the rhino; habitat conservation has kept some alive, while captive breeding has produced pitifully few births."
+    },
+    {
+      "id": "P2",
+      "text": "Today, modern zoos present themselves as conservation arks, striving to preserve endangered fauna. Captive breeding programmes are proclaimed as their primary raison d'etre. Yet, when one examines the reality behind these assertions, serious doubts arise. Firstly, captive breeding is plagued by immense genetic problems. Breeding small populations in enclosures invariably leads to inbreeding depression, loss of genetic diversity, and behavioural deterioration. Animals bred in captivity frequently lose the instincts required to survive in the wild: hunting skills, predator avoidance, and complex social interactions."
+    },
+    {
+      "id": "P3",
+      "text": "Secondly, reintroduction programmes—returning zoo-bred animals to the wild—are notoriously difficult and rarely successful. Where will reintroduced animals go? Habitat destruction is the primary cause of animal extinction. Until forests, wetlands, and plains are preserved from human encroachment, releasing captive-born animals is futile. In several high-profile cases, zoo-bred animals released into the wild have died rapidly of starvation or disease, or been killed by poachers within weeks."
+    },
+    {
+      "id": "P4",
+      "text": "Consider the golden lion tamarin of Brazil. This programme is frequently cited as a triumph of zoo conservation. Yet, captive breeding of tamarins was an afterthought; the survival of the tamarin was achieved primarily by conserving and expanding their native Atlantic coastal rainforest, and by rigorous anti-poaching enforcement. Reintroducing zoo tamarins was vastly expensive and contributed only marginally to overall population recovery."
+    },
+    {
+      "id": "P5",
+      "text": "Moreover, the economic equation of zoos is deeply problematic. Operating modern zoos requires astronomical financial resources. Millions of pounds are spent building artificial environments, climate-controlled enclosures, and veterinary hospitals in urban centers like London, Paris, and New York. If even a fraction of these immense funds were redirected toward preserving in situ natural reserves in Africa, South America, and Southeast Asia, thousands of square kilometres of intact habitat could be protected, saving countless species simultaneously, rather than a handful of photogenic mammals in cages."
+    },
+    {
+      "id": "P6",
+      "text": "Zoos argue that they educate the public and generate sympathy for wildlife. But do visitors to zoos truly learn about ecology and conservation? Surveys reveal that the average zoo visitor spends less than two minutes at any enclosure, mostly seeking entertainment. Seeing an ape behind glass or a pacing polar bear in concrete surroundings does little to foster genuine ecological awareness."
+    },
+    {
+      "id": "P7",
+      "text": "It is time to discard the myth of the zoo as Noah's Ark. While a few dedicated breeding programmes may serve an emergency role for critically endangered species, the true battlefield for global biodiversity is the natural wild, not metropolitan tourist attractions."
+    }
+  ],
+  "word_count": 515,
+  "estimated_minutes": 20,
+  "primary_interest": "science",
+  "interest_codes": [
+    "science",
+    "daily"
+  ],
+  "subtopics": [
+    "conservation",
+    "biology"
+  ],
+  "cefr_level": "B2",
+  "difficulty_elo": 1660,
+  "group_ids": [
+    "r01_p2_g01",
+    "r01_p2_g02",
+    "r01_p2_g03"
+  ],
+  "session_modes": [
+    "long_reading"
+  ]
+}

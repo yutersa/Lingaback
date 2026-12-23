@@ -1,0 +1,68 @@
+{
+  "id": "r09_p1_g01",
+  "passage_id": "r09_p1",
+  "source_group_id": "1-3",
+  "question_range": "1-3",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose THREE letters A-H and write them in boxes 1-3 on your answer sheet (in any order).\nWhich THREE of the following statements are true of Johnson's Dictionary according to the passage?",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "It was the first English dictionary ever published.",
+    "It was officially commissioned and funded by the French Academy.",
+    "It was completed within the three years originally planned.",
+    "It defined more than 40,000 words.",
+    "It used literary quotations to illustrate how words were used.",
+    "It was rejected by contemporary critics upon publication.",
+    "It was compiled without the backing of a state language academy.",
+    "It focused exclusively on Scottish regional dialects."
+  ],
+  "questions": [
+    {
+      "id": "r09_q01",
+      "question_number": 1,
+      "text": "Feature of Johnson's Dictionary (1)",
+      "options": null,
+      "correct_answer": "It defined more than 40,000 words.",
+      "acceptable_answers": [
+        "It defined more than 40,000 words."
+      ],
+      "explanation": null,
+      "location_in_text": "contained 42,773 entries",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    },
+    {
+      "id": "r09_q02",
+      "question_number": 2,
+      "text": "Feature of Johnson's Dictionary (2)",
+      "options": null,
+      "correct_answer": "It used literary quotations to illustrate how words were used.",
+      "acceptable_answers": [
+        "It used literary quotations to illustrate how words were used."
+      ],
+      "explanation": null,
+      "location_in_text": "illustrated by over 114,000 literary quotations",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    },
+    {
+      "id": "r09_q03",
+      "question_number": 3,
+      "text": "Feature of Johnson's Dictionary (3)",
+      "options": null,
+      "correct_answer": "It was compiled without the backing of a state language academy.",
+      "acceptable_answers": [
+        "It was compiled without the backing of a state language academy."
+      ],
+      "explanation": null,
+      "location_in_text": "did not need an academy to settle arguments... write it single-handed",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    }
+  ]
+}

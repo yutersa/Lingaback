@@ -1,0 +1,151 @@
+[
+  {
+    "id": "ex_exp_039",
+    "source": "micro_expansion:ex_exp_039",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "literature",
+      "publishing"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B2",
+    "difficulty_elo": 1430,
+    "question": "Match the literary terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "plot:сюжет,narrator:рассказчик,draft:черновик",
+    "acceptable_answers": [
+      "plot:сюжет,narrator:рассказчик,draft:черновик"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "plot",
+        "right": "сюжет"
+      },
+      {
+        "left": "narrator",
+        "right": "рассказчик"
+      },
+      {
+        "left": "draft",
+        "right": "черновик"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Лексика для обсуждения книг и текстов: plot — сюжет, narrator — рассказчик, draft — черновик.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_044",
+    "source": "micro_expansion:ex_exp_044",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "literature",
+      "history"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1510,
+    "question": "Her debut novel was ___ in twelve languages within two years.",
+    "options": [
+      "published",
+      "writing",
+      "reviews",
+      "to print"
+    ],
+    "correct_answer": "published",
+    "acceptable_answers": [
+      "published"
+    ],
+    "distractors": [
+      "writing",
+      "reviews",
+      "to print"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "После глагола was в страдательном залоге требуется причастие прошедшего времени (published).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_049",
+    "source": "micro_expansion:ex_exp_049",
+    "exercise_type": "speaking",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "journalism",
+      "festivals"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1595,
+    "question": "Read aloud: Critics were debating the finale while the credits were rolling.",
+    "options": null,
+    "correct_answer": "Critics were debating the finale while the credits were rolling",
+    "acceptable_answers": [
+      "Critics were debating the finale while the credits were rolling",
+      "Critics were debating the finale while the credits were rolling."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Critics were debating the finale while the credits were rolling",
+    "required_morpheme_suffix": "ing",
+    "explanation": "Два параллельных длительных процесса в прошлом соединяются через while с Past Continuous в обеих частях.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_054",
+    "source": "micro_expansion:ex_exp_054",
+    "exercise_type": "listening",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema",
+      "restoration"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1675,
+    "question": "Type the announcement you hear at the film archive.",
+    "options": null,
+    "correct_answer": "Rare silent reels are being digitized in the basement lab",
+    "acceptable_answers": [
+      "Rare silent reels are being digitized in the basement lab",
+      "Rare silent reels are being digitised in the basement lab",
+      "Rare silent reels are being digitized in the basement lab."
+    ],
+    "distractors": [
+      "Rare silent reels are digitizing in the basement lab"
+    ],
+    "audio_text": "Rare silent reels are being digitized in the basement lab",
+    "matching_pairs": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Пассивный залог в Present Continuous (are being digitized) описывает действие, выполняемое над объектом прямо сейчас.",
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

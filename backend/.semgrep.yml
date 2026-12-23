@@ -1,0 +1,56 @@
+rules:
+  - id: forbid-economy-ledger-update
+    languages: [python]
+    severity: ERROR
+    message: "economy_ledger is strictly append-only; UPDATE statements are forbidden."
+    pattern-regex: "(?i)\\bUPDATE\\s+(?:public\\.)?economy_ledger\\b"
+
+  - id: forbid-economy-ledger-delete
+    languages: [python]
+    severity: ERROR
+    message: "economy_ledger is strictly append-only; direct DELETE statements are forbidden."
+    pattern-regex: "(?i)\\bDELETE\\s+FROM\\s+(?:public\\.)?economy_ledger\\b"
+
+  - id: forbid-direct-user-economy-mutation
+    languages: [python]
+    severity: ERROR
+    message: "Direct UPDATE of users.gems, users.total_xp, or users.streak_freezes is forbidden; insert into economy_ledger instead."
+    pattern-regex: "(?is)\\bUPDATE\\s+(?:public\\.)?users\\s+SET\\b[^;\"']*\\b(?:gems|total_xp|streak_freezes)\\s*="
+
+  - id: forbid-future-annotations
+    languages: [python]
+    severity: ERROR
+    message: "Python 3.14+ native annotations are required; do not import annotations from __future__."
+    pattern: "from __future__ import annotations"
+
+  - id: forbid-pydantic-v1-methods
+    languages: [python]
+    severity: ERROR
+    message: "Pydantic v1 methods (.dict, .parse_obj, .from_orm) are forbidden; use v2 equivalents."
+    pattern-either:
+      - pattern: $MODEL.dict(...)
+      - pattern: $MODEL.parse_obj(...)
+      - pattern: $MODEL.from_orm(...)
+
+  - id: forbid-asyncpg-fstring-sql
+    languages: [python]
+    severity: ERROR
+    message: "f-string SQL interpolation in asyncpg queries is forbidden; use positional $1 parameters."
+    pattern-either:
+      - pattern: $CONN.fetch(f"...", ...)
+      - pattern: $CONN.fetchrow(f"...", ...)
+      - pattern: $CONN.fetchval(f"...", ...)
+      - pattern: $CONN.execute(f"...", ...)
+      - pattern: $CONN.executemany(f"...", ...)
+
+  - id: forbid-blocking-argon2-in-async
+    languages: [python]
+    severity: ERROR
+    message: "Do not call Argon2 PasswordHasher.hash/verify directly inside async def; offload via asyncio.to_thread."
+    patterns:
+      - pattern-inside: |
+          async def $FUNC(...):
+              ...
+      - pattern-either:
+          - pattern: $HASHER.hash(...)
+          - pattern: $HASHER.verify(...)

@@ -1,0 +1,18 @@
+{
+  "id": "interest_science",
+  "title_ru": "Наука и технологии",
+  "title_en": "Science & Technology",
+  "session_mode": "interest_preset",
+  "min_cefr_level": "A1",
+  "recommended_for_levels": ["A1", "A2", "B1", "B2", "C1", "C2"],
+  "interest_codes": ["science"],
+  "target_duration_minutes": 5,
+  "item_selection": {
+    "kind": "micro_exercise",
+    "items_per_session": 7,
+    "focus_interest": "science",
+    "min_distinct_exercise_types": 3,
+    "exclude_requires_media": true,
+    "exclude_requires_passage": true
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "491131100588",
+    "project_id": "yazykoved-app-2026",
+    "storage_bucket": "yazykoved-app-2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:491131100588:android:da2026dee89db4cc50ee09",
+        "android_client_info": {
+          "package_name": "ru.yazykoved.yazykoved_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB2cV7IKHyy6V-VBy-lPUsaf4KWGiT3UoA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

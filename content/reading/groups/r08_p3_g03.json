@@ -1,0 +1,83 @@
+{
+  "id": "r08_p3_g03",
+  "passage_id": "r08_p3",
+  "source_group_id": "37-40",
+  "question_range": "37-40",
+  "question_type": "matching_features",
+  "selection_mode": "single",
+  "instruction": "Look at Figures 1, 2, 3 and 4 in Reading Passage 3. Choose the most appropriate label, A-I, for each Figure from the box below. Write your answers in boxes 37-40 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "A Employees' interest in the company",
+    "B Cost increases for the company",
+    "C Changes in productivity",
+    "D Employees' feelings of responsibility towards completion of work",
+    "E Changes in productivity when supervisor was absent",
+    "F Employees' opinion as to extent of personal support from management",
+    "G Employees feel closer to their supervisors",
+    "H Employees' feelings towards increased supervision",
+    "I Supervisors' opinion as to closeness of work group"
+  ],
+  "questions": [
+    {
+      "id": "r08_q37",
+      "question_number": 37,
+      "text": "Figure 1",
+      "options": null,
+      "correct_answer": "C",
+      "acceptable_answers": [
+        "C"
+      ],
+      "explanation": null,
+      "location_in_text": "Figure 1 shows output rates rising in both groups",
+      "cefr_level": "C1",
+      "difficulty_elo": 1810
+    },
+    {
+      "id": "r08_q38",
+      "question_number": 38,
+      "text": "Figure 2",
+      "options": null,
+      "correct_answer": "A",
+      "acceptable_answers": [
+        "A"
+      ],
+      "explanation": null,
+      "location_in_text": "Figure 2 depicts divergent trajectories of company commitment",
+      "cefr_level": "C1",
+      "difficulty_elo": 1810
+    },
+    {
+      "id": "r08_q39",
+      "question_number": 39,
+      "text": "Figure 3",
+      "options": null,
+      "correct_answer": "D",
+      "acceptable_answers": [
+        "D"
+      ],
+      "explanation": null,
+      "location_in_text": "Figure 3 plots felt personal responsibility for work tasks",
+      "cefr_level": "C1",
+      "difficulty_elo": 1810
+    },
+    {
+      "id": "r08_q40",
+      "question_number": 40,
+      "text": "Figure 4",
+      "options": null,
+      "correct_answer": "F",
+      "acceptable_answers": [
+        "F"
+      ],
+      "explanation": null,
+      "location_in_text": "Figure 4 illustrates perceived management trust and personal support",
+      "cefr_level": "C1",
+      "difficulty_elo": 1810
+    }
+  ]
+}

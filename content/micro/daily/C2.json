@@ -1,0 +1,78 @@
+[
+  {
+    "id": "ex_exp_076",
+    "source": "micro_expansion:ex_exp_076",
+    "exercise_type": "translation",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "reflection",
+      "choices"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2025,
+    "question": "Translate into English: Не будь у него столько упорства, он бы давно отказался от этой затеи.",
+    "options": null,
+    "correct_answer": "Were it not for his persistence, he would have abandoned the venture long ago.",
+    "acceptable_answers": [
+      "Were it not for his persistence, he would have abandoned the venture long ago.",
+      "But for his persistence, he would have abandoned the venture long ago."
+    ],
+    "distractors": [
+      "If he had not his persistence, he would abandon the venture long ago."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Смешанное условное предложение: Were it not for задаёт постоянное качество в настоящем, а would have abandoned — гипотетический исход в прошлом.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_081",
+    "source": "micro_expansion:ex_exp_081",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "psychology",
+      "discourse"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C2",
+    "difficulty_elo": 2100,
+    "question": "Match the precise C2 adjectives with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "candid:откровенный,tenuous:шаткий,pragmatic:прагматичный",
+    "acceptable_answers": [
+      "candid:откровенный,tenuous:шаткий,pragmatic:прагматичный"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "candid",
+        "right": "откровенный"
+      },
+      {
+        "left": "tenuous",
+        "right": "шаткий"
+      },
+      {
+        "left": "pragmatic",
+        "right": "прагматичный"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Высокоточная лексика C2: candid — прямой и откровенный, tenuous — шаткий или слабо обоснованный, pragmatic — практичный.",
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

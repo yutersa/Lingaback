@@ -1,0 +1,36 @@
+{
+  "id": "r01_p2_g03",
+  "passage_id": "r01_p2",
+  "source_group_id": "28",
+  "question_range": "28",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the appropriate letter A-D and write it in box 28 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r01_q28",
+      "question_number": 28,
+      "text": "What is the writer's primary conclusion regarding zoos?",
+      "options": [
+        "Zoos should be closed down immediately.",
+        "Captive breeding is a complete failure with no exceptions.",
+        "Zoos should receive greater government funding.",
+        "Protecting natural habitats in the wild is far more crucial than maintaining urban zoos."
+      ],
+      "correct_answer": "Protecting natural habitats in the wild is far more crucial than maintaining urban zoos.",
+      "acceptable_answers": [
+        "Protecting natural habitats in the wild is far more crucial than maintaining urban zoos."
+      ],
+      "explanation": null,
+      "location_in_text": "the true battlefield for global biodiversity is the natural wild, not metropolitan tourist attractions.",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    }
+  ]
+}

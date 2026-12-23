@@ -1,0 +1,36 @@
+{
+  "id": "r04_p3_g04",
+  "passage_id": "r04_p3",
+  "source_group_id": "39",
+  "question_range": "39",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the appropriate letter A-D and write it in box 39 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r04_q39",
+      "question_number": 39,
+      "text": "What is the primary conclusion of the passage regarding Population Viability Analysis?",
+      "options": [
+        "PVA should completely replace all field observation by biologists.",
+        "PVA offers a vital scientific basis for balancing commercial forestry with species conservation.",
+        "PVA has proven that commercial logging causes zero damage to arboreal mammals.",
+        "PVA is too complex and costly for wildlife management agencies."
+      ],
+      "correct_answer": "PVA offers a vital scientific basis for balancing commercial forestry with species conservation.",
+      "acceptable_answers": [
+        "PVA offers a vital scientific basis for balancing commercial forestry with species conservation."
+      ],
+      "explanation": null,
+      "location_in_text": "vital tool providing clear quantitative frameworks for managing forestry concessions sustainably",
+      "cefr_level": "C1",
+      "difficulty_elo": 1860
+    }
+  ]
+}

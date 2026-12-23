@@ -1,0 +1,74 @@
+{
+  "id": "r05_p2_g04",
+  "passage_id": "r05_p2",
+  "source_group_id": "25-28",
+  "question_range": "25-28",
+  "question_type": "summary_completion",
+  "selection_mode": "single",
+  "instruction": "Complete the summary below. Choose ONE OR TWO WORDS from the passage for each answer. Write your answers in boxes 25-28 on your answer sheet.",
+  "context_title": "PHYSIOLOGICAL MECHANISMS OF PASSIVE SMOKING",
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r05_q25",
+      "question_number": 25,
+      "text": "Inhaling environmental smoke delivers ... (25) ... which binds tightly to hemoglobin.",
+      "options": null,
+      "correct_answer": "carbon monoxide",
+      "acceptable_answers": [
+        "carbon monoxide"
+      ],
+      "explanation": null,
+      "location_in_text": "carbon monoxide competes with oxygen binding to blood cells",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    },
+    {
+      "id": "r05_q26",
+      "question_number": 26,
+      "text": "Meanwhile, the absorption of ... (26) ... stimulates adrenaline and raises heart rate.",
+      "options": null,
+      "correct_answer": "nicotine",
+      "acceptable_answers": [
+        "nicotine"
+      ],
+      "explanation": null,
+      "location_in_text": "circulating nicotine triggers autonomic cardiovascular stress",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    },
+    {
+      "id": "r05_q27",
+      "question_number": 27,
+      "text": "Exposure makes blood ... (27) ... abnormally sticky, increasing thrombosis danger.",
+      "options": null,
+      "correct_answer": "blood clots",
+      "acceptable_answers": [
+        "blood clots",
+        "platelets"
+      ],
+      "explanation": null,
+      "location_in_text": "platelet stickiness accelerates blood clots",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    },
+    {
+      "id": "r05_q28",
+      "question_number": 28,
+      "text": "This combined vascular stress substantially raises the risk of sudden ... (28) ... .",
+      "options": null,
+      "correct_answer": "heart attacks",
+      "acceptable_answers": [
+        "heart attacks"
+      ],
+      "explanation": null,
+      "location_in_text": "precipitating acute heart attacks",
+      "cefr_level": "C1",
+      "difficulty_elo": 1710
+    }
+  ]
+}

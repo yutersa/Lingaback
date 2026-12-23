@@ -1,0 +1,194 @@
+[
+  {
+    "id": "ex_exp_013",
+    "source": "micro_expansion:ex_exp_013",
+    "exercise_type": "translation",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "meetings"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1020,
+    "question": "Translate into English: Мы обсудили новый план вчера днём.",
+    "options": null,
+    "correct_answer": "We discussed the new plan yesterday afternoon.",
+    "acceptable_answers": [
+      "We discussed the new plan yesterday afternoon.",
+      "We discussed the new plan yesterday afternoon"
+    ],
+    "distractors": [
+      "We have discussed the new plan yesterday afternoon."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Точное указание времени в прошлом (yesterday afternoon) требует Past Simple, а не Present Perfect.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_018",
+    "source": "micro_expansion:ex_exp_018",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "finance",
+      "office"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A2",
+    "difficulty_elo": 1110,
+    "question": "Match the workplace words with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "invoice:счёт,deadline:крайний срок,colleague:коллега",
+    "acceptable_answers": [
+      "invoice:счёт,deadline:крайний срок,colleague:коллега"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "invoice",
+        "right": "счёт"
+      },
+      {
+        "left": "deadline",
+        "right": "крайний срок"
+      },
+      {
+        "left": "colleague",
+        "right": "коллега"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Рабочая лексика уровня A2: invoice — счёт на оплату, deadline — крайний срок, colleague — коллега.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_023",
+    "source": "micro_expansion:ex_exp_023",
+    "exercise_type": "fill_blank",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "finance",
+      "meetings"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1180,
+    "question": "They were ___ the monthly budget when the call started.",
+    "options": [
+      "checking",
+      "signed",
+      "plans",
+      "to send"
+    ],
+    "correct_answer": "checking",
+    "acceptable_answers": [
+      "checking"
+    ],
+    "distractors": [
+      "signed",
+      "plans",
+      "to send"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Связка were + глагол с -ing (checking) описывает процесс, который прервало короткое событие (started).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_seed_10",
+    "source": "schema_yazykoved.sql:01900000-0000-7000-8100-000000000010",
+    "exercise_type": "word_order",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "reporting"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1200,
+    "question": "Arrange the words: were / the / reviewing / quarter / They / report",
+    "options": [
+      "were",
+      "the",
+      "reviewing",
+      "quarter",
+      "They",
+      "report"
+    ],
+    "correct_answer": "They were reviewing the quarter report",
+    "acceptable_answers": [
+      "They were reviewing the quarter report",
+      "They were reviewing the quarter report."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": null,
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_seed_11",
+    "source": "schema_yazykoved.sql:01900000-0000-7000-8100-000000000011",
+    "exercise_type": "fill_blank",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "contracts"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1260,
+    "question": "Our team has already ___ the updated contract to the client.",
+    "options": [
+      "sending",
+      "sends",
+      "sent",
+      "send"
+    ],
+    "correct_answer": "sent",
+    "acceptable_answers": [
+      "sent"
+    ],
+    "distractors": [
+      "sending",
+      "sends",
+      "send"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": null,
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

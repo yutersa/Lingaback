@@ -1,0 +1,55 @@
+{
+  "id": "r10_p1_g02",
+  "passage_id": "r10_p1",
+  "source_group_id": "9-10",
+  "question_range": "9-10",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the appropriate letters A-D and write them in boxes 9 and 10 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r10_q09",
+      "question_number": 9,
+      "text": "Baekeland had the financial independence to fund his plastics research because",
+      "options": [
+        "he received an endowment from Yale University.",
+        "he had sold a successful photographic paper invention in New York.",
+        "he inherited a Belgian chemical firm.",
+        "the US military funded his electrical laboratory."
+      ],
+      "correct_answer": "he had sold a successful photographic paper invention in New York.",
+      "acceptable_answers": [
+        "he had sold a successful photographic paper invention in New York."
+      ],
+      "explanation": null,
+      "location_in_text": "made his fortune with the invention of a new photographic paper",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    },
+    {
+      "id": "r10_q10",
+      "question_number": 10,
+      "text": "Baekeland's key industrial breakthrough was",
+      "options": [
+        "discovering that formaldehyde combines with alcohol.",
+        "synthesizing natural tortoiseshell.",
+        "discovering how to control the volatile reaction between phenol and formaldehyde.",
+        "proving that thermosetting plastics can be melted repeatedly."
+      ],
+      "correct_answer": "discovering how to control the volatile reaction between phenol and formaldehyde.",
+      "acceptable_answers": [
+        "discovering how to control the volatile reaction between phenol and formaldehyde."
+      ],
+      "explanation": null,
+      "location_in_text": "method by which a reaction between phenol and formaldehyde could be controlled",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    }
+  ]
+}

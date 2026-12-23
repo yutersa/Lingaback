@@ -1,0 +1,42 @@
+{
+  "id": "r08_p2_g02",
+  "passage_id": "r08_p2",
+  "source_group_id": "16",
+  "question_range": "16",
+  "question_type": "multiple_choice",
+  "selection_mode": "multiple",
+  "instruction": "Choose TWO letters A-E and write them in box 16 on your answer sheet.\nIn which TWO of the following years were laws passed allowing British women to vote?\nA 1906\nB 1909\nC 1914\nD 1918\nE 1928",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "1906",
+    "1909",
+    "1914",
+    "1918",
+    "1928"
+  ],
+  "questions": [
+    {
+      "id": "r08_q16",
+      "question_number": 16,
+      "text": "Years when British women achieved parliamentary voting rights",
+      "options": null,
+      "correct_answer": null,
+      "acceptable_answers": [
+        "1918",
+        "1928"
+      ],
+      "explanation": null,
+      "location_in_text": "Representation of the People Act 1918 (women over 30) and Equal Franchise Act 1928",
+      "cefr_level": "C1",
+      "difficulty_elo": 1830,
+      "correct_answers": [
+        "1918",
+        "1928"
+      ]
+    }
+  ]
+}

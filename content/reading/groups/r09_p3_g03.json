@@ -1,0 +1,84 @@
+{
+  "id": "r09_p3_g03",
+  "passage_id": "r09_p3",
+  "source_group_id": "37-40",
+  "question_range": "37-40",
+  "question_type": "matching_features",
+  "selection_mode": "single",
+  "instruction": "Complete the sentences below by choosing the appropriate ending (A-J) from the box. Write the correct letter in boxes 37-40 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "A has led to universal famine across Latin America.",
+    "B has risen by over 38 per cent in developing countries since 1960.",
+    "C requires dismantling democratic political institutions.",
+    "D has more than doubled in the developing world over the past century.",
+    "E has fallen to historic lows in long-industrialized capital cities.",
+    "F was totally resolved by 1980.",
+    "G proves that economic growth is purely destructive.",
+    "H has been banned by the World Health Organization.",
+    "I demands pragmatic economic prioritization rather than symbolic alarmism.",
+    "J is guaranteed to eliminate all global pollution."
+  ],
+  "questions": [
+    {
+      "id": "r09_q37",
+      "question_number": 37,
+      "text": "Daily nutritional calorie intake ...",
+      "options": null,
+      "correct_answer": "B",
+      "acceptable_answers": [
+        "B"
+      ],
+      "explanation": null,
+      "location_in_text": "intake has risen by over 38 per cent since 1960",
+      "cefr_level": "C1",
+      "difficulty_elo": 1810
+    },
+    {
+      "id": "r09_q38",
+      "question_number": 38,
+      "text": "Urban atmospheric particulate pollution ...",
+      "options": null,
+      "correct_answer": "E",
+      "acceptable_answers": [
+        "E"
+      ],
+      "explanation": null,
+      "location_in_text": "fallen to levels not seen since the Middle Ages",
+      "cefr_level": "C1",
+      "difficulty_elo": 1810
+    },
+    {
+      "id": "r09_q39",
+      "question_number": 39,
+      "text": "Average human life expectancy ...",
+      "options": null,
+      "correct_answer": "D",
+      "acceptable_answers": [
+        "D"
+      ],
+      "explanation": null,
+      "location_in_text": "increased from 30 years in 1900 to over 64 years today",
+      "cefr_level": "C1",
+      "difficulty_elo": 1810
+    },
+    {
+      "id": "r09_q40",
+      "question_number": 40,
+      "text": "Effective mitigation of climate risks ...",
+      "options": null,
+      "correct_answer": "I",
+      "acceptable_answers": [
+        "I"
+      ],
+      "explanation": null,
+      "location_in_text": "demands intelligent cost-effective responses rather than panic",
+      "cefr_level": "C1",
+      "difficulty_elo": 1810
+    }
+  ]
+}

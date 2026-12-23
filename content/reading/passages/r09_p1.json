@@ -1,0 +1,56 @@
+{
+  "id": "r09_p1",
+  "source_test_id": "reading_09",
+  "passage_number": 1,
+  "title": "Johnson's Dictionary",
+  "subtitle": "How Samuel Johnson compiled the monumental 1755 Dictionary of the English Language single-handed.",
+  "text": "For the century before Johnson's Dictionary was published in 1755, there had been concern about the state of the English language. There was no standard way of speaking or writing and no agreement as to the best way of bringing some order to the chaos of English spelling. Dr Johnson provided the solution.\n\nThere had, of course, been dictionaries in the past, the first of these being a little book of some 120 pages, compiled by a certain Robert Cawdray, published in 1604 under the title A Table Alphabeticall 'of hard usuall English wordes'. Like the various dictionaries that came after it during the seventeenth century, Cawdray's tended to concentrate on 'scholarly' words; one function of the dictionary was to enable its student to convey an impression of fine learning.\n\nBeyond the practical need to make order out of chaos, the rise of dictionaries is associated with the rise of the English middle class, who were anxious to define and circumscribe the various worlds to conquer — lexical as well as social and commercial. It is highly appropriate that Dr Samuel Johnson, the very model of an eighteenth-century literary man, as famous in his own time as in ours, should have published his Dictionary at the very beginning of the heyday of the middle class.\n\nJohnson was a poet and critic who raised common sense to the heights of genius. His approach to the problems that had worried writers throughout the late seventeenth and early eighteenth centuries was intensely practical. Up until his time, the task of producing a dictionary on such a large scale had seemed impossible without the establishment of an academy to make decisions about right and wrong usage. Johnson decided he did not need an academy to settle arguments about language; he would write a dictionary himself; and he would do it single-handed. Johnson signed the contract for the Dictionary with the bookseller Robert Dodsley at a breakfast held at the Golden Anchor Inn near Holborn Bar on 18 June 1746. He was to be paid £1,575 in instalments, and from this he took money to rent 17 Gough Square, in which he set up his 'dictionary workshop'.\n\nJames Boswell, his biographer, described the garret where Johnson worked as 'fitted up like a counting house' with a long desk running down the middle at which the copying clerks would work standing up. Johnson had six assistants in total, five of whom were Scots. He read widely through the greatest English authors from Shakespeare and Milton to Bacon and Dryden, marking passages with a pencil. The clerks then transcribed these illustrative quotations onto slips of paper, which were pasted into blank books.\n\nJohnson originally estimated that the work would take him three years. In fact, it took nine. The work was physically and mentally exhausting. When published on 15 April 1755, Johnson's Dictionary contained 42,773 entries illustrated by over 114,000 literary quotations. It was immediately hailed as a masterpiece of scholarship and established Johnson's lasting reputation.",
+  "paragraphs": [
+    {
+      "id": "P1",
+      "text": "For the century before Johnson's Dictionary was published in 1755, there had been concern about the state of the English language. There was no standard way of speaking or writing and no agreement as to the best way of bringing some order to the chaos of English spelling. Dr Johnson provided the solution."
+    },
+    {
+      "id": "P2",
+      "text": "There had, of course, been dictionaries in the past, the first of these being a little book of some 120 pages, compiled by a certain Robert Cawdray, published in 1604 under the title A Table Alphabeticall 'of hard usuall English wordes'. Like the various dictionaries that came after it during the seventeenth century, Cawdray's tended to concentrate on 'scholarly' words; one function of the dictionary was to enable its student to convey an impression of fine learning."
+    },
+    {
+      "id": "P3",
+      "text": "Beyond the practical need to make order out of chaos, the rise of dictionaries is associated with the rise of the English middle class, who were anxious to define and circumscribe the various worlds to conquer — lexical as well as social and commercial. It is highly appropriate that Dr Samuel Johnson, the very model of an eighteenth-century literary man, as famous in his own time as in ours, should have published his Dictionary at the very beginning of the heyday of the middle class."
+    },
+    {
+      "id": "P4",
+      "text": "Johnson was a poet and critic who raised common sense to the heights of genius. His approach to the problems that had worried writers throughout the late seventeenth and early eighteenth centuries was intensely practical. Up until his time, the task of producing a dictionary on such a large scale had seemed impossible without the establishment of an academy to make decisions about right and wrong usage. Johnson decided he did not need an academy to settle arguments about language; he would write a dictionary himself; and he would do it single-handed. Johnson signed the contract for the Dictionary with the bookseller Robert Dodsley at a breakfast held at the Golden Anchor Inn near Holborn Bar on 18 June 1746. He was to be paid £1,575 in instalments, and from this he took money to rent 17 Gough Square, in which he set up his 'dictionary workshop'."
+    },
+    {
+      "id": "P5",
+      "text": "James Boswell, his biographer, described the garret where Johnson worked as 'fitted up like a counting house' with a long desk running down the middle at which the copying clerks would work standing up. Johnson had six assistants in total, five of whom were Scots. He read widely through the greatest English authors from Shakespeare and Milton to Bacon and Dryden, marking passages with a pencil. The clerks then transcribed these illustrative quotations onto slips of paper, which were pasted into blank books."
+    },
+    {
+      "id": "P6",
+      "text": "Johnson originally estimated that the work would take him three years. In fact, it took nine. The work was physically and mentally exhausting. When published on 15 April 1755, Johnson's Dictionary contained 42,773 entries illustrated by over 114,000 literary quotations. It was immediately hailed as a masterpiece of scholarship and established Johnson's lasting reputation."
+    }
+  ],
+  "word_count": 499,
+  "estimated_minutes": 20,
+  "primary_interest": "culture",
+  "interest_codes": [
+    "culture",
+    "daily"
+  ],
+  "subtopics": [
+    "linguistics",
+    "history",
+    "literature"
+  ],
+  "cefr_level": "B2",
+  "difficulty_elo": 1650,
+  "group_ids": [
+    "r09_p1_g01",
+    "r09_p1_g02",
+    "r09_p1_g03"
+  ],
+  "session_modes": [
+    "long_reading"
+  ]
+}

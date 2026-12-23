@@ -1,0 +1,197 @@
+[
+  {
+    "id": "ex_exp_038",
+    "source": "micro_expansion:ex_exp_038",
+    "exercise_type": "word_order",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "contracts",
+      "legal"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1410,
+    "question": "Arrange the words: signed / The / agreement / yesterday / was / final",
+    "options": [
+      "signed",
+      "The",
+      "agreement",
+      "yesterday",
+      "was",
+      "final"
+    ],
+    "correct_answer": "The final agreement was signed yesterday",
+    "acceptable_answers": [
+      "The final agreement was signed yesterday",
+      "The final agreement was signed yesterday."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В пассивной конструкции Past Simple порядок такой: объект (The final agreement) + was + третья форма глагола (signed) + время.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_043",
+    "source": "micro_expansion:ex_exp_043",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "pricing",
+      "strategy"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1495,
+    "question": "If the supplier ___ delivery fees, our margin would improve.",
+    "options": [
+      "lowered",
+      "raises",
+      "growing",
+      "to merge"
+    ],
+    "correct_answer": "lowered",
+    "acceptable_answers": [
+      "lowered"
+    ],
+    "distractors": [
+      "raises",
+      "growing",
+      "to merge"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Вторая часть с would improve указывает на условное предложение второго типа, поэтому после if нужен Past Simple (lowered).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_048",
+    "source": "micro_expansion:ex_exp_048",
+    "exercise_type": "translation",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "reporting",
+      "audit"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1580,
+    "question": "Translate into English: Годовой отчёт уже проверен внешними аудиторами.",
+    "options": null,
+    "correct_answer": "The annual report has already been checked by external auditors.",
+    "acceptable_answers": [
+      "The annual report has already been checked by external auditors.",
+      "The annual report has already been reviewed by external auditors."
+    ],
+    "distractors": [
+      "The annual report already checked by external auditors."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Сочетание Present Perfect и страдательного залога строится по модели has/have + been + третья форма глагола (checked/reviewed).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_053",
+    "source": "micro_expansion:ex_exp_053",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "negotiation",
+      "strategy"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B2",
+    "difficulty_elo": 1660,
+    "question": "Match the business verbs with their Russian translations.",
+    "options": null,
+    "correct_answer": "delegate:делегировать,negotiate:вести переговоры,streamline:оптимизировать",
+    "acceptable_answers": [
+      "delegate:делегировать,negotiate:вести переговоры,streamline:оптимизировать"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "delegate",
+        "right": "делегировать"
+      },
+      {
+        "left": "negotiate",
+        "right": "вести переговоры"
+      },
+      {
+        "left": "streamline",
+        "right": "оптимизировать"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Деловые глаголы уровня B2: delegate — делегировать, negotiate — вести переговоры, streamline — оптимизировать процесс.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_seed_17",
+    "source": "schema_yazykoved.sql:01900000-0000-7000-8100-000000000017",
+    "exercise_type": "word_order",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "finance"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1680,
+    "question": "Arrange the words: would / had / We / expand / capital / more / if / we",
+    "options": [
+      "would",
+      "had",
+      "We",
+      "expand",
+      "capital",
+      "more",
+      "if",
+      "we"
+    ],
+    "correct_answer": "We would expand if we had more capital",
+    "acceptable_answers": [
+      "We would expand if we had more capital",
+      "If we had more capital, we would expand."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": null,
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

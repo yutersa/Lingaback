@@ -1,0 +1,112 @@
+[
+  {
+    "id": "ex_exp_012",
+    "source": "micro_expansion:ex_exp_012",
+    "exercise_type": "listening",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "hotel"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1010,
+    "question": "Type the sentence you hear about the hotel stay.",
+    "options": null,
+    "correct_answer": "We arrived at the small hotel late last night",
+    "acceptable_answers": [
+      "We arrived at the small hotel late last night",
+      "We arrived at the small hotel late last night."
+    ],
+    "distractors": [
+      "We arrive at the small hotel late last night"
+    ],
+    "matching_pairs": null,
+    "audio_text": "We arrived at the small hotel late last night",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Сочетание last night требует прошедшего времени Past Simple (arrived); с отелем используется предлог at.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_017",
+    "source": "micro_expansion:ex_exp_017",
+    "exercise_type": "word_order",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "airport",
+      "luggage"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1090,
+    "question": "Arrange the words: packing / She / was / bags / her",
+    "options": [
+      "packing",
+      "She",
+      "was",
+      "bags",
+      "her"
+    ],
+    "correct_answer": "She was packing her bags",
+    "acceptable_answers": [
+      "She was packing her bags",
+      "She was packing her bags."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Past Continuous строится по схеме: подлежащее + was/were + глагол с -ing + дополнение.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_022",
+    "source": "micro_expansion:ex_exp_022",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "sightseeing"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1165,
+    "question": "We have never ___ that coastal village before.",
+    "options": [
+      "visited",
+      "flying",
+      "drives",
+      "to stay"
+    ],
+    "correct_answer": "visited",
+    "acceptable_answers": [
+      "visited"
+    ],
+    "distractors": [
+      "flying",
+      "drives",
+      "to stay"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Для жизненного опыта в Present Perfect (have never) требуется третья форма глагола — visited.",
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

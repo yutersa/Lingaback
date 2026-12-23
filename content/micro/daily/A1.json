@@ -1,0 +1,263 @@
+[
+  {
+    "id": "ex_exp_001",
+    "source": "micro_expansion:ex_exp_001",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "morning_routine",
+      "meals"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 660,
+    "question": "My sister ___ tea with lemon every morning.",
+    "options": [
+      "drinks",
+      "baking",
+      "went",
+      "to cook"
+    ],
+    "correct_answer": "drinks",
+    "acceptable_answers": [
+      "drinks"
+    ],
+    "distractors": [
+      "baking",
+      "went",
+      "to cook"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "В Present Simple с подлежащим в третьем лице единственного числа (she, my sister) к глаголу добавляется окончание -s.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_006",
+    "source": "micro_expansion:ex_exp_006",
+    "exercise_type": "translation",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "routine"
+    ],
+    "knowledge_node_codes": [
+      "present_simple",
+      "adverbs_of_frequency"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 790,
+    "question": "Translate into English: Я часто читаю дома вечером.",
+    "options": null,
+    "correct_answer": "I often read at home in the evening.",
+    "acceptable_answers": [
+      "I often read at home in the evening.",
+      "I often read at home in the evening"
+    ],
+    "distractors": [
+      "I read often at home at evening."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие частоты often ставится перед смысловым глаголом read; для времени суток используется устойчивое выражение in the evening.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_011",
+    "source": "micro_expansion:ex_exp_011",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "home",
+      "kitchen"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A1",
+    "difficulty_elo": 970,
+    "question": "Match the kitchen items with their Russian meanings.",
+    "options": null,
+    "correct_answer": "kettle:чайник,plate:тарелка,spoon:ложка",
+    "acceptable_answers": [
+      "kettle:чайник,plate:тарелка,spoon:ложка"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "kettle",
+        "right": "чайник"
+      },
+      {
+        "left": "plate",
+        "right": "тарелка"
+      },
+      {
+        "left": "spoon",
+        "right": "ложка"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Частотные слова для кухни: kettle — чайник, plate — тарелка, spoon — ложка.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_seed_01",
+    "source": "schema_yazykoved.sql:01900000-0000-7000-8100-000000000001",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "morning_routine"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A1",
+    "difficulty_elo": 700,
+    "question": "Match the everyday morning actions with their Russian translations.",
+    "options": null,
+    "correct_answer": "wake up:просыпаться,breakfast:завтрак,commute:дорога на работу",
+    "acceptable_answers": [
+      "wake up:просыпаться,breakfast:завтрак,commute:дорога на работу"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "wake up",
+        "right": "просыпаться"
+      },
+      {
+        "left": "breakfast",
+        "right": "завтрак"
+      },
+      {
+        "left": "commute",
+        "right": "дорога на работу"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": null,
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_seed_02",
+    "source": "schema_yazykoved.sql:01900000-0000-7000-8100-000000000002",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "morning_routine"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 780,
+    "question": "She ___ coffee every morning before work.",
+    "options": [
+      "drink",
+      "drinking",
+      "drank",
+      "drinks"
+    ],
+    "correct_answer": "drinks",
+    "acceptable_answers": [
+      "drinks"
+    ],
+    "distractors": [
+      "drink",
+      "drinking",
+      "drank"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": null,
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_seed_05",
+    "source": "schema_yazykoved.sql:01900000-0000-7000-8100-000000000005",
+    "exercise_type": "listening",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "food"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A1",
+    "difficulty_elo": 960,
+    "question": "Type the phrase you hear at the bakery counter.",
+    "options": null,
+    "correct_answer": "Two fresh croissants please",
+    "acceptable_answers": [
+      "Two fresh croissants please",
+      "Two fresh croissants, please",
+      "Two fresh croissants please."
+    ],
+    "distractors": [
+      "Too fresh croissants please",
+      "Two French croissants please"
+    ],
+    "matching_pairs": null,
+    "audio_text": "Two fresh croissants please",
+    "required_morpheme_suffix": null,
+    "explanation": null,
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_seed_07",
+    "source": "schema_yazykoved.sql:01900000-0000-7000-8100-000000000007",
+    "exercise_type": "speaking",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "routine"
+    ],
+    "knowledge_node_codes": [
+      "present_simple",
+      "adverbs_of_frequency"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 1040,
+    "question": "Read aloud: I usually walk to the library after lunch.",
+    "options": null,
+    "correct_answer": "I usually walk to the library after lunch",
+    "acceptable_answers": [
+      "I usually walk to the library after lunch",
+      "I usually walk to the library after lunch."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "I usually walk to the library after lunch",
+    "required_morpheme_suffix": null,
+    "explanation": null,
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

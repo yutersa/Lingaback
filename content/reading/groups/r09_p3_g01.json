@@ -1,0 +1,105 @@
+{
+  "id": "r09_p3_g01",
+  "passage_id": "r09_p3",
+  "source_group_id": "27-32",
+  "question_range": "27-32",
+  "question_type": "yes_no_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements agree with the views of the writer in Reading Passage 3? In boxes 27-32 write:\nYES if the statement agrees with the views of the writer\nNO if the statement contradicts the views of the writer\nNOT GIVEN if it is impossible to say what the writer thinks about this",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r09_q27",
+      "question_number": 27,
+      "text": "Environmental groups have popularized a deeply alarming narrative regarding the planet's future.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "developed a hit-list of our main fears",
+      "cefr_level": "C1",
+      "difficulty_elo": 1890
+    },
+    {
+      "id": "r09_q28",
+      "question_number": 28,
+      "text": "Lomborg's background in statistics made him hostile to environmentalists from the outset.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Lomborg's initial personal attitudes toward activists are not discussed",
+      "cefr_level": "C1",
+      "difficulty_elo": 1890
+    },
+    {
+      "id": "r09_q29",
+      "question_number": 29,
+      "text": "Global food availability per capita has decreased significantly since 1960.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "food production per capita has increased by more than 23 per cent",
+      "cefr_level": "C1",
+      "difficulty_elo": 1890
+    },
+    {
+      "id": "r09_q30",
+      "question_number": 30,
+      "text": "Solar energy will become cheaper than coal within the next five years.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Specific comparative timeline for solar vs coal parity is unstated",
+      "cefr_level": "C1",
+      "difficulty_elo": 1890
+    },
+    {
+      "id": "r09_q31",
+      "question_number": 31,
+      "text": "Air pollution in major Western cities has substantially declined over recent decades.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "air pollution in London has fallen to levels not seen since the Middle Ages",
+      "cefr_level": "C1",
+      "difficulty_elo": 1890
+    },
+    {
+      "id": "r09_q32",
+      "question_number": 32,
+      "text": "The media provides balanced, objective coverage of environmental trends.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "media preferentially reports catastrophic forecasts while ignoring quiet progress",
+      "cefr_level": "C1",
+      "difficulty_elo": 1890
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+[
+  {
+    "id": "ex_exp_004",
+    "source": "micro_expansion:ex_exp_004",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema",
+      "music"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A1",
+    "difficulty_elo": 730,
+    "question": "Match the culture words with their Russian translations.",
+    "options": null,
+    "correct_answer": "stage:сцена,ticket:билет,song:песня",
+    "acceptable_answers": [
+      "stage:сцена,ticket:билет,song:песня"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "stage",
+        "right": "сцена"
+      },
+      {
+        "left": "ticket",
+        "right": "билет"
+      },
+      {
+        "left": "song",
+        "right": "песня"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Базовая лексика для театра и концерта: stage — сцена, ticket — билет, song — песня.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_009",
+    "source": "micro_expansion:ex_exp_009",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "books",
+      "reading"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 890,
+    "question": "I am ___ a short story about old Rome right now.",
+    "options": [
+      "reading",
+      "writes",
+      "bought",
+      "to paint"
+    ],
+    "correct_answer": "reading",
+    "acceptable_answers": [
+      "reading"
+    ],
+    "distractors": [
+      "writes",
+      "bought",
+      "to paint"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "После глагола am для действия в момент речи (right now) требуется причастие с окончанием -ing.",
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "id": "r08_p1_g03",
+  "passage_id": "r08_p1",
+  "source_group_id": "11-13",
+  "question_range": "11-13",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the appropriate letters A-D and write them in boxes 11-13 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r08_q11",
+      "question_number": 11,
+      "text": "How many pollutants currently exceed WHO guidelines in all megacities studied?",
+      "options": [
+        "one",
+        "two",
+        "three",
+        "seven"
+      ],
+      "correct_answer": "one",
+      "acceptable_answers": [
+        "one"
+      ],
+      "explanation": null,
+      "location_in_text": "suspended particulate matter exceeds WHO guidelines across every megacity surveyed",
+      "cefr_level": "C1",
+      "difficulty_elo": 1810
+    },
+    {
+      "id": "r08_q12",
+      "question_number": 12,
+      "text": "Which single urban transport measure has proven most consistently effective in Singapore?",
+      "options": [
+        "Voluntary emissions self-testing.",
+        "Electronic road pricing coupled with strict vehicle quota certificates.",
+        "Free municipal bicycle sharing.",
+        "Total prohibition of heavy freight trucks."
+      ],
+      "correct_answer": "Electronic road pricing coupled with strict vehicle quota certificates.",
+      "acceptable_answers": [
+        "Electronic road pricing coupled with strict vehicle quota certificates."
+      ],
+      "explanation": null,
+      "location_in_text": "combination of Certificate of Entitlement bidding and electronic cordon pricing",
+      "cefr_level": "C1",
+      "difficulty_elo": 1810
+    },
+    {
+      "id": "r08_q13",
+      "question_number": 13,
+      "text": "The primary barrier preventing widespread adoption of electric vehicles is",
+      "options": [
+        "driver hostility to electric motors.",
+        "universal lack of municipal grid electricity.",
+        "strict government bans on battery imports.",
+        "high battery costs and limited driving range per charge."
+      ],
+      "correct_answer": "high battery costs and limited driving range per charge.",
+      "acceptable_answers": [
+        "high battery costs and limited driving range per charge."
+      ],
+      "explanation": null,
+      "location_in_text": "battery storage limitations and initial retail purchase premiums",
+      "cefr_level": "C1",
+      "difficulty_elo": 1810
+    }
+  ]
+}

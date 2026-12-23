@@ -1,0 +1,37 @@
+{
+  "id": "r06_p2_g04",
+  "passage_id": "r06_p2",
+  "source_group_id": "28",
+  "question_range": "28",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "From the list below choose the most suitable title for Reading Passage 2. Write the appropriate letter A-E in box 28 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r06_q28",
+      "question_number": 28,
+      "text": "Most suitable title for Reading Passage 2",
+      "options": [
+        "Environmental management",
+        "Increasing the world's food supply",
+        "Soil erosion",
+        "Fertilisers and pesticides - the way forward",
+        "Farm subsidies"
+      ],
+      "correct_answer": "Farm subsidies",
+      "acceptable_answers": [
+        "Farm subsidies"
+      ],
+      "explanation": null,
+      "location_in_text": "passage primarily evaluates how agricultural subsidies distort farming and damage nature",
+      "cefr_level": "C1",
+      "difficulty_elo": 1880
+    }
+  ]
+}

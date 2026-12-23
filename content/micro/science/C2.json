@@ -1,0 +1,150 @@
+[
+  {
+    "id": "ex_exp_075",
+    "source": "micro_expansion:ex_exp_075",
+    "exercise_type": "listening",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "optics",
+      "instrumentation"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2010,
+    "question": "Type the symposium sentence you hear on calibration.",
+    "options": null,
+    "correct_answer": "Minor thermal drift can hardly be mitigated without active shielding",
+    "acceptable_answers": [
+      "Minor thermal drift can hardly be mitigated without active shielding",
+      "Minor thermal drift can hardly be mitigated without active shielding."
+    ],
+    "distractors": [
+      "Minor thermal drift can hardly mitigate without active shielding"
+    ],
+    "audio_text": "Minor thermal drift can hardly be mitigated without active shielding",
+    "matching_pairs": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Модальный пассив (can hardly be mitigated) точно передаёт практическую невозможность устранить эффект без экранирования.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_080",
+    "source": "micro_expansion:ex_exp_080",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "research",
+      "evidence"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2085,
+    "question": "Arrange the words: Seldom / rigorously / such / are / claims / tested / bold",
+    "options": [
+      "Seldom",
+      "rigorously",
+      "such",
+      "are",
+      "claims",
+      "tested",
+      "bold"
+    ],
+    "correct_answer": "Seldom are such bold claims rigorously tested",
+    "acceptable_answers": [
+      "Seldom are such bold claims rigorously tested",
+      "Seldom are such bold claims rigorously tested."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Вынесение ограничительного наречия Seldom в начало предложения требует инверсии: вспомогательный глагол are ставится перед подлежащим.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_085",
+    "source": "micro_expansion:ex_exp_085",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "epistemology",
+      "theory"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2150,
+    "question": "Before the rival paper appeared, the authors had already ___ the apparent paradox.",
+    "options": [
+      "reconciled",
+      "proposing",
+      "refutes",
+      "to posit"
+    ],
+    "correct_answer": "reconciled",
+    "acceptable_answers": [
+      "reconciled"
+    ],
+    "distractors": [
+      "proposing",
+      "refutes",
+      "to posit"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Предшествующее событие перед appeared выражено через Past Perfect (had already reconciled — «устранили противоречие»).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_seed_20",
+    "source": "schema_yazykoved.sql:01900000-0000-7000-8100-000000000020",
+    "exercise_type": "translation",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "research"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice",
+      "past_perfect"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2000,
+    "question": "Translate into English: Эксперимент был бы воспроизведён, если бы исходные параметры сохранились.",
+    "options": null,
+    "correct_answer": "The experiment would have been replicated if the baseline parameters had been retained.",
+    "acceptable_answers": [
+      "The experiment would have been replicated if the baseline parameters had been retained.",
+      "The experiment would be replicated if the original parameters were preserved."
+    ],
+    "distractors": [
+      "The experiment will be replicated if baseline parameters remain."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": null,
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

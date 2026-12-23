@@ -1,0 +1,117 @@
+{
+  "id": "r10_p3_g01",
+  "passage_id": "r10_p3",
+  "source_group_id": "28-34",
+  "question_range": "28-34",
+  "question_type": "sentence_completion",
+  "selection_mode": "single",
+  "instruction": "Complete the sentences below. Choose NO MORE THAN THREE WORDS from the passage for each answer. Write your answers in boxes 28-34 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r10_q28",
+      "question_number": 28,
+      "text": "In the 17th century, European scholars communicated their research across borders using ... (28) ... .",
+      "options": null,
+      "correct_answer": "Latin",
+      "acceptable_answers": [
+        "Latin"
+      ],
+      "explanation": null,
+      "location_in_text": "Latin was the unquestioned universal lingua franca",
+      "cefr_level": "B2",
+      "difficulty_elo": 1690
+    },
+    {
+      "id": "r10_q29",
+      "question_number": 29,
+      "text": "Conservative university professors and ... (29) ... initially opposed publishing medicine in English.",
+      "options": null,
+      "correct_answer": "doctors",
+      "acceptable_answers": [
+        "doctors"
+      ],
+      "explanation": null,
+      "location_in_text": "physicians and doctors insisted on Latin prescriptions",
+      "cefr_level": "B2",
+      "difficulty_elo": 1690
+    },
+    {
+      "id": "r10_q30",
+      "question_number": 30,
+      "text": "Early English lacked both ... (30) ...",
+      "options": null,
+      "correct_answer": "technical vocabulary",
+      "acceptable_answers": [
+        "technical vocabulary",
+        "grammatical resources"
+      ],
+      "explanation": null,
+      "location_in_text": "lacked the precise technical vocabulary",
+      "cefr_level": "B2",
+      "difficulty_elo": 1690
+    },
+    {
+      "id": "r10_q31",
+      "question_number": 31,
+      "text": "and adequate ... (31) ... to articulate complex experiments.",
+      "options": null,
+      "correct_answer": "grammatical resources",
+      "acceptable_answers": [
+        "grammatical resources",
+        "technical vocabulary"
+      ],
+      "explanation": null,
+      "location_in_text": "lacked the formal grammatical resources",
+      "cefr_level": "B2",
+      "difficulty_elo": 1690
+    },
+    {
+      "id": "r10_q32",
+      "question_number": 32,
+      "text": "The establishment of the ... (32) ... in 1660 promoted plain empirical prose.",
+      "options": null,
+      "correct_answer": "Royal Society",
+      "acceptable_answers": [
+        "Royal Society"
+      ],
+      "explanation": null,
+      "location_in_text": "founding of the Royal Society of London in 1660",
+      "cefr_level": "B2",
+      "difficulty_elo": 1690
+    },
+    {
+      "id": "r10_q33",
+      "question_number": 33,
+      "text": "Along with French and English, ... (33) ... later developed into a major scientific language.",
+      "options": null,
+      "correct_answer": "German",
+      "acceptable_answers": [
+        "German"
+      ],
+      "explanation": null,
+      "location_in_text": "including Japanese, German and French",
+      "cefr_level": "B2",
+      "difficulty_elo": 1690
+    },
+    {
+      "id": "r10_q34",
+      "question_number": 34,
+      "text": "Global diffusion of technical terminology was accelerated by the ... (34) ... .",
+      "options": null,
+      "correct_answer": "industrial revolution",
+      "acceptable_answers": [
+        "industrial revolution"
+      ],
+      "explanation": null,
+      "location_in_text": "By the dawn of the Industrial Revolution",
+      "cefr_level": "B2",
+      "difficulty_elo": 1690
+    }
+  ]
+}

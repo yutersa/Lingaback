@@ -1,0 +1,77 @@
+{
+  "id": "r09_p2_g03",
+  "passage_id": "r09_p2",
+  "source_group_id": "23-26",
+  "question_range": "23-26",
+  "question_type": "true_false_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements agree with the information given in Reading Passage 2? In boxes 23-26 write:\nTRUE if the statement is true according to the passage\nFALSE if the statement is false according to the passage\nNOT GIVEN if the information is not given in the passage",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r09_q23",
+      "question_number": 23,
+      "text": "Yale University administrators attempted to suppress Milgram's findings.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Institutional suppression by Yale administrators is not mentioned in the passage",
+      "cefr_level": "C1",
+      "difficulty_elo": 1760
+    },
+    {
+      "id": "r09_q24",
+      "question_number": 24,
+      "text": "The Learner actor experienced zero real physical shocks during the experiment.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": null,
+      "location_in_text": "In reality, no shocks were delivered",
+      "cefr_level": "C1",
+      "difficulty_elo": 1760
+    },
+    {
+      "id": "r09_q25",
+      "question_number": 25,
+      "text": "Subjects who obeyed orders showed no sign of emotional distress or discomfort.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": null,
+      "location_in_text": "subjects exhibited extreme emotional distress—sweating, trembling, groaning",
+      "cefr_level": "C1",
+      "difficulty_elo": 1760
+    },
+    {
+      "id": "r09_q26",
+      "question_number": 26,
+      "text": "A majority of the test subjects refused to proceed beyond the 300-volt threshold.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": null,
+      "location_in_text": "65 per cent (26 of 40) obeyed fully right up to 450 volts",
+      "cefr_level": "C1",
+      "difficulty_elo": 1760
+    }
+  ]
+}

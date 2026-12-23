@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "preset.schema.json",
+  "title": "SessionPreset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title_ru",
+    "title_en",
+    "session_mode",
+    "min_cefr_level",
+    "recommended_for_levels",
+    "interest_codes",
+    "target_duration_minutes",
+    "item_selection"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$" },
+    "title_ru": { "type": "string", "minLength": 1 },
+    "title_en": { "type": "string", "minLength": 1 },
+    "session_mode": {
+      "type": "string",
+      "enum": ["micro_lesson", "interest_preset", "long_reading"]
+    },
+    "min_cefr_level": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"] },
+    "recommended_for_levels": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"] }
+    },
+    "interest_codes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "enum": ["daily", "travel", "business", "culture", "science"] }
+    },
+    "target_duration_minutes": { "type": "integer", "minimum": 1, "maximum": 120 },
+    "item_selection": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "items_per_session",
+            "exclude_requires_media",
+            "exclude_requires_passage"
+          ],
+          "properties": {
+            "kind": { "const": "micro_exercise" },
+            "items_per_session": { "type": "integer", "minimum": 1, "maximum": 25 },
+            "focus_interest": {
+              "type": "string",
+              "enum": ["daily", "travel", "business", "culture", "science"]
+            },
+            "min_distinct_exercise_types": { "type": "integer", "minimum": 1, "maximum": 7 },
+            "exclude_requires_media": { "type": "boolean" },
+            "exclude_requires_passage": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "passages_per_session", "exclude_media_status"],
+          "properties": {
+            "kind": { "const": "reading_passage" },
+            "passages_per_session": { "type": "integer", "minimum": 1, "maximum": 3 },
+            "exclude_media_status": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "type": "string", "enum": ["not_required", "missing_image_text_only", "ready"] }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

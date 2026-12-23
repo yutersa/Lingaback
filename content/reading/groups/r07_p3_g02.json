@@ -1,0 +1,105 @@
+{
+  "id": "r07_p3_g02",
+  "passage_id": "r07_p3",
+  "source_group_id": "29-34",
+  "question_range": "29-34",
+  "question_type": "true_false_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements agree with the information in Reading Passage 3? In boxes 29-34 on your answer sheet write:\nTRUE if the statement is true according to the passage\nFALSE if the statement is false according to the passage\nNOT GIVEN if the information is not given in the passage",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r07_q29",
+      "question_number": 29,
+      "text": "Seasonal Affective Disorder (SAD) is triggered primarily by reduced natural sunlight.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": null,
+      "location_in_text": "winter reduction in daylight causes depressive symptoms in SAD patients",
+      "cefr_level": "C1",
+      "difficulty_elo": 1700
+    },
+    {
+      "id": "r07_q30",
+      "question_number": 30,
+      "text": "Melatonin secretion in humans peaks during bright midday hours.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": null,
+      "location_in_text": "pineal gland secretes melatonin in darkness, inhibited by bright light",
+      "cefr_level": "C1",
+      "difficulty_elo": 1700
+    },
+    {
+      "id": "r07_q31",
+      "question_number": 31,
+      "text": "Serotonin levels decline markedly when humans are exposed to sunny environments.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": null,
+      "location_in_text": "sunlight stimulates serotonin synthesis, elevating mood",
+      "cefr_level": "C1",
+      "difficulty_elo": 1700
+    },
+    {
+      "id": "r07_q32",
+      "question_number": 32,
+      "text": "Artificial full-spectrum phototherapy can alleviate the symptoms of winter depression.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": null,
+      "location_in_text": "light box therapy effectively reverses winter depressive states",
+      "cefr_level": "C1",
+      "difficulty_elo": 1700
+    },
+    {
+      "id": "r07_q33",
+      "question_number": 33,
+      "text": "Tropical islanders suffer from Seasonal Affective Disorder at higher rates than northern Europeans.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "No incidence rate given comparing tropical island populations to northern Europeans",
+      "cefr_level": "C1",
+      "difficulty_elo": 1700
+    },
+    {
+      "id": "r07_q34",
+      "question_number": 34,
+      "text": "Warm foehn winds have been scientifically proven to reduce hospital emergency admissions.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": null,
+      "location_in_text": "emergency admissions, accidents, and surgical complications spike during foehn winds",
+      "cefr_level": "C1",
+      "difficulty_elo": 1700
+    }
+  ]
+}

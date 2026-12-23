@@ -1,0 +1,55 @@
+{
+  "id": "r05_p1_g02",
+  "passage_id": "r05_p1",
+  "source_group_id": "5-6",
+  "question_range": "5-6",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the appropriate letters A-D and write them in boxes 5 and 6 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r05_q05",
+      "question_number": 5,
+      "text": "The 20th century was significant in rocketry history because",
+      "options": [
+        "solid fuels were invented.",
+        "space travel became a reality.",
+        "military use of rockets ended.",
+        "fireworks were patented."
+      ],
+      "correct_answer": "space travel became a reality.",
+      "acceptable_answers": [
+        "space travel became a reality."
+      ],
+      "explanation": null,
+      "location_in_text": "space travel became a reality",
+      "cefr_level": "C1",
+      "difficulty_elo": 1810
+    },
+    {
+      "id": "r05_q06",
+      "question_number": 6,
+      "text": "Robert Goddard and Konstantin Tsiolkovsky contributed to rocketry",
+      "options": [
+        "during the Middle Ages.",
+        "by manufacturing gunpowder in China.",
+        "by discovering Newton's third law.",
+        "from the late nineteenth century to the present."
+      ],
+      "correct_answer": "from the late nineteenth century to the present.",
+      "acceptable_answers": [
+        "from the late nineteenth century to the present."
+      ],
+      "explanation": null,
+      "location_in_text": "from the late nineteenth century to the present",
+      "cefr_level": "C1",
+      "difficulty_elo": 1810
+    }
+  ]
+}

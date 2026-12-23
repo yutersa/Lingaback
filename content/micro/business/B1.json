@@ -1,0 +1,101 @@
+[
+  {
+    "id": "ex_exp_028",
+    "source": "micro_expansion:ex_exp_028",
+    "exercise_type": "speaking",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "deadlines",
+      "teamwork"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1255,
+    "question": "Read aloud: If you send the draft today, we will review it tomorrow.",
+    "options": null,
+    "correct_answer": "If you send the draft today, we will review it tomorrow",
+    "acceptable_answers": [
+      "If you send the draft today, we will review it tomorrow",
+      "If you send the draft today, we will review it tomorrow."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If you send the draft today, we will review it tomorrow",
+    "required_morpheme_suffix": null,
+    "explanation": "В условном предложении первого типа после if ставится Present Simple (send), а в главной части — will + глагол.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_033",
+    "source": "micro_expansion:ex_exp_033",
+    "exercise_type": "listening",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "delivery",
+      "logistics"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1335,
+    "question": "Type the update you hear about the parcel.",
+    "options": null,
+    "correct_answer": "The order was packed and shipped before noon",
+    "acceptable_answers": [
+      "The order was packed and shipped before noon",
+      "The order was packed and shipped before noon."
+    ],
+    "distractors": [
+      "The order packed and shipped before noon"
+    ],
+    "audio_text": "The order was packed and shipped before noon",
+    "matching_pairs": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Страдательный залог в прошлом (was packed and shipped) подчёркивает действие над объектом, а не исполнителя.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_seed_13",
+    "source": "schema_yazykoved.sql:01900000-0000-7000-8100-000000000013",
+    "exercise_type": "translation",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "meetings"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1380,
+    "question": "Translate into English: Если погода улучшится, мы проведём встречу в парке.",
+    "options": null,
+    "correct_answer": "If the weather improves, we will hold the meeting in the park.",
+    "acceptable_answers": [
+      "If the weather improves, we will hold the meeting in the park.",
+      "If the weather gets better, we will hold the meeting in the park."
+    ],
+    "distractors": [
+      "If the weather will improve, we hold the meeting in the park."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": null,
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "id": "r04_p3_g01",
+  "passage_id": "r04_p3",
+  "source_group_id": "28-31",
+  "question_range": "28-31",
+  "question_type": "yes_no_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements agree with the claims of the writer in Reading Passage 3? In boxes 28-31 on your answer sheet write:\nYES if the statement agrees with the claims of the writer\nNO if the statement contradicts the claims of the writer\nNOT GIVEN if it is impossible to say what the writer thinks about this",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r04_q28",
+      "question_number": 28,
+      "text": "Scientists can calculate the probability of a wildlife population surviving a given period.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "PVA provides mathematical models estimating survival probabilities",
+      "cefr_level": "C1",
+      "difficulty_elo": 1880
+    },
+    {
+      "id": "r04_q29",
+      "question_number": 29,
+      "text": "All animal species reproduce at uniform, predictable rates year after year.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "survival is largely a matter of chance and reproduction fluctuates unpredictably",
+      "cefr_level": "C1",
+      "difficulty_elo": 1880
+    },
+    {
+      "id": "r04_q30",
+      "question_number": 30,
+      "text": "Small populations are less vulnerable to sudden environmental shocks than large ones.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "smaller groups face catastrophic extinction risks from local catastrophes",
+      "cefr_level": "C1",
+      "difficulty_elo": 1880
+    },
+    {
+      "id": "r04_q31",
+      "question_number": 31,
+      "text": "Logging companies have funded independent PVA research across all Australian forests.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Commercial forestry funding of PVA across Australia is unmentioned",
+      "cefr_level": "C1",
+      "difficulty_elo": 1880
+    }
+  ]
+}

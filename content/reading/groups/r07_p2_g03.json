@@ -1,0 +1,93 @@
+{
+  "id": "r07_p2_g03",
+  "passage_id": "r07_p2",
+  "source_group_id": "22-25",
+  "question_range": "22-25",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the appropriate letters A-D and write them in boxes 22-25 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r07_q22",
+      "question_number": 22,
+      "text": "In 1942 the US anthropology student concluded that the Siriono",
+      "options": [
+        "were unusually aggressive and cruel.",
+        "had had their way of life destroyed by invaders.",
+        "were an extremely primitive society.",
+        "had only recently made permanent settlements."
+      ],
+      "correct_answer": "were an extremely primitive society.",
+      "acceptable_answers": [
+        "were an extremely primitive society."
+      ],
+      "explanation": null,
+      "location_in_text": "Holmberg concluded Siriono represented Stone Age survivors living in raw nature",
+      "cefr_level": "C1",
+      "difficulty_elo": 1840
+    },
+    {
+      "id": "r07_q23",
+      "question_number": 23,
+      "text": "The author believes recent discoveries of the remains of complex societies in Amazonia",
+      "options": [
+        "are evidence of early indigenous communities.",
+        "are the remains of settlements by invaders.",
+        "are the ruins of communities established since the European invasions.",
+        "show the region has only relatively recently been covered by forest."
+      ],
+      "correct_answer": "are evidence of early indigenous communities.",
+      "acceptable_answers": [
+        "are evidence of early indigenous communities."
+      ],
+      "explanation": null,
+      "location_in_text": "ancient earthworks and mounds prove sophisticated indigenous civilizations pre-dated Europeans",
+      "cefr_level": "C1",
+      "difficulty_elo": 1840
+    },
+    {
+      "id": "r07_q24",
+      "question_number": 24,
+      "text": "The assumption that the tropical ecosystem of Amazonia has been created solely by natural forces",
+      "options": [
+        "has often been questioned by ecologists in the past.",
+        "has been shown to be incorrect by recent research.",
+        "was made by Peter Feinsinger and other ecologists.",
+        "has led to some fruitful discoveries."
+      ],
+      "correct_answer": "has been shown to be incorrect by recent research.",
+      "acceptable_answers": [
+        "has been shown to be incorrect by recent research."
+      ],
+      "explanation": null,
+      "location_in_text": "natural history of Amazonia is tied to the activities of prehistoric inhabitants",
+      "cefr_level": "C1",
+      "difficulty_elo": 1840
+    },
+    {
+      "id": "r07_q25",
+      "question_number": 25,
+      "text": "The application of our new insights into the Amazonian past would",
+      "options": [
+        "warn us against allowing any development at all.",
+        "encourage unlimited industrial logging.",
+        "guide sustainable agroforestry development models.",
+        "justify dispossessing remaining indigenous groups."
+      ],
+      "correct_answer": "guide sustainable agroforestry development models.",
+      "acceptable_answers": [
+        "guide sustainable agroforestry development models."
+      ],
+      "explanation": null,
+      "location_in_text": "reconstructing ancient farming techniques can inspire sustainable tropical management",
+      "cefr_level": "C1",
+      "difficulty_elo": 1840
+    }
+  ]
+}

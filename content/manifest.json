@@ -1,0 +1,1681 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_version": "1.0.0",
+  "source_notes": {
+    "included_sources": [
+      "contracts/schema_yazykoved.sql:552-926",
+      "scripts/micro_expansion.json",
+      "reading/reading_01.json",
+      "reading/reading_02.json",
+      "reading/reading_03.json",
+      "reading/reading_04.json",
+      "reading/reading_05.json",
+      "reading/reading_06.json",
+      "reading/reading_07.json",
+      "reading/reading_08.json",
+      "reading/reading_09.json",
+      "reading/reading_10.json",
+      "generated_tests/reading/reading_14.json"
+    ],
+    "excluded_sources": [
+      "writing/writing_01..10.json",
+      "generated_tests/writing/writing_11..15.json"
+    ],
+    "missing_reading_tests": [
+      "reading_11",
+      "reading_12",
+      "reading_13",
+      "reading_15"
+    ],
+    "media_unavailable_groups": [
+      "r02_p2_g02",
+      "r06_p1_g02"
+    ]
+  },
+  "taxonomy": {
+    "interest_codes": [
+      "daily",
+      "travel",
+      "business",
+      "culture",
+      "science"
+    ],
+    "cefr_levels": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1",
+      "C2"
+    ],
+    "knowledge_node_codes": [
+      "present_simple",
+      "adverbs_of_frequency",
+      "present_continuous",
+      "past_simple",
+      "past_continuous",
+      "present_perfect",
+      "past_perfect",
+      "conditionals_first",
+      "conditionals_second",
+      "passive_voice"
+    ],
+    "session_modes": [
+      "micro_lesson",
+      "interest_preset",
+      "long_reading"
+    ]
+  },
+  "counts": {
+    "micro_exercises": 106,
+    "micro_shards": 30,
+    "reading_passages": 33,
+    "reading_groups": 100,
+    "reading_questions": 438,
+    "reading_questions_media_unavailable": 7,
+    "presets": 7
+  },
+  "schemas": {
+    "manifest": "schemas/manifest.schema.json",
+    "micro_exercise": "schemas/micro_exercise.schema.json",
+    "reading_passage": "schemas/reading_passage.schema.json",
+    "reading_group": "schemas/reading_group.schema.json",
+    "preset": "schemas/preset.schema.json"
+  },
+  "shards": {
+    "micro": [
+      {
+        "path": "micro/daily/A1.json",
+        "sha256": "112dd9c78a953c289a2fb8d5c816791d0639e0df2ef788bab0b38af0089364d3",
+        "bytes": 7240,
+        "item_count": 7,
+        "interest_code": "daily",
+        "cefr_level": "A1"
+      },
+      {
+        "path": "micro/daily/A2.json",
+        "sha256": "e4d73ac15c48a1a1f7c79ed4bb91b505c2eef80d79a3f04a6314b452a2b3e1ca",
+        "bytes": 2114,
+        "item_count": 2,
+        "interest_code": "daily",
+        "cefr_level": "A2"
+      },
+      {
+        "path": "micro/daily/B1.json",
+        "sha256": "d44206ee828e167a1d373537d1936ad5076fb8a63f18b58bd6c831270234065a",
+        "bytes": 3305,
+        "item_count": 3,
+        "interest_code": "daily",
+        "cefr_level": "B1"
+      },
+      {
+        "path": "micro/daily/B2.json",
+        "sha256": "5f4c8420513bd76a651df6ce5b8d12f4e65e6657bb4cfd349a369ed7aee1896b",
+        "bytes": 3682,
+        "item_count": 3,
+        "interest_code": "daily",
+        "cefr_level": "B2"
+      },
+      {
+        "path": "micro/daily/C1.json",
+        "sha256": "b7685df45a2d816a136191fd9c5030392172b75536febeea7d5b5e2709008c9f",
+        "bytes": 4819,
+        "item_count": 4,
+        "interest_code": "daily",
+        "cefr_level": "C1"
+      },
+      {
+        "path": "micro/daily/C2.json",
+        "sha256": "f3ab1c1589a68071ec12f241978d9fd8f2ccb5803e59a0f5414e600fe8e16d1e",
+        "bytes": 2715,
+        "item_count": 2,
+        "interest_code": "daily",
+        "cefr_level": "C2"
+      },
+      {
+        "path": "micro/travel/A1.json",
+        "sha256": "a79ccd2394a0c4aa2f7ab58417bf0270f537073f6b87248908e1f3e7cc49afbc",
+        "bytes": 5997,
+        "item_count": 6,
+        "interest_code": "travel",
+        "cefr_level": "A1"
+      },
+      {
+        "path": "micro/travel/A2.json",
+        "sha256": "a2adb96d42d892ffcb6181dba444e96c360dcbdc71afd8b23d6ca131962ea4cf",
+        "bytes": 3095,
+        "item_count": 3,
+        "interest_code": "travel",
+        "cefr_level": "A2"
+      },
+      {
+        "path": "micro/travel/B1.json",
+        "sha256": "5003af2644cc457604044a8d1ab12d2f6b134e20463dc61e9b2e8679aed763d2",
+        "bytes": 4521,
+        "item_count": 4,
+        "interest_code": "travel",
+        "cefr_level": "B1"
+      },
+      {
+        "path": "micro/travel/B2.json",
+        "sha256": "734cffbbb8ea00035ec2525d0adb7f23eb4cb2156559157f77e8915b0c7b7e43",
+        "bytes": 3516,
+        "item_count": 3,
+        "interest_code": "travel",
+        "cefr_level": "B2"
+      },
+      {
+        "path": "micro/travel/C1.json",
+        "sha256": "e88da734605891a2b19efa4ff751a233320f6cb40110be4ffdb62b2ae49c4472",
+        "bytes": 3662,
+        "item_count": 3,
+        "interest_code": "travel",
+        "cefr_level": "C1"
+      },
+      {
+        "path": "micro/travel/C2.json",
+        "sha256": "9354df0efe7620452b0c09310a7e2f93d49909c17b4448f735027036346b138b",
+        "bytes": 3575,
+        "item_count": 3,
+        "interest_code": "travel",
+        "cefr_level": "C2"
+      },
+      {
+        "path": "micro/business/A1.json",
+        "sha256": "5090e5d2732af94f3c6a90d0c25869a6c45eebeb0436260f79586da113b09c4a",
+        "bytes": 2092,
+        "item_count": 2,
+        "interest_code": "business",
+        "cefr_level": "A1"
+      },
+      {
+        "path": "micro/business/A2.json",
+        "sha256": "86f6fb6617a693da19928ab41a1997bab75dc3590241e21d3a4a0e5087ebb97c",
+        "bytes": 5222,
+        "item_count": 5,
+        "interest_code": "business",
+        "cefr_level": "A2"
+      },
+      {
+        "path": "micro/business/B1.json",
+        "sha256": "98bff2da39d247ce877e933b15453ee58e6b3c929f5f0c8e8452d8cafd4896a9",
+        "bytes": 3374,
+        "item_count": 3,
+        "interest_code": "business",
+        "cefr_level": "B1"
+      },
+      {
+        "path": "micro/business/B2.json",
+        "sha256": "c8a0ec4411a651cc1bbafd20d55dbfdf96acae59ab679ce465428d9a58e6d567",
+        "bytes": 5903,
+        "item_count": 5,
+        "interest_code": "business",
+        "cefr_level": "B2"
+      },
+      {
+        "path": "micro/business/C1.json",
+        "sha256": "06b493286f7a0b8a87a43fd76ff021311ed367e0c63d1a6c50d2c721faa23746",
+        "bytes": 3675,
+        "item_count": 3,
+        "interest_code": "business",
+        "cefr_level": "C1"
+      },
+      {
+        "path": "micro/business/C2.json",
+        "sha256": "8c641c70f7611406632ad564c554b7cc95e449473efec372a623036d9eacb0df",
+        "bytes": 3679,
+        "item_count": 3,
+        "interest_code": "business",
+        "cefr_level": "C2"
+      },
+      {
+        "path": "micro/culture/A1.json",
+        "sha256": "1a16e9aaf3c2b921b3b54d3ae2f5434ea0411c6e8ad0b200521cd15f488f81a5",
+        "bytes": 2171,
+        "item_count": 2,
+        "interest_code": "culture",
+        "cefr_level": "A1"
+      },
+      {
+        "path": "micro/culture/A2.json",
+        "sha256": "c052344e5b24c954a472f1c86f5ead707e84fd7076ed393db20834ee68c19b21",
+        "bytes": 4204,
+        "item_count": 4,
+        "interest_code": "culture",
+        "cefr_level": "A2"
+      },
+      {
+        "path": "micro/culture/B1.json",
+        "sha256": "c212efb1e5edba9421d1ceb7c86b21fe55ce8e496a8c1f9a6a8ab91b2a6d7804",
+        "bytes": 3310,
+        "item_count": 3,
+        "interest_code": "culture",
+        "cefr_level": "B1"
+      },
+      {
+        "path": "micro/culture/B2.json",
+        "sha256": "58f0e3f0c23f4f635c1d75f34e34ec09ddd8ec8c9ea434cc2ea5c0c60b53a839",
+        "bytes": 4740,
+        "item_count": 4,
+        "interest_code": "culture",
+        "cefr_level": "B2"
+      },
+      {
+        "path": "micro/culture/C1.json",
+        "sha256": "ffb3333f6195a9dc34fd5bcf7f9ce232a249c0b32ddf2395ef8d5aec03e4a56d",
+        "bytes": 4613,
+        "item_count": 4,
+        "interest_code": "culture",
+        "cefr_level": "C1"
+      },
+      {
+        "path": "micro/culture/C2.json",
+        "sha256": "4565e227517f081d0c41f8beb16d2e7b95c19a921eaa0e10959fd1a487cbf999",
+        "bytes": 4743,
+        "item_count": 4,
+        "interest_code": "culture",
+        "cefr_level": "C2"
+      },
+      {
+        "path": "micro/science/A1.json",
+        "sha256": "25ceafa2fb218cc41a6faa6c339a7192831d7863a4074264ec4c7f8450dd5979",
+        "bytes": 2213,
+        "item_count": 2,
+        "interest_code": "science",
+        "cefr_level": "A1"
+      },
+      {
+        "path": "micro/science/A2.json",
+        "sha256": "f34285780cf4b9f17f5f8a4fab46830a309eac1dc1106611d82b60c85a9e5c51",
+        "bytes": 2212,
+        "item_count": 2,
+        "interest_code": "science",
+        "cefr_level": "A2"
+      },
+      {
+        "path": "micro/science/B1.json",
+        "sha256": "1c3539edb3a71eec7e1b589e9f3bd8e871f1448b237d852d4a77399274b799eb",
+        "bytes": 3440,
+        "item_count": 3,
+        "interest_code": "science",
+        "cefr_level": "B1"
+      },
+      {
+        "path": "micro/science/B2.json",
+        "sha256": "d499ccce1f443a392bec741caa446bab629231dc64acbf11fb43e049b17cd535",
+        "bytes": 6862,
+        "item_count": 6,
+        "interest_code": "science",
+        "cefr_level": "B2"
+      },
+      {
+        "path": "micro/science/C1.json",
+        "sha256": "d86332b69c2417ff29e8357a6b600bf260d43b5d40260055d94aea82d5692a28",
+        "bytes": 4678,
+        "item_count": 4,
+        "interest_code": "science",
+        "cefr_level": "C1"
+      },
+      {
+        "path": "micro/science/C2.json",
+        "sha256": "5fa53ca2e1bc6e7d8f0afdfe612ec4779fa2ded6a309de85ba6f68bda0192568",
+        "bytes": 4847,
+        "item_count": 4,
+        "interest_code": "science",
+        "cefr_level": "C2"
+      }
+    ],
+    "reading_passages": [
+      {
+        "path": "reading/passages/r01_p1.json",
+        "id": "r01_p1",
+        "sha256": "aa8113070ec6d05cd28a5fc34e501849384c87d64673a652acbfb9de54227d03",
+        "bytes": 8121,
+        "primary_interest": "culture",
+        "cefr_level": "B2",
+        "question_count": 15
+      },
+      {
+        "path": "reading/passages/r01_p2.json",
+        "id": "r01_p2",
+        "sha256": "484efbaaffaefc2509dce6eec9e86d6ccb60cbdfb17798e817f5d666b39164a5",
+        "bytes": 8081,
+        "primary_interest": "science",
+        "cefr_level": "B2",
+        "question_count": 13
+      },
+      {
+        "path": "reading/passages/r01_p3.json",
+        "id": "r01_p3",
+        "sha256": "6e8839591b314634ffced2d40ba61506dfe9228926aac7cf1a384690b338fd56",
+        "bytes": 6144,
+        "primary_interest": "travel",
+        "cefr_level": "B2",
+        "question_count": 12
+      },
+      {
+        "path": "reading/passages/r02_p1.json",
+        "id": "r02_p1",
+        "sha256": "ad9edccb7dc71e32bfa6d78a16d6d5577ea61d6260acfd00b88790cbbee72bfd",
+        "bytes": 12644,
+        "primary_interest": "science",
+        "cefr_level": "C1",
+        "question_count": 12
+      },
+      {
+        "path": "reading/passages/r02_p2.json",
+        "id": "r02_p2",
+        "sha256": "08ee2dd954f28ceb4c1372eafad5cff7da54b145b499796da35a356728ae1ef5",
+        "bytes": 10625,
+        "primary_interest": "science",
+        "cefr_level": "B2",
+        "question_count": 15
+      },
+      {
+        "path": "reading/passages/r02_p3.json",
+        "id": "r02_p3",
+        "sha256": "542108d9fbb375509e05bee3f0a11aa5f1ea6e33602092469b12f3ebdcf743ae",
+        "bytes": 12308,
+        "primary_interest": "travel",
+        "cefr_level": "C1",
+        "question_count": 14
+      },
+      {
+        "path": "reading/passages/r03_p1.json",
+        "id": "r03_p1",
+        "sha256": "853f36528ec4b2b339a8f55708884110f72c215f2675aee2a54718820f21108b",
+        "bytes": 8380,
+        "primary_interest": "culture",
+        "cefr_level": "C1",
+        "question_count": 12
+      },
+      {
+        "path": "reading/passages/r03_p2.json",
+        "id": "r03_p2",
+        "sha256": "e5fd1cf78d1994eabf369b1bcc0ef381bb103f1011c0727012aed2a2f36c9802",
+        "bytes": 11718,
+        "primary_interest": "travel",
+        "cefr_level": "B2",
+        "question_count": 14
+      },
+      {
+        "path": "reading/passages/r03_p3.json",
+        "id": "r03_p3",
+        "sha256": "b1fdd3f2be96fbb0d06f4ef358db4f8ce0e937027cce0bd175261d8cfd8df27e",
+        "bytes": 10720,
+        "primary_interest": "business",
+        "cefr_level": "C1",
+        "question_count": 12
+      },
+      {
+        "path": "reading/passages/r04_p1.json",
+        "id": "r04_p1",
+        "sha256": "1bc174b0c8384a752766f5a66038c51a7d48810c1138dee9f10ee95c645c5a96",
+        "bytes": 10290,
+        "primary_interest": "culture",
+        "cefr_level": "B2",
+        "question_count": 13
+      },
+      {
+        "path": "reading/passages/r04_p2.json",
+        "id": "r04_p2",
+        "sha256": "296d50733fb4a9168b336f1cdaf542fdb98fd0cbcbda115a71da40d12216fb6c",
+        "bytes": 8784,
+        "primary_interest": "business",
+        "cefr_level": "B2",
+        "question_count": 14
+      },
+      {
+        "path": "reading/passages/r04_p3.json",
+        "id": "r04_p3",
+        "sha256": "6f8e0ea3510d8ee01d0491c46e537dd63b915ccb3f00c6b55bf690859101c719",
+        "bytes": 7271,
+        "primary_interest": "science",
+        "cefr_level": "C1",
+        "question_count": 12
+      },
+      {
+        "path": "reading/passages/r05_p1.json",
+        "id": "r05_p1",
+        "sha256": "26733396061c100de6b5e0d1d8f22aea21dae30af27e6533c3f646f254884a20",
+        "bytes": 13816,
+        "primary_interest": "science",
+        "cefr_level": "C1",
+        "question_count": 14
+      },
+      {
+        "path": "reading/passages/r05_p2.json",
+        "id": "r05_p2",
+        "sha256": "fef27931bf1a8a1f70e4e6d8e29aeb53d4b200e01d64b93779e255b5d18921eb",
+        "bytes": 10787,
+        "primary_interest": "daily",
+        "cefr_level": "B2",
+        "question_count": 14
+      },
+      {
+        "path": "reading/passages/r05_p3.json",
+        "id": "r05_p3",
+        "sha256": "276e8c4d6ee46566f1251dc04a7843ddc04e5e0a3bee6890461794508002040e",
+        "bytes": 10480,
+        "primary_interest": "science",
+        "cefr_level": "C1",
+        "question_count": 12
+      },
+      {
+        "path": "reading/passages/r06_p1.json",
+        "id": "r06_p1",
+        "sha256": "2d738d22d455e04c6a1df5feab60e4fdda951f91e713607b8f4040136144610c",
+        "bytes": 10990,
+        "primary_interest": "science",
+        "cefr_level": "B2",
+        "question_count": 13
+      },
+      {
+        "path": "reading/passages/r06_p2.json",
+        "id": "r06_p2",
+        "sha256": "f9e65776dabb62e538df40ce8b9e85f1eea69f33c37495b2e756eb3f3dfa803f",
+        "bytes": 15630,
+        "primary_interest": "business",
+        "cefr_level": "C1",
+        "question_count": 15
+      },
+      {
+        "path": "reading/passages/r06_p3.json",
+        "id": "r06_p3",
+        "sha256": "304736a698cfa33ba2af0082471a1ea7085ef486bacfa2d483f4facbcd307d4e",
+        "bytes": 11976,
+        "primary_interest": "business",
+        "cefr_level": "C1",
+        "question_count": 12
+      },
+      {
+        "path": "reading/passages/r07_p1.json",
+        "id": "r07_p1",
+        "sha256": "53d7823df95f620fd2f702cc127e3d46f845bb06f03af3efb3e9d8e8fa597e60",
+        "bytes": 11364,
+        "primary_interest": "culture",
+        "cefr_level": "C1",
+        "question_count": 12
+      },
+      {
+        "path": "reading/passages/r07_p2.json",
+        "id": "r07_p2",
+        "sha256": "b17cd72cab70f7e9a7bc0b921495cda865e1f8f520ecbc731722203b1fe13461",
+        "bytes": 11405,
+        "primary_interest": "culture",
+        "cefr_level": "C1",
+        "question_count": 13
+      },
+      {
+        "path": "reading/passages/r07_p3.json",
+        "id": "r07_p3",
+        "sha256": "5c2a3ba6b70a8a0fc8e6bc5ba84b86fb892ff451d1c5a1a6924481bdd0bb92c2",
+        "bytes": 11649,
+        "primary_interest": "daily",
+        "cefr_level": "C1",
+        "question_count": 15
+      },
+      {
+        "path": "reading/passages/r08_p1.json",
+        "id": "r08_p1",
+        "sha256": "8660d1944139f4d6c1a78f99ceaaa1736ed30fa02a64a0c2caf6525e69d628d5",
+        "bytes": 11794,
+        "primary_interest": "science",
+        "cefr_level": "C1",
+        "question_count": 13
+      },
+      {
+        "path": "reading/passages/r08_p2.json",
+        "id": "r08_p2",
+        "sha256": "093d9e2da674c6e78dfce9c5dc2fdbb4d3f3fe7ee2c9c8699a62353131c0050a",
+        "bytes": 11364,
+        "primary_interest": "culture",
+        "cefr_level": "C1",
+        "question_count": 14
+      },
+      {
+        "path": "reading/passages/r08_p3.json",
+        "id": "r08_p3",
+        "sha256": "cc90238304f8fda43ae893485c85cb58280bce65dcc0a34a99d234ec94e5448d",
+        "bytes": 13395,
+        "primary_interest": "business",
+        "cefr_level": "C1",
+        "question_count": 13
+      },
+      {
+        "path": "reading/passages/r09_p1.json",
+        "id": "r09_p1",
+        "sha256": "d4cd2d448791d8de23136f770a84afcfa5450195f4a331168af86f5a21651dd6",
+        "bytes": 6970,
+        "primary_interest": "culture",
+        "cefr_level": "B2",
+        "question_count": 13
+      },
+      {
+        "path": "reading/passages/r09_p2.json",
+        "id": "r09_p2",
+        "sha256": "b367a3c0fa4d1d1d5e138340ff6b29cb2e1434bddde46e55c6a755b3151a0bbd",
+        "bytes": 6200,
+        "primary_interest": "science",
+        "cefr_level": "C1",
+        "question_count": 13
+      },
+      {
+        "path": "reading/passages/r09_p3.json",
+        "id": "r09_p3",
+        "sha256": "4ae8b122e41d0b720cd338a8d4d0bdc349401aafdff9e5e3a734f6d41a73df7f",
+        "bytes": 6192,
+        "primary_interest": "science",
+        "cefr_level": "C1",
+        "question_count": 14
+      },
+      {
+        "path": "reading/passages/r10_p1.json",
+        "id": "r10_p1",
+        "sha256": "d88d18c9ce6b26089e1e2700c65ea52a98e2700124424de7221e8560f91b5862",
+        "bytes": 6911,
+        "primary_interest": "science",
+        "cefr_level": "B2",
+        "question_count": 13
+      },
+      {
+        "path": "reading/passages/r10_p2.json",
+        "id": "r10_p2",
+        "sha256": "cf40c3569b9a3a7db3f14a572c7b23171736f258e8109ae04561dbfd48abbf7c",
+        "bytes": 4518,
+        "primary_interest": "daily",
+        "cefr_level": "B2",
+        "question_count": 14
+      },
+      {
+        "path": "reading/passages/r10_p3.json",
+        "id": "r10_p3",
+        "sha256": "ba0fc56390784f3416df99d846390dd9e09f240860de8f1d70beb9977056f7bb",
+        "bytes": 4756,
+        "primary_interest": "culture",
+        "cefr_level": "C1",
+        "question_count": 13
+      },
+      {
+        "path": "reading/passages/r14_p1.json",
+        "id": "r14_p1",
+        "sha256": "a6e610584914f7e37038aff0f77ead48df2c917cff56fec7380cd65620227359",
+        "bytes": 12869,
+        "primary_interest": "culture",
+        "cefr_level": "C1",
+        "question_count": 13
+      },
+      {
+        "path": "reading/passages/r14_p2.json",
+        "id": "r14_p2",
+        "sha256": "8a0f93e3a912da3f5df227ffb601970cb07c33aa3deacde4362fa15a5b07d56a",
+        "bytes": 14653,
+        "primary_interest": "culture",
+        "cefr_level": "C1",
+        "question_count": 13
+      },
+      {
+        "path": "reading/passages/r14_p3.json",
+        "id": "r14_p3",
+        "sha256": "874bdd1564b6f9e81a1fc010e20ed19c155abd3b714d3d8ed9118404dcbb609a",
+        "bytes": 12113,
+        "primary_interest": "culture",
+        "cefr_level": "C1",
+        "question_count": 14
+      }
+    ],
+    "reading_groups": [
+      {
+        "path": "reading/groups/r01_p1_g01.json",
+        "id": "r01_p1_g01",
+        "passage_id": "r01_p1",
+        "sha256": "a189d10a4659e005fc009b214d77a75a91959b22c2421f80499ead3da3bb5129",
+        "bytes": 5028,
+        "question_type": "summary_completion",
+        "question_count": 8,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r01_p1_g02.json",
+        "id": "r01_p1_g02",
+        "passage_id": "r01_p1",
+        "sha256": "da4ed0cd891673220449eb647b613f03fb18c6fbab0e8533a6c0c12ce7679249",
+        "bytes": 3440,
+        "question_type": "matching_features",
+        "question_count": 7,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r01_p2_g01.json",
+        "id": "r01_p2_g01",
+        "passage_id": "r01_p2",
+        "sha256": "10704b92dd2ad07cd95d6090762b35ceda9e01ee35e4ad6ddd728caccedb410c",
+        "bytes": 3897,
+        "question_type": "yes_no_not_given",
+        "question_count": 7,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r01_p2_g02.json",
+        "id": "r01_p2_g02",
+        "passage_id": "r01_p2",
+        "sha256": "3c4704f46b370f9a73ffdd2e3e06f6df4b922dd185f73a58ad1178b17cdaf59e",
+        "bytes": 2734,
+        "question_type": "matching_features",
+        "question_count": 5,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r01_p2_g03.json",
+        "id": "r01_p2_g03",
+        "passage_id": "r01_p2",
+        "sha256": "b0f861a64a1baa86d92bf830e94721e17dbd259bbea243473b51a8e409f36a9e",
+        "bytes": 1361,
+        "question_type": "multiple_choice",
+        "question_count": 1,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r01_p3_g01.json",
+        "id": "r01_p3_g01",
+        "passage_id": "r01_p3",
+        "sha256": "dede52fc7257ea98daae3bff78a1cb0a669c25dc11bee583cab33cf5d3a28182",
+        "bytes": 3648,
+        "question_type": "table_completion",
+        "question_count": 7,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r01_p3_g02.json",
+        "id": "r01_p3_g02",
+        "passage_id": "r01_p3",
+        "sha256": "69e95e8fdde5b43fe6373183a6a3ade819762b65a0987e9102383ae2468fc8c3",
+        "bytes": 3467,
+        "question_type": "matching_features",
+        "question_count": 5,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r02_p1_g01.json",
+        "id": "r02_p1_g01",
+        "passage_id": "r02_p1",
+        "sha256": "edcb128d36d17792e46b868db99efebd6b9085427800233fa5b62ad7d6c13226",
+        "bytes": 3683,
+        "question_type": "matching_features",
+        "question_count": 7,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r02_p1_g02.json",
+        "id": "r02_p1_g02",
+        "passage_id": "r02_p1",
+        "sha256": "d30c483bb9a90c4e420f27cdb54d4168dd23fe3bab875d91a544759fa395c4c0",
+        "bytes": 1681,
+        "question_type": "table_completion",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r02_p1_g03.json",
+        "id": "r02_p1_g03",
+        "passage_id": "r02_p1",
+        "sha256": "df68482328e6f265eecd82dd127e6e7d5217f3e3dafe5d8bfee8ffbbf932655e",
+        "bytes": 1696,
+        "question_type": "multiple_choice",
+        "question_count": 2,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r02_p2_g01.json",
+        "id": "r02_p2_g01",
+        "passage_id": "r02_p2",
+        "sha256": "35d3b8baf94af356c3a37dad80a5c627e7987833dafcae168b7147e36c1cfc38",
+        "bytes": 3795,
+        "question_type": "flowchart_completion",
+        "question_count": 7,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r02_p2_g02.json",
+        "id": "r02_p2_g02",
+        "passage_id": "r02_p2",
+        "sha256": "299823ef00d4087d2ffbbefbaa59348f8a814f092685b4631f88bccd9ddcdcaa",
+        "bytes": 2114,
+        "question_type": "diagram_labelling",
+        "question_count": 4,
+        "media_status": "missing_image_text_only"
+      },
+      {
+        "path": "reading/groups/r02_p2_g03.json",
+        "id": "r02_p2_g03",
+        "passage_id": "r02_p2",
+        "sha256": "10f345cfeb30450b03e3fbb1704dba8701d753c859f3e0a1ac6e2498a674bded",
+        "bytes": 2362,
+        "question_type": "yes_no_not_given",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r02_p3_g01.json",
+        "id": "r02_p3_g01",
+        "passage_id": "r02_p3",
+        "sha256": "cb5b24f43c77a0b7518ef97be8f736fa5ff8a0b0d776382e88cd12d41ea7a7e5",
+        "bytes": 2701,
+        "question_type": "matching_headings",
+        "question_count": 5,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r02_p3_g02.json",
+        "id": "r02_p3_g02",
+        "passage_id": "r02_p3",
+        "sha256": "ce9137bd1edce5e97fdbab627a98eb1dde85490f5c0aa72a0888c76c174653aa",
+        "bytes": 2758,
+        "question_type": "yes_no_not_given",
+        "question_count": 5,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r02_p3_g03.json",
+        "id": "r02_p3_g03",
+        "passage_id": "r02_p3",
+        "sha256": "f053b3271e683594e5d45ab69d23509debb5684bff467f1902f1c40fd7b31592",
+        "bytes": 2747,
+        "question_type": "matching_features",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r03_p1_g01.json",
+        "id": "r03_p1_g01",
+        "passage_id": "r03_p1",
+        "sha256": "547aca61eb30664cb0dd466a3d8a652da9d3375ee92b9a01313d48fcc07d3798",
+        "bytes": 3233,
+        "question_type": "matching_headings",
+        "question_count": 6,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r03_p1_g02.json",
+        "id": "r03_p1_g02",
+        "passage_id": "r03_p1",
+        "sha256": "76e495cded8edef54e566b58b3f04b380d5bd2d90c004f8ff0b33d7f39f0e592",
+        "bytes": 2733,
+        "question_type": "sentence_completion",
+        "question_count": 5,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r03_p1_g03.json",
+        "id": "r03_p1_g03",
+        "passage_id": "r03_p1",
+        "sha256": "69716d86e92d6986f2f53729ad0be4154f4f0224d36f8ed0e23a3dd6c5a02b57",
+        "bytes": 1360,
+        "question_type": "multiple_choice",
+        "question_count": 1,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r03_p2_g01.json",
+        "id": "r03_p2_g01",
+        "passage_id": "r03_p2",
+        "sha256": "6812e2ecf9f3f5c5a49a5d947ad17bbdc9905c73f4cbde0c5b26e1567a8f60d3",
+        "bytes": 4157,
+        "question_type": "matching_headings",
+        "question_count": 8,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r03_p2_g02.json",
+        "id": "r03_p2_g02",
+        "passage_id": "r03_p2",
+        "sha256": "08eb5e57b8f4331fe356db8cdf969e82445fcee7380795166a2fecad73ac6d00",
+        "bytes": 3252,
+        "question_type": "sentence_completion",
+        "question_count": 6,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r03_p3_g01.json",
+        "id": "r03_p3_g01",
+        "passage_id": "r03_p3",
+        "sha256": "889348ac2cfb01b529181dd22215fd86f92750ab60e030c64a3280d7a1d4dfde",
+        "bytes": 3350,
+        "question_type": "yes_no_not_given",
+        "question_count": 6,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r03_p3_g02.json",
+        "id": "r03_p3_g02",
+        "passage_id": "r03_p3",
+        "sha256": "ced9e34fc5a4674701035361de8fbd5263d63cfcd47324c49cabe1663731bb8c",
+        "bytes": 2329,
+        "question_type": "multiple_choice",
+        "question_count": 2,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r03_p3_g03.json",
+        "id": "r03_p3_g03",
+        "passage_id": "r03_p3",
+        "sha256": "bb300171ef3a3348214f3a16003897f97e8de0f246ff395e9127b2bc14e4fb30",
+        "bytes": 2505,
+        "question_type": "matching_features",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r04_p1_g01.json",
+        "id": "r04_p1_g01",
+        "passage_id": "r04_p1",
+        "sha256": "7384f38ffc369a22448282fbfb95c8b9db8a02d36b8a86ab3ed9639f05eba3cc",
+        "bytes": 3028,
+        "question_type": "matching_headings",
+        "question_count": 5,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r04_p1_g02.json",
+        "id": "r04_p1_g02",
+        "passage_id": "r04_p1",
+        "sha256": "09e7e306a2c193425a7d4793abf01a37b576248f836451b619fbe52745f7eb6a",
+        "bytes": 1967,
+        "question_type": "sentence_completion",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r04_p1_g03.json",
+        "id": "r04_p1_g03",
+        "passage_id": "r04_p1",
+        "sha256": "2d210e27bb2803582f2ce6ca833643f3df9937ac52ba6db4fa6576aef0ab219f",
+        "bytes": 2646,
+        "question_type": "matching_features",
+        "question_count": 5,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r04_p2_g01.json",
+        "id": "r04_p2_g01",
+        "passage_id": "r04_p2",
+        "sha256": "2ba810a94e69bc905e66c2ef983f547c1fb5b016aed83f83b2481add44fd94d3",
+        "bytes": 3118,
+        "question_type": "matching_information",
+        "question_count": 6,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r04_p2_g02.json",
+        "id": "r04_p2_g02",
+        "passage_id": "r04_p2",
+        "sha256": "cfbb68bbfe398c71653b34a3807da53fb3d4988ea5f5ba4af8d125aa03ee7857",
+        "bytes": 2368,
+        "question_type": "matching_names",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r04_p2_g03.json",
+        "id": "r04_p2_g03",
+        "passage_id": "r04_p2",
+        "sha256": "c8b888fee3ac7b312374ab0e32de54876ba8ec22f8d5903f44a7efc556f254d7",
+        "bytes": 2481,
+        "question_type": "short_answer",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r04_p3_g01.json",
+        "id": "r04_p3_g01",
+        "passage_id": "r04_p3",
+        "sha256": "dd9a83a0eaf75e2ac6a35effe0bbf576c8995ce608ac0b2cae98443c3ba3e000",
+        "bytes": 2568,
+        "question_type": "yes_no_not_given",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r04_p3_g02.json",
+        "id": "r04_p3_g02",
+        "passage_id": "r04_p3",
+        "sha256": "957403bd3105b39bfefa64c0b543c455b69b635f751048e57fb51efcc7386f1d",
+        "bytes": 2509,
+        "question_type": "matching_features",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r04_p3_g03.json",
+        "id": "r04_p3_g03",
+        "passage_id": "r04_p3",
+        "sha256": "3f3e28f6b1d05dda0c980e046c036bd4e4a7c9c5f0bbe4b44c94eaf38042562e",
+        "bytes": 2092,
+        "question_type": "sentence_completion",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r04_p3_g04.json",
+        "id": "r04_p3_g04",
+        "passage_id": "r04_p3",
+        "sha256": "6ddb66a3f8b8c368d7c2f40883678d677dd8baa893dcfdf67e00e16ff84476c7",
+        "bytes": 1472,
+        "question_type": "multiple_choice",
+        "question_count": 1,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r05_p1_g01.json",
+        "id": "r05_p1_g01",
+        "passage_id": "r05_p1",
+        "sha256": "cd4f480e00a0413579dd0dea8c596727177b4ebe4da36033570a9b1b8cbdb659",
+        "bytes": 2391,
+        "question_type": "matching_headings",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r05_p1_g02.json",
+        "id": "r05_p1_g02",
+        "passage_id": "r05_p1",
+        "sha256": "7f49aaeda4228aa953b5e77efb4139a33b2a2638c0c142ac434fdf1e733a6c10",
+        "bytes": 1761,
+        "question_type": "multiple_choice",
+        "question_count": 2,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r05_p1_g03.json",
+        "id": "r05_p1_g03",
+        "passage_id": "r05_p1",
+        "sha256": "99520868b0ce5c655e426f4be89475d1c969e7681f7bc8bdfa928f00363d131c",
+        "bytes": 2528,
+        "question_type": "true_false_not_given",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r05_p1_g04.json",
+        "id": "r05_p1_g04",
+        "passage_id": "r05_p1",
+        "sha256": "b97987974a512d4c55c2dece6f7bb1561a5cc69b1a150c2ca446a1b5509c0341",
+        "bytes": 2283,
+        "question_type": "summary_completion",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r05_p2_g01.json",
+        "id": "r05_p2_g01",
+        "passage_id": "r05_p2",
+        "sha256": "eb29fdb5f9a00c6f73f7bff7549e59de754a650b39681feed6f8506fc7c6a878",
+        "bytes": 2429,
+        "question_type": "multiple_choice",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r05_p2_g02.json",
+        "id": "r05_p2_g02",
+        "passage_id": "r05_p2",
+        "sha256": "64629d5bbb2f0f1976114aa39cd983c79cd9e95aac7e1dfcfb16d4efa0e85271",
+        "bytes": 2558,
+        "question_type": "yes_no_not_given",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r05_p2_g03.json",
+        "id": "r05_p2_g03",
+        "passage_id": "r05_p2",
+        "sha256": "8c8ae97043529b40636d5f77e343498f1e3322e7e125ec2c35c12431d31b771c",
+        "bytes": 2926,
+        "question_type": "multiple_choice",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r05_p2_g04.json",
+        "id": "r05_p2_g04",
+        "passage_id": "r05_p2",
+        "sha256": "ac149d056d896358fd646144715b54318ce0cf8d4ddf8c59d928f0bd750da764",
+        "bytes": 2392,
+        "question_type": "summary_completion",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r05_p3_g01.json",
+        "id": "r05_p3_g01",
+        "passage_id": "r05_p3",
+        "sha256": "21b5697e078ffbfc9177a3aa39dd811c98d89573c3b13afc5cce69e1b60ebf7e",
+        "bytes": 2726,
+        "question_type": "matching_headings",
+        "question_count": 5,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r05_p3_g02.json",
+        "id": "r05_p3_g02",
+        "passage_id": "r05_p3",
+        "sha256": "cbc3873252179fb0e8882020429860d10255ebacf6cd078751920c4882491234",
+        "bytes": 2956,
+        "question_type": "multiple_choice",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r05_p3_g03.json",
+        "id": "r05_p3_g03",
+        "passage_id": "r05_p3",
+        "sha256": "2c67acd505419a30e4daddc995a94e4f01b7f4707da340bcb5f65dd54e744178",
+        "bytes": 2580,
+        "question_type": "true_false_not_given",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r06_p1_g01.json",
+        "id": "r06_p1_g01",
+        "passage_id": "r06_p1",
+        "sha256": "b48fa9f5aacc0136ee81c4a0e0a6c6b50c1cf3c256a37e7cfcb2c6aeaccea946",
+        "bytes": 3022,
+        "question_type": "yes_no_not_given",
+        "question_count": 5,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r06_p1_g02.json",
+        "id": "r06_p1_g02",
+        "passage_id": "r06_p1",
+        "sha256": "bc643140f7738aaf4060bcdcfd05c885c6d3e93c67dcd780014d779946280be3",
+        "bytes": 2056,
+        "question_type": "diagram_labelling",
+        "question_count": 3,
+        "media_status": "missing_image_text_only"
+      },
+      {
+        "path": "reading/groups/r06_p1_g03.json",
+        "id": "r06_p1_g03",
+        "passage_id": "r06_p1",
+        "sha256": "bb0f3bb1a628323a6b049b8ca4d7ca17ecb31158076cbda2da8c37026589ac26",
+        "bytes": 2733,
+        "question_type": "table_completion",
+        "question_count": 5,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r06_p2_g01.json",
+        "id": "r06_p2_g01",
+        "passage_id": "r06_p2",
+        "sha256": "c817cb967695e898f42915aef9b00829c95797e1c6d6b4f1070b41cf16a4a1d0",
+        "bytes": 2818,
+        "question_type": "matching_headings",
+        "question_count": 5,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r06_p2_g02.json",
+        "id": "r06_p2_g02",
+        "passage_id": "r06_p2",
+        "sha256": "f4f6085090a85627ea802dac059fd729a0b7bba575e7072dbccdcf7c6df038d9",
+        "bytes": 2532,
+        "question_type": "matching_features",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r06_p2_g03.json",
+        "id": "r06_p2_g03",
+        "passage_id": "r06_p2",
+        "sha256": "6bc40eb1960bd2860bace225d0745b7f9cd31fcb133906e3fc0ab3cf3648541a",
+        "bytes": 4391,
+        "question_type": "multiple_choice",
+        "question_count": 5,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r06_p2_g04.json",
+        "id": "r06_p2_g04",
+        "passage_id": "r06_p2",
+        "sha256": "a0858c61472de956d28d6739efb6b6ab1ecdfdc7b980b877da2f7c0e74e23d0f",
+        "bytes": 1152,
+        "question_type": "multiple_choice",
+        "question_count": 1,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r06_p3_g01.json",
+        "id": "r06_p3_g01",
+        "passage_id": "r06_p3",
+        "sha256": "ed8c4dde219e9f32e1b531d9b5cb1690d14af7854f40fba2f2c26535be2e9104",
+        "bytes": 3991,
+        "question_type": "yes_no_not_given",
+        "question_count": 7,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r06_p3_g02.json",
+        "id": "r06_p3_g02",
+        "passage_id": "r06_p3",
+        "sha256": "90b7912cf330918dc2dd78b6b43e5f51a8093b68b2d618d34d71561312098d12",
+        "bytes": 2269,
+        "question_type": "short_answer",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r06_p3_g03.json",
+        "id": "r06_p3_g03",
+        "passage_id": "r06_p3",
+        "sha256": "f36fa807866d3c489984b35eae44c73b3f3aa590d392cbe7ab2e024eec47d654",
+        "bytes": 1182,
+        "question_type": "multiple_choice",
+        "question_count": 1,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r07_p1_g01.json",
+        "id": "r07_p1_g01",
+        "passage_id": "r07_p1",
+        "sha256": "52f87b26350ce1755dbe4026bfb168687b32005fc99225544e6868edfaf3ce73",
+        "bytes": 3439,
+        "question_type": "true_false_not_given",
+        "question_count": 6,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r07_p1_g02.json",
+        "id": "r07_p1_g02",
+        "passage_id": "r07_p1",
+        "sha256": "4d3e7af0179cb1af145aba3aca83852581fff5dd327023cbecda3e7b8e182bbb",
+        "bytes": 3067,
+        "question_type": "matching_features",
+        "question_count": 6,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r07_p2_g01.json",
+        "id": "r07_p2_g01",
+        "passage_id": "r07_p2",
+        "sha256": "ab1ab97fe791cd96d5fa79f8dc4750750c0d4aeef5f97bcd14d5987c9688c2fb",
+        "bytes": 2079,
+        "question_type": "matching_headings",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r07_p2_g02.json",
+        "id": "r07_p2_g02",
+        "passage_id": "r07_p2",
+        "sha256": "5ec39ff71feb52a89f971d7577c34d9cf5e0be08b2ec35424fdf8b6ccfb88f5c",
+        "bytes": 3564,
+        "question_type": "yes_no_not_given",
+        "question_count": 6,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r07_p2_g03.json",
+        "id": "r07_p2_g03",
+        "passage_id": "r07_p2",
+        "sha256": "b2b524fe75ab90d2b9086e25644e8220c530784408209da962ed0f0e6f9377cb",
+        "bytes": 3629,
+        "question_type": "multiple_choice",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r07_p3_g01.json",
+        "id": "r07_p3_g01",
+        "passage_id": "r07_p3",
+        "sha256": "36c111ce80cb047e3f50db968b53fa8e00684c5dc6f7780ea35cb10d2eee4dd1",
+        "bytes": 2553,
+        "question_type": "multiple_choice",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r07_p3_g02.json",
+        "id": "r07_p3_g02",
+        "passage_id": "r07_p3",
+        "sha256": "48f0e9446d97773c6302dbf5c7a8ba5cbb818d0251a268f3b66e1e7695464e33",
+        "bytes": 3481,
+        "question_type": "true_false_not_given",
+        "question_count": 6,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r07_p3_g03.json",
+        "id": "r07_p3_g03",
+        "passage_id": "r07_p3",
+        "sha256": "79223d0e4f40e91932575da4966be42429fcff18092ce190dca967f3d29b14d8",
+        "bytes": 2009,
+        "question_type": "matching_features",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r07_p3_g04.json",
+        "id": "r07_p3_g04",
+        "passage_id": "r07_p3",
+        "sha256": "d14c6b3e6b22286dc225c1fb5370f01db5943cc061bcc4ff5ef436007c419779",
+        "bytes": 2057,
+        "question_type": "matching_features",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r08_p1_g01.json",
+        "id": "r08_p1_g01",
+        "passage_id": "r08_p1",
+        "sha256": "12a2c89451ded25482ebca0b6f9595c30437248ce07c00f450b16f5be8988247",
+        "bytes": 2872,
+        "question_type": "matching_features",
+        "question_count": 5,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r08_p1_g02.json",
+        "id": "r08_p1_g02",
+        "passage_id": "r08_p1",
+        "sha256": "21582acd4d523923042bcc5b915ffb4594347fd6f6040b79933497c1e53c47ea",
+        "bytes": 3100,
+        "question_type": "yes_no_not_given",
+        "question_count": 5,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r08_p1_g03.json",
+        "id": "r08_p1_g03",
+        "passage_id": "r08_p1",
+        "sha256": "e4de24cf813ed0dcd911af7d3761e2c43566351e514c4be389fe01d6d4cd5656",
+        "bytes": 2603,
+        "question_type": "multiple_choice",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r08_p2_g01.json",
+        "id": "r08_p2_g01",
+        "passage_id": "r08_p2",
+        "sha256": "27959477622825a5eab7da56c34db573a8e3d683ad172bf5308a27fc711602cf",
+        "bytes": 1993,
+        "question_type": "multiple_choice",
+        "question_count": 2,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r08_p2_g02.json",
+        "id": "r08_p2_g02",
+        "passage_id": "r08_p2",
+        "sha256": "2c0d3f9ea62687bf4c77f336eca129178d7ccf2431232b1caa5584358240f3fd",
+        "bytes": 1154,
+        "question_type": "multiple_choice",
+        "question_count": 1,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r08_p2_g03.json",
+        "id": "r08_p2_g03",
+        "passage_id": "r08_p2",
+        "sha256": "4911b0b257f0644f6f018209f115dab66ce5221badc1c1c16bc754dc682868fe",
+        "bytes": 1826,
+        "question_type": "short_answer",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r08_p2_g04.json",
+        "id": "r08_p2_g04",
+        "passage_id": "r08_p2",
+        "sha256": "e267475882938298f068aa0c5c23291d10bf0b88f70999448259c50b63bd0142",
+        "bytes": 3762,
+        "question_type": "yes_no_not_given",
+        "question_count": 7,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r08_p2_g05.json",
+        "id": "r08_p2_g05",
+        "passage_id": "r08_p2",
+        "sha256": "be99590b28d29917b8e28704254eebe69f95bbe68e53ead77a0512a1537efd9f",
+        "bytes": 1182,
+        "question_type": "multiple_choice",
+        "question_count": 1,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r08_p3_g01.json",
+        "id": "r08_p3_g01",
+        "passage_id": "r08_p3",
+        "sha256": "8d84160f25283c9d136660399558bc6149bbec5bbef00c1ce9cbee09d22e9ca6",
+        "bytes": 2837,
+        "question_type": "multiple_choice",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r08_p3_g02.json",
+        "id": "r08_p3_g02",
+        "passage_id": "r08_p3",
+        "sha256": "a93552bcbdfe444efb785af617b85d8f84ddc58393edf4657b2fee42fd067826",
+        "bytes": 3169,
+        "question_type": "summary_completion",
+        "question_count": 6,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r08_p3_g03.json",
+        "id": "r08_p3_g03",
+        "passage_id": "r08_p3",
+        "sha256": "9d7088c1f5d1383711dbd6257fa957412edd41bffa658a6098e18b245c52341a",
+        "bytes": 2519,
+        "question_type": "matching_features",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r09_p1_g01.json",
+        "id": "r09_p1_g01",
+        "passage_id": "r09_p1",
+        "sha256": "f0a3bf5a16790e517e505f9919daef3da9530762527c4cf02412f2b28eb81da1",
+        "bytes": 2518,
+        "question_type": "multiple_choice",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r09_p1_g02.json",
+        "id": "r09_p1_g02",
+        "passage_id": "r09_p1",
+        "sha256": "c0b1c6cb7267983e616aba24f88b1d6f11800d5338bdeb46364105fc2ae96bce",
+        "bytes": 2382,
+        "question_type": "summary_completion",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r09_p1_g03.json",
+        "id": "r09_p1_g03",
+        "passage_id": "r09_p1",
+        "sha256": "d62c052f2726cbb82ac2bf4291d577093d8f3a5d4a8d686726a455b910a37a45",
+        "bytes": 3353,
+        "question_type": "true_false_not_given",
+        "question_count": 6,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r09_p2_g01.json",
+        "id": "r09_p2_g01",
+        "passage_id": "r09_p2",
+        "sha256": "792fb54843795f2c490029db27bc0001b539d096746ee723b802473006cea1fe",
+        "bytes": 3222,
+        "question_type": "matching_headings",
+        "question_count": 6,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r09_p2_g02.json",
+        "id": "r09_p2_g02",
+        "passage_id": "r09_p2",
+        "sha256": "d53e4c825f7bdee26a6995f4202e3452c2918ecddb402cd84e1243f2449805d1",
+        "bytes": 2949,
+        "question_type": "multiple_choice",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r09_p2_g03.json",
+        "id": "r09_p2_g03",
+        "passage_id": "r09_p2",
+        "sha256": "cd8da2c29ac59a0addc85f0bf4c5f834139072e1ccabb9643707e681949f7085",
+        "bytes": 2487,
+        "question_type": "true_false_not_given",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r09_p3_g01.json",
+        "id": "r09_p3_g01",
+        "passage_id": "r09_p3",
+        "sha256": "c15ac90a07a876b15fcb759ef6b32d65c95d2c71781351dc5ceeb12565dbd3d9",
+        "bytes": 3422,
+        "question_type": "yes_no_not_given",
+        "question_count": 6,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r09_p3_g02.json",
+        "id": "r09_p3_g02",
+        "passage_id": "r09_p3",
+        "sha256": "51ca0fba2435add474e9a07ffe6c562b251e815d7562ad0bd149526d69d416cf",
+        "bytes": 3871,
+        "question_type": "multiple_choice",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r09_p3_g03.json",
+        "id": "r09_p3_g03",
+        "passage_id": "r09_p3",
+        "sha256": "881676169b197285e31828b728e67d5b4956736a2dbf2347956c2919a4c0ee76",
+        "bytes": 2728,
+        "question_type": "matching_features",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r10_p1_g01.json",
+        "id": "r10_p1_g01",
+        "passage_id": "r10_p1",
+        "sha256": "f290e70d426ff2d7b0c0f9bac3a2754e7eda25efb91bea7b0e5b11a85471ef7c",
+        "bytes": 4029,
+        "question_type": "summary_completion",
+        "question_count": 8,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r10_p1_g02.json",
+        "id": "r10_p1_g02",
+        "passage_id": "r10_p1",
+        "sha256": "b94f51c7669d743af00111adf82ba1d1229e1cb804c6c55b27813c4f17bedfda",
+        "bytes": 2140,
+        "question_type": "multiple_choice",
+        "question_count": 2,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r10_p1_g03.json",
+        "id": "r10_p1_g03",
+        "passage_id": "r10_p1",
+        "sha256": "77facb2ebe7d2dfe77af6255343ce8856fe9e29521f0a13264475409c52caaf4",
+        "bytes": 1973,
+        "question_type": "true_false_not_given",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r10_p2_g01.json",
+        "id": "r10_p2_g01",
+        "passage_id": "r10_p2",
+        "sha256": "6d75b5d8f11f44133bc284582bdb75e2b32e91384c6e184cbac0d8bc39158359",
+        "bytes": 3874,
+        "question_type": "true_false_not_given",
+        "question_count": 7,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r10_p2_g02.json",
+        "id": "r10_p2_g02",
+        "passage_id": "r10_p2",
+        "sha256": "e2d52670c3029499749354dc6f792d78c73050f72264d33104afa2997028617e",
+        "bytes": 1893,
+        "question_type": "short_answer",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r10_p2_g03.json",
+        "id": "r10_p2_g03",
+        "passage_id": "r10_p2",
+        "sha256": "5cf2e0b6e40bb4870b6b3a8dfbd82052a0fde8639f99d64f2f0e85031c64dd49",
+        "bytes": 2379,
+        "question_type": "matching_names",
+        "question_count": 4,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r10_p3_g01.json",
+        "id": "r10_p3_g01",
+        "passage_id": "r10_p3",
+        "sha256": "b655e886f6c1a0707a25adc54a4ae0f7d8b95ac5601a4115f18238ffbd1b759c",
+        "bytes": 3709,
+        "question_type": "sentence_completion",
+        "question_count": 7,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r10_p3_g02.json",
+        "id": "r10_p3_g02",
+        "passage_id": "r10_p3",
+        "sha256": "18d52ef66ce964722d089af3115db22e0b35ba6181444acd93111d4919520941",
+        "bytes": 2132,
+        "question_type": "true_false_not_given",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r10_p3_g03.json",
+        "id": "r10_p3_g03",
+        "passage_id": "r10_p3",
+        "sha256": "0728fc69f3d3df5c146c8b8d6193f38ac48d689eb7706853868592ddf9b775c5",
+        "bytes": 1922,
+        "question_type": "short_answer",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r14_p1_g01.json",
+        "id": "r14_p1_g01",
+        "passage_id": "r14_p1",
+        "sha256": "aef9682c0d23946770ddb47f78c64850df69ddef2c378645c9f0281ec1bc0a38",
+        "bytes": 5533,
+        "question_type": "true_false_not_given",
+        "question_count": 6,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r14_p1_g02.json",
+        "id": "r14_p1_g02",
+        "passage_id": "r14_p1",
+        "sha256": "a548d63136e5e4970dc52375c9c6b22061a191eb8286ab41ba1b482b840b62ca",
+        "bytes": 6199,
+        "question_type": "summary_completion",
+        "question_count": 7,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r14_p2_g01.json",
+        "id": "r14_p2_g01",
+        "passage_id": "r14_p2",
+        "sha256": "f1f2d448a90657a6f87e4a8f3401170e0b3f85631ad9a1fa34a8716502c8c814",
+        "bytes": 6085,
+        "question_type": "matching_headings",
+        "question_count": 7,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r14_p2_g02.json",
+        "id": "r14_p2_g02",
+        "passage_id": "r14_p2",
+        "sha256": "e98c20ba5685c5152649648ce65699fd77d132b1aadd691b0c1e39d71cd83eaa",
+        "bytes": 5077,
+        "question_type": "matching_features",
+        "question_count": 6,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r14_p3_g01.json",
+        "id": "r14_p3_g01",
+        "passage_id": "r14_p3",
+        "sha256": "1bff77c6ce99773e4867695d2e6e91d1b0812dc38f7758cafda217bc482520d6",
+        "bytes": 6986,
+        "question_type": "multiple_choice",
+        "question_count": 5,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r14_p3_g02.json",
+        "id": "r14_p3_g02",
+        "passage_id": "r14_p3",
+        "sha256": "8ed3be00b49e40e471a1d693ffabdc4adc1f1f16f8eab11c86e8fbdd70010948",
+        "bytes": 4516,
+        "question_type": "yes_no_not_given",
+        "question_count": 5,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/r14_p3_g03.json",
+        "id": "r14_p3_g03",
+        "passage_id": "r14_p3",
+        "sha256": "fbf43c748836099ef02add724a7a49ca8803d675d809cfd636e15cc6ab5c642d",
+        "bytes": 3337,
+        "question_type": "short_answer",
+        "question_count": 4,
+        "media_status": "not_required"
+      }
+    ],
+    "presets": [
+      {
+        "path": "presets/interest_business.json",
+        "id": "interest_business",
+        "sha256": "db0f43f7dfbacece3dfac886eeccdd3eda4c38402e7bda47bf1b4c5306c6b929",
+        "bytes": 543,
+        "session_mode": "interest_preset"
+      },
+      {
+        "path": "presets/interest_culture.json",
+        "id": "interest_culture",
+        "sha256": "8c4735df3fa83e3bdbd247de459b2d6e7e23d32302385613d2080403b9279f2d",
+        "bytes": 541,
+        "session_mode": "interest_preset"
+      },
+      {
+        "path": "presets/interest_daily.json",
+        "id": "interest_daily",
+        "sha256": "2d9e70cc0f1c1bbd5702c311cb9525c868ce38c6001f3ad4e715585bbf877d86",
+        "bytes": 532,
+        "session_mode": "interest_preset"
+      },
+      {
+        "path": "presets/interest_science.json",
+        "id": "interest_science",
+        "sha256": "cdf8ac9f2e7213604bcbb169d3a85e5e8f32432a008e9c0d8a6190fcb0a526e2",
+        "bytes": 544,
+        "session_mode": "interest_preset"
+      },
+      {
+        "path": "presets/interest_travel.json",
+        "id": "interest_travel",
+        "sha256": "85100506c690cd372d559d1464d93683059c3fc4d2998fc63254ff7ee1bbd573",
+        "bytes": 540,
+        "session_mode": "interest_preset"
+      },
+      {
+        "path": "presets/long_reading_b2_c1.json",
+        "id": "long_reading_b2_c1",
+        "sha256": "9c860b911e668f911ccf9168c109063a76d9b9ed618201f32fc0fc9ad41151b6",
+        "bytes": 494,
+        "session_mode": "long_reading"
+      },
+      {
+        "path": "presets/short_daily.json",
+        "id": "short_daily",
+        "sha256": "a29fd24e97fedbcf02c273e833cd7da41e02a4ea98b2cb39989afcbb8f70aed7",
+        "bytes": 541,
+        "session_mode": "micro_lesson"
+      }
+    ]
+  }
+}

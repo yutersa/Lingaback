@@ -1,0 +1,81 @@
+{
+  "id": "r03_p3_g03",
+  "passage_id": "r03_p3",
+  "source_group_id": "35-38",
+  "question_range": "35-38",
+  "question_type": "matching_features",
+  "selection_mode": "single",
+  "instruction": "According to the passage, which FOUR of the following factors have contributed to the rise in working hours? Choose FOUR letters A-G and write them in boxes 35-38 on your answer sheet (in any order).",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "A Decline in overall industrial output",
+    "B High fixed costs of employer-provided benefits",
+    "C Compulsory government overtime mandates",
+    "D Consumerism and the drive to maintain living standards despite stagnant wages",
+    "E Universal adoption of five-day work weeks",
+    "F Fear of corporate downsizing and job insecurity",
+    "G Inflexible full-time corporate culture"
+  ],
+  "questions": [
+    {
+      "id": "r03_q35",
+      "question_number": 35,
+      "text": "Factor contributing to longer work hours (1)",
+      "options": null,
+      "correct_answer": "B",
+      "acceptable_answers": [
+        "B"
+      ],
+      "explanation": null,
+      "location_in_text": "fringe benefits per worker",
+      "cefr_level": "C1",
+      "difficulty_elo": 1790
+    },
+    {
+      "id": "r03_q36",
+      "question_number": 36,
+      "text": "Factor contributing to longer work hours (2)",
+      "options": null,
+      "correct_answer": "D",
+      "acceptable_answers": [
+        "D"
+      ],
+      "explanation": null,
+      "location_in_text": "consumerist treadmill and stagnant real earnings",
+      "cefr_level": "C1",
+      "difficulty_elo": 1790
+    },
+    {
+      "id": "r03_q37",
+      "question_number": 37,
+      "text": "Factor contributing to longer work hours (3)",
+      "options": null,
+      "correct_answer": "F",
+      "acceptable_answers": [
+        "F"
+      ],
+      "explanation": null,
+      "location_in_text": "downsizing fear and retaining one's position",
+      "cefr_level": "C1",
+      "difficulty_elo": 1790
+    },
+    {
+      "id": "r03_q38",
+      "question_number": 38,
+      "text": "Factor contributing to longer work hours (4)",
+      "options": null,
+      "correct_answer": "G",
+      "acceptable_answers": [
+        "G"
+      ],
+      "explanation": null,
+      "location_in_text": "corporate norms penalizing part-time arrangements",
+      "cefr_level": "C1",
+      "difficulty_elo": 1790
+    }
+  ]
+}

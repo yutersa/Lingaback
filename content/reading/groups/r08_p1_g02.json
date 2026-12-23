@@ -1,0 +1,91 @@
+{
+  "id": "r08_p1_g02",
+  "passage_id": "r08_p1",
+  "source_group_id": "6-10",
+  "question_range": "6-10",
+  "question_type": "yes_no_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements reflect the claims of the writer in Reading Passage 1? In boxes 6-10 on your answer sheet write:\nYES if the statement reflects the claims of the writer\nNO if the statement contradicts the claims of the writer\nNOT GIVEN if it is impossible to say what the writer thinks about this",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r08_q06",
+      "question_number": 6,
+      "text": "According to British research, a mere twelve per cent of vehicles tested produced over fifty per cent of total pollution produced by the sample group.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "gross-polluter principle: 12% of vehicles generate over half the pollutants",
+      "cefr_level": "C1",
+      "difficulty_elo": 1830
+    },
+    {
+      "id": "r08_q07",
+      "question_number": 7,
+      "text": "It is currently possible to measure the pollution coming from individual vehicles whilst they are moving.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "cross-road infrared sensors analyze exhaust fumes instantly as cars pass",
+      "cefr_level": "C1",
+      "difficulty_elo": 1830
+    },
+    {
+      "id": "r08_q08",
+      "question_number": 8,
+      "text": "Residents of Los Angeles are now tending to reduce the yearly distances they travel by car.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "total vehicle miles travelled continues to climb inexorably",
+      "cefr_level": "C1",
+      "difficulty_elo": 1830
+    },
+    {
+      "id": "r08_q09",
+      "question_number": 9,
+      "text": "Car-pooling has steadily become more popular in Los Angeles in recent years.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "average vehicle occupancy has actually dropped despite carpool incentives",
+      "cefr_level": "C1",
+      "difficulty_elo": 1830
+    },
+    {
+      "id": "r08_q10",
+      "question_number": 10,
+      "text": "Charging drivers for entering certain parts of the city has been successfully done in Cambridge, England.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "Cambridge scheme was abandoned after public resistance and trial failure",
+      "cefr_level": "C1",
+      "difficulty_elo": 1830
+    }
+  ]
+}

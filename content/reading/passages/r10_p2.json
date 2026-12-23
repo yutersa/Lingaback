@@ -1,0 +1,47 @@
+{
+  "id": "r10_p2",
+  "source_test_id": "reading_10",
+  "passage_number": 2,
+  "title": "What's so funny?",
+  "subtitle": "John McCrone reviews recent neuropsychological and evolutionary research into laughter.",
+  "text": "Laughter is one of the greatest and most infectious delights of human life. It has the ability to defuse tension, foster intimacy, and bring joy. Yet scientifically, the biomechanics and neural circuitry behind humour have long remained a puzzle.\n\nNeuroscientists have recently used advanced EEG and functional neuroimaging to track what happens in the brain when a joke is heard. Processing humour requires an intricate sequence across both cerebral hemispheres. First, the left hemisphere processes language and word meaning, setting up a routine expectation. Next, when the punchline delivers an incongruity or clash of logic, the right hemisphere is activated to bridge the cognitive gap. Finally, once the listener grasps the twist, the limbic system—the emotional heart of the brain—is stimulated, releasing dopamine and triggering the motor response of chuckling or guffawing.\n\nDr Peter Derks, an experimental psychologist at William and Mary College, demonstrated that humour involves rapid waves of electrical activity sweeping through the brain within 300 to 400 milliseconds of encountering a joke. This speed indicates that humour is not merely an afterthought, but an essential cognitive mechanism for problem solving and evaluating incoming information.\n\nFrom an evolutionary standpoint, laughter appears far older than spoken language. Robert Provine of the University of Maryland conducted field studies recording thousands of spontaneous laughs in social settings. Remarkably, he discovered that less than 20 per cent of natural human laughter occurs in response to structured jokes. Instead, laughter functions as a social bonding glue, signalling safety, playful intent, and group cohesion. Chimpanzees exhibit a panting vocalization during rough-and-tumble play that researchers consider the evolutionary forerunner of human laughter.",
+  "paragraphs": [
+    {
+      "id": "P1",
+      "text": "Laughter is one of the greatest and most infectious delights of human life. It has the ability to defuse tension, foster intimacy, and bring joy. Yet scientifically, the biomechanics and neural circuitry behind humour have long remained a puzzle."
+    },
+    {
+      "id": "P2",
+      "text": "Neuroscientists have recently used advanced EEG and functional neuroimaging to track what happens in the brain when a joke is heard. Processing humour requires an intricate sequence across both cerebral hemispheres. First, the left hemisphere processes language and word meaning, setting up a routine expectation. Next, when the punchline delivers an incongruity or clash of logic, the right hemisphere is activated to bridge the cognitive gap. Finally, once the listener grasps the twist, the limbic system—the emotional heart of the brain—is stimulated, releasing dopamine and triggering the motor response of chuckling or guffawing."
+    },
+    {
+      "id": "P3",
+      "text": "Dr Peter Derks, an experimental psychologist at William and Mary College, demonstrated that humour involves rapid waves of electrical activity sweeping through the brain within 300 to 400 milliseconds of encountering a joke. This speed indicates that humour is not merely an afterthought, but an essential cognitive mechanism for problem solving and evaluating incoming information."
+    },
+    {
+      "id": "P4",
+      "text": "From an evolutionary standpoint, laughter appears far older than spoken language. Robert Provine of the University of Maryland conducted field studies recording thousands of spontaneous laughs in social settings. Remarkably, he discovered that less than 20 per cent of natural human laughter occurs in response to structured jokes. Instead, laughter functions as a social bonding glue, signalling safety, playful intent, and group cohesion. Chimpanzees exhibit a panting vocalization during rough-and-tumble play that researchers consider the evolutionary forerunner of human laughter."
+    }
+  ],
+  "word_count": 267,
+  "estimated_minutes": 20,
+  "primary_interest": "daily",
+  "interest_codes": [
+    "daily",
+    "science"
+  ],
+  "subtopics": [
+    "psychology",
+    "neuroscience"
+  ],
+  "cefr_level": "B2",
+  "difficulty_elo": 1640,
+  "group_ids": [
+    "r10_p2_g01",
+    "r10_p2_g02",
+    "r10_p2_g03"
+  ],
+  "session_modes": [
+    "long_reading"
+  ]
+}

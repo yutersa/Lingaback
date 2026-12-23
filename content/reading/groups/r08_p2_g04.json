@@ -1,0 +1,119 @@
+{
+  "id": "r08_p2_g04",
+  "passage_id": "r08_p2",
+  "source_group_id": "20-26",
+  "question_range": "20-26",
+  "question_type": "yes_no_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements reflect the situation as described by the writer in Reading Passage 2? In boxes 20-26 write:\nYES if the statement reflects the situation as described by the writer\nNO if the statement contradicts the writer\nNOT GIVEN if it is impossible to know what the situation is from the passage",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r08_q20",
+      "question_number": 20,
+      "text": "In 1903 women in Australia were still not allowed to vote.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "Australian women won federal voting rights in 1902, ahead of Britain",
+      "cefr_level": "C1",
+      "difficulty_elo": 1850
+    },
+    {
+      "id": "r08_q21",
+      "question_number": 21,
+      "text": "The main organs of communication for the WSPU were its two newspapers.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "Votes for Women and The Suffragette acted as vital propaganda organs",
+      "cefr_level": "C1",
+      "difficulty_elo": 1850
+    },
+    {
+      "id": "r08_q22",
+      "question_number": 22,
+      "text": "The work of the WSPU was mainly confined to London and the south.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "branches spread throughout the industrial north and Scotland",
+      "cefr_level": "C1",
+      "difficulty_elo": 1850
+    },
+    {
+      "id": "r08_q23",
+      "question_number": 23,
+      "text": "The WSPU's newspapers were mainly devoted to society news and gossip.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "focused on political argument, legal cases, and suffrage campaign reports",
+      "cefr_level": "C1",
+      "difficulty_elo": 1850
+    },
+    {
+      "id": "r08_q24",
+      "question_number": 24,
+      "text": "The Woman's Exhibition in 1909 met with great opposition from Parliament.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Parliamentary reaction to the exhibition itself is not mentioned",
+      "cefr_level": "C1",
+      "difficulty_elo": 1850
+    },
+    {
+      "id": "r08_q25",
+      "question_number": 25,
+      "text": "The Museum of London exhibition includes some of the goods sold by the movement.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "original tea sets, sashes, and postcards displayed",
+      "cefr_level": "C1",
+      "difficulty_elo": 1850
+    },
+    {
+      "id": "r08_q26",
+      "question_number": 26,
+      "text": "The opponents of the suffragettes made films opposing the movement.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Anti-suffrage films are not mentioned",
+      "cefr_level": "C1",
+      "difficulty_elo": 1850
+    }
+  ]
+}

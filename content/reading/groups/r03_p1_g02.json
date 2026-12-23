@@ -1,0 +1,93 @@
+{
+  "id": "r03_p1_g02",
+  "passage_id": "r03_p1",
+  "source_group_id": "7-11",
+  "question_range": "7-11",
+  "question_type": "sentence_completion",
+  "selection_mode": "single",
+  "instruction": "Label the diagram below. Choose NO MORE THAN THREE WORDS from the passage for each answer. Write your answers in boxes 7-11 on your answer sheet.",
+  "context_title": "THE LANGUAGE ACTIVATOR SYSTEM",
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r03_q07",
+      "question_number": 7,
+      "text": "Information source input: ... (7) ... written corpus",
+      "options": null,
+      "correct_answer": "existing",
+      "acceptable_answers": [
+        "existing"
+      ],
+      "explanation": null,
+      "location_in_text": "This has been the basis — along with the company's existing written corpus",
+      "cefr_level": "B2",
+      "difficulty_elo": 1660
+    },
+    {
+      "id": "r03_q08",
+      "question_number": 8,
+      "text": "Lexical connections: key words followed by ... (8) ...",
+      "options": null,
+      "correct_answer": "related phrases",
+      "acceptable_answers": [
+        "related phrases",
+        "phrases"
+      ],
+      "explanation": null,
+      "location_in_text": "key words are followed by related phrases",
+      "cefr_level": "B2",
+      "difficulty_elo": 1660
+    },
+    {
+      "id": "r03_q09",
+      "question_number": 9,
+      "text": "Semantic classification based on natural ... (9) ...",
+      "options": null,
+      "correct_answer": "meanings",
+      "acceptable_answers": [
+        "meanings",
+        "forms"
+      ],
+      "explanation": null,
+      "location_in_text": "gist of paragraph D",
+      "cefr_level": "B2",
+      "difficulty_elo": 1660
+    },
+    {
+      "id": "r03_q10",
+      "question_number": 10,
+      "text": "Contrasting written structure with ... (10) ... English",
+      "options": null,
+      "correct_answer": "spoken",
+      "acceptable_answers": [
+        "spoken",
+        "real",
+        "oral"
+      ],
+      "explanation": null,
+      "location_in_text": "written English works in a very different way to spoken English",
+      "cefr_level": "B2",
+      "difficulty_elo": 1660
+    },
+    {
+      "id": "r03_q11",
+      "question_number": 11,
+      "text": "Analysis of verbal fillers such as ... (11) ...",
+      "options": null,
+      "correct_answer": "noise",
+      "acceptable_answers": [
+        "noise",
+        "pauses",
+        "noises and pauses"
+      ],
+      "explanation": null,
+      "location_in_text": "reveals the power of the pauses and noises we use",
+      "cefr_level": "B2",
+      "difficulty_elo": 1660
+    }
+  ]
+}

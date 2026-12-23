@@ -1,0 +1,952 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lingua_math_core/lingua_math_core.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:yazykoved_mobile/core/error/error_banner_presenter.dart';
+import 'package:yazykoved_mobile/core/error/result.dart';
+import 'package:yazykoved_mobile/core/l10n/l10n_extension.dart';
+import 'package:yazykoved_mobile/core/router/app_routes.dart';
+import 'package:yazykoved_mobile/core/theme/design_system.dart';
+import 'package:yazykoved_mobile/core/utils/ru_formatters.dart';
+import 'package:yazykoved_mobile/features/learn/domain/learn_models.dart';
+import 'package:yazykoved_mobile/features/learn/presentation/learn_cubit.dart';
+import 'package:yazykoved_mobile/features/learn/presentation/learn_state.dart';
+import 'package:yazykoved_mobile/features/sync/presentation/sync_status_banner.dart';
+
+final class const LearnPage({super.key}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final disableAnimations = MediaQuery.disableAnimationsOf(context);
+    return Scaffold(
+      backgroundColor: AppColors.canvas,
+      body: SafeArea(
+        bottom: false,
+        child: BlocBuilder<LearnCubit, LearnState>(
+          builder: (context, state) => AnimatedSwitcher(
+            duration: disableAnimations ? Duration.zero : AppMotion.modalFade,
+            switchInCurve: Curves.easeOutCubic,
+            switchOutCurve: Curves.easeInCubic,
+            child: switch (state) {
+              LearnLoading() => const EditorialLoadingState(
+                key: ValueKey<String>('learn-loading'),
+              ),
+              LearnError(:final failure) => _LearnErrorView(
+                key: const ValueKey<String>('learn-error'),
+                message: failure.uiMessageRu,
+                onRetry: () => context.read<LearnCubit>().load(),
+              ),
+              LearnReady() => _LearnReadyView(
+                key: const ValueKey<String>('learn-ready'),
+                state: state,
+                onRefresh: () => context.read<LearnCubit>().load(silent: true),
+                onStartLesson: ({presetId, focusInterest}) =>
+                    _handleStartLesson(
+                      context,
+                      presetId: presetId,
+                      focusInterest: focusInterest,
+                    ),
+                onRefillHearts: () => _handleRefillHearts(context),
+                onOpenReading: () => context.push(AppRoutes.reading),
+                onOpenLesson: (lessonId) =>
+                    _handleOpenLesson(context, lessonId),
+              ),
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _handleOpenLesson(BuildContext context, String lessonId) async {
+    final cubit = context.read<LearnCubit>();
+    await context.push<bool>(AppRoutes.lessonPath(lessonId));
+    if (context.mounted) {
+      await cubit.load(silent: true);
+    }
+  }
+
+  Future<void> _handleStartLesson(
+    BuildContext context, {
+    String? presetId,
+    String? focusInterest,
+  }) async {
+    final cubit = context.read<LearnCubit>();
+    final result = await cubit.startLesson(
+      presetId: presetId,
+      focusInterest: focusInterest,
+    );
+    if (!context.mounted) {
+      return;
+    }
+    switch (result) {
+      case Ok(:final value):
+        await context.push<bool>(AppRoutes.lessonPath(value));
+        if (context.mounted) {
+          await cubit.load(silent: true);
+        }
+      case Err(:final failure):
+        ErrorBannerHost.maybeOf(context)?.presentForeground(failure);
+    }
+  }
+
+  Future<void> _handleRefillHearts(BuildContext context) async {
+    final result = await context.read<LearnCubit>().refillHearts();
+    if (!context.mounted) {
+      return;
+    }
+    if (result case Err(:final failure)) {
+      ErrorBannerHost.maybeOf(context)?.presentForeground(failure);
+    }
+  }
+}
+
+final class const _LearnReadyView({
+  required final LearnReady state,
+  required final Future<void> Function() onRefresh,
+  required final Future<void> Function({
+    String? presetId,
+    String? focusInterest,
+  })
+  onStartLesson,
+  required final VoidCallback onRefillHearts,
+  required final VoidCallback onOpenReading,
+  required final ValueChanged<String> onOpenLesson,
+  super.key,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final showLongReadingCard = SessionModeAdvisor.shouldRecommendLongReading(
+      level: state.user.currentLevel,
+      preferredMode: state.preferredSessionMode,
+    );
+    final interestPresets = [
+      for (final preset in state.presets)
+        if (preset.sessionMode == PresetSessionMode.interestPreset) preset,
+    ];
+    final weekDays = _buildWeeklyDays(
+      context,
+      state.user,
+      state.weeklyActivity,
+    );
+    final hasHearts = state.user.isPremium || state.user.hearts > 0;
+    final isBusy = state.isStartingLesson || state.isRefillingHearts;
+    final recentLessons = state.recentLessons.take(3).toList();
+    final viewportHeight = MediaQuery.sizeOf(context).height;
+    final isCompactViewport = viewportHeight < 640;
+    final isShortViewport = viewportHeight < 720;
+    final topClearance = isCompactViewport
+        ? 112.0
+        : (isShortViewport ? 114.0 : 120.0);
+
+    return Stack(
+      children: [
+        RefreshIndicator(
+          color: AppColors.inkPrimary,
+          backgroundColor: AppColors.surfacePrimary,
+          edgeOffset: topClearance,
+          onRefresh: onRefresh,
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: EdgeInsets.only(top: topClearance, bottom: 96),
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 20),
+                    child: SyncStatusBanner(),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: _LearnHeroSection(
+                      state: state,
+                      onStartLesson: onStartLesson,
+                      onRefillHearts: onRefillHearts,
+                    ),
+                  ),
+                  if (interestPresets.isNotEmpty) ...[
+                    const SizedBox(height: 28),
+                    _InterestPresetsStrip(
+                      presets: interestPresets,
+                      enabled: !isBusy && hasHearts,
+                      onSelectPreset: (preset) => onStartLesson(
+                        presetId: preset.id,
+                        focusInterest: preset.interestCodes.isNotEmpty
+                            ? preset.interestCodes.first
+                            : null,
+                      ),
+                    ),
+                  ],
+                  if (showLongReadingCard) ...[
+                    const SizedBox(height: 28),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: _LongReadingCard(onOpenReading: onOpenReading),
+                    ),
+                  ],
+                  const SizedBox(height: 28),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: HabitMosaicPromoCard(
+                      title: l10n.learnHabitPromoTitle,
+                      body: l10n.learnHabitPromoBody,
+                      ctaLabel: l10n.learnHabitPromoCta,
+                      isLoading: state.isStartingLesson,
+                      enabled: !isBusy,
+                      onCtaTap: () {
+                        if (isBusy) {
+                          return;
+                        }
+                        if (hasHearts) {
+                          unawaited(onStartLesson());
+                        } else {
+                          onRefillHearts();
+                        }
+                      },
+                    ),
+                  ),
+                  if (recentLessons.isNotEmpty) ...[
+                    const SizedBox(height: 28),
+                    _RecentLessonsSection(
+                      lessons: recentLessons,
+                      canStartLesson: !isBusy && hasHearts,
+                      onOpenLesson: onOpenLesson,
+                      onStartLesson: onStartLesson,
+                    ),
+                  ],
+                  const SizedBox(height: 32),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          l10n.learnGrammarSectionTitle,
+                          style: AppTypography.h2,
+                        ),
+                        const SizedBox(height: 14),
+                        _GrammarTopicsCard(grammar: state.grammar),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ColoredBox(
+                color: AppColors.canvas,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                  child: StickyWeeklyTracker(days: weekDays),
+                ),
+              ),
+              const EditorialScrim(direction: ScrimDirection.top, height: 24),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  List<WeeklyTrackerDay> _buildWeeklyDays(
+    BuildContext context,
+    UserDomainModel user,
+    List<bool> weeklyActivity,
+  ) {
+    final l10n = context.l10n;
+    final labels = [
+      l10n.weekDayMon,
+      l10n.weekDayTue,
+      l10n.weekDayWed,
+      l10n.weekDayThu,
+      l10n.weekDayFri,
+      l10n.weekDaySat,
+      l10n.weekDaySun,
+    ];
+    const shapes = [
+      SemanticGlyphShape.flower,
+      SemanticGlyphShape.chevronStar,
+      SemanticGlyphShape.concaveSail,
+      SemanticGlyphShape.roundedHexagon,
+      SemanticGlyphShape.butterfly,
+      SemanticGlyphShape.squircle,
+      SemanticGlyphShape.crown,
+    ];
+    final nowLocal = DateTime.now();
+    final todayIndex = nowLocal.weekday - 1;
+    final todayUtc = LocalDate.fromDateTime(nowLocal.toUtc());
+    final practicedToday =
+        user.dailyXpEarned > 0 &&
+        (user.lastPlayedDate == null || user.lastPlayedDate == todayUtc);
+
+    return [
+      for (var index = 0; index < labels.length; index++)
+        _buildTrackerDay(
+          index: index,
+          todayIndex: todayIndex,
+          label: labels[index],
+          shape: shapes[index],
+          currentStreak: user.currentStreak,
+          practicedToday: practicedToday,
+          weeklyActivity: weeklyActivity,
+        ),
+    ];
+  }
+
+  WeeklyTrackerDay _buildTrackerDay({
+    required int index,
+    required int todayIndex,
+    required String label,
+    required SemanticGlyphShape shape,
+    required int currentStreak,
+    required bool practicedToday,
+    required List<bool> weeklyActivity,
+  }) {
+    final isToday = index == todayIndex;
+    if (index > todayIndex) {
+      return WeeklyTrackerDay(label: label, status: WeeklySlotStatus.future);
+    }
+    final isTodayActive =
+        practicedToday ||
+        (todayIndex >= 0 &&
+            todayIndex < weeklyActivity.length &&
+            weeklyActivity[todayIndex]);
+    if (isToday) {
+      return WeeklyTrackerDay(
+        label: label,
+        status: isTodayActive
+            ? WeeklySlotStatus.filled
+            : WeeklySlotStatus.todayEmpty,
+        isToday: true,
+        cluster: SemanticCluster.amber,
+        glyphShape: shape,
+      );
+    }
+    final daysAgo = todayIndex - index;
+    final pastStreakDays = isTodayActive
+        ? (currentStreak > 0 ? currentStreak - 1 : 0)
+        : currentStreak;
+    final isFilled =
+        (index < weeklyActivity.length && weeklyActivity[index]) ||
+        daysAgo <= pastStreakDays;
+    return WeeklyTrackerDay(
+      label: label,
+      status: isFilled ? WeeklySlotStatus.filled : WeeklySlotStatus.pastEmpty,
+      cluster: SemanticCluster.mint,
+      glyphShape: shape,
+    );
+  }
+}
+
+final class const _RecentLessonsSection({
+  required final List<RecentLessonEntry> lessons,
+  required final bool canStartLesson,
+  required final ValueChanged<String> onOpenLesson,
+  required final Future<void> Function({
+    String? presetId,
+    String? focusInterest,
+  })
+  onStartLesson,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final nowUtc = DateTime.timestamp();
+    const clusters = [
+      SemanticCluster.mint,
+      SemanticCluster.sky,
+      SemanticCluster.amber,
+    ];
+    const shapes = [
+      SemanticGlyphShape.flower,
+      SemanticGlyphShape.roundedHexagon,
+      SemanticGlyphShape.crown,
+    ];
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l10n.learnRecentSectionTitle, style: AppTypography.h2),
+          const SizedBox(height: 14),
+          for (var i = 0; i < lessons.length; i++) ...[
+            if (i > 0) const SizedBox(height: 14),
+            _RecentLessonItem(
+              lesson: lessons[i],
+              nowUtc: nowUtc,
+              cluster: clusters[i % clusters.length],
+              glyphShape: shapes[i % shapes.length],
+              canStartLesson: canStartLesson,
+              onOpenLesson: onOpenLesson,
+              onStartLesson: onStartLesson,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+final class const _RecentLessonItem({
+  required final RecentLessonEntry lesson,
+  required final DateTime nowUtc,
+  required final SemanticCluster cluster,
+  required final SemanticGlyphShape glyphShape,
+  required final bool canStartLesson,
+  required final ValueChanged<String> onOpenLesson,
+  required final Future<void> Function({
+    String? presetId,
+    String? focusInterest,
+  })
+  onStartLesson,
+}) extends StatefulWidget {
+  @override
+  State<_RecentLessonItem> createState() => _RecentLessonItemState();
+}
+
+final class _RecentLessonItemState() extends State<_RecentLessonItem> {
+  Timer? _copiedResetTimer;
+  bool _isCopied = false;
+
+  @override
+  void dispose() {
+    _copiedResetTimer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _handleShare(String title, String meta) async {
+    await Clipboard.setData(ClipboardData(text: '$title — $meta'));
+    if (!mounted) {
+      return;
+    }
+    _copiedResetTimer?.cancel();
+    setState(() {
+      _isCopied = true;
+    });
+    _copiedResetTimer = Timer(const Duration(seconds: 2), () {
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _isCopied = false;
+      });
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final lesson = widget.lesson;
+    final disableAnimations = MediaQuery.disableAnimationsOf(context);
+    final title = lesson.topicTitle.isEmpty
+        ? l10n.learnRecentLessonFallbackTitle
+        : lesson.topicTitle;
+    final meta = l10n.learnRecentLessonMeta(
+      formatRelativeDateRu(
+        lesson.completedAtUtc,
+        nowUtc: widget.nowUtc,
+        l10n: l10n,
+      ),
+      lesson.xpEarned,
+    );
+    final hasLessonId = lesson.id.isNotEmpty;
+    final canRetry = hasLessonId || widget.canStartLesson;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        CompactHistoryCard(
+          title: title,
+          timestamp: meta,
+          cluster: widget.cluster,
+          glyphShape: widget.glyphShape,
+          onTap: hasLessonId ? () => widget.onOpenLesson(lesson.id) : null,
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(
+              child: AmbientGlassButton(
+                label: l10n.actionRetry,
+                height: 44,
+                onPressed: canRetry
+                    ? () {
+                        if (hasLessonId) {
+                          widget.onOpenLesson(lesson.id);
+                        } else {
+                          unawaited(widget.onStartLesson());
+                        }
+                      }
+                    : null,
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: AmbientGlassButton(
+                label: l10n.learnShareProgress,
+                height: 44,
+                onPressed: () => unawaited(_handleShare(title, meta)),
+              ),
+            ),
+          ],
+        ),
+        AnimatedSwitcher(
+          duration: disableAnimations
+              ? Duration.zero
+              : AppMotion.chipTransition,
+          child: _isCopied
+              ? Padding(
+                  key: const ValueKey<bool>(true),
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(
+                    l10n.learnShareCopied,
+                    textAlign: TextAlign.center,
+                    style: AppTypography.meta.copyWith(
+                      color: SemanticCluster.mint.accent,
+                    ),
+                  ),
+                )
+              : const SizedBox.shrink(key: ValueKey<bool>(false)),
+        ),
+      ],
+    );
+  }
+}
+
+final class const _LearnHeroSection({
+  required final LearnReady state,
+  required final VoidCallback onStartLesson,
+  required final VoidCallback onRefillHearts,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final user = state.user;
+    final hasHearts = user.isPremium || user.hearts > 0;
+    final remaining = state.nextHeartRemaining;
+    final goalXp = user.dailyGoalXp > 0 ? user.dailyGoalXp : 1;
+    final dailyProgress = (user.dailyXpEarned / goalXp).clamp(0.0, 1.0);
+    final disableAnimations = MediaQuery.disableAnimationsOf(context);
+    final viewportHeight = MediaQuery.sizeOf(context).height;
+    final isCompactViewport = viewportHeight < 640;
+    final isShortViewport = viewportHeight < 720;
+    final countdownText =
+        !user.isPremium && user.hearts < 5 && remaining != null
+        ? l10n.countdownMinutes(formatCountdown(remaining))
+        : null;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        EditorialAccentHeadline(
+          prefix: l10n.learnHeroHeadlinePrefix,
+          accentEntity: l10n.learnHeroHeadlineAccent,
+          cluster: hasHearts ? SemanticCluster.amber : SemanticCluster.coral,
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 6),
+        Text(
+          l10n.lessonSubtitle,
+          textAlign: TextAlign.center,
+          style: AppTypography.subtitle,
+        ),
+        SizedBox(height: isCompactViewport ? 10 : (isShortViewport ? 14 : 20)),
+        AnimatedSwitcher(
+          duration: disableAnimations ? Duration.zero : AppMotion.modalFade,
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeInCubic,
+          child: hasHearts
+              ? Column(
+                  key: const ValueKey<bool>(true),
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Center(
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          final widthCap = constraints.maxWidth.isFinite
+                              ? (constraints.maxWidth * 0.66).clamp(
+                                  152.0,
+                                  240.0,
+                                )
+                              : 228.0;
+                          final heightCap = isCompactViewport
+                              ? 152.0
+                              : (isShortViewport ? 172.0 : 236.0);
+                          final diameter = widthCap < heightCap
+                              ? widthCap
+                              : heightCap;
+                          final strokeWidth = diameter <= 160
+                              ? 18.0
+                              : (diameter <= 184
+                                    ? 20.0
+                                    : (diameter <= 220 ? 24.0 : 26.0));
+                          return DailyProgressRing(
+                            progress: dailyProgress,
+                            diameter: diameter,
+                            strokeWidth: strokeWidth,
+                            centerIcon: AppIcons.plus,
+                            centerSemanticsLabel: l10n.learnStartLesson,
+                            isLoading: state.isStartingLesson,
+                            onCenterTap: state.isStartingLesson
+                                ? null
+                                : onStartLesson,
+                          );
+                        },
+                      ),
+                    ),
+                    SizedBox(height: isShortViewport ? 6 : 10),
+                    Center(
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: state.isStartingLesson ? null : onStartLesson,
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: isShortViewport ? 4 : 8,
+                          ),
+                          child: Text(
+                            l10n.learnStartLesson,
+                            textAlign: TextAlign.center,
+                            style: AppTypography.h2,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      l10n.learnDailyGoalLabel(
+                        user.dailyXpEarned,
+                        user.dailyGoalXp,
+                      ),
+                      textAlign: TextAlign.center,
+                      style: AppTypography.tabular(AppTypography.meta),
+                    ),
+                  ],
+                )
+              : AmbientColorWashCard(
+                  key: const ValueKey<bool>(false),
+                  cluster: SemanticCluster.coral,
+                  glowAlignment: const Alignment(0, -0.65),
+                  child: Column(
+                    children: [
+                      const SemanticGlyph(
+                        cluster: SemanticCluster.coral,
+                        shape: SemanticGlyphShape.concaveSail,
+                        size: 56,
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        l10n.learnHeartsEmptyTitle,
+                        textAlign: TextAlign.center,
+                        style: AppTypography.h2,
+                      ),
+                      if (!user.isPremium && remaining != null) ...[
+                        const SizedBox(height: 6),
+                        Text(
+                          l10n.learnHeartsEmptyCountdown(
+                            formatCountdown(remaining),
+                          ),
+                          textAlign: TextAlign.center,
+                          style: AppTypography.tabular(AppTypography.subtitle),
+                        ),
+                      ],
+                      const SizedBox(height: 20),
+                      PrimaryPillButton(
+                        label: l10n.learnRefillHeartsButton,
+                        isLoading: state.isRefillingHearts,
+                        margin: EdgeInsets.zero,
+                        onPressed: state.isRefillingHearts
+                            ? null
+                            : onRefillHearts,
+                      ),
+                    ],
+                  ),
+                ),
+        ),
+        SizedBox(height: isCompactViewport ? 10 : (isShortViewport ? 14 : 18)),
+        Column(
+          children: [
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                EditorialEyebrowPill(
+                  label: user.currentLevel.name.toUpperCase(),
+                ),
+                Semantics(
+                  label: l10n.learnStreakDays(user.currentStreak),
+                  child: StreakPillBadge(
+                    primaryText: '${user.currentStreak}',
+                    secondaryText: l10n.learnStreakDaysSuffix(
+                      user.currentStreak,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                ResourceStatusPill(
+                  icon: AppIcons.heart,
+                  text: user.isPremium
+                      ? '∞'
+                      : l10n.learnHeartsValue(user.hearts, 5),
+                  secondaryText: countdownText,
+                  accentColor: !user.isPremium && user.hearts <= 1
+                      ? SemanticCluster.coral.accent
+                      : null,
+                ),
+                ResourceStatusPill(
+                  icon: AppIcons.diamond,
+                  text: formatNumber(user.gems),
+                  onTap: () => context.push(AppRoutes.profileLedger),
+                  semanticsLabel: l10n.learnGemsLedgerTooltip,
+                ),
+              ],
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+final class const _InterestPresetsStrip({
+  required final List<SessionPreset> presets,
+  required final bool enabled,
+  required final void Function(SessionPreset preset) onSelectPreset,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final useEnglish = Localizations.localeOf(context).languageCode == 'en';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Text(l10n.learnPresetsSectionTitle, style: AppTypography.h2),
+        ),
+        const SizedBox(height: 12),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Row(
+            children: [
+              for (var i = 0; i < presets.length; i++) ...[
+                if (i > 0) const SizedBox(width: 8),
+                EditorialFilterChip(
+                  label: useEnglish ? presets[i].titleEn : presets[i].titleRu,
+                  selected: presets[i].isRecommended,
+                  cluster: SemanticCluster.amber,
+                  onTap: enabled ? () => onSelectPreset(presets[i]) : null,
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+final class const _LongReadingCard({required final VoidCallback onOpenReading})
+    extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AmbientColorWashCard(
+      cluster: SemanticCluster.mint,
+      glowAlignment: const Alignment(-0.7, -0.5),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SemanticGlyph(
+            cluster: SemanticCluster.mint,
+            shape: SemanticGlyphShape.roundedHexagon,
+            size: 56,
+          ),
+          const SizedBox(height: 16),
+          Text(l10n.learnLongReadingCardTitle, style: AppTypography.h2),
+          const SizedBox(height: 6),
+          Text(
+            l10n.learnLongReadingCardSubtitle,
+            style: AppTypography.subtitle,
+          ),
+          const SizedBox(height: 20),
+          AmbientGlassButton(
+            label: l10n.learnLongReadingCardButton,
+            onPressed: onOpenReading,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+final class const _GrammarTopicsCard({
+  required final GrammarGraphSnapshot grammar,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final nodes = grammar.nodes;
+    if (nodes.isEmpty) {
+      return DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppColors.surfacePrimary,
+          borderRadius: BorderRadius.circular(AppRadii.card),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Text(l10n.learnGrammarEmpty, style: AppTypography.subtitle),
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < nodes.length; i++) ...[
+          if (i > 0) const SizedBox(height: 10),
+          _GrammarTopicRow(
+            node: nodes[i],
+            weakTopicTitle: grammar.resolveFirstWeakTitle(nodes[i]),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+final class const _GrammarTopicRow({
+  required final GrammarNode node,
+  required final String? weakTopicTitle,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final percent = (node.mastery * 100).round();
+    final cluster = node.mastery >= 0.75
+        ? SemanticCluster.mint
+        : SemanticCluster.sky;
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppColors.surfacePrimary,
+        borderRadius: BorderRadius.circular(AppRadii.card),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                EditorialEyebrowPill(
+                  label: node.cefrLevel.name.toUpperCase(),
+                  cluster: cluster,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(node.title, style: AppTypography.rowTitle),
+                ),
+                const SizedBox(width: 10),
+                Text(
+                  '$percent%',
+                  style: AppTypography.tabular(AppTypography.meta).copyWith(
+                    color: AppColors.inkPrimary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            EditorialProgressBar(progress: node.mastery, cluster: cluster),
+            if (weakTopicTitle case final title?) ...[
+              const SizedBox(height: 10),
+              Text(
+                l10n.learnRefreshTopicHint(title),
+                style: AppTypography.meta.copyWith(
+                  color: SemanticCluster.amber.accent,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+final class const _LearnErrorView({
+  required final String message,
+  required final VoidCallback onRetry,
+  super.key,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const SemanticGlyph(
+                    cluster: SemanticCluster.coral,
+                    shape: SemanticGlyphShape.zigzag,
+                    size: 56,
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    l10n.learnErrorTitle,
+                    style: AppTypography.h2,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    message,
+                    style: AppTypography.subtitle,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 24),
+                  PrimaryPillButton(
+                    label: l10n.actionRetry,
+                    margin: EdgeInsets.zero,
+                    onPressed: onRetry,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

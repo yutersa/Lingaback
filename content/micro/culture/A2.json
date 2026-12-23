@@ -1,0 +1,144 @@
+[
+  {
+    "id": "ex_exp_014",
+    "source": "micro_expansion:ex_exp_014",
+    "exercise_type": "speaking",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "music"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1040,
+    "question": "Read aloud: The local orchestra played a brilliant concert on Saturday.",
+    "options": null,
+    "correct_answer": "The local orchestra played a brilliant concert on Saturday",
+    "acceptable_answers": [
+      "The local orchestra played a brilliant concert on Saturday",
+      "The local orchestra played a brilliant concert on Saturday."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The local orchestra played a brilliant concert on Saturday",
+    "required_morpheme_suffix": null,
+    "explanation": "С днями недели используется предлог on (on Saturday), а завершённое событие передаётся через Past Simple (played).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_019",
+    "source": "micro_expansion:ex_exp_019",
+    "exercise_type": "listening",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "museums"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1120,
+    "question": "Type the guide remark you hear inside the gallery.",
+    "options": null,
+    "correct_answer": "The guide is showing early sketches upstairs",
+    "acceptable_answers": [
+      "The guide is showing early sketches upstairs",
+      "The guide is showing early sketches upstairs."
+    ],
+    "distractors": [
+      "The guide shows early sketches up there"
+    ],
+    "matching_pairs": null,
+    "audio_text": "The guide is showing early sketches upstairs",
+    "required_morpheme_suffix": null,
+    "explanation": "Описание экскурсии, которая идёт прямо сейчас, передаётся формой Present Continuous (is showing).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_024",
+    "source": "micro_expansion:ex_exp_024",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1195,
+    "question": "Arrange the words: seen / this / has / already / film / She",
+    "options": [
+      "seen",
+      "this",
+      "has",
+      "already",
+      "film",
+      "She"
+    ],
+    "correct_answer": "She has already seen this film",
+    "acceptable_answers": [
+      "She has already seen this film",
+      "She has already seen this film."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В Present Perfect наречие already обычно ставится между вспомогательным глаголом has и третьей формой seen.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_seed_09",
+    "source": "schema_yazykoved.sql:01900000-0000-7000-8100-000000000009",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture",
+      "travel"
+    ],
+    "subtopics": [
+      "museums"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1140,
+    "question": "Yesterday we ___ the historic gallery in the old town.",
+    "options": [
+      "visited",
+      "visit",
+      "visiting",
+      "visits"
+    ],
+    "correct_answer": "visited",
+    "acceptable_answers": [
+      "visited"
+    ],
+    "distractors": [
+      "visit",
+      "visiting",
+      "visits"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": null,
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

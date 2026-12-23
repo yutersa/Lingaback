@@ -1,0 +1,119 @@
+{
+  "id": "r10_p2_g01",
+  "passage_id": "r10_p2",
+  "source_group_id": "14-20",
+  "question_range": "14-20",
+  "question_type": "true_false_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements agree with the information in Reading Passage 2? In boxes 14-20 write:\nTRUE if the statement is true according to the passage\nFALSE if the statement is false according to the passage\nNOT GIVEN if the information is not given in the passage",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r10_q14",
+      "question_number": 14,
+      "text": "Neuroscientists have established that laughter is localized entirely in a single tiny node of the left brain.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": null,
+      "location_in_text": "requires an intricate sequence across both cerebral hemispheres and limbic circuits",
+      "cefr_level": "B2",
+      "difficulty_elo": 1600
+    },
+    {
+      "id": "r10_q15",
+      "question_number": 15,
+      "text": "Modern EEG scanners are too slow to detect electrical bursts associated with humor.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "EEG speed is praised for tracking 300ms bursts, not stated as too slow",
+      "cefr_level": "B2",
+      "difficulty_elo": 1600
+    },
+    {
+      "id": "r10_q16",
+      "question_number": 16,
+      "text": "The right cerebral hemisphere is essential for resolving punchline incongruity.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": null,
+      "location_in_text": "right hemisphere is activated to bridge the cognitive gap",
+      "cefr_level": "B2",
+      "difficulty_elo": 1600
+    },
+    {
+      "id": "r10_q17",
+      "question_number": 17,
+      "text": "Most natural laughter in daily conversation occurs in response to formal jokes.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": null,
+      "location_in_text": "less than 20 per cent of natural human laughter occurs in response to structured jokes",
+      "cefr_level": "B2",
+      "difficulty_elo": 1600
+    },
+    {
+      "id": "r10_q18",
+      "question_number": 18,
+      "text": "Play-panting in primates shares evolutionary roots with human laughter.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": null,
+      "location_in_text": "considered the evolutionary forerunner of human laughter",
+      "cefr_level": "B2",
+      "difficulty_elo": 1600
+    },
+    {
+      "id": "r10_q19",
+      "question_number": 19,
+      "text": "Chimpanzees understand written puns in laboratory tests.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Chimpanzee reading of puns is unmentioned",
+      "cefr_level": "B2",
+      "difficulty_elo": 1600
+    },
+    {
+      "id": "r10_q20",
+      "question_number": 20,
+      "text": "Laughter stimulates neurotransmitters associated with pleasure and emotional bonding.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": null,
+      "location_in_text": "limbic system stimulated, releasing dopamine and triggering social cohesion",
+      "cefr_level": "B2",
+      "difficulty_elo": 1600
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "id": "r14_p2_g02",
+  "passage_id": "r14_p2",
+  "source_group_id": "21-26",
+  "question_range": "21-26",
+  "question_type": "matching_features",
+  "selection_mode": "single",
+  "instruction": "Look at the following researchers and theorists (A–E) and the list of statements below.\nMatch each statement with the correct researcher, A–E.\nWrite the correct letter, A–E, in boxes 21–26 on your answer sheet.\nNB You may use any letter more than once.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "A Sir John Marshall",
+    "B Mortimer Wheeler",
+    "C Gregory Possehl",
+    "D Asko Parpola",
+    "E Steve Farmer"
+  ],
+  "questions": [
+    {
+      "id": "r14_q21",
+      "question_number": 21,
+      "text": "Introduced the newly discovered Bronze Age civilization of the Indus basin to the global academic community.",
+      "options": null,
+      "correct_answer": "A",
+      "acceptable_answers": [
+        "A"
+      ],
+      "explanation": "Paragraph A notes that early excavations directed by Sir John Marshall unveiled the unknown Bronze Age society.",
+      "location_in_text": "Paragraph A: 'excavations directed by Sir John Marshall, along with Daya Ram Sahni and R. D. Banerji, unveiled an unknown Bronze Age society'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1830
+    },
+    {
+      "id": "r14_q22",
+      "question_number": 22,
+      "text": "Proposed an invasion hypothesis of violent conquest to explain the downfall of Harappan urban centers.",
+      "options": null,
+      "correct_answer": "B",
+      "acceptable_answers": [
+        "B"
+      ],
+      "explanation": "Paragraph G mentions Mortimer Wheeler as the primary proponent of the violent conquest (Aryan invasion) theory.",
+      "location_in_text": "Paragraph G: 'Earlier generations of historians, led by the British archaeologist Mortimer Wheeler, postulated a catastrophic end caused by violent conquest—the so-called 'Aryan invasion.''",
+      "cefr_level": "C1",
+      "difficulty_elo": 1830
+    },
+    {
+      "id": "r14_q23",
+      "question_number": 23,
+      "text": "Suggested that Harappan political authority was held by civic groups or guilds rather than a single autocratic monarch.",
+      "options": null,
+      "correct_answer": "C",
+      "acceptable_answers": [
+        "C"
+      ],
+      "explanation": "Paragraph D states that Gregory Possehl proposed an oligarchic or corporatist governance model distributed among councils or merchant guilds.",
+      "location_in_text": "Paragraph D: 'Anthropologists like Gregory Possehl and J. Mark Kenoyer have hypothesized... power was distributed among civic councils, merchant guilds, or religious collectives rather than concentrated within an autocratic god-king'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1830
+    },
+    {
+      "id": "r14_q24",
+      "question_number": 24,
+      "text": "Argued that the symbols inscribed on Indus seals belong to an ancestral Dravidian linguistic system.",
+      "options": null,
+      "correct_answer": "D",
+      "acceptable_answers": [
+        "D"
+      ],
+      "explanation": "Paragraph E states that Asko Parpola championed the hypothesis of an agglutinative ancestral Dravidian language.",
+      "location_in_text": "Paragraph E: 'Linguist Asko Parpola has championed the hypothesis that the script represents an agglutinative language belonging to the ancestral Dravidian family'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1830
+    },
+    {
+      "id": "r14_q25",
+      "question_number": 25,
+      "text": "Asserted that Harappan symbols were non-phonetic religious or political emblems rather than spoken language.",
+      "options": null,
+      "correct_answer": "E",
+      "acceptable_answers": [
+        "E"
+      ],
+      "explanation": "Paragraph E identifies Steve Farmer as arguing that the symbols represent a non-phonetic system of heraldic and religious crests.",
+      "location_in_text": "Paragraph E: 'revisionist scholars Steve Farmer and Michael Witzel argue that the signs do not constitute a true linguistic script... but rather represent a non-phonetic system of heraldic and religious crests.'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1830
+    },
+    {
+      "id": "r14_q26",
+      "question_number": 26,
+      "text": "Emphasized that the absence of lavish palaces and dynastic burials reflects an emphasis on municipal welfare rather than royal prestige.",
+      "options": null,
+      "correct_answer": "C",
+      "acceptable_answers": [
+        "C"
+      ],
+      "explanation": "Paragraph D credits Possehl and Kenoyer with arguing that the civilization prioritized public infrastructure and trade over monumental megalomania.",
+      "location_in_text": "Paragraph D: 'Anthropologists like Gregory Possehl and J. Mark Kenoyer have hypothesized... prioritizing public infrastructure and trade stability over monumental megalomania.'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1830
+    }
+  ]
+}

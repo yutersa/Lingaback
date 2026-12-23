@@ -1,0 +1,107 @@
+[
+  {
+    "id": "ex_exp_029",
+    "source": "micro_expansion:ex_exp_029",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "architecture",
+      "history"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1270,
+    "question": "Last spring, city architects ___ the old wooden bridge.",
+    "options": [
+      "restored",
+      "painting",
+      "designs",
+      "to carve"
+    ],
+    "correct_answer": "restored",
+    "acceptable_answers": [
+      "restored"
+    ],
+    "distractors": [
+      "painting",
+      "designs",
+      "to carve"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Выражение last spring задаёт конкретный завершённый период в прошлом, поэтому нужен Past Simple (restored).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_034",
+    "source": "micro_expansion:ex_exp_034",
+    "exercise_type": "translation",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "theatre",
+      "music"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1350,
+    "question": "Translate into English: Когда погас свет, актёры всё ещё репетировали на сцене.",
+    "options": null,
+    "correct_answer": "When the lights went out, the actors were still rehearsing on stage.",
+    "acceptable_answers": [
+      "When the lights went out, the actors were still rehearsing on stage.",
+      "The actors were still rehearsing on stage when the lights went out."
+    ],
+    "distractors": [
+      "When the lights went out, the actors still rehearsed on stage."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Длительное действие в прошлом (were still rehearsing) прерывается коротким событием в Past Simple (went out).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_seed_14",
+    "source": "schema_yazykoved.sql:01900000-0000-7000-8100-000000000014",
+    "exercise_type": "speaking",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "exhibitions"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1440,
+    "question": "Read aloud: The exhibition has attracted thousands of visitors since May.",
+    "options": null,
+    "correct_answer": "The exhibition has attracted thousands of visitors since May",
+    "acceptable_answers": [
+      "The exhibition has attracted thousands of visitors since May",
+      "The exhibition has attracted thousands of visitors since May."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The exhibition has attracted thousands of visitors since May",
+    "required_morpheme_suffix": "ed",
+    "explanation": null,
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

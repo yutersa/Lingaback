@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: yazykoved-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    autoDeploy: true
+    dockerContext: .
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: FORWARDED_ALLOW_IPS
+        value: "127.0.0.1"
+      - key: TRUSTED_PROXY_IPS
+        value: '["127.0.0.1","::1","10.0.0.0/8","172.16.0.0/12","192.168.0.0/16"]'
+      - key: CORS_ALLOWED_ORIGINS
+        value: "[]"
+      - key: DB_POOL_MIN_SIZE
+        value: "0"
+      - key: DB_POOL_MAX_SIZE
+        value: "5"
+      - key: DB_ACQUIRE_TIMEOUT_SECONDS
+        value: "15.0"
+      - key: DB_CONNECT_TIMEOUT_SECONDS
+        value: "15.0"
+      - key: DB_MAX_INACTIVE_CONNECTION_LIFETIME_SECONDS
+        value: "60.0"
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        value: yazykoved-app-2026
+      - key: GOOGLE_OAUTH_CLIENT_IDS
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: VK_OAUTH_CLIENT_ID
+        value: ""

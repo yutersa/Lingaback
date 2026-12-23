@@ -1,0 +1,146 @@
+{
+  "id": "r01_p1_g01",
+  "passage_id": "r01_p1",
+  "source_group_id": "1-8",
+  "question_range": "1-8",
+  "question_type": "summary_completion",
+  "selection_mode": "single",
+  "instruction": "Complete the summary below. Choose your answers from the box at the bottom of the page and write them in boxes 1-8 on your answer sheet.\nNB There are more words than spaces so you will not use them all. You may use any of the words more than once.",
+  "context_title": "EARLY FIRE-LIGHTING METHODS",
+  "context_text": "Primitive societies saw fire as a ... (Example: heavenly) ... gift. They tried to ... (1) ... burning logs or charcoal ... (2) ... that they could create fire themselves. It is suspected that the first man-made flames were produced by ... (3) ... . The very first fire-lighting methods involved the creation of ... (4) ... by, for example, rapidly ... (5) ... a wooden stick in a round hole. The use of ... (6) ... or persistent chipping was also widespread in Europe and among other peoples such as the Chinese and ... (7) ... . European practice of this method continued until the 1850s ... (8) ... the discovery of phosphorus some years earlier.",
+  "has_word_bank": true,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "Mexicans",
+    "random",
+    "rotating",
+    "despite",
+    "preserve",
+    "realising",
+    "sunken",
+    "unaware",
+    "without",
+    "make",
+    "heating",
+    "chance",
+    "friction",
+    "percussion",
+    "Eskimos",
+    "surprised"
+  ],
+  "questions": [
+    {
+      "id": "r01_q01",
+      "question_number": 1,
+      "text": "They tried to ... (1) ... burning logs or charcoal",
+      "options": null,
+      "correct_answer": "preserve",
+      "acceptable_answers": [
+        "preserve"
+      ],
+      "explanation": null,
+      "location_in_text": "earliest peoples probably stored fire by keeping slow burning logs alight",
+      "cefr_level": "B2",
+      "difficulty_elo": 1680
+    },
+    {
+      "id": "r01_q02",
+      "question_number": 2,
+      "text": "... (2) ... that they could create fire themselves",
+      "options": null,
+      "correct_answer": "unaware",
+      "acceptable_answers": [
+        "unaware"
+      ],
+      "explanation": null,
+      "location_in_text": "Unable to make flame for themselves",
+      "cefr_level": "B2",
+      "difficulty_elo": 1680
+    },
+    {
+      "id": "r01_q03",
+      "question_number": 3,
+      "text": "It is suspected that the first man-made flames were produced by ... (3) ...",
+      "options": null,
+      "correct_answer": "chance",
+      "acceptable_answers": [
+        "chance"
+      ],
+      "explanation": null,
+      "location_in_text": "accidentally made during tool-making operations",
+      "cefr_level": "B2",
+      "difficulty_elo": 1680
+    },
+    {
+      "id": "r01_q04",
+      "question_number": 4,
+      "text": "The very first fire-lighting methods involved the creation of ... (4) ...",
+      "options": null,
+      "correct_answer": "friction",
+      "acceptable_answers": [
+        "friction"
+      ],
+      "explanation": null,
+      "location_in_text": "earliest method of making fire was through friction",
+      "cefr_level": "B2",
+      "difficulty_elo": 1680
+    },
+    {
+      "id": "r01_q05",
+      "question_number": 5,
+      "text": "by, for example, rapidly ... (5) ... a wooden stick in a round hole",
+      "options": null,
+      "correct_answer": "rotating",
+      "acceptable_answers": [
+        "rotating"
+      ],
+      "explanation": null,
+      "location_in_text": "insert a wooden drill in a round hole and rotate it briskly",
+      "cefr_level": "B2",
+      "difficulty_elo": 1680
+    },
+    {
+      "id": "r01_q06",
+      "question_number": 6,
+      "text": "The use of ... (6) ... or persistent chipping was also widespread",
+      "options": null,
+      "correct_answer": "percussion",
+      "acceptable_answers": [
+        "percussion"
+      ],
+      "explanation": null,
+      "location_in_text": "by striking a quartz flint against a piece of iron pyrites",
+      "cefr_level": "B2",
+      "difficulty_elo": 1680
+    },
+    {
+      "id": "r01_q07",
+      "question_number": 7,
+      "text": "and among other peoples such as the Chinese and ... (7) ...",
+      "options": null,
+      "correct_answer": "Eskimos",
+      "acceptable_answers": [
+        "Eskimos"
+      ],
+      "explanation": null,
+      "location_in_text": "The Eskimos produce a slow-burning spark... The Chinese struck stones",
+      "cefr_level": "B2",
+      "difficulty_elo": 1680
+    },
+    {
+      "id": "r01_q08",
+      "question_number": 8,
+      "text": "European practice of this method continued until the 1850s ... (8) ... the discovery of phosphorus",
+      "options": null,
+      "correct_answer": "despite",
+      "acceptable_answers": [
+        "despite"
+      ],
+      "explanation": null,
+      "location_in_text": "remained the primary method until the mid-19th century despite discovery in 1669",
+      "cefr_level": "B2",
+      "difficulty_elo": 1680
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "micro_exercise.schema.json",
+  "title": "MicroExerciseShard",
+  "type": "array",
+  "minItems": 1,
+  "maxItems": 25,
+  "items": { "$ref": "#/definitions/micro_exercise" },
+  "definitions": {
+    "interest_code": {
+      "type": "string",
+      "enum": ["daily", "travel", "business", "culture", "science"]
+    },
+    "cefr_level": {
+      "type": "string",
+      "enum": ["A1", "A2", "B1", "B2", "C1", "C2"]
+    },
+    "knowledge_node_code": {
+      "type": "string",
+      "enum": [
+        "present_simple",
+        "adverbs_of_frequency",
+        "present_continuous",
+        "past_simple",
+        "past_continuous",
+        "present_perfect",
+        "past_perfect",
+        "conditionals_first",
+        "conditionals_second",
+        "passive_voice"
+      ]
+    },
+    "micro_exercise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source",
+        "exercise_type",
+        "primary_interest",
+        "interest_codes",
+        "subtopics",
+        "knowledge_node_codes",
+        "cefr_level",
+        "difficulty_elo",
+        "question",
+        "options",
+        "correct_answer",
+        "acceptable_answers",
+        "distractors",
+        "matching_pairs",
+        "audio_text",
+        "required_morpheme_suffix",
+        "explanation",
+        "requires_passage",
+        "requires_media"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "source": { "type": "string", "minLength": 1 },
+        "exercise_type": {
+          "type": "string",
+          "enum": [
+            "matching_pairs",
+            "multiple_choice",
+            "word_order",
+            "fill_blank",
+            "listening",
+            "translation",
+            "speaking"
+          ]
+        },
+        "primary_interest": { "$ref": "#/definitions/interest_code" },
+        "interest_codes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/definitions/interest_code" }
+        },
+        "subtopics": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$" }
+        },
+        "knowledge_node_codes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/definitions/knowledge_node_code" }
+        },
+        "cefr_level": { "$ref": "#/definitions/cefr_level" },
+        "difficulty_elo": { "type": "integer", "minimum": 100, "maximum": 3000 },
+        "question": { "type": "string", "minLength": 1 },
+        "options": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+          ]
+        },
+        "correct_answer": { "type": "string", "minLength": 1 },
+        "acceptable_answers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "distractors": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "matching_pairs": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["left", "right"],
+                "properties": {
+                  "left": { "type": "string", "minLength": 1 },
+                  "right": { "type": "string", "minLength": 1 }
+                }
+              }
+            }
+          ]
+        },
+        "audio_text": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1 }
+          ]
+        },
+        "required_morpheme_suffix": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1 }
+          ]
+        },
+        "explanation": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1 }
+          ]
+        },
+        "requires_passage": { "type": "boolean" },
+        "requires_media": { "type": "boolean" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "exercise_type": { "const": "multiple_choice" } } },
+          "then": {
+            "properties": {
+              "options": {
+                "type": "array",
+                "minItems": 2,
+                "uniqueItems": true,
+                "items": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "exercise_type": { "const": "matching_pairs" } } },
+          "then": {
+            "properties": {
+              "matching_pairs": { "type": "array", "minItems": 2 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "exercise_type": { "const": "listening" } } },
+          "then": {
+            "properties": {
+              "audio_text": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

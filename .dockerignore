@@ -1,0 +1,15 @@
+.git
+.agents
+.env
+.env.*
+!.env.example
+mobile
+packages
+specs
+scripts
+**/__pycache__
+**/.venv
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/*.pyc

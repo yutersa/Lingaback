@@ -1,0 +1,150 @@
+[
+  {
+    "id": "ex_exp_056",
+    "source": "micro_expansion:ex_exp_056",
+    "exercise_type": "speaking",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "habits",
+      "health"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1710,
+    "question": "Read aloud: I have deliberately cut back on late-night screen time this quarter.",
+    "options": null,
+    "correct_answer": "I have deliberately cut back on late-night screen time this quarter",
+    "acceptable_answers": [
+      "I have deliberately cut back on late-night screen time this quarter",
+      "I have deliberately cut back on late-night screen time this quarter."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "I have deliberately cut back on late-night screen time this quarter",
+    "required_morpheme_suffix": null,
+    "explanation": "Фразовый глагол cut back on означает «сократить потребление»; Present Perfect связывает решение с продолжающимся периодом this quarter.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_061",
+    "source": "micro_expansion:ex_exp_061",
+    "exercise_type": "listening",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "community",
+      "urban"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1790,
+    "question": "Type the speaker remark you hear about urban cycling.",
+    "options": null,
+    "correct_answer": "Were the lanes wider more commuters would cycle year round",
+    "acceptable_answers": [
+      "Were the lanes wider more commuters would cycle year round",
+      "Were the lanes wider, more commuters would cycle year-round.",
+      "Were the lanes wider, more commuters would cycle year round."
+    ],
+    "distractors": [
+      "If the lanes are wider more commuters would cycle"
+    ],
+    "audio_text": "Were the lanes wider more commuters would cycle year round",
+    "matching_pairs": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Бессоюзная инверсия Were + подлежащее заменяет If + подлежащее + were в официальном варианте второго типа условия.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_066",
+    "source": "micro_expansion:ex_exp_066",
+    "exercise_type": "word_order",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "finance",
+      "housing"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1870,
+    "question": "Arrange the words: more / savings / we / Were / to / downsize / grow / would",
+    "options": [
+      "more",
+      "savings",
+      "we",
+      "Were",
+      "to",
+      "downsize",
+      "grow",
+      "would"
+    ],
+    "correct_answer": "Were we to downsize savings would grow more",
+    "acceptable_answers": [
+      "Were we to downsize savings would grow more",
+      "Were we to downsize, savings would grow more."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Инверсия Were + подлежащее + to + глагол выражает гипотетическое решение в формальном регистре.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_071",
+    "source": "micro_expansion:ex_exp_071",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "home",
+      "emergencies"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1945,
+    "question": "___ the power fail overnight, switch immediately to the backup lamp.",
+    "options": [
+      "Should",
+      "Having",
+      "Despite",
+      "Whereas"
+    ],
+    "correct_answer": "Should",
+    "acceptable_answers": [
+      "Should"
+    ],
+    "distractors": [
+      "Having",
+      "Despite",
+      "Whereas"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В официальном варианте первого типа условия возможна инверсия с Should вместо If: Should + подлежащее + начальная форма глагола (fail).",
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

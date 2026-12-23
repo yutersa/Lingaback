@@ -1,0 +1,67 @@
+{
+  "id": "r07_p2_g01",
+  "passage_id": "r07_p2",
+  "source_group_id": "13-15",
+  "question_range": "13-15",
+  "question_type": "matching_headings",
+  "selection_mode": "single",
+  "instruction": "Reading Passage 2 has six sections A-F. Choose the most suitable headings for sections A, B and D from the list of headings below. Write the appropriate numbers i-vii in boxes 13-15 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "i Amazonia as untamed virgin forest",
+    "ii The failure of modern development projects",
+    "iii Archaeological insights into pre-historic populations",
+    "iv A persistent historical misconception",
+    "v Agricultural destruction in the rainforest",
+    "vi The nomadic lifestyle of indigenous tribes",
+    "vii Environmental meetings in Rio"
+  ],
+  "questions": [
+    {
+      "id": "r07_q13",
+      "question_number": 13,
+      "text": "Section A",
+      "options": null,
+      "correct_answer": "iv",
+      "acceptable_answers": [
+        "iv"
+      ],
+      "explanation": null,
+      "location_in_text": "persistent myth of Amazonia as primeval wilderness unable to support civilization",
+      "cefr_level": "C1",
+      "difficulty_elo": 1840
+    },
+    {
+      "id": "r07_q14",
+      "question_number": 14,
+      "text": "Section B",
+      "options": null,
+      "correct_answer": "i",
+      "acceptable_answers": [
+        "i"
+      ],
+      "explanation": null,
+      "location_in_text": "depicting the jungle as pristine, untouched natural wilderness",
+      "cefr_level": "C1",
+      "difficulty_elo": 1840
+    },
+    {
+      "id": "r07_q15",
+      "question_number": 15,
+      "text": "Section D",
+      "options": null,
+      "correct_answer": "iii",
+      "acceptable_answers": [
+        "iii"
+      ],
+      "explanation": null,
+      "location_in_text": "archaeological evidence of anthropogenic black earth and dense settlements",
+      "cefr_level": "C1",
+      "difficulty_elo": 1840
+    }
+  ]
+}

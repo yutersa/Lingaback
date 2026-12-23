@@ -1,0 +1,111 @@
+{
+  "id": "r09_p2_g01",
+  "passage_id": "r09_p2",
+  "source_group_id": "14-19",
+  "question_range": "14-19",
+  "question_type": "matching_headings",
+  "selection_mode": "single",
+  "instruction": "Reading Passage 2 has seven paragraphs A-G. Choose the most suitable headings for paragraphs A-F from the list of headings below. Write the appropriate numbers i-ix in boxes 14-19 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "i Explaining the agentic state",
+    "ii The emotional toll on the learner",
+    "iii Medical criticism of psychological trials",
+    "iv The predicted reactions of the public",
+    "v Unexpected compliance with destructive commands",
+    "vi The experimental apparatus and staged roles",
+    "vii Testing obedience to authority",
+    "viii Social background of the participants",
+    "ix Milgram's theoretical conclusions"
+  ],
+  "questions": [
+    {
+      "id": "r09_q14",
+      "question_number": 14,
+      "text": "Paragraph A",
+      "options": null,
+      "correct_answer": "F",
+      "acceptable_answers": [
+        "F"
+      ],
+      "explanation": null,
+      "location_in_text": "testing 40 subjects from all walks of life for obedience",
+      "cefr_level": "C1",
+      "difficulty_elo": 1860
+    },
+    {
+      "id": "r09_q15",
+      "question_number": 15,
+      "text": "Paragraph B",
+      "options": null,
+      "correct_answer": "A",
+      "acceptable_answers": [
+        "A"
+      ],
+      "explanation": null,
+      "location_in_text": "the setup, teacher, learner, and 450-volt shock generator",
+      "cefr_level": "C1",
+      "difficulty_elo": 1860
+    },
+    {
+      "id": "r09_q16",
+      "question_number": 16,
+      "text": "Paragraph C",
+      "options": null,
+      "correct_answer": "B",
+      "acceptable_answers": [
+        "B"
+      ],
+      "explanation": null,
+      "location_in_text": "the simulated cries, complaints and screams of the learner",
+      "cefr_level": "C1",
+      "difficulty_elo": 1860
+    },
+    {
+      "id": "r09_q17",
+      "question_number": 17,
+      "text": "Paragraph D",
+      "options": null,
+      "correct_answer": "D",
+      "acceptable_answers": [
+        "D"
+      ],
+      "explanation": null,
+      "location_in_text": "psychiatrists' predictions that only 1 in 1000 would reach 450 volts",
+      "cefr_level": "C1",
+      "difficulty_elo": 1860
+    },
+    {
+      "id": "r09_q18",
+      "question_number": 18,
+      "text": "Paragraph E",
+      "options": null,
+      "correct_answer": "I",
+      "acceptable_answers": [
+        "I"
+      ],
+      "explanation": null,
+      "location_in_text": "65 per cent of subjects administering lethal 450-volt shocks",
+      "cefr_level": "C1",
+      "difficulty_elo": 1860
+    },
+    {
+      "id": "r09_q19",
+      "question_number": 19,
+      "text": "Paragraph F",
+      "options": null,
+      "correct_answer": "C",
+      "acceptable_answers": [
+        "C"
+      ],
+      "explanation": null,
+      "location_in_text": "the agentic state and loss of individual moral responsibility",
+      "cefr_level": "C1",
+      "difficulty_elo": 1860
+    }
+  ]
+}

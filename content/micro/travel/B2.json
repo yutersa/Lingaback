@@ -1,0 +1,108 @@
+[
+  {
+    "id": "ex_exp_042",
+    "source": "micro_expansion:ex_exp_042",
+    "exercise_type": "speaking",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "flight",
+      "delays"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1480,
+    "question": "Read aloud: The cabin crew had prepared the seats before boarding started.",
+    "options": null,
+    "correct_answer": "The cabin crew had prepared the seats before boarding started",
+    "acceptable_answers": [
+      "The cabin crew had prepared the seats before boarding started",
+      "The cabin crew had prepared the seats before boarding started."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The cabin crew had prepared the seats before boarding started",
+    "required_morpheme_suffix": null,
+    "explanation": "Past Perfect (had prepared) показывает, что подготовка завершилась раньше начала посадки (started).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_047",
+    "source": "micro_expansion:ex_exp_047",
+    "exercise_type": "listening",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "rail",
+      "schedule"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1565,
+    "question": "Type the advice you hear at the ticket counter.",
+    "options": null,
+    "correct_answer": "Unless you reserve a seat now the sleeper train will fill up",
+    "acceptable_answers": [
+      "Unless you reserve a seat now the sleeper train will fill up",
+      "Unless you reserve a seat now, the sleeper train will fill up."
+    ],
+    "distractors": [
+      "Unless you do not reserve a seat now the train will fill up"
+    ],
+    "audio_text": "Unless you reserve a seat now the sleeper train will fill up",
+    "matching_pairs": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Союз unless уже означает «если не», поэтому после него не ставится отрицание: нужен утвердительный Present Simple.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_052",
+    "source": "micro_expansion:ex_exp_052",
+    "exercise_type": "word_order",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "tourism",
+      "culture"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1645,
+    "question": "Arrange the words: since / have / visited / We / spring / three / capitals",
+    "options": [
+      "since",
+      "have",
+      "visited",
+      "We",
+      "spring",
+      "three",
+      "capitals"
+    ],
+    "correct_answer": "We have visited three capitals since spring",
+    "acceptable_answers": [
+      "We have visited three capitals since spring",
+      "We have visited three capitals since spring."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Предлог since указывает на точку отсчёта в прошлом и сочетается с Present Perfect (have visited).",
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

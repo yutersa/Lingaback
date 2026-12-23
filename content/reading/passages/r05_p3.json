@@ -1,0 +1,59 @@
+{
+  "id": "r05_p3",
+  "source_test_id": "reading_05",
+  "passage_number": 3,
+  "title": "THE SCIENTIFIC METHOD",
+  "subtitle": "Induction, deduction, and the falsification paradigm in modern scientific enquiry.",
+  "text": "Reading\n 23\nREADING PASSAGE 3\n\nYou should spend about 20 minutes on Questions 29-40 which are based on Reading Passage 3 on the following\npages.\n\nQuestions 29-33\n\nReading Passage 3 has seven paragraphs A-G.\n\nChoose the most suitable headings for paragraphs C-G from the list of headings below.\n\nWrite the appropriate numbers i-x in boxes 29-33 on your answer sheet.\n\nList of Headings\ni\nThe Crick and Watson approach to\nresearch\nii\nAntidotes to bacterial infection\niii The testing of hypotheses\niv Explaining the inductive method\nv\nAnticipating results before data is\ncollected\nvi How research is done and how it is\nreported\nvii The role of hypotheses in scientific\nresearch\nviii Deducing the consequences of\nhypotheses\nix Karl Popper’s claim that the scientific\nmethod is hypothetico-deductive\nx\nThe unbiased researcher\n\nExample\nParagraph A\nAnswer\nix\n\n29     Paragraph C\n30     Paragraph D\n31     Paragraph E\n32     Paragraph F\n33     Paragraph G\n\nTest 1\n\n24\nTHE\nSCIENTIFIC\nMETHOD\n\nA   ‘Hypotheses,’ said Medawar in 1964,\n‘are imaginative and inspirational in\ncharacter’; they are ‘adventures of the\nmind’. He was arguing in favour of the\nposition taken by Karl Popper in The\nLogic of Scientific Discovery (1972, 3rd\nedition) that the nature of scientific\nmethod is hypothetico-deductive and\nnot, as is generally believed, inductive.\nB    It is essential that you, as an intending\nresearcher, understand the difference\nbetween these two interpretations of the\nresearch process so that you do not\nbecome discouraged or begin to suffer\nfrom a feeling of ‘cheating’ or not going\nabout it the right way.\nC   The myth of scientific method is that it is\ninductive: that the formulation of\nscientific theory starts with the basic,\nraw evidence of the senses - simple,\nunbiased, unprejudiced observation. Out\nof these sensory data - commonly\nreferred to as ‘facts’ — generalisations\nwill form. The myth is that from a\ndisorderly array of factual information\nan orderly, relevant theory will\nsomehow emerge. However, the starting\npoint of induction is an impossible one.\nD   There is no such thing as an unbiased\nobservation. Every act of observation\nwe make is a function of what we have\nseen or otherwise experienced in the\npast. All scientific work of an\nexperimental or exploratory nature starts\nwith some expectation about the\noutcome. This expectation is a\nhypothesis. Hypotheses provide the\ninitiative and incentive for the inquiry\nand influence the method. It is in the\nlight of an expectation that some\nobservations are held to be relevant and\nsome irrelevant, that one methodology\nis chosen and others discarded, that\nsome experiments are conducted and\nothers are not. Where is, your naive,\npure and objective researcher now?\nE    Hypotheses arise by guesswork, or by\ninspiration, but having been formulated\nthey can and must be tested rigorously,\nusing the appropriate methodology. If\nthe predictions you make as a result of\ndeducing certain consequences from\nyour hypothesis are not shown to be\ncorrect then you discard or modify your\nhypothesis. If the predictions turn out to\nbe correct then your hypothesis has been\nsupported and may be retained until\nsuch time as some further test shows it\nnot to be correct. Once you have arrived\nat your hypothesis, which is a product of\nyour imagination, you then proceed to a\nstrictly logical and rigorous process,\nbased upon deductive argument —\nhence the term ‘hypothetico-deductive’.\n\nReading\n 25\nF    So don’t worry if you have some idea of\nwhat your results will tell you before\nyou even begin to collect data; there are\nno scientists in existence who really wait\nuntil they have all the evidence in front\nof them before they try to work out what\nit might possibly mean. The closest we\never get to this situation is when\nsomething happens by accident; but\neven then the researcher has to\nformulate a hypothesis to be tested\nbefore being sure that, for example, a\nmould might prove to be a successful\nantidote to bacterial infection.\nG   The myth of scientific method is not\nonly that it is inductive (which we have\nseen is incorrect) but also that the\nhypothetico-deductive method proceeds\nin a step-by-step, inevitable fashion. The\nhypothetico-deductive method describes\nthe logical approach to much research\nwork, but it does not describe the\npsychological behaviour that brings it\nabout. This is much more holistic —\ninvolving guesses, reworkings,\ncorrections, blind alleys and above all\ninspiration, in the deductive as well as\nthe hypothetic component -than is\nimmediately apparent from reading the\nfinal thesis or published papers. These\nhave been, quite properly, organised into\na more serial, logical order so that the\nworth of the output may be evaluated\nindependently of the behavioural\nprocesses by which it was obtained. It is\nthe difference, for example between the\nacademic papers with which Crick and\nWatson demonstrated the structure of\nthe DNA molecule and the fascinating\nbook The Double Helix in which Watson\n(1968) described how they did it. From\nthis point of view, ‘scientific method’\nmay more usefully be thought of as a\nway of writing up research rather than as\na way of carrying it out.",
+  "paragraphs": [
+    {
+      "id": "A",
+      "text": "‘Hypotheses,’ said Medawar in 1964, ‘are imaginative and inspirational in character’; they are ‘adventures of the mind’. He was arguing in favour of the position taken by Karl Popper in The Logic of Scientific Discovery (1972, 3rd edition) that the nature of scientific method is hypothetico-deductive and not, as is generally believed, inductive."
+    },
+    {
+      "id": "B",
+      "text": "It is essential that you, as an intending researcher, understand the difference between these two interpretations of the research process so that you do not become discouraged or begin to suffer from a feeling of ‘cheating’ or not going about it the right way."
+    },
+    {
+      "id": "C",
+      "text": "The myth of scientific method is that it is inductive: that the formulation of scientific theory starts with the basic, raw evidence of the senses - simple, unbiased, unprejudiced observation. Out of these sensory data - commonly referred to as ‘facts’ — generalisations will form. The myth is that from a disorderly array of factual information an orderly, relevant theory will somehow emerge. However, the starting point of induction is an impossible one."
+    },
+    {
+      "id": "D",
+      "text": "There is no such thing as an unbiased observation. Every act of observation we make is a function of what we have seen or otherwise experienced in the past. All scientific work of an experimental or exploratory nature starts with some expectation about the outcome. This expectation is a hypothesis. Hypotheses provide the initiative and incentive for the inquiry and influence the method. It is in the light of an expectation that some observations are held to be relevant and some irrelevant, that one methodology is chosen and others discarded, that some experiments are conducted and others are not. Where is, your naive, pure and objective researcher now?"
+    },
+    {
+      "id": "E",
+      "text": "Hypotheses arise by guesswork, or by inspiration, but having been formulated they can and must be tested rigorously, using the appropriate methodology. If the predictions you make as a result of deducing certain consequences from your hypothesis are not shown to be correct then you discard or modify your hypothesis. If the predictions turn out to be correct then your hypothesis has been supported and may be retained until such time as some further test shows it not to be correct. Once you have arrived at your hypothesis, which is a product of your imagination, you then proceed to a strictly logical and rigorous process, based upon deductive argument — hence the term ‘hypothetico-deductive’."
+    },
+    {
+      "id": "F",
+      "text": "So don’t worry if you have some idea of what your results will tell you before you even begin to collect data; there are no scientists in existence who really wait until they have all the evidence in front of them before they try to work out what it might possibly mean. The closest we ever get to this situation is when something happens by accident; but even then the researcher has to formulate a hypothesis to be tested before being sure that, for example, a mould might prove to be a successful antidote to bacterial infection."
+    },
+    {
+      "id": "G",
+      "text": "The myth of scientific method is not only that it is inductive (which we have seen is incorrect) but also that the hypothetico-deductive method proceeds in a step-by-step, inevitable fashion. The hypothetico-deductive method describes the logical approach to much research work, but it does not describe the psychological behaviour that brings it about. This is much more holistic — involving guesses, reworkings, corrections, blind alleys and above all inspiration, in the deductive as well as the hypothetic component -than is immediately apparent from reading the final thesis or published papers. These have been, quite properly, organised into a more serial, logical order so that the worth of the output may be evaluated independently of the behavioural processes by which it was obtained. It is the difference, for example between the academic papers with which Crick and Watson demonstrated the structure of the DNA molecule and the fascinating book The Double Helix in which Watson (1968) described how they did it. From this point of view, ‘scientific method’ may more usefully be thought of as a way of writing up research rather than as a way of carrying it out."
+    }
+  ],
+  "word_count": 844,
+  "estimated_minutes": 20,
+  "primary_interest": "science",
+  "interest_codes": [
+    "science",
+    "culture"
+  ],
+  "subtopics": [
+    "philosophy_of_science",
+    "research"
+  ],
+  "cefr_level": "C1",
+  "difficulty_elo": 1840,
+  "group_ids": [
+    "r05_p3_g01",
+    "r05_p3_g02",
+    "r05_p3_g03"
+  ],
+  "session_modes": [
+    "long_reading"
+  ]
+}

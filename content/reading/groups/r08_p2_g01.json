@@ -1,0 +1,55 @@
+{
+  "id": "r08_p2_g01",
+  "passage_id": "r08_p2",
+  "source_group_id": "14-15",
+  "question_range": "14-15",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the appropriate letters A-D and write them in boxes 14 and 15 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r08_q14",
+      "question_number": 14,
+      "text": "What is the main aspect of the suffragette movement's work to which the exhibition at the Museum of London is devoted?",
+      "options": [
+        "the role of the Pankhurst family in the suffrage movement",
+        "the violence of the movement's political campaign",
+        "the success of the movement's corporate image",
+        "the movement's co-operation with suffrage groups overseas"
+      ],
+      "correct_answer": "the success of the movement's corporate image",
+      "acceptable_answers": [
+        "the success of the movement's corporate image"
+      ],
+      "explanation": null,
+      "location_in_text": "exhibition highlights pioneering branding, public relations, and visual marketing",
+      "cefr_level": "C1",
+      "difficulty_elo": 1830
+    },
+    {
+      "id": "r08_q15",
+      "question_number": 15,
+      "text": "Why was the WSPU more successful than other suffrage groups?",
+      "options": [
+        "Its leaders were much better educated.",
+        "It received funding from movements abroad.",
+        "It had access to new technology.",
+        "It had a clear purpose and direction."
+      ],
+      "correct_answer": "It had a clear purpose and direction.",
+      "acceptable_answers": [
+        "It had a clear purpose and direction."
+      ],
+      "explanation": null,
+      "location_in_text": "rigorous disciplined focus and unambiguous militancy",
+      "cefr_level": "C1",
+      "difficulty_elo": 1830
+    }
+  ]
+}

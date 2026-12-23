@@ -1,0 +1,227 @@
+[
+  {
+    "id": "ex_exp_002",
+    "source": "micro_expansion:ex_exp_002",
+    "exercise_type": "fill_blank",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "transport"
+    ],
+    "knowledge_node_codes": [
+      "present_simple",
+      "adverbs_of_frequency"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 680,
+    "question": "We usually ___ by train to the seaside.",
+    "options": [
+      "travel",
+      "driving",
+      "flew",
+      "to walk"
+    ],
+    "correct_answer": "travel",
+    "acceptable_answers": [
+      "travel"
+    ],
+    "distractors": [
+      "driving",
+      "flew",
+      "to walk"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Для регулярного действия (usually) с подлежащим we нужна начальная форма глагола в Present Simple.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_007",
+    "source": "micro_expansion:ex_exp_007",
+    "exercise_type": "speaking",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "directions"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 820,
+    "question": "Read aloud: Our bus is leaving the central station now.",
+    "options": null,
+    "correct_answer": "Our bus is leaving the central station now",
+    "acceptable_answers": [
+      "Our bus is leaving the central station now",
+      "Our bus is leaving the central station now."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Our bus is leaving the central station now",
+    "required_morpheme_suffix": "ing",
+    "explanation": "Present Continuous (is leaving) показывает действие, происходящее прямо сейчас.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_seed_03",
+    "source": "schema_yazykoved.sql:01900000-0000-7000-8100-000000000003",
+    "exercise_type": "word_order",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel",
+      "daily"
+    ],
+    "subtopics": [
+      "tickets"
+    ],
+    "knowledge_node_codes": [
+      "present_simple",
+      "adverbs_of_frequency"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 850,
+    "question": "Arrange the words: always / tickets / online / We / buy",
+    "options": [
+      "always",
+      "tickets",
+      "online",
+      "We",
+      "buy"
+    ],
+    "correct_answer": "We always buy tickets online",
+    "acceptable_answers": [
+      "We always buy tickets online",
+      "We always buy tickets online."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": null,
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_seed_04",
+    "source": "schema_yazykoved.sql:01900000-0000-7000-8100-000000000004",
+    "exercise_type": "fill_blank",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "transport"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 920,
+    "question": "The train is ___ at platform four right now.",
+    "options": [
+      "arrives",
+      "arriving",
+      "arrive",
+      "arrived"
+    ],
+    "correct_answer": "arriving",
+    "acceptable_answers": [
+      "arriving"
+    ],
+    "distractors": [
+      "arrives",
+      "arrive",
+      "arrived"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": null,
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_seed_06",
+    "source": "schema_yazykoved.sql:01900000-0000-7000-8100-000000000006",
+    "exercise_type": "translation",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "transport",
+      "directions"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 1000,
+    "question": "Translate into English: Где находится ближайшая станция метро?",
+    "options": null,
+    "correct_answer": "Where is the nearest subway station?",
+    "acceptable_answers": [
+      "Where is the nearest subway station?",
+      "Where is the nearest metro station?",
+      "Where is the closest subway station?"
+    ],
+    "distractors": [
+      "Where are the nearest subway station?"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": null,
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_seed_08",
+    "source": "schema_yazykoved.sql:01900000-0000-7000-8100-000000000008",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "airport"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A1",
+    "difficulty_elo": 1090,
+    "question": "Match the airport terms with their meanings.",
+    "options": null,
+    "correct_answer": "boarding pass:посадочный талон,luggage:багаж,departure:вылет",
+    "acceptable_answers": [
+      "boarding pass:посадочный талон,luggage:багаж,departure:вылет"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "boarding pass",
+        "right": "посадочный талон"
+      },
+      {
+        "left": "luggage",
+        "right": "багаж"
+      },
+      {
+        "left": "departure",
+        "right": "вылет"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": null,
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

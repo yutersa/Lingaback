@@ -1,0 +1,70 @@
+{
+  "id": "r01_p1",
+  "source_test_id": "reading_01",
+  "passage_number": 1,
+  "title": "A spark, a flint: How fire leapt to life",
+  "subtitle": "The control of fire was the first and perhaps greatest of humanity's steps towards a life-enhancing technology",
+  "text": "To early man, fire was a divine gift randomly delivered in the form of lightning, forest fire or burning lava. Unable to make flame for themselves, the earliest peoples probably stored fire by keeping slow burning logs alight or by carrying charcoal in pots.\n\nHow and where man learnt how to produce flame at will is unknown. It was probably a secondary invention, accidentally made during tool-making operations with wood or stone. Studies of primitive societies suggest that the earliest method of making fire was through friction. European peasants would insert a wooden drill in a round hole and rotate it briskly between their palms. This process could be speeded up by wrapping a cord around the drill and pulling on each end.\n\nThe Eskimos produce a slow-burning spark by striking a quartz flint against a piece of iron pyrites (fool's gold), which contains sulphur. The Chinese struck stones together. Other peoples chipped flints against pyrites. In Europe, the combination of flint, steel and tinder remained the primary method of fire lighting until the mid-19th century.\n\nAll of these fire-lighting methods required a flammable material known as tinder to catch the initial spark. Usually made of charred linen, dried wood fungus or dry grass, tinder would smoulder rather than flame. It was then blown upon gently until a flame appeared, which was then transferred to a dry splint coated with sulphur, which would ignite easily.\n\nThe discovery of phosphorus in 1669 offered the possibility of creating matches, but early attempts were dangerous and costly. Phosphorus was a rare element and toxic. Costing the equivalent of several hundred pounds per ounce, the first matches were expensive.\n\nThe quest for a practical match really began after 1781 when a group of French chemists came up with the Phosphoric Candle or Ethereal Match, a sealed glass tube containing a twist of paper tipped with phosphorus. When the tube was broken, air rushed in, causing the phosphorus to self-combust. An even more hazardous device, popular in America, was the Instantaneous Light Box — a bottle filled with sulphuric acid into which splints treated with chemicals were dipped.\n\nThe first matches resembling those used today were made in 1827 by John Walker, an English pharmacist who borrowed the formula from a military rocket-maker called Congreve. Costing a shilling a box, Congreves were splints coated with sulphur and tipped with potassium chlorate. To light them, the user drew them quickly through folded glass paper.\n\nWalker never patented his invention, and three years later it was copied by a Samuel Jones, who marketed his product under the name Lucifers. Lucifers were popular among smokers, but they had a distinct smell of burning fireworks and occasionally ignited with an explosive bang.\n\nIn 1836, Charles Sauria added white phosphorus to the chemical mix, creating Vestas. They struck anywhere, but since white phosphorus is a deadly poison, factory workers who made them developed a horrific condition known as 'phossy jaw'. In 1855, Swedish chemist Johan Lundstrom used harmless red phosphorus, creating the world's first genuine safety match. The matchbox itself held the red phosphorus, while the match stick held the potassium chlorate, so it could only strike on the box.\n\nLater, around 1889, Joshua Pusey invented Book Matches, and a few years later an American brewery purchased 10 million books to advertise their beer, establishing the matchbook as an advertising medium.",
+  "paragraphs": [
+    {
+      "id": "P1",
+      "text": "To early man, fire was a divine gift randomly delivered in the form of lightning, forest fire or burning lava. Unable to make flame for themselves, the earliest peoples probably stored fire by keeping slow burning logs alight or by carrying charcoal in pots."
+    },
+    {
+      "id": "P2",
+      "text": "How and where man learnt how to produce flame at will is unknown. It was probably a secondary invention, accidentally made during tool-making operations with wood or stone. Studies of primitive societies suggest that the earliest method of making fire was through friction. European peasants would insert a wooden drill in a round hole and rotate it briskly between their palms. This process could be speeded up by wrapping a cord around the drill and pulling on each end."
+    },
+    {
+      "id": "P3",
+      "text": "The Eskimos produce a slow-burning spark by striking a quartz flint against a piece of iron pyrites (fool's gold), which contains sulphur. The Chinese struck stones together. Other peoples chipped flints against pyrites. In Europe, the combination of flint, steel and tinder remained the primary method of fire lighting until the mid-19th century."
+    },
+    {
+      "id": "P4",
+      "text": "All of these fire-lighting methods required a flammable material known as tinder to catch the initial spark. Usually made of charred linen, dried wood fungus or dry grass, tinder would smoulder rather than flame. It was then blown upon gently until a flame appeared, which was then transferred to a dry splint coated with sulphur, which would ignite easily."
+    },
+    {
+      "id": "P5",
+      "text": "The discovery of phosphorus in 1669 offered the possibility of creating matches, but early attempts were dangerous and costly. Phosphorus was a rare element and toxic. Costing the equivalent of several hundred pounds per ounce, the first matches were expensive."
+    },
+    {
+      "id": "P6",
+      "text": "The quest for a practical match really began after 1781 when a group of French chemists came up with the Phosphoric Candle or Ethereal Match, a sealed glass tube containing a twist of paper tipped with phosphorus. When the tube was broken, air rushed in, causing the phosphorus to self-combust. An even more hazardous device, popular in America, was the Instantaneous Light Box — a bottle filled with sulphuric acid into which splints treated with chemicals were dipped."
+    },
+    {
+      "id": "P7",
+      "text": "The first matches resembling those used today were made in 1827 by John Walker, an English pharmacist who borrowed the formula from a military rocket-maker called Congreve. Costing a shilling a box, Congreves were splints coated with sulphur and tipped with potassium chlorate. To light them, the user drew them quickly through folded glass paper."
+    },
+    {
+      "id": "P8",
+      "text": "Walker never patented his invention, and three years later it was copied by a Samuel Jones, who marketed his product under the name Lucifers. Lucifers were popular among smokers, but they had a distinct smell of burning fireworks and occasionally ignited with an explosive bang."
+    },
+    {
+      "id": "P9",
+      "text": "In 1836, Charles Sauria added white phosphorus to the chemical mix, creating Vestas. They struck anywhere, but since white phosphorus is a deadly poison, factory workers who made them developed a horrific condition known as 'phossy jaw'. In 1855, Swedish chemist Johan Lundstrom used harmless red phosphorus, creating the world's first genuine safety match. The matchbox itself held the red phosphorus, while the match stick held the potassium chlorate, so it could only strike on the box."
+    },
+    {
+      "id": "P10",
+      "text": "Later, around 1889, Joshua Pusey invented Book Matches, and a few years later an American brewery purchased 10 million books to advertise their beer, establishing the matchbook as an advertising medium."
+    }
+  ],
+  "word_count": 561,
+  "estimated_minutes": 20,
+  "primary_interest": "culture",
+  "interest_codes": [
+    "culture",
+    "science"
+  ],
+  "subtopics": [
+    "history",
+    "technology"
+  ],
+  "cefr_level": "B2",
+  "difficulty_elo": 1640,
+  "group_ids": [
+    "r01_p1_g01",
+    "r01_p1_g02"
+  ],
+  "session_modes": [
+    "long_reading"
+  ]
+}

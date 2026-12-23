@@ -1,0 +1,64 @@
+{
+  "id": "r04_p1_g02",
+  "passage_id": "r04_p1",
+  "source_group_id": "6-8",
+  "question_range": "6-8",
+  "question_type": "sentence_completion",
+  "selection_mode": "single",
+  "instruction": "Label the diagram of the continuous ribbon glass machine below. Choose NO MORE THAN THREE WORDS from the passage for each answer. Write your answers in boxes 6-8 on your answer sheet.",
+  "context_title": "THE RIBBON MACHINE PROCESS",
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r04_q06",
+      "question_number": 6,
+      "text": "Stream of liquid material exiting furnace: ... (6) ...",
+      "options": null,
+      "correct_answer": "molten glass",
+      "acceptable_answers": [
+        "molten glass",
+        "ribbon of glass",
+        "molten glass ribbon"
+      ],
+      "explanation": null,
+      "location_in_text": "continuous ribbon of molten glass",
+      "cefr_level": "B2",
+      "difficulty_elo": 1600
+    },
+    {
+      "id": "r04_q07",
+      "question_number": 7,
+      "text": "Conveyor mechanism moving glass forward: ... (7) ...",
+      "options": null,
+      "correct_answer": "belt of steel",
+      "acceptable_answers": [
+        "belt of steel",
+        "steel belt",
+        "moving belt"
+      ],
+      "explanation": null,
+      "location_in_text": "onto a moving belt of perforated steel plates",
+      "cefr_level": "B2",
+      "difficulty_elo": 1600
+    },
+    {
+      "id": "r04_q08",
+      "question_number": 8,
+      "text": "Hinged shaping tools closing around glowing bulb blanks: ... (8) ...",
+      "options": null,
+      "correct_answer": "lightbulb moulds",
+      "acceptable_answers": [
+        "lightbulb moulds",
+        "moulds"
+      ],
+      "explanation": null,
+      "location_in_text": "moulds clamp around the sagging glass bubbles",
+      "cefr_level": "B2",
+      "difficulty_elo": 1600
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "ex_exp_015",
+    "source": "micro_expansion:ex_exp_015",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "lab",
+      "notes"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1060,
+    "question": "The students ___ their lab results into a notebook yesterday.",
+    "options": [
+      "copied",
+      "writing",
+      "studies",
+      "to check"
+    ],
+    "correct_answer": "copied",
+    "acceptable_answers": [
+      "copied"
+    ],
+    "distractors": [
+      "writing",
+      "studies",
+      "to check"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Слово yesterday указывает на Past Simple; у глагола copy перед -ed буква y меняется на i: copied.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_020",
+    "source": "micro_expansion:ex_exp_020",
+    "exercise_type": "translation",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "astronomy"
+    ],
+    "knowledge_node_codes": [
+      "present_simple",
+      "adverbs_of_frequency"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1135,
+    "question": "Translate into English: Земля всегда движется вокруг Солнца.",
+    "options": null,
+    "correct_answer": "The Earth always moves around the Sun.",
+    "acceptable_answers": [
+      "The Earth always moves around the Sun.",
+      "The Earth always orbits the Sun.",
+      "The earth always moves around the sun."
+    ],
+    "distractors": [
+      "The Earth is always moving around Sun."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Названия единственных в своём роде небесных тел (the Earth, the Sun) пишутся с артиклем the; научный факт передаёт Present Simple.",
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

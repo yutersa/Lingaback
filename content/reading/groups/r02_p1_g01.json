@@ -1,0 +1,121 @@
+{
+  "id": "r02_p1_g01",
+  "passage_id": "r02_p1",
+  "source_group_id": "1-7",
+  "question_range": "1-7",
+  "question_type": "matching_features",
+  "selection_mode": "single",
+  "instruction": "Use the information in the text to match the people (listed A-E) with the opinions (listed 1-7) below. Write the appropriate letter (A-E) in boxes 1-7 on your answer sheet. Some people match more than one opinion.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "A Dr Broca",
+    "B Dr Brinkman",
+    "C Geschwind and Galaburda",
+    "D Charles Moore",
+    "E Professor Turner"
+  ],
+  "questions": [
+    {
+      "id": "r02_q01",
+      "question_number": 1,
+      "text": "Human beings started to show a preference for right-handedness when they first developed language.",
+      "options": null,
+      "correct_answer": "B",
+      "acceptable_answers": [
+        "B"
+      ],
+      "explanation": null,
+      "location_in_text": "evolution of speech went with right-handed preference",
+      "cefr_level": "C1",
+      "difficulty_elo": 1760
+    },
+    {
+      "id": "r02_q02",
+      "question_number": 2,
+      "text": "Society is prejudiced against left-handed people.",
+      "options": null,
+      "correct_answer": "D",
+      "acceptable_answers": [
+        "D"
+      ],
+      "explanation": null,
+      "location_in_text": "gist of final paragraph",
+      "cefr_level": "C1",
+      "difficulty_elo": 1760
+    },
+    {
+      "id": "r02_q03",
+      "question_number": 3,
+      "text": "Boys are more likely to be left-handed.",
+      "options": null,
+      "correct_answer": "C",
+      "acceptable_answers": [
+        "C"
+      ],
+      "explanation": null,
+      "location_in_text": "there are more left-handed males than females",
+      "cefr_level": "C1",
+      "difficulty_elo": 1760
+    },
+    {
+      "id": "r02_q04",
+      "question_number": 4,
+      "text": "After a stroke, left-handed people recover their speech more quickly than right-handed people.",
+      "options": null,
+      "correct_answer": "B",
+      "acceptable_answers": [
+        "B"
+      ],
+      "explanation": null,
+      "location_in_text": "if a left handed person is brain damaged in the left hemisphere the recovery of speech is quite often better",
+      "cefr_level": "C1",
+      "difficulty_elo": 1760
+    },
+    {
+      "id": "r02_q05",
+      "question_number": 5,
+      "text": "People who suffer strokes on the left side of the brain usually lose their power of speech.",
+      "options": null,
+      "correct_answer": "A",
+      "acceptable_answers": [
+        "A"
+      ],
+      "explanation": null,
+      "location_in_text": "3rd and 4th sentences of paragraph 3",
+      "cefr_level": "C1",
+      "difficulty_elo": 1760
+    },
+    {
+      "id": "r02_q06",
+      "question_number": 6,
+      "text": "The two sides of the brain develop different functions before birth.",
+      "options": null,
+      "correct_answer": "C",
+      "acceptable_answers": [
+        "C"
+      ],
+      "explanation": null,
+      "location_in_text": "discovered that the left-right asymmetry exists before birth",
+      "cefr_level": "C1",
+      "difficulty_elo": 1760
+    },
+    {
+      "id": "r02_q07",
+      "question_number": 7,
+      "text": "Asymmetry is a common feature of the human body.",
+      "options": null,
+      "correct_answer": "E",
+      "acceptable_answers": [
+        "E"
+      ],
+      "explanation": null,
+      "location_in_text": "He noted that this distinctive asymmetry in the human population is itself systematic",
+      "cefr_level": "C1",
+      "difficulty_elo": 1760
+    }
+  ]
+}

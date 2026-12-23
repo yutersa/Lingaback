@@ -1,0 +1,101 @@
+{
+  "id": "r08_p3_g02",
+  "passage_id": "r08_p3",
+  "source_group_id": "31-36",
+  "question_range": "31-36",
+  "question_type": "summary_completion",
+  "selection_mode": "single",
+  "instruction": "Complete the summary below. Choose ONE word from Reading Passage 3 for each answer. Write your answers in boxes 31-36 on your answer sheet.",
+  "context_title": "THE ORGANISATIONAL STUDY",
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r08_q31",
+      "question_number": 31,
+      "text": "Four divisions of clerical ... (31) ... were selected for the investigation.",
+      "options": null,
+      "correct_answer": "clerks",
+      "acceptable_answers": [
+        "clerks"
+      ],
+      "explanation": null,
+      "location_in_text": "teams of office clerks processing accounting vouchers",
+      "cefr_level": "C1",
+      "difficulty_elo": 1850
+    },
+    {
+      "id": "r08_q32",
+      "question_number": 32,
+      "text": "Both supervisory approaches achieved short-term gains in ... (32) ... .",
+      "options": null,
+      "correct_answer": "productivity",
+      "acceptable_answers": [
+        "productivity"
+      ],
+      "explanation": null,
+      "location_in_text": "both programmes increased measured productivity",
+      "cefr_level": "C1",
+      "difficulty_elo": 1850
+    },
+    {
+      "id": "r08_q33",
+      "question_number": 33,
+      "text": "However, in the ... (33) ... programme, employees developed positive loyalty.",
+      "options": null,
+      "correct_answer": "autonomous",
+      "acceptable_answers": [
+        "autonomous"
+      ],
+      "explanation": null,
+      "location_in_text": "participative, autonomous programme built worker satisfaction",
+      "cefr_level": "C1",
+      "difficulty_elo": 1850
+    },
+    {
+      "id": "r08_q34",
+      "question_number": 34,
+      "text": "In the hierarchical divisions, ... (34) ... exercised tight control.",
+      "options": null,
+      "correct_answer": "managers",
+      "acceptable_answers": [
+        "managers"
+      ],
+      "explanation": null,
+      "location_in_text": "managers enforced strict rules from above",
+      "cefr_level": "C1",
+      "difficulty_elo": 1850
+    },
+    {
+      "id": "r08_q35",
+      "question_number": 35,
+      "text": "Direct supervisory ... (35) ... damaged long-term employee commitment.",
+      "options": null,
+      "correct_answer": "pressure",
+      "acceptable_answers": [
+        "pressure"
+      ],
+      "explanation": null,
+      "location_in_text": "pressure for immediate output alienated staff",
+      "cefr_level": "C1",
+      "difficulty_elo": 1850
+    },
+    {
+      "id": "r08_q36",
+      "question_number": 36,
+      "text": "True organisational ... (36) ... must account for employee goodwill and turnover.",
+      "options": null,
+      "correct_answer": "performance",
+      "acceptable_answers": [
+        "performance"
+      ],
+      "explanation": null,
+      "location_in_text": "narrow accounting ignores erosion of human performance",
+      "cefr_level": "C1",
+      "difficulty_elo": 1850
+    }
+  ]
+}

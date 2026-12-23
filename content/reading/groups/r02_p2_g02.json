@@ -1,0 +1,76 @@
+{
+  "id": "r02_p2_g02",
+  "passage_id": "r02_p2",
+  "source_group_id": "20-23",
+  "question_range": "20-23",
+  "question_type": "diagram_labelling",
+  "selection_mode": "single",
+  "instruction": "Label the diagram below. Choose ONE OR TWO WORDS from the Reading Passage for each answer. Write your answers in boxes 20-23 on your answer sheet.",
+  "context_title": "A BEEHIVE",
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": true,
+  "media_status": "missing_image_text_only",
+  "options": null,
+  "questions": [
+    {
+      "id": "r02_q20",
+      "question_number": 20,
+      "text": "Interior comb structure",
+      "options": null,
+      "correct_answer": "hexagonal cells",
+      "acceptable_answers": [
+        "hexagonal cells",
+        "cells",
+        "comb"
+      ],
+      "explanation": null,
+      "location_in_text": "hexagonal wax cells",
+      "cefr_level": "B2",
+      "difficulty_elo": 1610
+    },
+    {
+      "id": "r02_q21",
+      "question_number": 21,
+      "text": "Removable wooden components holding comb",
+      "options": null,
+      "correct_answer": "frames of comb",
+      "acceptable_answers": [
+        "frames of comb",
+        "frames"
+      ],
+      "explanation": null,
+      "location_in_text": "wooden frames",
+      "cefr_level": "B2",
+      "difficulty_elo": 1610
+    },
+    {
+      "id": "r02_q22",
+      "question_number": 22,
+      "text": "Barrier separating brood chamber from supers",
+      "options": null,
+      "correct_answer": "screen",
+      "acceptable_answers": [
+        "screen"
+      ],
+      "explanation": null,
+      "location_in_text": "queen excluder / wire screen",
+      "cefr_level": "B2",
+      "difficulty_elo": 1610
+    },
+    {
+      "id": "r02_q23",
+      "question_number": 23,
+      "text": "Bottom box where eggs are laid and larvae develop",
+      "options": null,
+      "correct_answer": "brood chamber",
+      "acceptable_answers": [
+        "brood chamber"
+      ],
+      "explanation": null,
+      "location_in_text": "the brood chamber at bottom",
+      "cefr_level": "B2",
+      "difficulty_elo": 1610
+    }
+  ]
+}

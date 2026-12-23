@@ -1,0 +1,59 @@
+{
+  "id": "r03_p1",
+  "source_test_id": "reading_03",
+  "passage_number": 1,
+  "title": "Spoken corpus comes to life",
+  "subtitle": "The compiling of dictionaries has been historically the provenance of studious professorial types.",
+  "text": "60\nPractice Test 3\nREADING\nREADING PASSAGE 1\nYou should spend about 20 minutes on Questions 1-12 which are based on Reading\nPassage 2 below.\nA   The compiling of dictionaries has been historically the provenance\nof studious professorial types - usually bespectacled - who love\nto pore over weighty tomes and make pronouncements on the\nfiner nuances of meaning. They were probably good at crosswords\nand definitely knew a lot of words, but the image was always\nrather dry and dusty. The latest technology, and simple technology\nat that, is revolutionising the content of dictionaries and the way\nthey are put together.\nB   For the first time, dictionary publishers are incorporating real,\nspoken English into their data. It gives lexicographers (people\nwho write dictionaries) access to a more vibrant, up-to-date\nvernacular language which has never really been studied before.\n In one project, 150 volunteers each agreed to discreetly tie a\nWalkman recorder to their waist and leave it running for anything\nup to two weeks. Every conversation they had was recorded. When\nthe data was collected, the length of tapes was 35 times the depth\nof the Atlantic Ocean. Teams of audio typists transcribed the tapes\nto produce a computerised database of ten million words.\nC   This has been the basis - along with an existing written corpus -\nfor the Language Activator dictionary, described by lexicographer\nProfessor Randolph Quirk as “the book the world has been waiting\nfor”. It shows advanced foreign learners of English how the\nlanguage is really used. In the dictionary, key words such as “eat”\nare followed by related phrases such as “wolf down” or “be a\npicky eater”, allowing the student to choose the appropriate phrase.\nD    “This kind of research would be impossible without computers,”\nsaid Delia Summers, a director of dictionaries. “It has transformed\nthe way lexicographers work. If you look at the word “like”, you\nmay intuitively think that the first and most frequent meaning is\nthe verb, as in “I like swimming”. It is not. It is the preposition, as\nin: “she walked like a duck”. Just because a word or phrase is\n\n61\nReading\nused doesn’t mean it ends up in a dictionary. The sifting out process\nis as vital as ever. But the database does allow lexicographers to\nsearch for a word and find out how frequently it is used - something\nthat could only be guessed at intuitively before.\nE  Researchers have found that written English works in a very\ndifferent way to spoken English. The phrase “say what you like”\nliterally means “feel free to say anything you want”, but in reality\nit is used, evidence shows, by someone to prevent the other person\nvoicing disagreement. The phrase “it”s a question of crops up on\nthe database over and over again. It has nothing to do with enquiry,\nbut it’s one of the most frequent English phrases which has never\nbeen in a language learner’s dictionary before: it is now.\nF The Spoken Corpus computer shows how inventive and humorous\npeople are when they are using language by twisting familiar\nphrases for effect. It also reveals the power of the pauses and\nnoises we use to play for time, convey emotion, doubt and irony.\nG For the moment, those benefiting most from the Spoken Corpus\nare foreign learners. “Computers allow lexicographers to search\nquickly through more examples of real English,” said Professor\nGeoffrey Leech of Lancaster University. “They allow dictionaries\nto be more accurate and give a feel for how language is being\nused.” The Spoken Corpus is part of the larger British National\nCorpus, an initiative carried out by several groups involved in the\nproduction of language learning materials: publishers, universities\nand the British Library.",
+  "paragraphs": [
+    {
+      "id": "A",
+      "text": "The compiling of dictionaries has been historically the provenance of studious professorial types - usually bespectacled - who love to pore over weighty tomes and make pronouncements on the finer nuances of meaning. They were probably good at crosswords and definitely knew a lot of words, but the image was always rather dry and dusty. The latest technology, and simple technology at that, is revolutionising the content of dictionaries and the way they are put together."
+    },
+    {
+      "id": "B",
+      "text": "For the first time, dictionary publishers are incorporating real, spoken English into their data. It gives lexicographers (people who write dictionaries) access to a more vibrant, up-to-date vernacular language which has never really been studied before. In one project, 150 volunteers each agreed to discreetly tie a Walkman recorder to their waist and leave it running for anything up to two weeks. Every conversation they had was recorded. When the data was collected, the length of tapes was 35 times the depth of the Atlantic Ocean. Teams of audio typists transcribed the tapes to produce a computerised database of ten million words."
+    },
+    {
+      "id": "C",
+      "text": "This has been the basis - along with an existing written corpus - for the Language Activator dictionary, described by lexicographer Professor Randolph Quirk as “the book the world has been waiting for”. It shows advanced foreign learners of English how the language is really used. In the dictionary, key words such as “eat” are followed by related phrases such as “wolf down” or “be a picky eater”, allowing the student to choose the appropriate phrase."
+    },
+    {
+      "id": "D",
+      "text": "“This kind of research would be impossible without computers,” said Delia Summers, a director of dictionaries. “It has transformed the way lexicographers work. If you look at the word “like”, you may intuitively think that the first and most frequent meaning is the verb, as in “I like swimming”. It is not. It is the preposition, as in: “she walked like a duck”. Just because a word or phrase is used doesn’t mean it ends up in a dictionary. The sifting out process is as vital as ever. But the database does allow lexicographers to search for a word and find out how frequently it is used - something that could only be guessed at intuitively before."
+    },
+    {
+      "id": "E",
+      "text": "Researchers have found that written English works in a very different way to spoken English. The phrase “say what you like” literally means “feel free to say anything you want”, but in reality it is used, evidence shows, by someone to prevent the other person voicing disagreement. The phrase “it”s a question of crops up on the database over and over again. It has nothing to do with enquiry, but it’s one of the most frequent English phrases which has never been in a language learner’s dictionary before: it is now."
+    },
+    {
+      "id": "F",
+      "text": "The Spoken Corpus computer shows how inventive and humorous people are when they are using language by twisting familiar phrases for effect. It also reveals the power of the pauses and noises we use to play for time, convey emotion, doubt and irony."
+    },
+    {
+      "id": "G",
+      "text": "For the moment, those benefiting most from the Spoken Corpus are foreign learners. “Computers allow lexicographers to search quickly through more examples of real English,” said Professor Geoffrey Leech of Lancaster University. “They allow dictionaries to be more accurate and give a feel for how language is being used.” The Spoken Corpus is part of the larger British National Corpus, an initiative carried out by several groups involved in the production of language learning materials: publishers, universities and the British Library."
+    }
+  ],
+  "word_count": 620,
+  "estimated_minutes": 20,
+  "primary_interest": "culture",
+  "interest_codes": [
+    "culture",
+    "science"
+  ],
+  "subtopics": [
+    "linguistics",
+    "lexicography"
+  ],
+  "cefr_level": "C1",
+  "difficulty_elo": 1740,
+  "group_ids": [
+    "r03_p1_g01",
+    "r03_p1_g02",
+    "r03_p1_g03"
+  ],
+  "session_modes": [
+    "long_reading"
+  ]
+}

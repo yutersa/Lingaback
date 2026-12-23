@@ -1,0 +1,59 @@
+{
+  "id": "r10_p2_g02",
+  "passage_id": "r10_p2",
+  "source_group_id": "21-23",
+  "question_range": "21-23",
+  "question_type": "short_answer",
+  "selection_mode": "single",
+  "instruction": "Complete the notes below. Choose NO MORE THAN THREE WORDS from the passage for each answer. Write your answers in boxes 21-23 on your answer sheet.",
+  "context_title": "NEURAL COGNITION OF HUMOR",
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r10_q21",
+      "question_number": 21,
+      "text": "Rapid electrical bursts suggest humor is an integral tool for ... (21) ... .",
+      "options": null,
+      "correct_answer": "problem solving",
+      "acceptable_answers": [
+        "problem solving"
+      ],
+      "explanation": null,
+      "location_in_text": "essential cognitive mechanism for problem solving",
+      "cefr_level": "B2",
+      "difficulty_elo": 1560
+    },
+    {
+      "id": "r10_q22",
+      "question_number": 22,
+      "text": "Linguistic setup and grammatical interpretation engage the brain's ... (22) ... .",
+      "options": null,
+      "correct_answer": "temporal lobes",
+      "acceptable_answers": [
+        "temporal lobes"
+      ],
+      "explanation": null,
+      "location_in_text": "temporal lobes and left hemisphere processing semantics",
+      "cefr_level": "B2",
+      "difficulty_elo": 1560
+    },
+    {
+      "id": "r10_q23",
+      "question_number": 23,
+      "text": "Resolving cognitive twists aids humans in rapidly ... (23) ... .",
+      "options": null,
+      "correct_answer": "evaluating information",
+      "acceptable_answers": [
+        "evaluating information"
+      ],
+      "explanation": null,
+      "location_in_text": "mechanism for evaluating information",
+      "cefr_level": "B2",
+      "difficulty_elo": 1560
+    }
+  ]
+}

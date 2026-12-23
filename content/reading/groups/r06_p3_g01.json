@@ -1,0 +1,119 @@
+{
+  "id": "r06_p3_g01",
+  "passage_id": "r06_p3",
+  "source_group_id": "29-35",
+  "question_range": "29-35",
+  "question_type": "yes_no_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements reflect the views of the writer in Reading Passage 3? In boxes 29-35 on your answer sheet write:\nYES if the statement reflects the views of the writer\nNO if the statement contradicts the views of the writer\nNOT GIVEN if it is impossible to know what the writer thinks about this",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r06_q29",
+      "question_number": 29,
+      "text": "It would be a good idea to specify the role definitions of soldiers more clearly.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Uniforms and stripes of soldiers noted as clear signs, but author gives no opinion on changing definitions.",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    },
+    {
+      "id": "r06_q30",
+      "question_number": 30,
+      "text": "Accountants may be similar to one another because they have the same type of job.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "Hence, there is some likelihood that all accountants will be alike... forced that way by expectations.",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    },
+    {
+      "id": "r06_q31",
+      "question_number": 31,
+      "text": "It is probably a good idea to keep dress as a role sign even nowadays.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "blurring role signs in dress makes some people insecure; signs prevent confused expectations.",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    },
+    {
+      "id": "r06_q32",
+      "question_number": 32,
+      "text": "The decline in emphasis on marriage rituals should be reversed.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Decline observed neutrally as sociological fact; writer expresses no view on reversing it.",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    },
+    {
+      "id": "r06_q33",
+      "question_number": 33,
+      "text": "Today furniture operates as a role sign in the same way as dress has always done.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "office signs and furniture serve as a kind of uniform in a democratic society.",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    },
+    {
+      "id": "r06_q34",
+      "question_number": 34,
+      "text": "It is a good idea to remove role ambiguity.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "Is this bad? Not necessarily, for the ability to shape one's own role is one of the freedoms people desire.",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    },
+    {
+      "id": "r06_q35",
+      "question_number": 35,
+      "text": "Job descriptions eliminate role ambiguity for managers.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "they say little about subtle expectations, heightening the sense of role ambiguity.",
+      "cefr_level": "C1",
+      "difficulty_elo": 1870
+    }
+  ]
+}

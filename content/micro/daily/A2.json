@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ex_exp_016",
+    "source": "micro_expansion:ex_exp_016",
+    "exercise_type": "fill_blank",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "home",
+      "cooking"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1075,
+    "question": "While I was ___ dinner, the phone suddenly rang.",
+    "options": [
+      "cooking",
+      "baked",
+      "serves",
+      "to wash"
+    ],
+    "correct_answer": "cooking",
+    "acceptable_answers": [
+      "cooking"
+    ],
+    "distractors": [
+      "baked",
+      "serves",
+      "to wash"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "После союза while и was для длительного фонового действия в прошлом нужна форма Past Continuous (cooking).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_021",
+    "source": "micro_expansion:ex_exp_021",
+    "exercise_type": "speaking",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "chores",
+      "home"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1150,
+    "question": "Read aloud: I have already finished the laundry for today.",
+    "options": null,
+    "correct_answer": "I have already finished the laundry for today",
+    "acceptable_answers": [
+      "I have already finished the laundry for today",
+      "I have already finished the laundry for today."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "I have already finished the laundry for today",
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие already в утвердительном предложении с результатом к настоящему моменту требует Present Perfect (have finished).",
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

@@ -1,0 +1,638 @@
+import 'dart:async';
+
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lingua_math_core/lingua_math_core.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:yazykoved_mobile/core/error/error_banner_presenter.dart';
+import 'package:yazykoved_mobile/core/l10n/l10n_extension.dart';
+import 'package:yazykoved_mobile/core/router/app_routes.dart';
+import 'package:yazykoved_mobile/core/theme/design_system.dart';
+import 'package:yazykoved_mobile/core/utils/ru_formatters.dart';
+import 'package:yazykoved_mobile/features/sync/presentation/sync_status_banner.dart';
+import 'package:yazykoved_mobile/features/vocab/domain/vocab_models.dart';
+import 'package:yazykoved_mobile/features/vocab/presentation/vocab_cubit.dart';
+import 'package:yazykoved_mobile/features/vocab/presentation/vocab_state.dart';
+
+final class const VocabPage({super.key}) extends StatefulWidget {
+  @override
+  State<VocabPage> createState() => _VocabPageState();
+}
+
+final class _VocabPageState() extends State<VocabPage> {
+  final Set<String> _expandedIds = <String>{};
+
+  void _toggleExpanded(String itemId) {
+    setState(() {
+      if (!_expandedIds.remove(itemId)) {
+        _expandedIds.add(itemId);
+      }
+    });
+  }
+
+  Future<void> _openAddWordSheet(BuildContext context) async {
+    final cubit = context.read<VocabCubit>()..clearDraftErrors();
+    final added = await showModalBottomSheet<bool>(
+      context: context,
+      useRootNavigator: true,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surfaceElevated,
+      barrierColor: AppColors.scrimBarrier,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadii.modal),
+        ),
+      ),
+      builder: (_) => BlocProvider<VocabCubit>.value(
+        value: cubit,
+        child: const _AddWordSheet(),
+      ),
+    );
+    if (added == true && context.mounted) {
+      cubit.clearDraftErrors();
+    }
+  }
+
+  Future<void> _openReview(BuildContext context) async {
+    final cubit = context.read<VocabCubit>();
+    await context.push(AppRoutes.vocabReview);
+    if (context.mounted) {
+      unawaited(cubit.load(silent: true));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final topInset = MediaQuery.paddingOf(context).top;
+    final topBarOffset = topInset + 76;
+
+    return BlocListener<VocabCubit, VocabState>(
+      listenWhen: (previous, current) {
+        final prevTick = previous is VocabLoaded ? previous.bannerTick : 0;
+        final currTick = current is VocabLoaded ? current.bannerTick : 0;
+        return currTick > prevTick;
+      },
+      listener: (context, state) {
+        if (state case VocabLoaded(:final bannerFailure?)) {
+          ErrorBannerHost.maybeOf(context)?.presentForeground(bannerFailure);
+          context.read<VocabCubit>().clearBannerFailure();
+        }
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.canvas,
+        body: Stack(
+          children: [
+            Positioned.fill(
+              child: BlocBuilder<VocabCubit, VocabState>(
+                builder: (context, state) => switch (state) {
+                  VocabLoading() => Padding(
+                    padding: EdgeInsets.only(top: topBarOffset, bottom: 104),
+                    child: const EditorialLoadingState(
+                      cluster: SemanticCluster.sky,
+                      shape: SemanticGlyphShape.softPlus,
+                    ),
+                  ),
+                  VocabError(:final failure) => Padding(
+                    padding: EdgeInsets.only(top: topBarOffset, bottom: 104),
+                    child: _VocabErrorView(
+                      message: failure.uiMessageRu,
+                      onRetry: () =>
+                          unawaited(context.read<VocabCubit>().load()),
+                    ),
+                  ),
+                  final VocabLoaded loaded => RefreshIndicator(
+                    edgeOffset: topBarOffset,
+                    color: AppColors.inkPrimary,
+                    backgroundColor: AppColors.surfaceElevated,
+                    onRefresh: () =>
+                        context.read<VocabCubit>().load(silent: true),
+                    child: ListView(
+                      padding: EdgeInsets.fromLTRB(20, topBarOffset, 20, 104),
+                      children: [
+                        const SyncStatusBanner(),
+                        _VocabFilterBar(
+                          selected: loaded.selectedFilter,
+                          onSelected: (filter) =>
+                              context.read<VocabCubit>().selectFilter(filter),
+                        ),
+                        if (loaded.dueCount > 0) ...[
+                          const SizedBox(height: 16),
+                          PrimaryPillButton(
+                            label: context.l10n.vocabReviewNowCta(
+                              loaded.dueCount,
+                            ),
+                            margin: EdgeInsets.zero,
+                            onPressed: () => unawaited(_openReview(context)),
+                          ),
+                        ],
+                        const SizedBox(height: 16),
+                        AnimatedSwitcher(
+                          duration: AppMotion.chipTransition,
+                          child: loaded.visibleItems.isEmpty
+                              ? _VocabEmptyCard(
+                                  key: ValueKey<String>(
+                                    'empty_${loaded.selectedFilter.name}',
+                                  ),
+                                  filter: loaded.selectedFilter,
+                                )
+                              : _VocabList(
+                                  key: ValueKey<String>(
+                                    'list_${loaded.selectedFilter.name}',
+                                  ),
+                                  items: loaded.visibleItems,
+                                  nowUtc: loaded.nowUtc,
+                                  expandedIds: _expandedIds,
+                                  onToggleExpand: _toggleExpanded,
+                                ),
+                        ),
+                      ],
+                    ),
+                  ),
+                },
+              ),
+            ),
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: EditorialScrim(
+                direction: ScrimDirection.top,
+                height: topBarOffset,
+              ),
+            ),
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: SafeArea(
+                bottom: false,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          context.l10n.vocabTitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypography.h1,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      BlocBuilder<VocabCubit, VocabState>(
+                        builder: (context, state) => DarkUtilityIconButton(
+                          icon: AppIcons.plus,
+                          size: 44,
+                          tooltip: context.l10n.vocabAddWordTooltip,
+                          semanticsLabel: context.l10n.vocabAddWordTooltip,
+                          onPressed: state is VocabLoaded
+                              ? () => unawaited(_openAddWordSheet(context))
+                              : null,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+final class const _VocabFilterBar({
+  required final VocabFilter selected,
+  required final ValueChanged<VocabFilter> onSelected,
+}) extends StatelessWidget {
+  static const List<VocabFilter> _filters = <VocabFilter>[
+    VocabFilter.due,
+    VocabFilter.all,
+    VocabFilter.hard,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return SegmentedPillBar(
+      labels: [l10n.vocabFilterDue, l10n.vocabFilterAll, l10n.vocabFilterHard],
+      selectedIndex: _filters.indexOf(selected),
+      onChanged: (index) => onSelected(_filters[index]),
+    );
+  }
+}
+
+final class const _VocabList({
+  required final List<VocabItemDomainModel> items,
+  required final DateTime nowUtc,
+  required final Set<String> expandedIds,
+  required final ValueChanged<String> onToggleExpand,
+  super.key,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (var i = 0; i < items.length; i++) ...[
+        _VocabItemCard(
+          item: items[i],
+          nowUtc: nowUtc,
+          isExpanded: expandedIds.contains(items[i].id),
+          onToggle: () => onToggleExpand(items[i].id),
+        ),
+        if (i < items.length - 1) const SizedBox(height: 10),
+      ],
+    ],
+  );
+}
+
+final class const _VocabItemCard({
+  required final VocabItemDomainModel item,
+  required final DateTime nowUtc,
+  required final bool isExpanded,
+  required final VoidCallback onToggle,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final status = resolveVocabMemoryStatus(item);
+    final (statusLabel, cluster, shape) = switch (status) {
+      VocabMemoryStatus.hard => (
+        l10n.vocabStatusHard,
+        SemanticCluster.coral,
+        SemanticGlyphShape.zigzag,
+      ),
+      VocabMemoryStatus.learning => (
+        l10n.vocabStatusLearning,
+        SemanticCluster.amber,
+        SemanticGlyphShape.squircle,
+      ),
+      VocabMemoryStatus.mastered => (
+        l10n.vocabStatusMastered,
+        SemanticCluster.mint,
+        SemanticGlyphShape.roundedHexagon,
+      ),
+      VocabMemoryStatus.fresh => (
+        l10n.vocabStatusNew,
+        SemanticCluster.sky,
+        SemanticGlyphShape.softPlus,
+      ),
+    };
+    final nextReviewText = formatRelativeDateRu(
+      item.nextReviewDateUtc ?? nowUtc,
+      nowUtc: nowUtc,
+      l10n: l10n,
+    );
+    final rawSentence = item.contextSentence?.trim();
+    final hasSentence = rawSentence != null && rawSentence.isNotEmpty;
+    final contextText = hasSentence ? rawSentence : l10n.vocabNoContextHint;
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppRadii.card),
+      child: AmbientColorWashCard(
+        cluster: cluster,
+        borderRadius: AppRadii.card,
+        padding: EdgeInsets.zero,
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: onToggle,
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Wrap(
+                              spacing: 10,
+                              runSpacing: 4,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                Text(
+                                  statusLabel.toUpperCase(),
+                                  style: AppTypography.eyebrow.copyWith(
+                                    color: cluster.accent,
+                                  ),
+                                ),
+                                Text(
+                                  nextReviewText,
+                                  style: AppTypography.tabular(
+                                    AppTypography.meta,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            Text(item.word, style: AppTypography.h2),
+                            const SizedBox(height: 4),
+                            Text(
+                              item.translation,
+                              style: AppTypography.subtitle,
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      SemanticGlyph(cluster: cluster, shape: shape, size: 48),
+                      const SizedBox(width: 8),
+                      AnimatedRotation(
+                        turns: isExpanded ? 0.5 : 0,
+                        duration: AppMotion.chipTransition,
+                        curve: Curves.easeOutCubic,
+                        child: const Icon(
+                          AppIcons.caretDown,
+                          size: 16,
+                          color: AppColors.inkSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                  AnimatedSwitcher(
+                    duration: MediaQuery.disableAnimationsOf(context)
+                        ? Duration.zero
+                        : const Duration(milliseconds: 200),
+                    switchInCurve: Curves.easeOutCubic,
+                    switchOutCurve: Curves.easeInCubic,
+                    layoutBuilder: (currentChild, previousChildren) => Stack(
+                      alignment: Alignment.topCenter,
+                      children: [...previousChildren, ?currentChild],
+                    ),
+                    transitionBuilder: (child, animation) => SizeTransition(
+                      sizeFactor: animation,
+                      alignment: Alignment.topCenter,
+                      child: FadeTransition(opacity: animation, child: child),
+                    ),
+                    child: isExpanded
+                        ? Column(
+                            key: const ValueKey<bool>(true),
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              const SizedBox(height: 12),
+                              Text(
+                                contextText,
+                                style: hasSentence
+                                    ? AppTypography.body.copyWith(
+                                        color: AppColors.inkBodySoft,
+                                      )
+                                    : AppTypography.meta,
+                              ),
+                            ],
+                          )
+                        : const SizedBox.shrink(key: ValueKey<bool>(false)),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+final class const _VocabEmptyCard({
+  required final VocabFilter filter,
+  super.key,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final (message, cluster, shape) = switch (filter) {
+      VocabFilter.due => (
+        l10n.vocabEmptyDue,
+        SemanticCluster.mint,
+        SemanticGlyphShape.roundedHexagon,
+      ),
+      VocabFilter.all => (
+        l10n.vocabEmptyAll,
+        SemanticCluster.sky,
+        SemanticGlyphShape.softPlus,
+      ),
+      VocabFilter.hard => (
+        l10n.vocabEmptyHard,
+        SemanticCluster.coral,
+        SemanticGlyphShape.zigzag,
+      ),
+    };
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppColors.surfacePrimary,
+        borderRadius: BorderRadius.circular(AppRadii.card),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SemanticGlyph(cluster: cluster, shape: shape, size: 52),
+            const SizedBox(height: 16),
+            Text(message, textAlign: TextAlign.center, style: AppTypography.h2),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+final class const _VocabErrorView({
+  required final String message,
+  required final VoidCallback onRetry,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Center(
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppColors.surfacePrimary,
+          borderRadius: BorderRadius.circular(AppRadii.card),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SemanticGlyph(
+                cluster: SemanticCluster.coral,
+                shape: SemanticGlyphShape.zigzag,
+                size: 52,
+              ),
+              const SizedBox(height: 16),
+              Text(
+                context.l10n.vocabErrorTitle,
+                textAlign: TextAlign.center,
+                style: AppTypography.h2,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                message,
+                textAlign: TextAlign.center,
+                style: AppTypography.subtitle,
+              ),
+              const SizedBox(height: 20),
+              InlinePillButton(
+                label: context.l10n.actionRetry,
+                onPressed: onRetry,
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+final class const _AddWordSheet() extends StatefulWidget {
+  @override
+  State<_AddWordSheet> createState() => _AddWordSheetState();
+}
+
+final class _AddWordSheetState() extends State<_AddWordSheet> {
+  final TextEditingController _wordController = TextEditingController();
+  final TextEditingController _translationController = TextEditingController();
+  bool _canSubmit = false;
+
+  @override
+  void dispose() {
+    _wordController.dispose();
+    _translationController.dispose();
+    super.dispose();
+  }
+
+  bool get _hasRequiredFields =>
+      _wordController.text.trim().isNotEmpty &&
+      _translationController.text.trim().isNotEmpty;
+
+  void _handleFieldChanged(BuildContext context, VocabLoaded? loaded) {
+    if (loaded != null &&
+        (loaded.wordError != null ||
+            loaded.translationError != null ||
+            loaded.formError != null)) {
+      context.read<VocabCubit>().clearDraftErrors();
+    }
+    final nextCanSubmit = _hasRequiredFields;
+    if (nextCanSubmit != _canSubmit) {
+      setState(() {
+        _canSubmit = nextCanSubmit;
+      });
+    }
+  }
+
+  Future<void> _submit(BuildContext context) async {
+    final l10n = context.l10n;
+    final cubit = context.read<VocabCubit>();
+    final saved = await cubit.addWord(
+      word: _wordController.text,
+      translation: _translationController.text,
+      emptyWordMessage: l10n.vocabValidationWordEmpty,
+      wordTooLongMessage: l10n.vocabValidationWordTooLong,
+      emptyTranslationMessage: l10n.vocabValidationTranslationEmpty,
+      translationTooLongMessage: l10n.vocabValidationTranslationTooLong,
+    );
+    if (saved && context.mounted) {
+      Navigator.of(context).pop(true);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + bottomInset),
+        child: BlocBuilder<VocabCubit, VocabState>(
+          builder: (context, state) {
+            final loaded = state is VocabLoaded ? state : null;
+            final isSubmitting = loaded?.isSubmittingWord ?? false;
+            final wordError = loaded?.wordError;
+            final translationError = loaded?.translationError;
+            final formError = loaded?.formError;
+
+            return SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l10n.vocabAddWordTitle,
+                          style: AppTypography.h2,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      DarkUtilityIconButton(
+                        icon: AppIcons.x,
+                        size: 42,
+                        tooltip: l10n.actionClose,
+                        semanticsLabel: l10n.actionClose,
+                        onPressed: () => Navigator.of(context).pop(false),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  EditorialTextField(
+                    controller: _wordController,
+                    label: l10n.vocabWordLabel,
+                    hintText: l10n.vocabWordHint,
+                    errorText: wordError,
+                    enabled: !isSubmitting,
+                    textInputAction: TextInputAction.next,
+                    onChanged: (_) => _handleFieldChanged(context, loaded),
+                  ),
+                  const SizedBox(height: 16),
+                  EditorialTextField(
+                    controller: _translationController,
+                    label: l10n.vocabTranslationLabel,
+                    hintText: l10n.vocabTranslationHint,
+                    errorText: translationError,
+                    enabled: !isSubmitting,
+                    textInputAction: TextInputAction.done,
+                    onChanged: (_) => _handleFieldChanged(context, loaded),
+                    onSubmitted: (_) {
+                      if (!isSubmitting && _hasRequiredFields) {
+                        unawaited(_submit(context));
+                      }
+                    },
+                  ),
+                  if (formError != null) ...[
+                    const SizedBox(height: 12),
+                    EditorialFormErrorNotice(message: formError),
+                  ],
+                  const SizedBox(height: 24),
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    excludeFromSemantics: true,
+                    onTap: !isSubmitting && !_canSubmit
+                        ? () {
+                            if (_hasRequiredFields) {
+                              unawaited(_submit(context));
+                            }
+                          }
+                        : null,
+                    child: PrimaryPillButton(
+                      label: l10n.vocabSaveButton,
+                      isLoading: isSubmitting,
+                      margin: EdgeInsets.zero,
+                      onPressed: isSubmitting || !_canSubmit
+                          ? null
+                          : () => unawaited(_submit(context)),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}

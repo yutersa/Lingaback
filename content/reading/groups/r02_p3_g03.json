@@ -1,0 +1,82 @@
+{
+  "id": "r02_p3_g03",
+  "passage_id": "r02_p3",
+  "source_group_id": "38-41",
+  "question_range": "38-41",
+  "question_type": "matching_features",
+  "selection_mode": "single",
+  "instruction": "Choose one phrase (A-H) from the list of phrases to complete each key point below. Write the appropriate letters (A-H) in boxes 38-41 on your answer sheet.\nNB There are more phrases A-H than sentences so you will not use them all.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "A local people and their environment.",
+    "B the expectations of tourists.",
+    "C the phenomena of holidaymaking.",
+    "D the distinction we make between work and leisure.",
+    "E the individual character of travel.",
+    "F places seen in everyday life.",
+    "G photographs which recapture our holidays.",
+    "H sights designed specially for tourists."
+  ],
+  "questions": [
+    {
+      "id": "r02_q38",
+      "question_number": 38,
+      "text": "Our concept of tourism arises from ...",
+      "options": null,
+      "correct_answer": "D",
+      "acceptable_answers": [
+        "D"
+      ],
+      "explanation": null,
+      "location_in_text": "It is one manifestation of how work and leisure are organised as separate and regulated spheres",
+      "cefr_level": "C1",
+      "difficulty_elo": 1780
+    },
+    {
+      "id": "r02_q39",
+      "question_number": 39,
+      "text": "The media can be used to enhance ...",
+      "options": null,
+      "correct_answer": "B",
+      "acceptable_answers": [
+        "B"
+      ],
+      "explanation": null,
+      "location_in_text": "Such anticipation is constructed and sustained through a variety of non tourist practices, such as film TV",
+      "cefr_level": "C1",
+      "difficulty_elo": 1780
+    },
+    {
+      "id": "r02_q40",
+      "question_number": 40,
+      "text": "People view tourist landscapes in a different way from ...",
+      "options": null,
+      "correct_answer": "F",
+      "acceptable_answers": [
+        "F"
+      ],
+      "explanation": null,
+      "location_in_text": "viewing of these tourist sites involves... greater sensitivity than is normally found in daily life",
+      "cefr_level": "C1",
+      "difficulty_elo": 1780
+    },
+    {
+      "id": "r02_q41",
+      "question_number": 41,
+      "text": "Group tours encourage participants to look at ...",
+      "options": null,
+      "correct_answer": "H",
+      "acceptable_answers": [
+        "H"
+      ],
+      "explanation": null,
+      "location_in_text": "the mass tourist travels in guided groups and finds pleasure in inauthentic, contrived attractions",
+      "cefr_level": "C1",
+      "difficulty_elo": 1780
+    }
+  ]
+}

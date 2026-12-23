@@ -1,0 +1,91 @@
+{
+  "id": "r04_p1_g03",
+  "passage_id": "r04_p1",
+  "source_group_id": "9-13",
+  "question_range": "9-13",
+  "question_type": "matching_features",
+  "selection_mode": "single",
+  "instruction": "Classify the following characteristics as relating to:\nA Studio art glass\nB Fibre optics\nC Industrial container glass\nWrite the appropriate letter A, B, or C in boxes 9-13 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "A Studio art glass",
+    "B Fibre optics",
+    "C Industrial container glass"
+  ],
+  "questions": [
+    {
+      "id": "r04_q09",
+      "question_number": 9,
+      "text": "Valued primarily for individual aesthetic beauty and texture",
+      "options": null,
+      "correct_answer": "A",
+      "acceptable_answers": [
+        "A"
+      ],
+      "explanation": null,
+      "location_in_text": "studio art glass collectors",
+      "cefr_level": "B2",
+      "difficulty_elo": 1680
+    },
+    {
+      "id": "r04_q10",
+      "question_number": 10,
+      "text": "Capable of transmitting immense digital information at light speed",
+      "options": null,
+      "correct_answer": "B",
+      "acceptable_answers": [
+        "B"
+      ],
+      "explanation": null,
+      "location_in_text": "telecommunication fibre optic strands",
+      "cefr_level": "B2",
+      "difficulty_elo": 1680
+    },
+    {
+      "id": "r04_q11",
+      "question_number": 11,
+      "text": "Crafted by independent artisans using hand blowing pipes",
+      "options": null,
+      "correct_answer": "A",
+      "acceptable_answers": [
+        "A"
+      ],
+      "explanation": null,
+      "location_in_text": "studio artists reviving traditional blowing techniques",
+      "cefr_level": "B2",
+      "difficulty_elo": 1680
+    },
+    {
+      "id": "r04_q12",
+      "question_number": 12,
+      "text": "Mass produced in millions of identical units by automated assembly",
+      "options": null,
+      "correct_answer": "C",
+      "acceptable_answers": [
+        "C"
+      ],
+      "explanation": null,
+      "location_in_text": "automated high-speed bottling lines",
+      "cefr_level": "B2",
+      "difficulty_elo": 1680
+    },
+    {
+      "id": "r04_q13",
+      "question_number": 13,
+      "text": "Sold through specialized art galleries and private auctions",
+      "options": null,
+      "correct_answer": "A",
+      "acceptable_answers": [
+        "A"
+      ],
+      "explanation": null,
+      "location_in_text": "art exhibitions and prestigious galleries",
+      "cefr_level": "B2",
+      "difficulty_elo": 1680
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "r14_p1_g02",
+  "passage_id": "r14_p1",
+  "source_group_id": "7-13",
+  "question_range": "7-13",
+  "question_type": "summary_completion",
+  "selection_mode": "single",
+  "instruction": "Complete the summary below.\nChoose NO MORE THAN TWO WORDS from the passage for each answer.\nWrite your answers in boxes 7–13 on your answer sheet.",
+  "context_title": "LANDSCAPE MODIFICATION AND INFRASTRUCTURE",
+  "context_text": "LiDAR surveys have transformed our understanding of how the ancient Maya sustained their civilization. Rather than relying on simple slash-and-burn farming, the Maya engineered vast agricultural systems including hillside ... (7) ... designed to preserve soil and moisture, as well as canal systems in low-lying marshes. Urban epicenters were equipped with large engineered ... (8) ... to ensure sufficient water supply during recurring droughts. Inter-city transportation and trade were facilitated by networks of elevated causeways known as ... (9) ..., which physically linked distant regional settlements. The aerial imagery also uncovered defensive structures, such as ditches, ramparts, and hilltop ... (10) ..., showing that Maya warfare involved substantial territorial defense. However, aerial surveys cannot reveal an object's ... (11) ... or prove whether different buildings were in use at the same historical moment. Without physical excavation, researchers could commit the error of ... (12) ..., conflating structures built over centuries. Therefore, aerial data must be verified through ... (13) ... on the ground.",
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r14_q07",
+      "question_number": 7,
+      "text": "hillside ... (7) ... designed to preserve soil and moisture",
+      "options": null,
+      "correct_answer": "terraces",
+      "acceptable_answers": [
+        "terraces",
+        "agricultural terraces"
+      ],
+      "explanation": "Paragraph 4 mentions intricate systems of stone-walled agricultural terraces constructed on hillsides to retain topsoil and moisture.",
+      "location_in_text": "Paragraph 4: 'Across undulating hillsides, archaeologists discovered intricate systems of stone-walled agricultural terraces designed to retain topsoil and moisture.'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1820
+    },
+    {
+      "id": "r14_q08",
+      "question_number": 8,
+      "text": "Urban epicenters were equipped with large engineered ... (8) ... to ensure sufficient water supply",
+      "options": null,
+      "correct_answer": "reservoirs",
+      "acceptable_answers": [
+        "reservoirs"
+      ],
+      "explanation": "Paragraph 4 explains that engineered reservoirs, dams, and holding ponds stored water to withstand droughts.",
+      "location_in_text": "Paragraph 4: 'vast engineered reservoirs, dams, and holding ponds were mapped within urban epicenters, demonstrating sophisticated hydrological management to survive annual multi-month droughts.'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1820
+    },
+    {
+      "id": "r14_q09",
+      "question_number": 9,
+      "text": "networks of elevated causeways known as ... (9) ...",
+      "options": null,
+      "correct_answer": "sacbeob",
+      "acceptable_answers": [
+        "sacbeob"
+      ],
+      "explanation": "Paragraph 5 refers to elevated stone causeways known as sacbeob that connected distant city-states.",
+      "location_in_text": "Paragraph 5: 'Communication and commerce across this sprawling civilization were facilitated by elevated stone causeways known as sacbeob'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1820
+    },
+    {
+      "id": "r14_q10",
+      "question_number": 10,
+      "text": "ditches, ramparts, and hilltop ... (10) ...",
+      "options": null,
+      "correct_answer": "fortresses",
+      "acceptable_answers": [
+        "fortresses"
+      ],
+      "explanation": "Paragraph 5 lists deep ditches, ramparts, watchtowers, and palisaded hilltop fortresses.",
+      "location_in_text": "Paragraph 5: 'Deep ditches, ramparts, watchtowers, and palisaded hilltop fortresses were identified near sites like Witzna'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1820
+    },
+    {
+      "id": "r14_q11",
+      "question_number": 11,
+      "text": "aerial surveys cannot reveal an object's ... (11) ...",
+      "options": null,
+      "correct_answer": "stratigraphy",
+      "acceptable_answers": [
+        "stratigraphy",
+        "artifactual stratigraphy"
+      ],
+      "explanation": "Paragraph 6 notes that LiDAR cannot recover artifactual stratigraphy.",
+      "location_in_text": "Paragraph 6: 'it cannot recover artifactual stratigraphy, inspect burial assemblages, or establish chronological sequences.'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1820
+    },
+    {
+      "id": "r14_q12",
+      "question_number": 12,
+      "text": "researchers could commit the error of ... (12) ...",
+      "options": null,
+      "correct_answer": "chronological flattening",
+      "acceptable_answers": [
+        "chronological flattening"
+      ],
+      "explanation": "Paragraph 6 warns against the trap of chronological flattening, which compresses centuries of development into a single horizon.",
+      "location_in_text": "Paragraph 6: 'scholars risk falling into the trap of 'chronological flattening'—falsely compressing a thousand years of dynamic architectural evolution into a single static horizon.'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1820
+    },
+    {
+      "id": "r14_q13",
+      "question_number": 13,
+      "text": "aerial data must be verified through ... (13) ... on the ground.",
+      "options": null,
+      "correct_answer": "ground-truthing",
+      "acceptable_answers": [
+        "ground-truthing"
+      ],
+      "explanation": "Paragraph 6 concludes that remote sensing must be paired with ground-truthing.",
+      "location_in_text": "Paragraph 6: 'remote sensing must be paired with rigorous ground-truthing, including test pit excavation, ceramic typological analysis, and radiocarbon dating'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1820
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "r10_p3_g03",
+  "passage_id": "r10_p3",
+  "source_group_id": "38-40",
+  "question_range": "38-40",
+  "question_type": "short_answer",
+  "selection_mode": "single",
+  "instruction": "Complete the statements below using words from Reading Passage 3. Write your answers in boxes 38-40 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r10_q38",
+      "question_number": 38,
+      "text": "English has become the most ... global medium for scientific publication.",
+      "options": null,
+      "correct_answer": "popular",
+      "acceptable_answers": [
+        "popular"
+      ],
+      "explanation": null,
+      "location_in_text": "probably the most popular global language of science",
+      "cefr_level": "B2",
+      "difficulty_elo": 1690
+    },
+    {
+      "id": "r10_q39",
+      "question_number": 39,
+      "text": "Newton composed his formal treatise, the ... , in classical Latin.",
+      "options": null,
+      "correct_answer": "Principia",
+      "acceptable_answers": [
+        "Principia",
+        "the Principia",
+        "Newton's Principia",
+        "mathematical treatise"
+      ],
+      "explanation": null,
+      "location_in_text": "Newton composed his mathematical masterwork, the Principia, in Latin",
+      "cefr_level": "B2",
+      "difficulty_elo": 1690
+    },
+    {
+      "id": "r10_q40",
+      "question_number": 40,
+      "text": "Authors writing in vernacular English initially addressed a ... audience.",
+      "options": null,
+      "correct_answer": "local",
+      "acceptable_answers": [
+        "local",
+        "more local",
+        "local audience"
+      ],
+      "explanation": null,
+      "location_in_text": "reached a more local readership",
+      "cefr_level": "B2",
+      "difficulty_elo": 1690
+    }
+  ]
+}

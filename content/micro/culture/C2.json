@@ -1,0 +1,146 @@
+[
+  {
+    "id": "ex_exp_074",
+    "source": "micro_expansion:ex_exp_074",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "rhetoric",
+      "criticism"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C2",
+    "difficulty_elo": 1990,
+    "question": "Match the C2 literary and critical terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "allusion:аллюзия,irony:ирония,nuance:нюанс",
+    "acceptable_answers": [
+      "allusion:аллюзия,irony:ирония,nuance:нюанс"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "allusion",
+        "right": "аллюзия"
+      },
+      {
+        "left": "irony",
+        "right": "ирония"
+      },
+      {
+        "left": "nuance",
+        "right": "нюанс"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Стилистическая лексика для анализа текстов: allusion — скрытая отсылка, irony — ирония, nuance — тонкий оттенок смысла.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_079",
+    "source": "micro_expansion:ex_exp_079",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "literature",
+      "editorial"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2070,
+    "question": "If the publisher ___ withdraw the anthology, dozens of essays would vanish from print.",
+    "options": [
+      "were to",
+      "have to",
+      "used to",
+      "ought to"
+    ],
+    "correct_answer": "were to",
+    "acceptable_answers": [
+      "were to"
+    ],
+    "distractors": [
+      "have to",
+      "used to",
+      "ought to"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Конструкция If + подлежащее + were to + инфинитив описывает маловероятный гипотетический сценарий в формальной речи.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_084",
+    "source": "micro_expansion:ex_exp_084",
+    "exercise_type": "speaking",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "philosophy",
+      "criticism"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2140,
+    "question": "Read aloud: Suppose every translation erased regional idiom, then literature would grow remarkably flat.",
+    "options": null,
+    "correct_answer": "Suppose every translation erased regional idiom, then literature would grow remarkably flat",
+    "acceptable_answers": [
+      "Suppose every translation erased regional idiom, then literature would grow remarkably flat",
+      "Suppose every translation erased regional idiom, then literature would grow remarkably flat."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Suppose every translation erased regional idiom, then literature would grow remarkably flat",
+    "required_morpheme_suffix": null,
+    "explanation": "Вводное слово Suppose запускает гипотетическое условие второго типа: Past Simple (erased) в паре с would grow.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_seed_21",
+    "source": "schema_yazykoved.sql:01900000-0000-7000-8100-000000000021",
+    "exercise_type": "speaking",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture",
+      "science"
+    ],
+    "subtopics": [
+      "linguistics"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C2",
+    "difficulty_elo": 2100,
+    "question": "Read aloud: Subtle shifts in intonation can completely invert pragmatic intent.",
+    "options": null,
+    "correct_answer": "Subtle shifts in intonation can completely invert pragmatic intent",
+    "acceptable_answers": [
+      "Subtle shifts in intonation can completely invert pragmatic intent",
+      "Subtle shifts in intonation can completely invert pragmatic intent."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Subtle shifts in intonation can completely invert pragmatic intent",
+    "required_morpheme_suffix": null,
+    "explanation": null,
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

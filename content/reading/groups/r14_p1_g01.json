@@ -1,0 +1,105 @@
+{
+  "id": "r14_p1_g01",
+  "passage_id": "r14_p1",
+  "source_group_id": "1-6",
+  "question_range": "1-6",
+  "question_type": "true_false_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements agree with the information given in Reading Passage 1?\nIn boxes 1–6 on your answer sheet, write\nTRUE if the statement agrees with the information\nFALSE if the statement contradicts the information\nNOT GIVEN if there is no information on this",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r14_q01",
+      "question_number": 1,
+      "text": "Early twentieth-century researchers believed Maya cities could support dense, urbanized populations.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": "Paragraph 1 indicates that early scholars viewed Maya settlements as modest, sparsely populated ceremonial hubs and considered swidden farming incapable of sustaining dense, long-term urban demographics.",
+      "location_in_text": "Paragraph 1: 'Maya settlements were conceived as modest, sparsely populated ceremonial centers... swidden, or slash-and-burn, agriculture—an extensive farming technique widely considered incapable of sustaining dense, long-term urban demographics.'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1740
+    },
+    {
+      "id": "r14_q02",
+      "question_number": 2,
+      "text": "LiDAR technology relies on algorithms to strip away foliage signals from elevation data.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": "Paragraph 2 explains that specialized algorithms filter out returns from the forest canopy (virtual deforestation) to reveal the ground surface elevation model.",
+      "location_in_text": "Paragraph 2: 'Specialized algorithms then strip away all returns corresponding to the forest canopy—a digital process colloquially termed 'virtual deforestation'—revealing the unvarnished topography of the forest floor as a high-resolution digital elevation model.'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1740
+    },
+    {
+      "id": "r14_q03",
+      "question_number": 3,
+      "text": "The financial costs of aerial LiDAR flights in Guatemala have decreased substantially since 2018.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": "Although the passage discusses the 2018 PACUNAM survey in Guatemala, it provides no information regarding the monetary costs of LiDAR flights or whether they have decreased.",
+      "location_in_text": "Paragraph 3 mentions the 2018 survey coverage, but financial costs are never discussed.",
+      "cefr_level": "C1",
+      "difficulty_elo": 1740
+    },
+    {
+      "id": "r14_q04",
+      "question_number": 4,
+      "text": "The PACUNAM survey revealed that ancient Maya settlements were largely isolated from neighboring territories.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": "Paragraphs 3 and 5 show the opposite: a continuous, highly integrated anthropogenic landscape with elevated causeways connecting distant city-states across dozens of kilometers.",
+      "location_in_text": "Paragraph 3: 'a continuous, highly integrated anthropogenic landscape' and Paragraph 5: 'physically connecting distant city-states... points toward extensive economic trade and coordinated inter-polity movement rather than isolated city-states operating in vacuum.'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1740
+    },
+    {
+      "id": "r14_q05",
+      "question_number": 5,
+      "text": "Newly discovered defensive fortifications proved that Maya warfare was confined to symbolic, elite conflicts.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": "Paragraph 5 explains that defensive architecture demonstrated warfare was not merely an aristocratic ritual or dynastic kidnapping, but encompassed large-scale territorial warfare.",
+      "location_in_text": "Paragraph 5: 'Late Classic warfare was not merely an aristocratic performance of dynastic kidnapping or ritualized bloodletting, but encompassed systematic, large-scale territorial warfare.'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1740
+    },
+    {
+      "id": "r14_q06",
+      "question_number": 6,
+      "text": "Archaeological ground surveys remain necessary to determine the historical chronology of structures identified by LiDAR.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": "Paragraph 6 emphasizes that LiDAR cannot determine chronology or stratigraphy, so remote sensing must be paired with ground-truthing, excavation, and radiocarbon dating.",
+      "location_in_text": "Paragraph 6: 'it cannot recover artifactual stratigraphy, inspect burial assemblages, or establish chronological sequences... remote sensing must be paired with rigorous ground-truthing, including test pit excavation, ceramic typological analysis, and radiocarbon dating.'",
+      "cefr_level": "C1",
+      "difficulty_elo": 1740
+    }
+  ]
+}

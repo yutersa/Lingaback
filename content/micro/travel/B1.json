@@ -1,0 +1,153 @@
+[
+  {
+    "id": "ex_exp_027",
+    "source": "micro_expansion:ex_exp_027",
+    "exercise_type": "translation",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "booking",
+      "hotel"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1240,
+    "question": "Translate into English: Мы ещё не забронировали билеты на поезд.",
+    "options": null,
+    "correct_answer": "We have not booked the train tickets yet.",
+    "acceptable_answers": [
+      "We have not booked the train tickets yet.",
+      "We haven't booked the train tickets yet.",
+      "We haven't reserved the train tickets yet."
+    ],
+    "distractors": [
+      "We did not book the train tickets yet."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие yet в отрицательных предложениях о незавершённом к настоящему моменту действии требует Present Perfect.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_032",
+    "source": "micro_expansion:ex_exp_032",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "customs",
+      "airport"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B1",
+    "difficulty_elo": 1320,
+    "question": "Match the travel phrases with their Russian meanings.",
+    "options": null,
+    "correct_answer": "layover:пересадка,itinerary:маршрут,customs:таможня",
+    "acceptable_answers": [
+      "layover:пересадка,itinerary:маршрут,customs:таможня"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "layover",
+        "right": "пересадка"
+      },
+      {
+        "left": "itinerary",
+        "right": "маршрут"
+      },
+      {
+        "left": "customs",
+        "right": "таможня"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Слова для планирования поездки: layover — пересадка между рейсами, itinerary — маршрут, customs — таможня.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_037",
+    "source": "micro_expansion:ex_exp_037",
+    "exercise_type": "fill_blank",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "transport",
+      "airport"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1395,
+    "question": "By the time we reached the gate, the ferry had already ___.",
+    "options": [
+      "departed",
+      "booking",
+      "arrives",
+      "to board"
+    ],
+    "correct_answer": "departed",
+    "acceptable_answers": [
+      "departed"
+    ],
+    "distractors": [
+      "booking",
+      "arrives",
+      "to board"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Действие, завершившееся раньше другого прошлого события (reached), выражается временем Past Perfect: had departed.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_seed_12",
+    "source": "schema_yazykoved.sql:01900000-0000-7000-8100-000000000012",
+    "exercise_type": "listening",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "airport"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1320,
+    "question": "Type the announcement you hear regarding the flight gate.",
+    "options": null,
+    "correct_answer": "Flight forty two now boards at gate seven",
+    "acceptable_answers": [
+      "Flight forty two now boards at gate seven",
+      "Flight 42 now boards at gate 7",
+      "Flight forty-two now boards at gate seven"
+    ],
+    "distractors": [
+      "Flight twenty two now boards at gate eleven"
+    ],
+    "matching_pairs": null,
+    "audio_text": "Flight forty two now boards at gate seven",
+    "required_morpheme_suffix": null,
+    "explanation": null,
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

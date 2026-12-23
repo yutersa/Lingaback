@@ -1,0 +1,105 @@
+{
+  "id": "r09_p1_g03",
+  "passage_id": "r09_p1",
+  "source_group_id": "8-13",
+  "question_range": "8-13",
+  "question_type": "true_false_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements agree with the information given in Reading Passage 1? In boxes 8-13 on your answer sheet write:\nTRUE if the statement is true according to the passage\nFALSE if the statement is false according to the passage\nNOT GIVEN if the information is not given in the passage",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r09_q08",
+      "question_number": 8,
+      "text": "Robert Cawdray's dictionary focused primarily on obscure or difficult vocabulary.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": null,
+      "location_in_text": "Cawdray's tended to concentrate on 'scholarly' words",
+      "cefr_level": "B2",
+      "difficulty_elo": 1610
+    },
+    {
+      "id": "r09_q09",
+      "question_number": 9,
+      "text": "Johnson completed his dictionary in exactly the three years he anticipated.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": null,
+      "location_in_text": "estimated that the work would take him three years. In fact, it took nine",
+      "cefr_level": "B2",
+      "difficulty_elo": 1610
+    },
+    {
+      "id": "r09_q10",
+      "question_number": 10,
+      "text": "James Boswell collaborated with Johnson as a co-editor on the project.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Boswell described the garret as Johnson's biographer, but co-editing is not mentioned",
+      "cefr_level": "B2",
+      "difficulty_elo": 1610
+    },
+    {
+      "id": "r09_q11",
+      "question_number": 11,
+      "text": "The French Academy completed its dictionary in far less time than Johnson took.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": null,
+      "location_in_text": "French Academy took forty members forty years to produce their dictionary",
+      "cefr_level": "B2",
+      "difficulty_elo": 1610
+    },
+    {
+      "id": "r09_q12",
+      "question_number": 12,
+      "text": "All six assistants employed by Johnson were native Londoners.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": null,
+      "location_in_text": "five of whom were Scots",
+      "cefr_level": "B2",
+      "difficulty_elo": 1610
+    },
+    {
+      "id": "r09_q13",
+      "question_number": 13,
+      "text": "Johnson's work was widely praised by contemporaries upon its release in 1755.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": null,
+      "location_in_text": "immediately hailed as a masterpiece of scholarship",
+      "cefr_level": "B2",
+      "difficulty_elo": 1610
+    }
+  ]
+}

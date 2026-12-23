@@ -1,0 +1,118 @@
+[
+  {
+    "id": "ex_exp_057",
+    "source": "micro_expansion:ex_exp_057",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "aviation",
+      "logistics"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1725,
+    "question": "Due to crosswinds, three incoming flights had to be ___ to a regional hub.",
+    "options": [
+      "rerouted",
+      "delaying",
+      "boards",
+      "to land"
+    ],
+    "correct_answer": "rerouted",
+    "acceptable_answers": [
+      "rerouted"
+    ],
+    "distractors": [
+      "delaying",
+      "boards",
+      "to land"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Инфинитив страдательного залога (to be + третья форма) описывает вынужденное перенаправление рейсов: to be rerouted.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_062",
+    "source": "micro_expansion:ex_exp_062",
+    "exercise_type": "translation",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "expedition",
+      "planning"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1805,
+    "question": "Translate into English: Едва мы достигли перевала, как видимость резко упала.",
+    "options": null,
+    "correct_answer": "No sooner had we reached the pass than visibility dropped sharply.",
+    "acceptable_answers": [
+      "No sooner had we reached the pass than visibility dropped sharply.",
+      "Hardly had we reached the pass when visibility dropped sharply."
+    ],
+    "distractors": [
+      "No sooner we reached the pass when visibility dropped sharply."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Оборот No sooner требует инверсии в Past Perfect (had we reached) и пары с союзом than, а не when.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_067",
+    "source": "micro_expansion:ex_exp_067",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "heritage",
+      "geography"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C1",
+    "difficulty_elo": 1890,
+    "question": "Match the nuanced travel adjectives with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "remote:отдалённый,scenic:живописный,bustling:оживлённый",
+    "acceptable_answers": [
+      "remote:отдалённый,scenic:живописный,bustling:оживлённый"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "remote",
+        "right": "отдалённый"
+      },
+      {
+        "left": "scenic",
+        "right": "живописный"
+      },
+      {
+        "left": "bustling",
+        "right": "оживлённый"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Точные прилагательные для описания мест: remote — труднодоступный/отдалённый, scenic — живописный, bustling — шумный и оживлённый.",
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

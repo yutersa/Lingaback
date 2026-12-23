@@ -1,0 +1,112 @@
+{
+  "id": "r06_p2_g03",
+  "passage_id": "r06_p2",
+  "source_group_id": "23-27",
+  "question_range": "23-27",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the appropriate letters A-D and write them in boxes 23-27 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r06_q23",
+      "question_number": 23,
+      "text": "Research completed in 1982 found that in the United States soil erosion",
+      "options": [
+        "reduced the productivity of farmland by 20 per cent.",
+        "was almost as severe as in India and China.",
+        "was causing significant damage to 20 per cent of farmland.",
+        "could be reduced by converting cultivated land to meadow or forest."
+      ],
+      "correct_answer": "was causing significant damage to 20 per cent of farmland.",
+      "acceptable_answers": [
+        "was causing significant damage to 20 per cent of farmland."
+      ],
+      "explanation": null,
+      "location_in_text": "one-fifth of its farmland was losing topsoil at a rate likely to diminish productivity",
+      "cefr_level": "C1",
+      "difficulty_elo": 1880
+    },
+    {
+      "id": "r06_q24",
+      "question_number": 24,
+      "text": "By the mid-1980s, farmers in Denmark",
+      "options": [
+        "used 50 per cent less fertiliser than Dutch farmers.",
+        "used twice as much fertiliser as they had in 1960.",
+        "applied fertiliser much more frequently than in 1960.",
+        "more than doubled the amount of pesticide they used in just 3 years."
+      ],
+      "correct_answer": "used twice as much fertiliser as they had in 1960.",
+      "acceptable_answers": [
+        "used twice as much fertiliser as they had in 1960."
+      ],
+      "explanation": null,
+      "location_in_text": "Fertiliser use doubled in Denmark in the period 1960-1985",
+      "cefr_level": "C1",
+      "difficulty_elo": 1880
+    },
+    {
+      "id": "r06_q25",
+      "question_number": 25,
+      "text": "Which one of the following increased in New Zealand after 1984?",
+      "options": [
+        "farm incomes",
+        "use of fertiliser",
+        "over-stocking",
+        "farm diversification"
+      ],
+      "correct_answer": "farm diversification",
+      "acceptable_answers": [
+        "farm diversification"
+      ],
+      "explanation": null,
+      "location_in_text": "Farms began to diversify after subsidies ended",
+      "cefr_level": "C1",
+      "difficulty_elo": 1880
+    },
+    {
+      "id": "r06_q26",
+      "question_number": 26,
+      "text": "The writer refers to some rich countries as being 'less enlightened' than New Zealand because",
+      "options": [
+        "they disapprove of paying farmers for not cultivating the land.",
+        "their new fuel crops are as harmful as the ones they have replaced.",
+        "their policies do not recognise the long-term benefit of ending subsidies.",
+        "they have not encouraged their farmers to follow environmentally friendly practices."
+      ],
+      "correct_answer": "their policies do not recognise the long-term benefit of ending subsidies.",
+      "acceptable_answers": [
+        "their policies do not recognise the long-term benefit of ending subsidies."
+      ],
+      "explanation": null,
+      "location_in_text": "trend has been to reduce rather than eliminate subsidies",
+      "cefr_level": "C1",
+      "difficulty_elo": 1880
+    },
+    {
+      "id": "r06_q27",
+      "question_number": 27,
+      "text": "The writer believes that the Uruguay Round agreements on trade will",
+      "options": [
+        "encourage more sustainable farming practices in the long term.",
+        "do more harm than good to the international environment.",
+        "increase pressure to cultivate land in the rich countries.",
+        "be more beneficial to rich than to poor countries."
+      ],
+      "correct_answer": "encourage more sustainable farming practices in the long term.",
+      "acceptable_answers": [
+        "encourage more sustainable farming practices in the long term."
+      ],
+      "explanation": null,
+      "location_in_text": "encourage more sustainable farming practices in poor and rich worlds",
+      "cefr_level": "C1",
+      "difficulty_elo": 1880
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "r05_p3_g02",
+  "passage_id": "r05_p3",
+  "source_group_id": "34-36",
+  "question_range": "34-36",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the appropriate letters A-D and write them in boxes 34-36 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r05_q34",
+      "question_number": 34,
+      "text": "Francis Bacon's classical inductive model held that scientists should",
+      "options": [
+        "construct daring theories before gathering any evidence.",
+        "rely strictly on mathematical intuition without experimentation.",
+        "gather empirical observations impartially without prior prejudice.",
+        "accept established authority unconditionally."
+      ],
+      "correct_answer": "gather empirical observations impartially without prior prejudice.",
+      "acceptable_answers": [
+        "gather empirical observations impartially without prior prejudice."
+      ],
+      "explanation": null,
+      "location_in_text": "accumulating facts neutrally before abstracting general laws",
+      "cefr_level": "C1",
+      "difficulty_elo": 1900
+    },
+    {
+      "id": "r05_q35",
+      "question_number": 35,
+      "text": "According to Karl Popper, a theory is considered scientific only if",
+      "options": [
+        "it is capable of being refuted by empirical testing.",
+        "every experimental result confirms it.",
+        "it has been proved beyond all possible doubt.",
+        "the general public understands its terminology."
+      ],
+      "correct_answer": "it is capable of being refuted by empirical testing.",
+      "acceptable_answers": [
+        "it is capable of being refuted by empirical testing."
+      ],
+      "explanation": null,
+      "location_in_text": "demarcation criterion based on potential falsifiability",
+      "cefr_level": "C1",
+      "difficulty_elo": 1900
+    },
+    {
+      "id": "r05_q36",
+      "question_number": 36,
+      "text": "The hypothetico-deductive method demonstrates that real scientific enquiry is",
+      "options": [
+        "entirely robotic and devoid of creative guesswork.",
+        "an imaginative interplay between theoretical conjecture and rigorous empirical testing.",
+        "identical to medieval scholastic deduction.",
+        "useless for technological advancement."
+      ],
+      "correct_answer": "an imaginative interplay between theoretical conjecture and rigorous empirical testing.",
+      "acceptable_answers": [
+        "an imaginative interplay between theoretical conjecture and rigorous empirical testing."
+      ],
+      "explanation": null,
+      "location_in_text": "creative leap of proposing a hypothesis coupled with systematic empirical checking",
+      "cefr_level": "C1",
+      "difficulty_elo": 1900
+    }
+  ]
+}

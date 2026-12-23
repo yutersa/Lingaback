@@ -1,0 +1,77 @@
+{
+  "id": "r02_p2_g03",
+  "passage_id": "r02_p2",
+  "source_group_id": "24-27",
+  "question_range": "24-27",
+  "question_type": "yes_no_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements agree with the information given in Reading Passage 2? In boxes 24-27 write:\nYES if the statement agrees with the information given\nNO if the statement contradicts the information given\nNOT GIVEN if there is no information about this",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r02_q24",
+      "question_number": 24,
+      "text": "The Egyptians keep bees on the banks of the Nile.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Ancient Egyptian practice mentioned historically, but current keeping on Nile banks not given",
+      "cefr_level": "C1",
+      "difficulty_elo": 1730
+    },
+    {
+      "id": "r02_q25",
+      "question_number": 25,
+      "text": "First attempts at migratory beekeeping in America were unsuccessful.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "early attempts along Mississippi ended in failure",
+      "cefr_level": "C1",
+      "difficulty_elo": 1730
+    },
+    {
+      "id": "r02_q26",
+      "question_number": 26,
+      "text": "Bees keep honey for themselves in the bottom of the hive.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "honey stored in lower brood box left for the bees",
+      "cefr_level": "C1",
+      "difficulty_elo": 1730
+    },
+    {
+      "id": "r02_q27",
+      "question_number": 27,
+      "text": "The honey is spun to make it liquid.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "spun in centrifuge to extract it from the comb, not to liquefy it",
+      "cefr_level": "C1",
+      "difficulty_elo": 1730
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "r06_p1_g01",
+  "passage_id": "r06_p1",
+  "source_group_id": "1-5",
+  "question_range": "1-5",
+  "question_type": "yes_no_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements reflect the claims of the writer in Reading Passage 1? In boxes 1-5 on your answer sheet write:\nYES if the statement reflects the claims of the writer\nNO if the statement contradicts the claims of the writer\nNOT GIVEN if it is impossible to say what the writer thinks about this",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r06_q01",
+      "question_number": 1,
+      "text": "Bush flies are easier to control than buffalo flies.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Both fly species mentioned as breeding in cow dung, but relative ease of control is not compared.",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    },
+    {
+      "id": "r06_q02",
+      "question_number": 2,
+      "text": "Four thousand species of dung beetle were initially brought to Australia by the CSIRO.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "Over 4,000 species exist worldwide, but CSIRO imported only about 50 species.",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    },
+    {
+      "id": "r06_q03",
+      "question_number": 3,
+      "text": "Dung beetles were brought to Australia by the CSIRO over a fourteen-year period.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "Between 1968 and 1982 (14 years), the CSIRO imported insects.",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    },
+    {
+      "id": "r06_q04",
+      "question_number": 4,
+      "text": "At least twenty-six of the introduced species have become established in Australia.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "26 species that are known to have become successfully integrated into the local environment.",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    },
+    {
+      "id": "r06_q05",
+      "question_number": 5,
+      "text": "The dung beetles cause an immediate improvement to the quality of a cow pasture.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "within three or four years the benefits to the pasture are obvious, not immediate.",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    }
+  ]
+}

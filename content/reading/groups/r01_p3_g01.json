@@ -1,0 +1,115 @@
+{
+  "id": "r01_p3_g01",
+  "passage_id": "r01_p3",
+  "source_group_id": "29-35",
+  "question_range": "29-35",
+  "question_type": "table_completion",
+  "selection_mode": "single",
+  "instruction": "Complete the table below. Write NO MORE THAN THREE WORDS for each answer. Write your answers in boxes 29-35 on your answer sheet.",
+  "context_title": "DEVELOPMENT OF ARCHITECTURAL STYLES",
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r01_q29",
+      "question_number": 29,
+      "text": "Before 18th century - Building materials: traditional timber, ... (29) ... and brick",
+      "options": null,
+      "correct_answer": "stone",
+      "acceptable_answers": [
+        "stone"
+      ],
+      "explanation": null,
+      "location_in_text": "constructed using traditional timber, stone, brick",
+      "cefr_level": "B2",
+      "difficulty_elo": 1540
+    },
+    {
+      "id": "r01_q30",
+      "question_number": 30,
+      "text": "Before 18th century - Characteristics: heavy masonry, tied to ... (30) ... architectural orders",
+      "options": null,
+      "correct_answer": "classical",
+      "acceptable_answers": [
+        "classical"
+      ],
+      "explanation": null,
+      "location_in_text": "tied closely to classical architectural orders",
+      "cefr_level": "B2",
+      "difficulty_elo": 1540
+    },
+    {
+      "id": "r01_q31",
+      "question_number": 31,
+      "text": "19th century / early 20th - Building materials: structural ... (31) ... and sheet glass",
+      "options": null,
+      "correct_answer": "steel",
+      "acceptable_answers": [
+        "steel"
+      ],
+      "explanation": null,
+      "location_in_text": "alongside sheet glass... steel skeletal frames",
+      "cefr_level": "B2",
+      "difficulty_elo": 1540
+    },
+    {
+      "id": "r01_q32",
+      "question_number": 32,
+      "text": "1920s Modern Movement - Characteristics: rejection of ... (32) ... decoration",
+      "options": null,
+      "correct_answer": "historical",
+      "acceptable_answers": [
+        "historical"
+      ],
+      "explanation": null,
+      "location_in_text": "rejected historical ornament",
+      "cefr_level": "B2",
+      "difficulty_elo": 1540
+    },
+    {
+      "id": "r01_q33",
+      "question_number": 33,
+      "text": "1930s-1960s International Style - Style of period: ... (33) ... architecture across global cities",
+      "options": null,
+      "correct_answer": "modern",
+      "acceptable_answers": [
+        "modern"
+      ],
+      "explanation": null,
+      "location_in_text": "evolved into the International Style",
+      "cefr_level": "B2",
+      "difficulty_elo": 1540
+    },
+    {
+      "id": "r01_q34",
+      "question_number": 34,
+      "text": "1930s-1960s International Style - Building type: ... (34) ... with glass curtain walls",
+      "options": null,
+      "correct_answer": "skyscrapers",
+      "acceptable_answers": [
+        "skyscrapers"
+      ],
+      "explanation": null,
+      "location_in_text": "skyscrapers of rectangular, box-like appearance",
+      "cefr_level": "B2",
+      "difficulty_elo": 1540
+    },
+    {
+      "id": "r01_q35",
+      "question_number": 35,
+      "text": "1970s Post-Modernism - Characteristics: reintroduction of colour and ... (35) ...",
+      "options": null,
+      "correct_answer": "ornamentation",
+      "acceptable_answers": [
+        "ornamentation"
+      ],
+      "explanation": null,
+      "location_in_text": "reintroducing colour, decorative features, historical motifs",
+      "cefr_level": "B2",
+      "difficulty_elo": 1540
+    }
+  ]
+}

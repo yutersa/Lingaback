@@ -1,0 +1,98 @@
+{
+  "id": "r04_p1_g01",
+  "passage_id": "r04_p1",
+  "source_group_id": "1-5",
+  "question_range": "1-5",
+  "question_type": "matching_headings",
+  "selection_mode": "single",
+  "instruction": "Reading Passage 1 has six paragraphs (A-F). Choose the most suitable heading for each paragraph from the list of headings below. Write the appropriate numbers (i-x) in boxes 1-5 on your answer sheet. Paragraph A has been done for you as an example.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "i The increase in trade for glass artists",
+    "ii The scientific composition of glass",
+    "iii Reasons why glass is so easy to shape",
+    "iv Ancient origins of molten sand",
+    "v The industrial hazards of glassmaking",
+    "vi The future with glass for designers of buildings and homes",
+    "vii Environmental recycling of containers",
+    "viii Exciting innovations in fibre optics",
+    "ix The impact of a machine for glass objects made in 1920",
+    "x Glass in medical instrumentation"
+  ],
+  "questions": [
+    {
+      "id": "r04_q01",
+      "question_number": 1,
+      "text": "Paragraph B",
+      "options": null,
+      "correct_answer": "viii",
+      "acceptable_answers": [
+        "viii"
+      ],
+      "explanation": null,
+      "location_in_text": "On the horizon... fibre optics functioning hundreds of times faster",
+      "cefr_level": "C1",
+      "difficulty_elo": 1740
+    },
+    {
+      "id": "r04_q02",
+      "question_number": 2,
+      "text": "Paragraph C",
+      "options": null,
+      "correct_answer": "i",
+      "acceptable_answers": [
+        "i"
+      ],
+      "explanation": null,
+      "location_in_text": "booming market and galleries for studio glass art",
+      "cefr_level": "C1",
+      "difficulty_elo": 1740
+    },
+    {
+      "id": "r04_q03",
+      "question_number": 3,
+      "text": "Paragraph D",
+      "options": null,
+      "correct_answer": "ix",
+      "acceptable_answers": [
+        "ix"
+      ],
+      "explanation": null,
+      "location_in_text": "automatic ribbon machine invented in the 1920s revolutionising bulb manufacturing",
+      "cefr_level": "C1",
+      "difficulty_elo": 1740
+    },
+    {
+      "id": "r04_q04",
+      "question_number": 4,
+      "text": "Paragraph E",
+      "options": null,
+      "correct_answer": "iii",
+      "acceptable_answers": [
+        "iii"
+      ],
+      "explanation": null,
+      "location_in_text": "amorphous molecular structure allowing continuous malleability during cooling",
+      "cefr_level": "C1",
+      "difficulty_elo": 1740
+    },
+    {
+      "id": "r04_q05",
+      "question_number": 5,
+      "text": "Paragraph F",
+      "options": null,
+      "correct_answer": "vi",
+      "acceptable_answers": [
+        "vi"
+      ],
+      "explanation": null,
+      "location_in_text": "architectural glazing, smart glass, and energy-saving residential facades",
+      "cefr_level": "C1",
+      "difficulty_elo": 1740
+    }
+  ]
+}

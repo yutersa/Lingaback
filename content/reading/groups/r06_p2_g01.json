@@ -1,0 +1,97 @@
+{
+  "id": "r06_p2_g01",
+  "passage_id": "r06_p2",
+  "source_group_id": "14-18",
+  "question_range": "14-18",
+  "question_type": "matching_headings",
+  "selection_mode": "single",
+  "instruction": "Reading Passage 2 has six sections A-F. Choose the most suitable headings for sections A-D and F from the list of headings below. Write the appropriate numbers i-ix in boxes 14-18 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "i The probable effects of the new international trade agreement",
+    "ii The environmental impact of modern farming",
+    "iii Farming and soil erosion",
+    "iv The effects of government policy in rich countries",
+    "v Governments and management of the environment",
+    "vi The effects of government policy in poor countries",
+    "vii Farming and food output",
+    "viii The effects of government policy on agriculture",
+    "ix The new prospects for world trade"
+  ],
+  "questions": [
+    {
+      "id": "r06_q14",
+      "question_number": 14,
+      "text": "Section A",
+      "options": null,
+      "correct_answer": "v",
+      "acceptable_answers": [
+        "v"
+      ],
+      "explanation": null,
+      "location_in_text": "Governments and management of the environment",
+      "cefr_level": "C1",
+      "difficulty_elo": 1880
+    },
+    {
+      "id": "r06_q15",
+      "question_number": 15,
+      "text": "Section B",
+      "options": null,
+      "correct_answer": "vii",
+      "acceptable_answers": [
+        "vii"
+      ],
+      "explanation": null,
+      "location_in_text": "Farming and food output",
+      "cefr_level": "C1",
+      "difficulty_elo": 1880
+    },
+    {
+      "id": "r06_q16",
+      "question_number": 16,
+      "text": "Section C",
+      "options": null,
+      "correct_answer": "ii",
+      "acceptable_answers": [
+        "ii"
+      ],
+      "explanation": null,
+      "location_in_text": "The environmental impact of modern farming",
+      "cefr_level": "C1",
+      "difficulty_elo": 1880
+    },
+    {
+      "id": "r06_q17",
+      "question_number": 17,
+      "text": "Section D",
+      "options": null,
+      "correct_answer": "iv",
+      "acceptable_answers": [
+        "iv"
+      ],
+      "explanation": null,
+      "location_in_text": "The effects of government policy in rich countries",
+      "cefr_level": "C1",
+      "difficulty_elo": 1880
+    },
+    {
+      "id": "r06_q18",
+      "question_number": 18,
+      "text": "Section F",
+      "options": null,
+      "correct_answer": "i",
+      "acceptable_answers": [
+        "i"
+      ],
+      "explanation": null,
+      "location_in_text": "The probable effects of the new international trade agreement",
+      "cefr_level": "C1",
+      "difficulty_elo": 1880
+    }
+  ]
+}

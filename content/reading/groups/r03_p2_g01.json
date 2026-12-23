@@ -1,0 +1,142 @@
+{
+  "id": "r03_p2_g01",
+  "passage_id": "r03_p2",
+  "source_group_id": "13-20",
+  "question_range": "13-20",
+  "question_type": "matching_headings",
+  "selection_mode": "single",
+  "instruction": "Reading Passage 2 has nine paragraphs (A-I). Choose the most suitable heading for each paragraph from the list of headings below. Write the appropriate numbers (i-xii) in boxes 13-20 on your answer sheet. Paragraph A has been done for you as an example.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "i A subterranean community center",
+    "ii Health hazards of damp environments",
+    "iii Psychological adaptation to living below ground",
+    "iv Natural insulation and heating benefits",
+    "v Architectural engineering challenges",
+    "vi Commercial reluctance to build underground",
+    "vii Utilizing transport embankments for housing",
+    "viii Overcoming planning permission obstacles",
+    "ix Ecological integration with the surrounding landscape",
+    "x Rising land prices driving builders down",
+    "xi High initial construction costs versus quick conventional sales",
+    "xii Historical troglodyte dwellings"
+  ],
+  "questions": [
+    {
+      "id": "r03_q13",
+      "question_number": 13,
+      "text": "Paragraph B",
+      "options": null,
+      "correct_answer": "xi",
+      "acceptable_answers": [
+        "xi"
+      ],
+      "explanation": null,
+      "location_in_text": "developers preferring quick sales with conventional housing",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    },
+    {
+      "id": "r03_q14",
+      "question_number": 14,
+      "text": "Paragraph C",
+      "options": null,
+      "correct_answer": "ix",
+      "acceptable_answers": [
+        "ix"
+      ],
+      "explanation": null,
+      "location_in_text": "blending harmoniously into the natural topography",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    },
+    {
+      "id": "r03_q15",
+      "question_number": 15,
+      "text": "Paragraph D",
+      "options": null,
+      "correct_answer": "viii",
+      "acceptable_answers": [
+        "viii"
+      ],
+      "explanation": null,
+      "location_in_text": "obtaining official permits from local council",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    },
+    {
+      "id": "r03_q16",
+      "question_number": 16,
+      "text": "Paragraph E",
+      "options": null,
+      "correct_answer": "v",
+      "acceptable_answers": [
+        "v"
+      ],
+      "explanation": null,
+      "location_in_text": "structural waterproofing and soil pressure engineering",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    },
+    {
+      "id": "r03_q17",
+      "question_number": 17,
+      "text": "Paragraph F",
+      "options": null,
+      "correct_answer": "i",
+      "acceptable_answers": [
+        "i"
+      ],
+      "explanation": null,
+      "location_in_text": "the Olivetti underground centre and corporate facilities",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    },
+    {
+      "id": "r03_q18",
+      "question_number": 18,
+      "text": "Paragraph G",
+      "options": null,
+      "correct_answer": "vii",
+      "acceptable_answers": [
+        "vii"
+      ],
+      "explanation": null,
+      "location_in_text": "innovative use of motorway noise barriers",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    },
+    {
+      "id": "r03_q19",
+      "question_number": 19,
+      "text": "Paragraph H",
+      "options": null,
+      "correct_answer": "iii",
+      "acceptable_answers": [
+        "iii"
+      ],
+      "explanation": null,
+      "location_in_text": "psychological attitudes and lack of natural daylight",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    },
+    {
+      "id": "r03_q20",
+      "question_number": 20,
+      "text": "Paragraph I",
+      "options": null,
+      "correct_answer": "iv",
+      "acceptable_answers": [
+        "iv"
+      ],
+      "explanation": null,
+      "location_in_text": "constant earth temperature and energy savings",
+      "cefr_level": "C1",
+      "difficulty_elo": 1720
+    }
+  ]
+}

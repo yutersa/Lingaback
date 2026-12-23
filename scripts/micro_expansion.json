@@ -1,0 +1,3182 @@
+[
+  {
+    "id": "ex_exp_001",
+    "source": "micro_expansion:ex_exp_001",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "morning_routine",
+      "meals"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 660,
+    "question": "My sister ___ tea with lemon every morning.",
+    "options": [
+      "drinks",
+      "baking",
+      "went",
+      "to cook"
+    ],
+    "correct_answer": "drinks",
+    "acceptable_answers": [
+      "drinks"
+    ],
+    "distractors": [
+      "baking",
+      "went",
+      "to cook"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "В Present Simple с подлежащим в третьем лице единственного числа (she, my sister) к глаголу добавляется окончание -s.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_002",
+    "source": "micro_expansion:ex_exp_002",
+    "exercise_type": "fill_blank",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "transport"
+    ],
+    "knowledge_node_codes": [
+      "present_simple",
+      "adverbs_of_frequency"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 680,
+    "question": "We usually ___ by train to the seaside.",
+    "options": [
+      "travel",
+      "driving",
+      "flew",
+      "to walk"
+    ],
+    "correct_answer": "travel",
+    "acceptable_answers": [
+      "travel"
+    ],
+    "distractors": [
+      "driving",
+      "flew",
+      "to walk"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Для регулярного действия (usually) с подлежащим we нужна начальная форма глагола в Present Simple.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_003",
+    "source": "micro_expansion:ex_exp_003",
+    "exercise_type": "word_order",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "office"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 710,
+    "question": "Arrange the words: opens / office / at / nine / The",
+    "options": [
+      "opens",
+      "office",
+      "at",
+      "nine",
+      "The"
+    ],
+    "correct_answer": "The office opens at nine",
+    "acceptable_answers": [
+      "The office opens at nine",
+      "The office opens at nine."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "В английском утвердительном предложении порядок слов фиксированный: подлежащее, сказуемое, затем обстоятельство времени.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_004",
+    "source": "micro_expansion:ex_exp_004",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema",
+      "music"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A1",
+    "difficulty_elo": 730,
+    "question": "Match the culture words with their Russian translations.",
+    "options": null,
+    "correct_answer": "stage:сцена,ticket:билет,song:песня",
+    "acceptable_answers": [
+      "stage:сцена,ticket:билет,song:песня"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "stage",
+        "right": "сцена"
+      },
+      {
+        "left": "ticket",
+        "right": "билет"
+      },
+      {
+        "left": "song",
+        "right": "песня"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Базовая лексика для театра и концерта: stage — сцена, ticket — билет, song — песня.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_005",
+    "source": "micro_expansion:ex_exp_005",
+    "exercise_type": "listening",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "nature"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 750,
+    "question": "Type the simple fact you hear about water.",
+    "options": null,
+    "correct_answer": "Water boils at one hundred degrees",
+    "acceptable_answers": [
+      "Water boils at one hundred degrees",
+      "Water boils at 100 degrees",
+      "Water boils at one hundred degrees."
+    ],
+    "distractors": [
+      "Water boils at ten degrees"
+    ],
+    "audio_text": "Water boils at one hundred degrees",
+    "matching_pairs": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "Общеизвестные факты описываются в Present Simple; с неисчисляемым water глагол получает окончание -s.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_006",
+    "source": "micro_expansion:ex_exp_006",
+    "exercise_type": "translation",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "routine"
+    ],
+    "knowledge_node_codes": [
+      "present_simple",
+      "adverbs_of_frequency"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 790,
+    "question": "Translate into English: Я часто читаю дома вечером.",
+    "options": null,
+    "correct_answer": "I often read at home in the evening.",
+    "acceptable_answers": [
+      "I often read at home in the evening.",
+      "I often read at home in the evening"
+    ],
+    "distractors": [
+      "I read often at home at evening."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие частоты often ставится перед смысловым глаголом read; для времени суток используется устойчивое выражение in the evening.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_007",
+    "source": "micro_expansion:ex_exp_007",
+    "exercise_type": "speaking",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "directions"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 820,
+    "question": "Read aloud: Our bus is leaving the central station now.",
+    "options": null,
+    "correct_answer": "Our bus is leaving the central station now",
+    "acceptable_answers": [
+      "Our bus is leaving the central station now",
+      "Our bus is leaving the central station now."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Our bus is leaving the central station now",
+    "required_morpheme_suffix": "ing",
+    "explanation": "Present Continuous (is leaving) показывает действие, происходящее прямо сейчас.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_008",
+    "source": "micro_expansion:ex_exp_008",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "email",
+      "office"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 860,
+    "question": "He ___ short notes to his manager every Friday.",
+    "options": [
+      "sends",
+      "wrote",
+      "typing",
+      "to read"
+    ],
+    "correct_answer": "sends",
+    "acceptable_answers": [
+      "sends"
+    ],
+    "distractors": [
+      "wrote",
+      "typing",
+      "to read"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "Маркер every Friday указывает на повторяющееся действие, поэтому с he используется форма sends.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_009",
+    "source": "micro_expansion:ex_exp_009",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "books",
+      "reading"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 890,
+    "question": "I am ___ a short story about old Rome right now.",
+    "options": [
+      "reading",
+      "writes",
+      "bought",
+      "to paint"
+    ],
+    "correct_answer": "reading",
+    "acceptable_answers": [
+      "reading"
+    ],
+    "distractors": [
+      "writes",
+      "bought",
+      "to paint"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "После глагола am для действия в момент речи (right now) требуется причастие с окончанием -ing.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_010",
+    "source": "micro_expansion:ex_exp_010",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "weather"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency",
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 930,
+    "question": "Arrange the words: rarely / in / snows / desert / the / It",
+    "options": [
+      "rarely",
+      "in",
+      "snows",
+      "desert",
+      "the",
+      "It"
+    ],
+    "correct_answer": "It rarely snows in the desert",
+    "acceptable_answers": [
+      "It rarely snows in the desert",
+      "It rarely snows in the desert."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "Наречие rarely ставится перед глаголом snows; безличные предложения о погоде начинаются с формального подлежащего It.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_011",
+    "source": "micro_expansion:ex_exp_011",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "home",
+      "kitchen"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A1",
+    "difficulty_elo": 970,
+    "question": "Match the kitchen items with their Russian meanings.",
+    "options": null,
+    "correct_answer": "kettle:чайник,plate:тарелка,spoon:ложка",
+    "acceptable_answers": [
+      "kettle:чайник,plate:тарелка,spoon:ложка"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "kettle",
+        "right": "чайник"
+      },
+      {
+        "left": "plate",
+        "right": "тарелка"
+      },
+      {
+        "left": "spoon",
+        "right": "ложка"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Частотные слова для кухни: kettle — чайник, plate — тарелка, spoon — ложка.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_012",
+    "source": "micro_expansion:ex_exp_012",
+    "exercise_type": "listening",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "hotel"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1010,
+    "question": "Type the sentence you hear about the hotel stay.",
+    "options": null,
+    "correct_answer": "We arrived at the small hotel late last night",
+    "acceptable_answers": [
+      "We arrived at the small hotel late last night",
+      "We arrived at the small hotel late last night."
+    ],
+    "distractors": [
+      "We arrive at the small hotel late last night"
+    ],
+    "matching_pairs": null,
+    "audio_text": "We arrived at the small hotel late last night",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Сочетание last night требует прошедшего времени Past Simple (arrived); с отелем используется предлог at.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_013",
+    "source": "micro_expansion:ex_exp_013",
+    "exercise_type": "translation",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "meetings"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1020,
+    "question": "Translate into English: Мы обсудили новый план вчера днём.",
+    "options": null,
+    "correct_answer": "We discussed the new plan yesterday afternoon.",
+    "acceptable_answers": [
+      "We discussed the new plan yesterday afternoon.",
+      "We discussed the new plan yesterday afternoon"
+    ],
+    "distractors": [
+      "We have discussed the new plan yesterday afternoon."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Точное указание времени в прошлом (yesterday afternoon) требует Past Simple, а не Present Perfect.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_014",
+    "source": "micro_expansion:ex_exp_014",
+    "exercise_type": "speaking",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "music"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1040,
+    "question": "Read aloud: The local orchestra played a brilliant concert on Saturday.",
+    "options": null,
+    "correct_answer": "The local orchestra played a brilliant concert on Saturday",
+    "acceptable_answers": [
+      "The local orchestra played a brilliant concert on Saturday",
+      "The local orchestra played a brilliant concert on Saturday."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The local orchestra played a brilliant concert on Saturday",
+    "required_morpheme_suffix": null,
+    "explanation": "С днями недели используется предлог on (on Saturday), а завершённое событие передаётся через Past Simple (played).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_015",
+    "source": "micro_expansion:ex_exp_015",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "lab",
+      "notes"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1060,
+    "question": "The students ___ their lab results into a notebook yesterday.",
+    "options": [
+      "copied",
+      "writing",
+      "studies",
+      "to check"
+    ],
+    "correct_answer": "copied",
+    "acceptable_answers": [
+      "copied"
+    ],
+    "distractors": [
+      "writing",
+      "studies",
+      "to check"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Слово yesterday указывает на Past Simple; у глагола copy перед -ed буква y меняется на i: copied.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_016",
+    "source": "micro_expansion:ex_exp_016",
+    "exercise_type": "fill_blank",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "home",
+      "cooking"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1075,
+    "question": "While I was ___ dinner, the phone suddenly rang.",
+    "options": [
+      "cooking",
+      "baked",
+      "serves",
+      "to wash"
+    ],
+    "correct_answer": "cooking",
+    "acceptable_answers": [
+      "cooking"
+    ],
+    "distractors": [
+      "baked",
+      "serves",
+      "to wash"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "После союза while и was для длительного фонового действия в прошлом нужна форма Past Continuous (cooking).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_017",
+    "source": "micro_expansion:ex_exp_017",
+    "exercise_type": "word_order",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "airport",
+      "luggage"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1090,
+    "question": "Arrange the words: packing / She / was / bags / her",
+    "options": [
+      "packing",
+      "She",
+      "was",
+      "bags",
+      "her"
+    ],
+    "correct_answer": "She was packing her bags",
+    "acceptable_answers": [
+      "She was packing her bags",
+      "She was packing her bags."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Past Continuous строится по схеме: подлежащее + was/were + глагол с -ing + дополнение.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_018",
+    "source": "micro_expansion:ex_exp_018",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "finance",
+      "office"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A2",
+    "difficulty_elo": 1110,
+    "question": "Match the workplace words with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "invoice:счёт,deadline:крайний срок,colleague:коллега",
+    "acceptable_answers": [
+      "invoice:счёт,deadline:крайний срок,colleague:коллега"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "invoice",
+        "right": "счёт"
+      },
+      {
+        "left": "deadline",
+        "right": "крайний срок"
+      },
+      {
+        "left": "colleague",
+        "right": "коллега"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Рабочая лексика уровня A2: invoice — счёт на оплату, deadline — крайний срок, colleague — коллега.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_019",
+    "source": "micro_expansion:ex_exp_019",
+    "exercise_type": "listening",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "museums"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1120,
+    "question": "Type the guide remark you hear inside the gallery.",
+    "options": null,
+    "correct_answer": "The guide is showing early sketches upstairs",
+    "acceptable_answers": [
+      "The guide is showing early sketches upstairs",
+      "The guide is showing early sketches upstairs."
+    ],
+    "distractors": [
+      "The guide shows early sketches up there"
+    ],
+    "matching_pairs": null,
+    "audio_text": "The guide is showing early sketches upstairs",
+    "required_morpheme_suffix": null,
+    "explanation": "Описание экскурсии, которая идёт прямо сейчас, передаётся формой Present Continuous (is showing).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_020",
+    "source": "micro_expansion:ex_exp_020",
+    "exercise_type": "translation",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "astronomy"
+    ],
+    "knowledge_node_codes": [
+      "present_simple",
+      "adverbs_of_frequency"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1135,
+    "question": "Translate into English: Земля всегда движется вокруг Солнца.",
+    "options": null,
+    "correct_answer": "The Earth always moves around the Sun.",
+    "acceptable_answers": [
+      "The Earth always moves around the Sun.",
+      "The Earth always orbits the Sun.",
+      "The earth always moves around the sun."
+    ],
+    "distractors": [
+      "The Earth is always moving around Sun."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Названия единственных в своём роде небесных тел (the Earth, the Sun) пишутся с артиклем the; научный факт передаёт Present Simple.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_021",
+    "source": "micro_expansion:ex_exp_021",
+    "exercise_type": "speaking",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "chores",
+      "home"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1150,
+    "question": "Read aloud: I have already finished the laundry for today.",
+    "options": null,
+    "correct_answer": "I have already finished the laundry for today",
+    "acceptable_answers": [
+      "I have already finished the laundry for today",
+      "I have already finished the laundry for today."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "I have already finished the laundry for today",
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие already в утвердительном предложении с результатом к настоящему моменту требует Present Perfect (have finished).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_022",
+    "source": "micro_expansion:ex_exp_022",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "sightseeing"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1165,
+    "question": "We have never ___ that coastal village before.",
+    "options": [
+      "visited",
+      "flying",
+      "drives",
+      "to stay"
+    ],
+    "correct_answer": "visited",
+    "acceptable_answers": [
+      "visited"
+    ],
+    "distractors": [
+      "flying",
+      "drives",
+      "to stay"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Для жизненного опыта в Present Perfect (have never) требуется третья форма глагола — visited.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_023",
+    "source": "micro_expansion:ex_exp_023",
+    "exercise_type": "fill_blank",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "finance",
+      "meetings"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1180,
+    "question": "They were ___ the monthly budget when the call started.",
+    "options": [
+      "checking",
+      "signed",
+      "plans",
+      "to send"
+    ],
+    "correct_answer": "checking",
+    "acceptable_answers": [
+      "checking"
+    ],
+    "distractors": [
+      "signed",
+      "plans",
+      "to send"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Связка were + глагол с -ing (checking) описывает процесс, который прервало короткое событие (started).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_024",
+    "source": "micro_expansion:ex_exp_024",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1195,
+    "question": "Arrange the words: seen / this / has / already / film / She",
+    "options": [
+      "seen",
+      "this",
+      "has",
+      "already",
+      "film",
+      "She"
+    ],
+    "correct_answer": "She has already seen this film",
+    "acceptable_answers": [
+      "She has already seen this film",
+      "She has already seen this film."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В Present Perfect наречие already обычно ставится между вспомогательным глаголом has и третьей формой seen.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_025",
+    "source": "micro_expansion:ex_exp_025",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "physics",
+      "lab"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B1",
+    "difficulty_elo": 1210,
+    "question": "Match the lab equipment terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "scale:весы,beaker:мензурка,lens:линза",
+    "acceptable_answers": [
+      "scale:весы,beaker:мензурка,lens:линза"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "scale",
+        "right": "весы"
+      },
+      {
+        "left": "beaker",
+        "right": "мензурка"
+      },
+      {
+        "left": "lens",
+        "right": "линза"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Полезные названия приборов: scale — весы, beaker — мензурка или химический стакан, lens — линза.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_026",
+    "source": "micro_expansion:ex_exp_026",
+    "exercise_type": "listening",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "weather",
+      "commute"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1225,
+    "question": "Type the message you hear about the morning commute.",
+    "options": null,
+    "correct_answer": "It was raining heavily when I left the flat",
+    "acceptable_answers": [
+      "It was raining heavily when I left the flat",
+      "It was raining heavily when I left the flat."
+    ],
+    "distractors": [
+      "It rained heavily while I was leaving flat"
+    ],
+    "audio_text": "It was raining heavily when I left the flat",
+    "matching_pairs": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Длительное фоновое действие передаётся Past Continuous (was raining), а однократный момент — Past Simple (left).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_027",
+    "source": "micro_expansion:ex_exp_027",
+    "exercise_type": "translation",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "booking",
+      "hotel"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1240,
+    "question": "Translate into English: Мы ещё не забронировали билеты на поезд.",
+    "options": null,
+    "correct_answer": "We have not booked the train tickets yet.",
+    "acceptable_answers": [
+      "We have not booked the train tickets yet.",
+      "We haven't booked the train tickets yet.",
+      "We haven't reserved the train tickets yet."
+    ],
+    "distractors": [
+      "We did not book the train tickets yet."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие yet в отрицательных предложениях о незавершённом к настоящему моменту действии требует Present Perfect.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_028",
+    "source": "micro_expansion:ex_exp_028",
+    "exercise_type": "speaking",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "deadlines",
+      "teamwork"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1255,
+    "question": "Read aloud: If you send the draft today, we will review it tomorrow.",
+    "options": null,
+    "correct_answer": "If you send the draft today, we will review it tomorrow",
+    "acceptable_answers": [
+      "If you send the draft today, we will review it tomorrow",
+      "If you send the draft today, we will review it tomorrow."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If you send the draft today, we will review it tomorrow",
+    "required_morpheme_suffix": null,
+    "explanation": "В условном предложении первого типа после if ставится Present Simple (send), а в главной части — will + глагол.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_029",
+    "source": "micro_expansion:ex_exp_029",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "architecture",
+      "history"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1270,
+    "question": "Last spring, city architects ___ the old wooden bridge.",
+    "options": [
+      "restored",
+      "painting",
+      "designs",
+      "to carve"
+    ],
+    "correct_answer": "restored",
+    "acceptable_answers": [
+      "restored"
+    ],
+    "distractors": [
+      "painting",
+      "designs",
+      "to carve"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Выражение last spring задаёт конкретный завершённый период в прошлом, поэтому нужен Past Simple (restored).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_030",
+    "source": "micro_expansion:ex_exp_030",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "chemistry",
+      "research"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1290,
+    "question": "The team has carefully ___ the water temperature three times today.",
+    "options": [
+      "measured",
+      "testing",
+      "collects",
+      "to weigh"
+    ],
+    "correct_answer": "measured",
+    "acceptable_answers": [
+      "measured"
+    ],
+    "distractors": [
+      "testing",
+      "collects",
+      "to weigh"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Слово today обозначает ещё не завершённый период времени, поэтому в Present Perfect (has ... measured) нужна третья форма глагола.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_031",
+    "source": "micro_expansion:ex_exp_031",
+    "exercise_type": "word_order",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "weather",
+      "planning"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1305,
+    "question": "Arrange the words: stays / home / rains / at / she / If / it",
+    "options": [
+      "stays",
+      "home",
+      "rains",
+      "at",
+      "she",
+      "If",
+      "it"
+    ],
+    "correct_answer": "If it rains she stays at home",
+    "acceptable_answers": [
+      "If it rains she stays at home",
+      "If it rains, she stays at home.",
+      "If it rains, she stays at home"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Для регулярной реакции на условие в обеих частях используется Present Simple (rains ... stays).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_032",
+    "source": "micro_expansion:ex_exp_032",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "customs",
+      "airport"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B1",
+    "difficulty_elo": 1320,
+    "question": "Match the travel phrases with their Russian meanings.",
+    "options": null,
+    "correct_answer": "layover:пересадка,itinerary:маршрут,customs:таможня",
+    "acceptable_answers": [
+      "layover:пересадка,itinerary:маршрут,customs:таможня"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "layover",
+        "right": "пересадка"
+      },
+      {
+        "left": "itinerary",
+        "right": "маршрут"
+      },
+      {
+        "left": "customs",
+        "right": "таможня"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Слова для планирования поездки: layover — пересадка между рейсами, itinerary — маршрут, customs — таможня.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_033",
+    "source": "micro_expansion:ex_exp_033",
+    "exercise_type": "listening",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "delivery",
+      "logistics"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1335,
+    "question": "Type the update you hear about the parcel.",
+    "options": null,
+    "correct_answer": "The order was packed and shipped before noon",
+    "acceptable_answers": [
+      "The order was packed and shipped before noon",
+      "The order was packed and shipped before noon."
+    ],
+    "distractors": [
+      "The order packed and shipped before noon"
+    ],
+    "audio_text": "The order was packed and shipped before noon",
+    "matching_pairs": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Страдательный залог в прошлом (was packed and shipped) подчёркивает действие над объектом, а не исполнителя.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_034",
+    "source": "micro_expansion:ex_exp_034",
+    "exercise_type": "translation",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "theatre",
+      "music"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1350,
+    "question": "Translate into English: Когда погас свет, актёры всё ещё репетировали на сцене.",
+    "options": null,
+    "correct_answer": "When the lights went out, the actors were still rehearsing on stage.",
+    "acceptable_answers": [
+      "When the lights went out, the actors were still rehearsing on stage.",
+      "The actors were still rehearsing on stage when the lights went out."
+    ],
+    "distractors": [
+      "When the lights went out, the actors still rehearsed on stage."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Длительное действие в прошлом (were still rehearsing) прерывается коротким событием в Past Simple (went out).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_035",
+    "source": "micro_expansion:ex_exp_035",
+    "exercise_type": "speaking",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "environment",
+      "energy"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1365,
+    "question": "Read aloud: Solar panels are installed on the roof every spring.",
+    "options": null,
+    "correct_answer": "Solar panels are installed on the roof every spring",
+    "acceptable_answers": [
+      "Solar panels are installed on the roof every spring",
+      "Solar panels are installed on the roof every spring."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Solar panels are installed on the roof every spring",
+    "required_morpheme_suffix": null,
+    "explanation": "Пассивный залог в настоящем времени (are installed) применяется, когда важно само регулярное действие над объектом.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_036",
+    "source": "micro_expansion:ex_exp_036",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "family",
+      "planning"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1380,
+    "question": "If dinner ___ early, we will catch the evening walk.",
+    "options": [
+      "finishes",
+      "started",
+      "leaving",
+      "to bring"
+    ],
+    "correct_answer": "finishes",
+    "acceptable_answers": [
+      "finishes"
+    ],
+    "distractors": [
+      "started",
+      "leaving",
+      "to bring"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "В придаточном условия с if будущее время will не ставится: для реальной ситуации используется Present Simple (finishes).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_037",
+    "source": "micro_expansion:ex_exp_037",
+    "exercise_type": "fill_blank",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "transport",
+      "airport"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1395,
+    "question": "By the time we reached the gate, the ferry had already ___.",
+    "options": [
+      "departed",
+      "booking",
+      "arrives",
+      "to board"
+    ],
+    "correct_answer": "departed",
+    "acceptable_answers": [
+      "departed"
+    ],
+    "distractors": [
+      "booking",
+      "arrives",
+      "to board"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Действие, завершившееся раньше другого прошлого события (reached), выражается временем Past Perfect: had departed.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_038",
+    "source": "micro_expansion:ex_exp_038",
+    "exercise_type": "word_order",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "contracts",
+      "legal"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1410,
+    "question": "Arrange the words: signed / The / agreement / yesterday / was / final",
+    "options": [
+      "signed",
+      "The",
+      "agreement",
+      "yesterday",
+      "was",
+      "final"
+    ],
+    "correct_answer": "The final agreement was signed yesterday",
+    "acceptable_answers": [
+      "The final agreement was signed yesterday",
+      "The final agreement was signed yesterday."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В пассивной конструкции Past Simple порядок такой: объект (The final agreement) + was + третья форма глагола (signed) + время.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_039",
+    "source": "micro_expansion:ex_exp_039",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "literature",
+      "publishing"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B2",
+    "difficulty_elo": 1430,
+    "question": "Match the literary terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "plot:сюжет,narrator:рассказчик,draft:черновик",
+    "acceptable_answers": [
+      "plot:сюжет,narrator:рассказчик,draft:черновик"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "plot",
+        "right": "сюжет"
+      },
+      {
+        "left": "narrator",
+        "right": "рассказчик"
+      },
+      {
+        "left": "draft",
+        "right": "черновик"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Лексика для обсуждения книг и текстов: plot — сюжет, narrator — рассказчик, draft — черновик.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_040",
+    "source": "micro_expansion:ex_exp_040",
+    "exercise_type": "listening",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "biology",
+      "research"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1450,
+    "question": "Type the lab report line you hear.",
+    "options": null,
+    "correct_answer": "Scientists had isolated the compound before winter began",
+    "acceptable_answers": [
+      "Scientists had isolated the compound before winter began",
+      "Scientists had isolated the compound before winter began."
+    ],
+    "distractors": [
+      "Scientists have isolated the compound before winter began"
+    ],
+    "audio_text": "Scientists had isolated the compound before winter began",
+    "matching_pairs": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Связка had isolated указывает на более раннее завершённое действие до момента began в прошлом.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_041",
+    "source": "micro_expansion:ex_exp_041",
+    "exercise_type": "translation",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "lifestyle",
+      "time_management"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1465,
+    "question": "Translate into English: Если бы у меня было больше времени, я бы выучил итальянский.",
+    "options": null,
+    "correct_answer": "If I had more time, I would learn Italian.",
+    "acceptable_answers": [
+      "If I had more time, I would learn Italian.",
+      "If I had more time, I'd learn Italian.",
+      "I would learn Italian if I had more time."
+    ],
+    "distractors": [
+      "If I would have more time, I learned Italian."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Во втором типе условных предложений для воображаемой ситуации в настоящем: if + Past Simple (had), в главной части — would + глагол.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_042",
+    "source": "micro_expansion:ex_exp_042",
+    "exercise_type": "speaking",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "flight",
+      "delays"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1480,
+    "question": "Read aloud: The cabin crew had prepared the seats before boarding started.",
+    "options": null,
+    "correct_answer": "The cabin crew had prepared the seats before boarding started",
+    "acceptable_answers": [
+      "The cabin crew had prepared the seats before boarding started",
+      "The cabin crew had prepared the seats before boarding started."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The cabin crew had prepared the seats before boarding started",
+    "required_morpheme_suffix": null,
+    "explanation": "Past Perfect (had prepared) показывает, что подготовка завершилась раньше начала посадки (started).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_043",
+    "source": "micro_expansion:ex_exp_043",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "pricing",
+      "strategy"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1495,
+    "question": "If the supplier ___ delivery fees, our margin would improve.",
+    "options": [
+      "lowered",
+      "raises",
+      "growing",
+      "to merge"
+    ],
+    "correct_answer": "lowered",
+    "acceptable_answers": [
+      "lowered"
+    ],
+    "distractors": [
+      "raises",
+      "growing",
+      "to merge"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Вторая часть с would improve указывает на условное предложение второго типа, поэтому после if нужен Past Simple (lowered).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_044",
+    "source": "micro_expansion:ex_exp_044",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "literature",
+      "history"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1510,
+    "question": "Her debut novel was ___ in twelve languages within two years.",
+    "options": [
+      "published",
+      "writing",
+      "reviews",
+      "to print"
+    ],
+    "correct_answer": "published",
+    "acceptable_answers": [
+      "published"
+    ],
+    "distractors": [
+      "writing",
+      "reviews",
+      "to print"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "После глагола was в страдательном залоге требуется причастие прошедшего времени (published).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_045",
+    "source": "micro_expansion:ex_exp_045",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "ecology",
+      "climate"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1530,
+    "question": "Arrange the words: rise / sea / would / If / warmed / levels / the / planet",
+    "options": [
+      "rise",
+      "sea",
+      "would",
+      "If",
+      "warmed",
+      "levels",
+      "the",
+      "planet"
+    ],
+    "correct_answer": "If the planet warmed sea levels would rise",
+    "acceptable_answers": [
+      "If the planet warmed sea levels would rise",
+      "If the planet warmed, sea levels would rise."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Во втором типе условных предложений после if используется Past Simple (warmed), а в главной части — would + глагол (rise).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_046",
+    "source": "micro_expansion:ex_exp_046",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "wellbeing",
+      "habits"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B2",
+    "difficulty_elo": 1550,
+    "question": "Match the everyday abstract nouns with their Russian translations.",
+    "options": null,
+    "correct_answer": "habit:привычка,patience:терпение,compromise:компромисс",
+    "acceptable_answers": [
+      "habit:привычка,patience:терпение,compromise:компромисс"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "habit",
+        "right": "привычка"
+      },
+      {
+        "left": "patience",
+        "right": "терпение"
+      },
+      {
+        "left": "compromise",
+        "right": "компромисс"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Слова для описания характера и повседневных решений: habit — привычка, patience — терпение, compromise — компромисс.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_047",
+    "source": "micro_expansion:ex_exp_047",
+    "exercise_type": "listening",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "rail",
+      "schedule"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1565,
+    "question": "Type the advice you hear at the ticket counter.",
+    "options": null,
+    "correct_answer": "Unless you reserve a seat now the sleeper train will fill up",
+    "acceptable_answers": [
+      "Unless you reserve a seat now the sleeper train will fill up",
+      "Unless you reserve a seat now, the sleeper train will fill up."
+    ],
+    "distractors": [
+      "Unless you do not reserve a seat now the train will fill up"
+    ],
+    "audio_text": "Unless you reserve a seat now the sleeper train will fill up",
+    "matching_pairs": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Союз unless уже означает «если не», поэтому после него не ставится отрицание: нужен утвердительный Present Simple.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_048",
+    "source": "micro_expansion:ex_exp_048",
+    "exercise_type": "translation",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "reporting",
+      "audit"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1580,
+    "question": "Translate into English: Годовой отчёт уже проверен внешними аудиторами.",
+    "options": null,
+    "correct_answer": "The annual report has already been checked by external auditors.",
+    "acceptable_answers": [
+      "The annual report has already been checked by external auditors.",
+      "The annual report has already been reviewed by external auditors."
+    ],
+    "distractors": [
+      "The annual report already checked by external auditors."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Сочетание Present Perfect и страдательного залога строится по модели has/have + been + третья форма глагола (checked/reviewed).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_049",
+    "source": "micro_expansion:ex_exp_049",
+    "exercise_type": "speaking",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "journalism",
+      "festivals"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1595,
+    "question": "Read aloud: Critics were debating the finale while the credits were rolling.",
+    "options": null,
+    "correct_answer": "Critics were debating the finale while the credits were rolling",
+    "acceptable_answers": [
+      "Critics were debating the finale while the credits were rolling",
+      "Critics were debating the finale while the credits were rolling."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Critics were debating the finale while the credits were rolling",
+    "required_morpheme_suffix": "ing",
+    "explanation": "Два параллельных длительных процесса в прошлом соединяются через while с Past Continuous в обеих частях.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_050",
+    "source": "micro_expansion:ex_exp_050",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "data",
+      "statistics"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1615,
+    "question": "The analysts discovered that another team had already ___ the dataset.",
+    "options": [
+      "verified",
+      "running",
+      "collects",
+      "to prove"
+    ],
+    "correct_answer": "verified",
+    "acceptable_answers": [
+      "verified"
+    ],
+    "distractors": [
+      "running",
+      "collects",
+      "to prove"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Событие до момента discovered передаёт Past Perfect (had already verified), где требуется причастие прошедшего времени.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_051",
+    "source": "micro_expansion:ex_exp_051",
+    "exercise_type": "fill_blank",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "housing",
+      "city"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1630,
+    "question": "If the rent were lower, we ___ to a quieter neighbourhood.",
+    "options": [
+      "would move",
+      "has moved",
+      "is moving",
+      "will move"
+    ],
+    "correct_answer": "would move",
+    "acceptable_answers": [
+      "would move"
+    ],
+    "distractors": [
+      "has moved",
+      "is moving",
+      "will move"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Конструкция If ... were в придаточном задаёт нереальное настоящее, поэтому в главной части нужен would + инфинитив без to.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_052",
+    "source": "micro_expansion:ex_exp_052",
+    "exercise_type": "word_order",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "tourism",
+      "culture"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1645,
+    "question": "Arrange the words: since / have / visited / We / spring / three / capitals",
+    "options": [
+      "since",
+      "have",
+      "visited",
+      "We",
+      "spring",
+      "three",
+      "capitals"
+    ],
+    "correct_answer": "We have visited three capitals since spring",
+    "acceptable_answers": [
+      "We have visited three capitals since spring",
+      "We have visited three capitals since spring."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Предлог since указывает на точку отсчёта в прошлом и сочетается с Present Perfect (have visited).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_053",
+    "source": "micro_expansion:ex_exp_053",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "negotiation",
+      "strategy"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B2",
+    "difficulty_elo": 1660,
+    "question": "Match the business verbs with their Russian translations.",
+    "options": null,
+    "correct_answer": "delegate:делегировать,negotiate:вести переговоры,streamline:оптимизировать",
+    "acceptable_answers": [
+      "delegate:делегировать,negotiate:вести переговоры,streamline:оптимизировать"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "delegate",
+        "right": "делегировать"
+      },
+      {
+        "left": "negotiate",
+        "right": "вести переговоры"
+      },
+      {
+        "left": "streamline",
+        "right": "оптимизировать"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Деловые глаголы уровня B2: delegate — делегировать, negotiate — вести переговоры, streamline — оптимизировать процесс.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_054",
+    "source": "micro_expansion:ex_exp_054",
+    "exercise_type": "listening",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema",
+      "restoration"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1675,
+    "question": "Type the announcement you hear at the film archive.",
+    "options": null,
+    "correct_answer": "Rare silent reels are being digitized in the basement lab",
+    "acceptable_answers": [
+      "Rare silent reels are being digitized in the basement lab",
+      "Rare silent reels are being digitised in the basement lab",
+      "Rare silent reels are being digitized in the basement lab."
+    ],
+    "distractors": [
+      "Rare silent reels are digitizing in the basement lab"
+    ],
+    "audio_text": "Rare silent reels are being digitized in the basement lab",
+    "matching_pairs": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Пассивный залог в Present Continuous (are being digitized) описывает действие, выполняемое над объектом прямо сейчас.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_055",
+    "source": "micro_expansion:ex_exp_055",
+    "exercise_type": "translation",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "energy",
+      "engineering"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1690,
+    "question": "Translate into English: Если бы батареи служили дольше, электромобили были бы гораздо практичнее.",
+    "options": null,
+    "correct_answer": "If batteries lasted longer, electric cars would be far more practical.",
+    "acceptable_answers": [
+      "If batteries lasted longer, electric cars would be far more practical.",
+      "If batteries lasted longer, electric vehicles would be much more practical."
+    ],
+    "distractors": [
+      "If batteries would last longer, electric cars are more practical."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Гипотеза о настоящем/будущем во втором типе условия строится как If + Past Simple (lasted), затем would be + сравнительная степень.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_056",
+    "source": "micro_expansion:ex_exp_056",
+    "exercise_type": "speaking",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "habits",
+      "health"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1710,
+    "question": "Read aloud: I have deliberately cut back on late-night screen time this quarter.",
+    "options": null,
+    "correct_answer": "I have deliberately cut back on late-night screen time this quarter",
+    "acceptable_answers": [
+      "I have deliberately cut back on late-night screen time this quarter",
+      "I have deliberately cut back on late-night screen time this quarter."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "I have deliberately cut back on late-night screen time this quarter",
+    "required_morpheme_suffix": null,
+    "explanation": "Фразовый глагол cut back on означает «сократить потребление»; Present Perfect связывает решение с продолжающимся периодом this quarter.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_057",
+    "source": "micro_expansion:ex_exp_057",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "aviation",
+      "logistics"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1725,
+    "question": "Due to crosswinds, three incoming flights had to be ___ to a regional hub.",
+    "options": [
+      "rerouted",
+      "delaying",
+      "boards",
+      "to land"
+    ],
+    "correct_answer": "rerouted",
+    "acceptable_answers": [
+      "rerouted"
+    ],
+    "distractors": [
+      "delaying",
+      "boards",
+      "to land"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Инфинитив страдательного залога (to be + третья форма) описывает вынужденное перенаправление рейсов: to be rerouted.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_058",
+    "source": "micro_expansion:ex_exp_058",
+    "exercise_type": "fill_blank",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "legal",
+      "strategy"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1740,
+    "question": "Hardly had counsel ___ the clause when stakeholders requested further revisions.",
+    "options": [
+      "drafted",
+      "signing",
+      "reviews",
+      "to file"
+    ],
+    "correct_answer": "drafted",
+    "acceptable_answers": [
+      "drafted"
+    ],
+    "distractors": [
+      "signing",
+      "reviews",
+      "to file"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Инверсия Hardly had + подлежащее + третья форма глагола (drafted) передаёт два мгновенно сменивших друг друга действия в прошлом.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_059",
+    "source": "micro_expansion:ex_exp_059",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "exhibitions",
+      "history"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1755,
+    "question": "Arrange the words: been / rarely / archive / has / displayed / The / publicly",
+    "options": [
+      "been",
+      "rarely",
+      "archive",
+      "has",
+      "displayed",
+      "The",
+      "publicly"
+    ],
+    "correct_answer": "The archive has rarely been displayed publicly",
+    "acceptable_answers": [
+      "The archive has rarely been displayed publicly",
+      "The archive has rarely been displayed publicly."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В пассивной форме Present Perfect наречие rarely ставится между has и been: has rarely been displayed.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_060",
+    "source": "micro_expansion:ex_exp_060",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "methodology",
+      "research"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C1",
+    "difficulty_elo": 1770,
+    "question": "Match the academic research terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "bias:предвзятость,threshold:пороговое значение,anomaly:аномалия",
+    "acceptable_answers": [
+      "bias:предвзятость,threshold:пороговое значение,anomaly:аномалия"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "bias",
+        "right": "предвзятость"
+      },
+      {
+        "left": "threshold",
+        "right": "пороговое значение"
+      },
+      {
+        "left": "anomaly",
+        "right": "аномалия"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Академическая лексика уровня C1: bias — систематическое искажение или предвзятость, threshold — пороговое значение, anomaly — аномалия.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_061",
+    "source": "micro_expansion:ex_exp_061",
+    "exercise_type": "listening",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "community",
+      "urban"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1790,
+    "question": "Type the speaker remark you hear about urban cycling.",
+    "options": null,
+    "correct_answer": "Were the lanes wider more commuters would cycle year round",
+    "acceptable_answers": [
+      "Were the lanes wider more commuters would cycle year round",
+      "Were the lanes wider, more commuters would cycle year-round.",
+      "Were the lanes wider, more commuters would cycle year round."
+    ],
+    "distractors": [
+      "If the lanes are wider more commuters would cycle"
+    ],
+    "audio_text": "Were the lanes wider more commuters would cycle year round",
+    "matching_pairs": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Бессоюзная инверсия Were + подлежащее заменяет If + подлежащее + were в официальном варианте второго типа условия.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_062",
+    "source": "micro_expansion:ex_exp_062",
+    "exercise_type": "translation",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "expedition",
+      "planning"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1805,
+    "question": "Translate into English: Едва мы достигли перевала, как видимость резко упала.",
+    "options": null,
+    "correct_answer": "No sooner had we reached the pass than visibility dropped sharply.",
+    "acceptable_answers": [
+      "No sooner had we reached the pass than visibility dropped sharply.",
+      "Hardly had we reached the pass when visibility dropped sharply."
+    ],
+    "distractors": [
+      "No sooner we reached the pass when visibility dropped sharply."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Оборот No sooner требует инверсии в Past Perfect (had we reached) и пары с союзом than, а не when.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_063",
+    "source": "micro_expansion:ex_exp_063",
+    "exercise_type": "speaking",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "governance",
+      "compliance"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1820,
+    "question": "Read aloud: All procurement requests are expected to be logged before approval.",
+    "options": null,
+    "correct_answer": "All procurement requests are expected to be logged before approval",
+    "acceptable_answers": [
+      "All procurement requests are expected to be logged before approval",
+      "All procurement requests are expected to be logged before approval."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "All procurement requests are expected to be logged before approval",
+    "required_morpheme_suffix": null,
+    "explanation": "Двойная пассивная структура (are expected to be logged) типична для деловых регламентов и инструкций.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_064",
+    "source": "micro_expansion:ex_exp_064",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "museums",
+      "archiving"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1835,
+    "question": "By the decade's close, archivists had ___ nearly four thousand folk recordings.",
+    "options": [
+      "catalogued",
+      "painting",
+      "curates",
+      "to frame"
+    ],
+    "correct_answer": "catalogued",
+    "acceptable_answers": [
+      "catalogued"
+    ],
+    "distractors": [
+      "painting",
+      "curates",
+      "to frame"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Маркер By the decade's close указывает на завершение работы к конкретному моменту прошлого: had catalogued.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_065",
+    "source": "micro_expansion:ex_exp_065",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "research",
+      "peer_review"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1850,
+    "question": "The preliminary findings have yet to be ___ by an independent laboratory.",
+    "options": [
+      "corroborated",
+      "disputing",
+      "measures",
+      "to claim"
+    ],
+    "correct_answer": "corroborated",
+    "acceptable_answers": [
+      "corroborated"
+    ],
+    "distractors": [
+      "disputing",
+      "measures",
+      "to claim"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Устойчивая конструкция have yet to be + третья форма (corroborated — «подтверждены») обозначает то, что ещё предстоит сделать.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_066",
+    "source": "micro_expansion:ex_exp_066",
+    "exercise_type": "word_order",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "finance",
+      "housing"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1870,
+    "question": "Arrange the words: more / savings / we / Were / to / downsize / grow / would",
+    "options": [
+      "more",
+      "savings",
+      "we",
+      "Were",
+      "to",
+      "downsize",
+      "grow",
+      "would"
+    ],
+    "correct_answer": "Were we to downsize savings would grow more",
+    "acceptable_answers": [
+      "Were we to downsize savings would grow more",
+      "Were we to downsize, savings would grow more."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Инверсия Were + подлежащее + to + глагол выражает гипотетическое решение в формальном регистре.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_067",
+    "source": "micro_expansion:ex_exp_067",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "heritage",
+      "geography"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C1",
+    "difficulty_elo": 1890,
+    "question": "Match the nuanced travel adjectives with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "remote:отдалённый,scenic:живописный,bustling:оживлённый",
+    "acceptable_answers": [
+      "remote:отдалённый,scenic:живописный,bustling:оживлённый"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "remote",
+        "right": "отдалённый"
+      },
+      {
+        "left": "scenic",
+        "right": "живописный"
+      },
+      {
+        "left": "bustling",
+        "right": "оживлённый"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Точные прилагательные для описания мест: remote — труднодоступный/отдалённый, scenic — живописный, bustling — шумный и оживлённый.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_068",
+    "source": "micro_expansion:ex_exp_068",
+    "exercise_type": "listening",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "economics",
+      "policy"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1905,
+    "question": "Type the analyst commentary you hear on supply chains.",
+    "options": null,
+    "correct_answer": "Freight volatility has steadily eroded margins across midsize suppliers",
+    "acceptable_answers": [
+      "Freight volatility has steadily eroded margins across midsize suppliers",
+      "Freight volatility has steadily eroded margins across mid-size suppliers.",
+      "Freight volatility has steadily eroded margins across midsize suppliers."
+    ],
+    "distractors": [
+      "Freight volatility steadily erodes margin across midsize suppliers"
+    ],
+    "audio_text": "Freight volatility has steadily eroded margins across midsize suppliers",
+    "matching_pairs": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Present Perfect (has steadily eroded) показывает накопительный эффект прошлого процесса на текущее состояние бизнеса.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_069",
+    "source": "micro_expansion:ex_exp_069",
+    "exercise_type": "translation",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "architecture",
+      "preservation"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1920,
+    "question": "Translate into English: Считается, что эта фреска была написана неизвестным мастером.",
+    "options": null,
+    "correct_answer": "This fresco is believed to have been painted by an unknown master.",
+    "acceptable_answers": [
+      "This fresco is believed to have been painted by an unknown master.",
+      "It is believed that this fresco was painted by an unknown master."
+    ],
+    "distractors": [
+      "This fresco is believed to be painted by an unknown master."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Чтобы отнести действие к прошлому относительно глагола мнения (is believed), нужен перфектный пассивный инфинитив: to have been painted.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_070",
+    "source": "micro_expansion:ex_exp_070",
+    "exercise_type": "speaking",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "geology",
+      "climate"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1935,
+    "question": "Read aloud: Had the probe arrived earlier, it would have captured the entire plume.",
+    "options": null,
+    "correct_answer": "Had the probe arrived earlier, it would have captured the entire plume",
+    "acceptable_answers": [
+      "Had the probe arrived earlier, it would have captured the entire plume",
+      "Had the probe arrived earlier, it would have captured the entire plume."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Had the probe arrived earlier, it would have captured the entire plume",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Инвертированное условие о прошлом строится без if: Had + подлежащее + третья форма, затем would have + третья форма.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_071",
+    "source": "micro_expansion:ex_exp_071",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "home",
+      "emergencies"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1945,
+    "question": "___ the power fail overnight, switch immediately to the backup lamp.",
+    "options": [
+      "Should",
+      "Having",
+      "Despite",
+      "Whereas"
+    ],
+    "correct_answer": "Should",
+    "acceptable_answers": [
+      "Should"
+    ],
+    "distractors": [
+      "Having",
+      "Despite",
+      "Whereas"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В официальном варианте первого типа условия возможна инверсия с Should вместо If: Should + подлежащее + начальная форма глагола (fail).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_072",
+    "source": "micro_expansion:ex_exp_072",
+    "exercise_type": "fill_blank",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "customs",
+      "border"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 1960,
+    "question": "Every transit visa is thoroughly ___ before diplomatic clearance is granted.",
+    "options": [
+      "scrutinized",
+      "granting",
+      "departs",
+      "to waive"
+    ],
+    "correct_answer": "scrutinized",
+    "acceptable_answers": [
+      "scrutinized"
+    ],
+    "distractors": [
+      "granting",
+      "departs",
+      "to waive"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "В страдательном залоге (is ... scrutinized) глагол scrutinize означает «подвергается тщательной проверке».",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_073",
+    "source": "micro_expansion:ex_exp_073",
+    "exercise_type": "word_order",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "crisis",
+      "management"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 1975,
+    "question": "Arrange the words: approved / dawn / had / the / Not / board / until / revision / this",
+    "options": [
+      "approved",
+      "dawn",
+      "had",
+      "the",
+      "Not",
+      "board",
+      "until",
+      "revision",
+      "this"
+    ],
+    "correct_answer": "Not until dawn had the board approved this revision",
+    "acceptable_answers": [
+      "Not until dawn had the board approved this revision",
+      "Not until dawn had the board approved this revision."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Начальный оборот Not until dawn требует инверсии в Past Perfect: вспомогательный глагол had ставится перед подлежащим (the board).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_074",
+    "source": "micro_expansion:ex_exp_074",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "rhetoric",
+      "criticism"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C2",
+    "difficulty_elo": 1990,
+    "question": "Match the C2 literary and critical terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "allusion:аллюзия,irony:ирония,nuance:нюанс",
+    "acceptable_answers": [
+      "allusion:аллюзия,irony:ирония,nuance:нюанс"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "allusion",
+        "right": "аллюзия"
+      },
+      {
+        "left": "irony",
+        "right": "ирония"
+      },
+      {
+        "left": "nuance",
+        "right": "нюанс"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Стилистическая лексика для анализа текстов: allusion — скрытая отсылка, irony — ирония, nuance — тонкий оттенок смысла.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_075",
+    "source": "micro_expansion:ex_exp_075",
+    "exercise_type": "listening",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "optics",
+      "instrumentation"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2010,
+    "question": "Type the symposium sentence you hear on calibration.",
+    "options": null,
+    "correct_answer": "Minor thermal drift can hardly be mitigated without active shielding",
+    "acceptable_answers": [
+      "Minor thermal drift can hardly be mitigated without active shielding",
+      "Minor thermal drift can hardly be mitigated without active shielding."
+    ],
+    "distractors": [
+      "Minor thermal drift can hardly mitigate without active shielding"
+    ],
+    "audio_text": "Minor thermal drift can hardly be mitigated without active shielding",
+    "matching_pairs": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Модальный пассив (can hardly be mitigated) точно передаёт практическую невозможность устранить эффект без экранирования.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_076",
+    "source": "micro_expansion:ex_exp_076",
+    "exercise_type": "translation",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "reflection",
+      "choices"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2025,
+    "question": "Translate into English: Не будь у него столько упорства, он бы давно отказался от этой затеи.",
+    "options": null,
+    "correct_answer": "Were it not for his persistence, he would have abandoned the venture long ago.",
+    "acceptable_answers": [
+      "Were it not for his persistence, he would have abandoned the venture long ago.",
+      "But for his persistence, he would have abandoned the venture long ago."
+    ],
+    "distractors": [
+      "If he had not his persistence, he would abandon the venture long ago."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Смешанное условное предложение: Were it not for задаёт постоянное качество в настоящем, а would have abandoned — гипотетический исход в прошлом.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_077",
+    "source": "micro_expansion:ex_exp_077",
+    "exercise_type": "speaking",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "conservation",
+      "tourism"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2040,
+    "question": "Read aloud: Unchecked foot traffic has steadily undermined the fragile coastal dunes.",
+    "options": null,
+    "correct_answer": "Unchecked foot traffic has steadily undermined the fragile coastal dunes",
+    "acceptable_answers": [
+      "Unchecked foot traffic has steadily undermined the fragile coastal dunes",
+      "Unchecked foot traffic has steadily undermined the fragile coastal dunes."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Unchecked foot traffic has steadily undermined the fragile coastal dunes",
+    "required_morpheme_suffix": null,
+    "explanation": "Сочетание has steadily undermined подчёркивает длительный разрушительный процесс, последствия которого видны сейчас.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_078",
+    "source": "micro_expansion:ex_exp_078",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "regulation",
+      "law"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2055,
+    "question": "Following the compliance review, the controversial mandate was formally ___.",
+    "options": [
+      "rescinded",
+      "drafting",
+      "enacts",
+      "to audit"
+    ],
+    "correct_answer": "rescinded",
+    "acceptable_answers": [
+      "rescinded"
+    ],
+    "distractors": [
+      "drafting",
+      "enacts",
+      "to audit"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Глагол rescind («отменять официально») в пассивном залоге Past Simple (was formally rescinded) требует формы с -ed.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_079",
+    "source": "micro_expansion:ex_exp_079",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "literature",
+      "editorial"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2070,
+    "question": "If the publisher ___ withdraw the anthology, dozens of essays would vanish from print.",
+    "options": [
+      "were to",
+      "have to",
+      "used to",
+      "ought to"
+    ],
+    "correct_answer": "were to",
+    "acceptable_answers": [
+      "were to"
+    ],
+    "distractors": [
+      "have to",
+      "used to",
+      "ought to"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Конструкция If + подлежащее + were to + инфинитив описывает маловероятный гипотетический сценарий в формальной речи.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_080",
+    "source": "micro_expansion:ex_exp_080",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "research",
+      "evidence"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2085,
+    "question": "Arrange the words: Seldom / rigorously / such / are / claims / tested / bold",
+    "options": [
+      "Seldom",
+      "rigorously",
+      "such",
+      "are",
+      "claims",
+      "tested",
+      "bold"
+    ],
+    "correct_answer": "Seldom are such bold claims rigorously tested",
+    "acceptable_answers": [
+      "Seldom are such bold claims rigorously tested",
+      "Seldom are such bold claims rigorously tested."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Вынесение ограничительного наречия Seldom в начало предложения требует инверсии: вспомогательный глагол are ставится перед подлежащим.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_081",
+    "source": "micro_expansion:ex_exp_081",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "psychology",
+      "discourse"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C2",
+    "difficulty_elo": 2100,
+    "question": "Match the precise C2 adjectives with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "candid:откровенный,tenuous:шаткий,pragmatic:прагматичный",
+    "acceptable_answers": [
+      "candid:откровенный,tenuous:шаткий,pragmatic:прагматичный"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "candid",
+        "right": "откровенный"
+      },
+      {
+        "left": "tenuous",
+        "right": "шаткий"
+      },
+      {
+        "left": "pragmatic",
+        "right": "прагматичный"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Высокоточная лексика C2: candid — прямой и откровенный, tenuous — шаткий или слабо обоснованный, pragmatic — практичный.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_082",
+    "source": "micro_expansion:ex_exp_082",
+    "exercise_type": "listening",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "history",
+      "maritime"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2115,
+    "question": "Type the documentary line you hear about the expedition.",
+    "options": null,
+    "correct_answer": "Scarcely had the icebreaker cleared the strait when gales closed in",
+    "acceptable_answers": [
+      "Scarcely had the icebreaker cleared the strait when gales closed in",
+      "Scarcely had the icebreaker cleared the strait when gales closed in."
+    ],
+    "distractors": [
+      "Scarcely the icebreaker cleared the strait than gales closed in"
+    ],
+    "audio_text": "Scarcely had the icebreaker cleared the strait when gales closed in",
+    "matching_pairs": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "После Scarcely ставится инверсия в Past Perfect (had the icebreaker cleared), а придаточная часть вводится союзом when.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_083",
+    "source": "micro_expansion:ex_exp_083",
+    "exercise_type": "translation",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "macroeconomics",
+      "policy"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2130,
+    "question": "Translate into English: Ожидается, что к концу квартала пересмотренные прогнозы будут обнародованы.",
+    "options": null,
+    "correct_answer": "Revised forecasts are expected to be released by the end of the quarter.",
+    "acceptable_answers": [
+      "Revised forecasts are expected to be released by the end of the quarter.",
+      "The revised forecasts are expected to be published by the end of the quarter."
+    ],
+    "distractors": [
+      "Revised forecasts expect to release by the end of the quarter."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В официальном стиле прогнозы передаются через страдательный залог и пассивный инфинитив: are expected to be released.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_084",
+    "source": "micro_expansion:ex_exp_084",
+    "exercise_type": "speaking",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "philosophy",
+      "criticism"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2140,
+    "question": "Read aloud: Suppose every translation erased regional idiom, then literature would grow remarkably flat.",
+    "options": null,
+    "correct_answer": "Suppose every translation erased regional idiom, then literature would grow remarkably flat",
+    "acceptable_answers": [
+      "Suppose every translation erased regional idiom, then literature would grow remarkably flat",
+      "Suppose every translation erased regional idiom, then literature would grow remarkably flat."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Suppose every translation erased regional idiom, then literature would grow remarkably flat",
+    "required_morpheme_suffix": null,
+    "explanation": "Вводное слово Suppose запускает гипотетическое условие второго типа: Past Simple (erased) в паре с would grow.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_085",
+    "source": "micro_expansion:ex_exp_085",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "epistemology",
+      "theory"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2150,
+    "question": "Before the rival paper appeared, the authors had already ___ the apparent paradox.",
+    "options": [
+      "reconciled",
+      "proposing",
+      "refutes",
+      "to posit"
+    ],
+    "correct_answer": "reconciled",
+    "acceptable_answers": [
+      "reconciled"
+    ],
+    "distractors": [
+      "proposing",
+      "refutes",
+      "to posit"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Предшествующее событие перед appeared выражено через Past Perfect (had already reconciled — «устранили противоречие»).",
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

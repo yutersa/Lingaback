@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Test All (Update Pub Packages & Run Tests)",
+      "type": "shell",
+      "command": "uv run --with pyyaml python scripts/run_tests.py",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Test Mobile (flutter pub get/upgrade & flutter test)",
+      "type": "shell",
+      "command": "uv run --with pyyaml python scripts/run_tests.py --scope mobile",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Test Core (dart pub get/upgrade & dart test)",
+      "type": "shell",
+      "command": "uv run --with pyyaml python scripts/run_tests.py --scope core",
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

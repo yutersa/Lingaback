@@ -1,0 +1,118 @@
+[
+  {
+    "id": "ex_exp_073",
+    "source": "micro_expansion:ex_exp_073",
+    "exercise_type": "word_order",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "crisis",
+      "management"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 1975,
+    "question": "Arrange the words: approved / dawn / had / the / Not / board / until / revision / this",
+    "options": [
+      "approved",
+      "dawn",
+      "had",
+      "the",
+      "Not",
+      "board",
+      "until",
+      "revision",
+      "this"
+    ],
+    "correct_answer": "Not until dawn had the board approved this revision",
+    "acceptable_answers": [
+      "Not until dawn had the board approved this revision",
+      "Not until dawn had the board approved this revision."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Начальный оборот Not until dawn требует инверсии в Past Perfect: вспомогательный глагол had ставится перед подлежащим (the board).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_078",
+    "source": "micro_expansion:ex_exp_078",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "regulation",
+      "law"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2055,
+    "question": "Following the compliance review, the controversial mandate was formally ___.",
+    "options": [
+      "rescinded",
+      "drafting",
+      "enacts",
+      "to audit"
+    ],
+    "correct_answer": "rescinded",
+    "acceptable_answers": [
+      "rescinded"
+    ],
+    "distractors": [
+      "drafting",
+      "enacts",
+      "to audit"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Глагол rescind («отменять официально») в пассивном залоге Past Simple (was formally rescinded) требует формы с -ed.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_083",
+    "source": "micro_expansion:ex_exp_083",
+    "exercise_type": "translation",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "macroeconomics",
+      "policy"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2130,
+    "question": "Translate into English: Ожидается, что к концу квартала пересмотренные прогнозы будут обнародованы.",
+    "options": null,
+    "correct_answer": "Revised forecasts are expected to be released by the end of the quarter.",
+    "acceptable_answers": [
+      "Revised forecasts are expected to be released by the end of the quarter.",
+      "The revised forecasts are expected to be published by the end of the quarter."
+    ],
+    "distractors": [
+      "Revised forecasts expect to release by the end of the quarter."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В официальном стиле прогнозы передаются через страдательный залог и пассивный инфинитив: are expected to be released.",
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

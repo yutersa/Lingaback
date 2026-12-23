@@ -1,0 +1,155 @@
+[
+  {
+    "id": "ex_exp_060",
+    "source": "micro_expansion:ex_exp_060",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "methodology",
+      "research"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C1",
+    "difficulty_elo": 1770,
+    "question": "Match the academic research terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "bias:предвзятость,threshold:пороговое значение,anomaly:аномалия",
+    "acceptable_answers": [
+      "bias:предвзятость,threshold:пороговое значение,anomaly:аномалия"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "bias",
+        "right": "предвзятость"
+      },
+      {
+        "left": "threshold",
+        "right": "пороговое значение"
+      },
+      {
+        "left": "anomaly",
+        "right": "аномалия"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Академическая лексика уровня C1: bias — систематическое искажение или предвзятость, threshold — пороговое значение, anomaly — аномалия.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_065",
+    "source": "micro_expansion:ex_exp_065",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "research",
+      "peer_review"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1850,
+    "question": "The preliminary findings have yet to be ___ by an independent laboratory.",
+    "options": [
+      "corroborated",
+      "disputing",
+      "measures",
+      "to claim"
+    ],
+    "correct_answer": "corroborated",
+    "acceptable_answers": [
+      "corroborated"
+    ],
+    "distractors": [
+      "disputing",
+      "measures",
+      "to claim"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Устойчивая конструкция have yet to be + третья форма (corroborated — «подтверждены») обозначает то, что ещё предстоит сделать.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_070",
+    "source": "micro_expansion:ex_exp_070",
+    "exercise_type": "speaking",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "geology",
+      "climate"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1935,
+    "question": "Read aloud: Had the probe arrived earlier, it would have captured the entire plume.",
+    "options": null,
+    "correct_answer": "Had the probe arrived earlier, it would have captured the entire plume",
+    "acceptable_answers": [
+      "Had the probe arrived earlier, it would have captured the entire plume",
+      "Had the probe arrived earlier, it would have captured the entire plume."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Had the probe arrived earlier, it would have captured the entire plume",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Инвертированное условие о прошлом строится без if: Had + подлежащее + третья форма, затем would have + третья форма.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_seed_18",
+    "source": "schema_yazykoved.sql:01900000-0000-7000-8100-000000000018",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "research"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1780,
+    "question": "The manuscript was carefully ___ by three independent reviewers.",
+    "options": [
+      "evaluate",
+      "evaluating",
+      "evaluates",
+      "evaluated"
+    ],
+    "correct_answer": "evaluated",
+    "acceptable_answers": [
+      "evaluated"
+    ],
+    "distractors": [
+      "evaluate",
+      "evaluating",
+      "evaluates"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": null,
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

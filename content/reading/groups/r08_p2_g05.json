@@ -1,0 +1,36 @@
+{
+  "id": "r08_p2_g05",
+  "passage_id": "r08_p2",
+  "source_group_id": "27",
+  "question_range": "27",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the appropriate letter A-D and write it in box 27 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r08_q27",
+      "question_number": 27,
+      "text": "The writer of the article finds the exhibition to be",
+      "options": [
+        "misleading and superficial.",
+        "a fascinating revelation of modern commercial acumen.",
+        "too focused on militant vandalism.",
+        "uninteresting to modern audiences."
+      ],
+      "correct_answer": "a fascinating revelation of modern commercial acumen.",
+      "acceptable_answers": [
+        "a fascinating revelation of modern commercial acumen."
+      ],
+      "explanation": null,
+      "location_in_text": "writer admires sophisticated publicity techniques that prefigured modern branding",
+      "cefr_level": "C1",
+      "difficulty_elo": 1830
+    }
+  ]
+}

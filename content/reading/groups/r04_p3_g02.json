@@ -1,0 +1,80 @@
+{
+  "id": "r04_p3_g02",
+  "passage_id": "r04_p3",
+  "source_group_id": "32-35",
+  "question_range": "32-35",
+  "question_type": "matching_features",
+  "selection_mode": "single",
+  "instruction": "In paragraphs A to D of Part B, the author describes four processes contributing to species extinction. Match each process (i-vi) to the corresponding paragraph. Write the appropriate Roman numeral (i-vi) in boxes 32-35 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "i The effect on survival of an animal's ability to adapt to changes and therefore avoid extinction",
+    "ii The fluctuating environment in Australia, e.g. fire, flood and drought",
+    "iii The problems of having a small or unequal number of one sex",
+    "iv Competition with introduced invasive predators",
+    "v Human industrial expansion into wetlands",
+    "vi The fluctuation in reproduction rates"
+  ],
+  "questions": [
+    {
+      "id": "r04_q32",
+      "question_number": 32,
+      "text": "Paragraph A",
+      "options": null,
+      "correct_answer": "vi",
+      "acceptable_answers": [
+        "vi"
+      ],
+      "explanation": null,
+      "location_in_text": "haphazard nature of reproduction and birth rates",
+      "cefr_level": "C1",
+      "difficulty_elo": 1800
+    },
+    {
+      "id": "r04_q33",
+      "question_number": 33,
+      "text": "Paragraph B",
+      "options": null,
+      "correct_answer": "iii",
+      "acceptable_answers": [
+        "iii"
+      ],
+      "explanation": null,
+      "location_in_text": "gender imbalances and demographic stochasticity in small cohorts",
+      "cefr_level": "C1",
+      "difficulty_elo": 1800
+    },
+    {
+      "id": "r04_q34",
+      "question_number": 34,
+      "text": "Paragraph C",
+      "options": null,
+      "correct_answer": "i",
+      "acceptable_answers": [
+        "i"
+      ],
+      "explanation": null,
+      "location_in_text": "loss of genetic diversity reducing evolutionary adaptability",
+      "cefr_level": "C1",
+      "difficulty_elo": 1800
+    },
+    {
+      "id": "r04_q35",
+      "question_number": 35,
+      "text": "Paragraph D",
+      "options": null,
+      "correct_answer": "ii",
+      "acceptable_answers": [
+        "ii"
+      ],
+      "explanation": null,
+      "location_in_text": "environmental catastrophes like bushfires, droughts and floods",
+      "cefr_level": "C1",
+      "difficulty_elo": 1800
+    }
+  ]
+}

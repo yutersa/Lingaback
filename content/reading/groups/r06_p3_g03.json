@@ -1,0 +1,36 @@
+{
+  "id": "r06_p3_g03",
+  "passage_id": "r06_p3",
+  "source_group_id": "40",
+  "question_range": "40",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the appropriate letter A-D and write it in box 40 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r06_q40",
+      "question_number": 40,
+      "text": "This text is taken from",
+      "options": [
+        "a guide for new managers in a company.",
+        "a textbook analysis of behaviour in organisations.",
+        "a critical study of the importance of role signs in modern society.",
+        "a newspaper article about role changes."
+      ],
+      "correct_answer": "a textbook analysis of behaviour in organisations.",
+      "acceptable_answers": [
+        "a textbook analysis of behaviour in organisations."
+      ],
+      "explanation": null,
+      "location_in_text": "academic textbook analysis of social roles and organizational behavior",
+      "cefr_level": "C1",
+      "difficulty_elo": 1850
+    }
+  ]
+}

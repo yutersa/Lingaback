@@ -1,0 +1,59 @@
+{
+  "id": "r02_p1_g02",
+  "passage_id": "r02_p1",
+  "source_group_id": "8-10",
+  "question_range": "8-10",
+  "question_type": "table_completion",
+  "selection_mode": "single",
+  "instruction": "Using the information in the passage, complete the table below. Write your answers in boxes 8-10 on your answer sheet.",
+  "context_title": "PERCENTAGE OF CHILDREN LEFT-HANDED",
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r02_q08",
+      "question_number": 8,
+      "text": "One parent left-handed, One parent right-handed: ... (8) ...",
+      "options": null,
+      "correct_answer": "15-20%",
+      "acceptable_answers": [
+        "15-20%"
+      ],
+      "explanation": null,
+      "location_in_text": "15 to 20 percent of offspring are left-handed",
+      "cefr_level": "B2",
+      "difficulty_elo": 1680
+    },
+    {
+      "id": "r02_q09",
+      "question_number": 9,
+      "text": "Both parents left-handed: ... (9) ...",
+      "options": null,
+      "correct_answer": "40%",
+      "acceptable_answers": [
+        "40%"
+      ],
+      "explanation": null,
+      "location_in_text": "40 percent of children are left-handed",
+      "cefr_level": "B2",
+      "difficulty_elo": 1680
+    },
+    {
+      "id": "r02_q10",
+      "question_number": 10,
+      "text": "Both parents right-handed: ... (10) ...",
+      "options": null,
+      "correct_answer": "6%",
+      "acceptable_answers": [
+        "6%"
+      ],
+      "explanation": null,
+      "location_in_text": "only 6 percent are left-handed",
+      "cefr_level": "B2",
+      "difficulty_elo": 1680
+    }
+  ]
+}

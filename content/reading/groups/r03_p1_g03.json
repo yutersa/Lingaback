@@ -1,0 +1,36 @@
+{
+  "id": "r03_p1_g03",
+  "passage_id": "r03_p1",
+  "source_group_id": "12",
+  "question_range": "12",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the appropriate letter A-D and write it in box 12 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r03_q12",
+      "question_number": 12,
+      "text": "What is the primary purpose of the Spoken Corpus described in the text?",
+      "options": [
+        "To replace traditional printed dictionaries entirely.",
+        "To ground lexicography in real, authentic spoken usage rather than idealized rules.",
+        "To prove that modern speech is grammatically deteriorating.",
+        "To record regional accents across Britain."
+      ],
+      "correct_answer": "To ground lexicography in real, authentic spoken usage rather than idealized rules.",
+      "acceptable_answers": [
+        "To ground lexicography in real, authentic spoken usage rather than idealized rules."
+      ],
+      "explanation": null,
+      "location_in_text": "documenting and analysing natural conversational patterns for modern dictionary compilation",
+      "cefr_level": "C1",
+      "difficulty_elo": 1800
+    }
+  ]
+}

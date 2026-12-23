@@ -1,0 +1,51 @@
+{
+  "id": "r10_p3",
+  "source_test_id": "reading_10",
+  "passage_number": 3,
+  "title": "The Birth of Scientific English",
+  "subtitle": "How the 17th-century linguistic revolution propelled English to become the global tongue of science.",
+  "text": "World science is dominated today by a small number of languages, including Japanese, German and French, but it is English which is probably the most popular global language of science.\n\nIn the seventeenth century, however, the situation was radically different. Latin was the unquestioned universal lingua franca of European learning. Any scholar wishing to communicate discoveries across national frontiers wrote in Latin, ensuring that texts could be read by educated men in Paris, Rome, Leipzig, or London. Scholars who dared to publish scientific treatises in their native vernacular were viewed with suspicion or ignored.\n\nYet, vernacular languages faced genuine lexical and stylistic shortcomings. English in 1600 lacked the precise technical vocabulary necessary to describe intricate botanical anatomy, mathematical formulations, or newly invented optical instruments. Furthermore, English prose lacked the formal grammatical resources to convey nuanced scientific arguments without ambiguity.\n\nThe founding of the Royal Society of London in 1660 proved to be the decisive catalyst for change. The Society advocated a radical linguistic ideal: members resolved to reject florid rhetorical ornament and 'amplitudes of speech', demanding instead a 'close, naked, natural way of speaking'. They insisted on plain, direct prose that recorded empirical laboratory experiments with clarity and economy.\n\nCrucially, leading thinkers began translating fundamental texts and authoring original works in English. While Isaac Newton composed his mathematical masterwork, the Principia (1687), in Latin, he deliberately published his groundbreaking Opticks (1704) in English. By the dawn of the Industrial Revolution, Britain's unrivaled industrial and technological pre-eminence ensured that English terminology for steam engines, textiles, and metallurgy was adopted worldwide, cementing English as the indispensable voice of modern science.",
+  "paragraphs": [
+    {
+      "id": "P1",
+      "text": "World science is dominated today by a small number of languages, including Japanese, German and French, but it is English which is probably the most popular global language of science."
+    },
+    {
+      "id": "P2",
+      "text": "In the seventeenth century, however, the situation was radically different. Latin was the unquestioned universal lingua franca of European learning. Any scholar wishing to communicate discoveries across national frontiers wrote in Latin, ensuring that texts could be read by educated men in Paris, Rome, Leipzig, or London. Scholars who dared to publish scientific treatises in their native vernacular were viewed with suspicion or ignored."
+    },
+    {
+      "id": "P3",
+      "text": "Yet, vernacular languages faced genuine lexical and stylistic shortcomings. English in 1600 lacked the precise technical vocabulary necessary to describe intricate botanical anatomy, mathematical formulations, or newly invented optical instruments. Furthermore, English prose lacked the formal grammatical resources to convey nuanced scientific arguments without ambiguity."
+    },
+    {
+      "id": "P4",
+      "text": "The founding of the Royal Society of London in 1660 proved to be the decisive catalyst for change. The Society advocated a radical linguistic ideal: members resolved to reject florid rhetorical ornament and 'amplitudes of speech', demanding instead a 'close, naked, natural way of speaking'. They insisted on plain, direct prose that recorded empirical laboratory experiments with clarity and economy."
+    },
+    {
+      "id": "P5",
+      "text": "Crucially, leading thinkers began translating fundamental texts and authoring original works in English. While Isaac Newton composed his mathematical masterwork, the Principia (1687), in Latin, he deliberately published his groundbreaking Opticks (1704) in English. By the dawn of the Industrial Revolution, Britain's unrivaled industrial and technological pre-eminence ensured that English terminology for steam engines, textiles, and metallurgy was adopted worldwide, cementing English as the indispensable voice of modern science."
+    }
+  ],
+  "word_count": 268,
+  "estimated_minutes": 20,
+  "primary_interest": "culture",
+  "interest_codes": [
+    "culture",
+    "science"
+  ],
+  "subtopics": [
+    "linguistics",
+    "history"
+  ],
+  "cefr_level": "C1",
+  "difficulty_elo": 1770,
+  "group_ids": [
+    "r10_p3_g01",
+    "r10_p3_g02",
+    "r10_p3_g03"
+  ],
+  "session_modes": [
+    "long_reading"
+  ]
+}

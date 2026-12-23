@@ -1,0 +1,764 @@
+import 'dart:math' as math;
+
+import 'package:material_ui/material_ui.dart';
+import 'package:yazykoved_mobile/core/theme/app_colors.dart';
+import 'package:yazykoved_mobile/core/theme/app_gradients.dart';
+import 'package:yazykoved_mobile/core/theme/app_tokens.dart';
+import 'package:yazykoved_mobile/core/theme/app_typography.dart';
+import 'package:yazykoved_mobile/core/widgets/editorial_buttons.dart';
+import 'package:yazykoved_mobile/core/widgets/semantic_glyph.dart';
+
+final class const EditorialChoiceRow({
+  required final String label,
+  required final bool selected,
+  required final VoidCallback? onTap,
+  super.key,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    selected: selected,
+    enabled: onTap != null,
+    label: label,
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: AppMotion.chipTransition,
+        width: double.infinity,
+        constraints: const BoxConstraints(minHeight: 54),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+        decoration: BoxDecoration(
+          color: selected
+              ? AppColors.surfaceSelectedMono
+              : AppColors.surfaceSecondary,
+          borderRadius: BorderRadius.circular(AppRadii.actionRow),
+          border: Border.all(
+            color: selected
+                ? AppColors.surfaceSelectedMono
+                : AppColors.borderChip,
+          ),
+        ),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            label,
+            style: AppTypography.rowTitle.copyWith(
+              color: selected ? AppColors.inkOnPureWhite : AppColors.inkPrimary,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+final class const EditorialConfirmDialog({
+  required final String title,
+  required final String body,
+  required final String confirmLabel,
+  required final String cancelLabel,
+  required final VoidCallback onConfirm,
+  required final VoidCallback onCancel,
+  super.key,
+}) extends StatelessWidget {
+  static Future<bool?> show({
+    required BuildContext context,
+    required String title,
+    required String body,
+    required String confirmLabel,
+    required String cancelLabel,
+  }) => showGeneralDialog<bool>(
+    context: context,
+    barrierDismissible: true,
+    barrierLabel: cancelLabel,
+    barrierColor: AppColors.scrimBarrier,
+    transitionDuration: AppMotion.modalFade,
+    pageBuilder: (dialogContext, _, _) => EditorialConfirmDialog(
+      title: title,
+      body: body,
+      confirmLabel: confirmLabel,
+      cancelLabel: cancelLabel,
+      onConfirm: () => Navigator.of(dialogContext).pop(true),
+      onCancel: () => Navigator.of(dialogContext).pop(false),
+    ),
+    transitionBuilder: (_, animation, _, child) {
+      final curved = CurvedAnimation(
+        parent: animation,
+        curve: Curves.easeOutCubic,
+      );
+      return FadeTransition(
+        opacity: curved,
+        child: ScaleTransition(
+          scale: Tween<double>(begin: 0.96, end: 1).animate(curved),
+          child: child,
+        ),
+      );
+    },
+  );
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: FractionallySizedBox(
+      widthFactor: 0.84,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 340),
+        child: Dialog(
+          backgroundColor: AppColors.surfaceElevated,
+          insetPadding: EdgeInsets.zero,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadii.modal),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: AppTypography.h2,
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  body,
+                  textAlign: TextAlign.center,
+                  style: AppTypography.subtitle,
+                ),
+                const SizedBox(height: 24),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 12,
+                  runSpacing: 10,
+                  children: [
+                    SecondaryGhostPillButton(
+                      label: cancelLabel,
+                      onPressed: onCancel,
+                    ),
+                    InlinePillButton(label: confirmLabel, onPressed: onConfirm),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+final class const EditorialEyebrowPill({
+  required final String label,
+  final SemanticCluster? cluster,
+  final bool uppercase = false,
+  final Color? borderColor,
+  super.key,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final activeCluster = cluster;
+    final resolvedBorderColor = borderColor ?? AppColors.borderStreak;
+    final displayText = uppercase ? label.toUpperCase() : label;
+    final useEyebrowStyle =
+        uppercase || displayText == displayText.toUpperCase();
+    final textStyle =
+        (useEyebrowStyle
+                ? AppTypography.tabular(AppTypography.eyebrow)
+                : AppTypography.tabular(AppTypography.meta)
+                      .copyWith(fontWeight: FontWeight.w600))
+            .copyWith(color: activeCluster?.accent ?? AppColors.inkPrimary);
+
+    return SizedBox(
+      height: 34,
+      child: DecoratedBox(
+        decoration: ShapeDecoration(
+          color: activeCluster?.chipFill ?? AppColors.surfacePrimary,
+          shape: StadiumBorder(side: BorderSide(color: resolvedBorderColor)),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Center(
+            widthFactor: 1,
+            child: Text(
+              displayText,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: textStyle,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+final class const ResourceStatusPill({
+  required final String text,
+  final IconData? icon,
+  final String? secondaryText,
+  final Color? accentColor,
+  final VoidCallback? onTap,
+  final String? semanticsLabel,
+  final bool uppercase = false,
+  super.key,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final leadingIcon = icon;
+    final trailingText = secondaryText;
+    final resolvedColor = accentColor ?? AppColors.inkPrimary;
+    final tapCallback = onTap;
+    final displayText = uppercase ? text.toUpperCase() : text;
+    final displaySecondary = trailingText == null
+        ? null
+        : (uppercase ? trailingText.toUpperCase() : trailingText);
+    final primaryAllCaps =
+        uppercase || displayText == displayText.toUpperCase();
+    final primaryStyle =
+        (primaryAllCaps
+                ? AppTypography.tabular(AppTypography.eyebrow)
+                : AppTypography.tabular(AppTypography.meta)
+                      .copyWith(fontWeight: FontWeight.w600))
+            .copyWith(color: resolvedColor);
+    final secondaryAllCaps =
+        displaySecondary != null &&
+        (uppercase || displaySecondary == displaySecondary.toUpperCase());
+    final secondaryStyle =
+        (secondaryAllCaps
+                ? AppTypography.tabular(AppTypography.eyebrow)
+                : AppTypography.tabular(AppTypography.meta))
+            .copyWith(color: AppColors.inkSecondary);
+
+    final content = SizedBox(
+      height: 34,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppColors.surfacePrimary,
+          borderRadius: const BorderRadius.all(Radius.circular(AppRadii.pill)),
+          border: Border.all(color: AppColors.borderStreak),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (leadingIcon != null) ...[
+                Icon(leadingIcon, size: 14, color: resolvedColor),
+                const SizedBox(width: 6),
+              ],
+              Text(displayText, style: primaryStyle),
+              if (displaySecondary != null && displaySecondary.isNotEmpty) ...[
+                const SizedBox(width: 6),
+                Text(displaySecondary, style: secondaryStyle),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+
+    if (tapCallback == null) {
+      return Semantics(label: semanticsLabel, child: content);
+    }
+
+    return Semantics(
+      button: true,
+      label: semanticsLabel ?? text,
+      child: Material(
+        type: MaterialType.transparency,
+        shape: const StadiumBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: tapCallback,
+          child: content,
+        ),
+      ),
+    );
+  }
+}
+
+final class const EditorialPricePillButton({
+  required final String label,
+  required final VoidCallback? onPressed,
+  final IconData? icon,
+  final bool isLoading = false,
+  super.key,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final bool enabled = onPressed != null;
+    final bool interactive = enabled && !isLoading;
+    final IconData? leadingIcon = icon;
+
+    return Semantics(
+      button: true,
+      enabled: interactive,
+      label: label,
+      child: Material(
+        color: enabled ? AppColors.surfaceSecondary : AppColors.surfaceSkip,
+        shape: const StadiumBorder(
+          side: BorderSide(color: AppColors.borderChip),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: interactive ? onPressed : null,
+          child: SizedBox(
+            height: 40,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Center(
+                widthFactor: 1,
+                child: isLoading
+                    ? const SizedBox.square(
+                        dimension: 16,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: AppColors.inkPrimary,
+                        ),
+                      )
+                    : Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (leadingIcon != null) ...[
+                            Icon(
+                              leadingIcon,
+                              size: 16,
+                              color: enabled
+                                  ? AppColors.inkPrimary
+                                  : AppColors.inkSecondary,
+                            ),
+                            const SizedBox(width: 6),
+                          ],
+                          Text(
+                            label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTypography.tabular(AppTypography.link)
+                                .copyWith(
+                                  color: enabled
+                                      ? AppColors.inkPrimary
+                                      : AppColors.inkSecondary,
+                                ),
+                          ),
+                        ],
+                      ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+final class const EditorialFlashcard({
+  required final String word,
+  required final String revealLabel,
+  required final bool revealed,
+  required final VoidCallback? onTapReveal,
+  final VoidCallback? onSwipeLeft,
+  final VoidCallback? onSwipeRight,
+  final String? translation,
+  final String? contextSentence,
+  final EditorialPalette palette = EditorialPalette.pineForest,
+  super.key,
+}) extends StatefulWidget {
+  @override
+  State<EditorialFlashcard> createState() => _EditorialFlashcardState();
+}
+
+final class _EditorialFlashcardState()
+    extends State<EditorialFlashcard>
+    with SingleTickerProviderStateMixin {
+  double _dragOffsetX = 0;
+  double _springStartX = 0;
+
+  late final AnimationController _springController = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 200),
+  )..addListener(_onSpringTick);
+
+  void _onSpringTick() {
+    if (!mounted) {
+      return;
+    }
+    final curved = Curves.easeOutCubic.transform(_springController.value);
+    setState(() {
+      _dragOffsetX = _springStartX * (1 - curved);
+    });
+  }
+
+  void _springBack({required bool disableAnimations}) {
+    if (disableAnimations || _dragOffsetX.abs() < 0.5) {
+      _springController.stop();
+      setState(() {
+        _dragOffsetX = 0;
+      });
+      return;
+    }
+    _springStartX = _dragOffsetX;
+    _springController.forward(from: 0);
+  }
+
+  @override
+  void didUpdateWidget(covariant EditorialFlashcard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if ((oldWidget.word != widget.word ||
+            oldWidget.revealed != widget.revealed) &&
+        (_dragOffsetX != 0 || _springController.isAnimating)) {
+      _springController.stop();
+      _dragOffsetX = 0;
+    }
+  }
+
+  @override
+  void dispose() {
+    _springController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final resolvedTranslation = widget.translation;
+    final resolvedSentence = widget.contextSentence;
+    final swipeLeft = widget.onSwipeLeft;
+    final swipeRight = widget.onSwipeRight;
+    final allowSwipe =
+        widget.revealed && (swipeLeft != null || swipeRight != null);
+    final disableAnimations = MediaQuery.disableAnimationsOf(context);
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final cardWidth = constraints.maxWidth.isFinite
+            ? constraints.maxWidth
+            : 320.0;
+        final dragThreshold = (cardWidth * 0.28).clamp(64.0, 100.0);
+        final maxOffset = cardWidth * 0.6;
+        final dragProgress = (_dragOffsetX.abs() / dragThreshold).clamp(
+          0.0,
+          1.0,
+        );
+        final Color? highlightAccent = _dragOffsetX < -1 && swipeLeft != null
+            ? SemanticCluster.coral.accent
+            : (_dragOffsetX > 1 && swipeRight != null
+                  ? SemanticCluster.mint.accent
+                  : null);
+        final translateX = disableAnimations ? 0.0 : _dragOffsetX;
+        final rotation = disableAnimations
+            ? 0.0
+            : (_dragOffsetX / 1200).clamp(-0.14, 0.14);
+
+        return GestureDetector(
+          behavior: HitTestBehavior.translucent,
+          onHorizontalDragStart: allowSwipe
+              ? (_) {
+                  if (_springController.isAnimating) {
+                    _springController.stop();
+                  }
+                }
+              : null,
+          onHorizontalDragUpdate: allowSwipe
+              ? (details) {
+                  final rawDelta = details.delta.dx;
+                  final movingIntoDisabledDirection =
+                      (rawDelta < 0 &&
+                          _dragOffsetX <= 0 &&
+                          swipeLeft == null) ||
+                      (rawDelta > 0 && _dragOffsetX >= 0 && swipeRight == null);
+                  final appliedDelta = movingIntoDisabledDirection
+                      ? rawDelta * 0.25
+                      : rawDelta;
+                  setState(() {
+                    _dragOffsetX = (_dragOffsetX + appliedDelta).clamp(
+                      -maxOffset,
+                      maxOffset,
+                    );
+                  });
+                }
+              : null,
+          onHorizontalDragEnd: allowSwipe
+              ? (details) {
+                  final velocity = details.primaryVelocity ?? 0;
+                  if ((velocity < -300 || _dragOffsetX <= -dragThreshold) &&
+                      swipeLeft != null) {
+                    swipeLeft();
+                    return;
+                  }
+                  if ((velocity > 300 || _dragOffsetX >= dragThreshold) &&
+                      swipeRight != null) {
+                    swipeRight();
+                    return;
+                  }
+                  _springBack(disableAnimations: disableAnimations);
+                }
+              : null,
+          onHorizontalDragCancel: allowSwipe
+              ? () => _springBack(disableAnimations: disableAnimations)
+              : null,
+          child: Transform.translate(
+            offset: Offset(translateX, 0),
+            child: Transform.rotate(
+              angle: rotation,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(AppRadii.cardLarge),
+                child: DecoratedBox(
+                  position: DecorationPosition.foreground,
+                  decoration: highlightAccent == null
+                      ? const BoxDecoration()
+                      : BoxDecoration(
+                          color: highlightAccent.withValues(
+                            alpha: dragProgress * 0.12,
+                          ),
+                          borderRadius: BorderRadius.circular(
+                            AppRadii.cardLarge,
+                          ),
+                          border: Border.all(
+                            color: highlightAccent.withValues(
+                              alpha: dragProgress * 0.72,
+                            ),
+                            width: 1.5,
+                          ),
+                        ),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: AppGradients.editorialTile(widget.palette),
+                      borderRadius: BorderRadius.circular(AppRadii.cardLarge),
+                    ),
+                    child: Material(
+                      type: MaterialType.transparency,
+                      child: InkWell(
+                        onTap: widget.revealed ? null : widget.onTapReveal,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 24,
+                            vertical: 32,
+                          ),
+                          child: Center(
+                            child: SingleChildScrollView(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    widget.word,
+                                    textAlign: TextAlign.center,
+                                    style: AppTypography.h1SemiBold,
+                                  ),
+                                  const SizedBox(height: 24),
+                                  AnimatedSwitcher(
+                                    duration: disableAnimations
+                                        ? Duration.zero
+                                        : const Duration(milliseconds: 320),
+                                    transitionBuilder: disableAnimations
+                                        ? (child, _) => child
+                                        : (child, animation) {
+                                            final curved = CurvedAnimation(
+                                              parent: animation,
+                                              curve: Curves.easeOutCubic,
+                                            );
+                                            return AnimatedBuilder(
+                                              animation: curved,
+                                              child: child,
+                                              builder: (context, target) {
+                                                final angle =
+                                                    (1 - curved.value) *
+                                                    math.pi *
+                                                    0.35;
+                                                return Opacity(
+                                                  opacity: curved.value,
+                                                  child: Transform(
+                                                    alignment: Alignment.center,
+                                                    transform:
+                                                        Matrix4.identity()
+                                                          ..setEntry(
+                                                            3,
+                                                            2,
+                                                            0.0012,
+                                                          )
+                                                          ..rotateY(angle),
+                                                    child: target,
+                                                  ),
+                                                );
+                                              },
+                                            );
+                                          },
+                                    child: widget.revealed
+                                        ? Column(
+                                            key: const ValueKey<bool>(true),
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              if (resolvedTranslation != null)
+                                                Text(
+                                                  resolvedTranslation,
+                                                  textAlign: TextAlign.center,
+                                                  style: AppTypography.h2,
+                                                ),
+                                              if (resolvedSentence != null &&
+                                                  resolvedSentence
+                                                      .isNotEmpty) ...[
+                                                const SizedBox(height: 16),
+                                                Text(
+                                                  resolvedSentence,
+                                                  textAlign: TextAlign.center,
+                                                  style: AppTypography.body
+                                                      .copyWith(
+                                                        color: const Color(
+                                                          0xC7FFFFFF,
+                                                        ),
+                                                      ),
+                                                ),
+                                              ],
+                                            ],
+                                          )
+                                        : ConstrainedBox(
+                                            key: const ValueKey<bool>(false),
+                                            constraints: const BoxConstraints(
+                                              maxWidth: 240,
+                                            ),
+                                            child: AmbientGlassButton(
+                                              label: widget.revealLabel,
+                                              onPressed: widget.onTapReveal,
+                                            ),
+                                          ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+final class const SrsRatingPillBar({
+  required final String againLabel,
+  required final String hardLabel,
+  required final String goodLabel,
+  required final String easyLabel,
+  required final VoidCallback? onAgain,
+  required final VoidCallback? onHard,
+  required final VoidCallback? onGood,
+  required final VoidCallback? onEasy,
+  super.key,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Expanded(
+        child: _SrsRatingPill(
+          label: againLabel,
+          cluster: SemanticCluster.coral,
+          onTap: onAgain,
+        ),
+      ),
+      const SizedBox(width: 8),
+      Expanded(
+        child: _SrsRatingPill(
+          label: hardLabel,
+          cluster: SemanticCluster.amber,
+          onTap: onHard,
+        ),
+      ),
+      const SizedBox(width: 8),
+      Expanded(
+        child: _SrsRatingPill(
+          label: goodLabel,
+          cluster: SemanticCluster.sky,
+          onTap: onGood,
+        ),
+      ),
+      const SizedBox(width: 8),
+      Expanded(
+        child: _SrsRatingPill(
+          label: easyLabel,
+          cluster: SemanticCluster.mint,
+          onTap: onEasy,
+        ),
+      ),
+    ],
+  );
+}
+
+final class const _SrsRatingPill({
+  required final String label,
+  required final SemanticCluster cluster,
+  required final VoidCallback? onTap,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final enabled = onTap != null;
+
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      label: label,
+      child: AnimatedOpacity(
+        duration: AppMotion.chipTransition,
+        opacity: enabled ? 1 : 0.45,
+        child: Material(
+          color: cluster.chipFill,
+          shape: StadiumBorder(side: BorderSide(color: cluster.accent)),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            customBorder: const StadiumBorder(),
+            onTap: onTap,
+            child: SizedBox(
+              height: 48,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                child: Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      style: AppTypography.caption.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: cluster.accent,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+final class const EditorialLoadingState({
+  final SemanticCluster cluster = SemanticCluster.amber,
+  final SemanticGlyphShape shape = SemanticGlyphShape.flower,
+  super.key,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SemanticGlyph(cluster: cluster, shape: shape, size: 52),
+        const SizedBox(height: 16),
+        const SizedBox.square(
+          dimension: 22,
+          child: CircularProgressIndicator(
+            strokeWidth: 2,
+            color: AppColors.inkPrimary,
+          ),
+        ),
+      ],
+    ),
+  );
+}

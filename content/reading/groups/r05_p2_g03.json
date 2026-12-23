@@ -1,0 +1,74 @@
+{
+  "id": "r05_p2_g03",
+  "passage_id": "r05_p2",
+  "source_group_id": "22-24",
+  "question_range": "22-24",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the appropriate letters A-D and write them in boxes 22-24 on your answer sheet.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r05_q22",
+      "question_number": 22,
+      "text": "The chemical sidestream smoke emitted from a burning cigarette tip",
+      "options": [
+        "contains lower levels of toxic ammonia than mainstream smoke.",
+        "is filtered through the tobacco column.",
+        "is harmless due to immediate atmospheric dilution.",
+        "contains higher concentrations of certain carcinogens than exhaled mainstream smoke."
+      ],
+      "correct_answer": "contains higher concentrations of certain carcinogens than exhaled mainstream smoke.",
+      "acceptable_answers": [
+        "contains higher concentrations of certain carcinogens than exhaled mainstream smoke."
+      ],
+      "explanation": null,
+      "location_in_text": "sidestream smoke is unfiltered and richer in toxic aromatic amines",
+      "cefr_level": "C1",
+      "difficulty_elo": 1730
+    },
+    {
+      "id": "r05_q23",
+      "question_number": 23,
+      "text": "Studies evaluating non-smoker blood samples have detected",
+      "options": [
+        "zero evidence of nicotine metabolites.",
+        "measurable cotinine levels in regular passive smokers.",
+        "complete immunity to particulate toxins.",
+        "immediate destruction of hemoglobin."
+      ],
+      "correct_answer": "measurable cotinine levels in regular passive smokers.",
+      "acceptable_answers": [
+        "measurable cotinine levels in regular passive smokers."
+      ],
+      "explanation": null,
+      "location_in_text": "cotinine detected as a direct biological marker of passive inhalation",
+      "cefr_level": "C1",
+      "difficulty_elo": 1730
+    },
+    {
+      "id": "r05_q24",
+      "question_number": 24,
+      "text": "Government policy towards environmental tobacco smoke has shifted toward",
+      "options": [
+        "voluntary agreements in hospitality venues.",
+        "subsidising tobacco manufacturers.",
+        "legally enforceable public and workplace indoor smoking prohibitions.",
+        "allowing individual building managers total discretion."
+      ],
+      "correct_answer": "legally enforceable public and workplace indoor smoking prohibitions.",
+      "acceptable_answers": [
+        "legally enforceable public and workplace indoor smoking prohibitions."
+      ],
+      "explanation": null,
+      "location_in_text": "legislative prohibitions across enclosed public and workplace environments",
+      "cefr_level": "C1",
+      "difficulty_elo": 1730
+    }
+  ]
+}

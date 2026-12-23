@@ -1,0 +1,454 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "catalog_version": "1.0.0",
+  "allowed_client_actions": [
+    "none",
+    "refresh_token",
+    "force_logout",
+    "show_inline",
+    "show_banner",
+    "queue_retry"
+  ],
+  "errors": {
+    "INTERNAL_SERVER_ERROR": {
+      "code": "INTERNAL_SERVER_ERROR",
+      "http_status": 500,
+      "domain": "infrastructure",
+      "retryable": true,
+      "client_action": "show_banner",
+      "description_en": "Unhandled server exception caught by the global FastAPI exception middleware.",
+      "ui_message_ru": "Внутренняя ошибка сервера. Повторите попытку позже.",
+      "ui_message_en": "Internal server error. Please try again later."
+    },
+    "DATABASE_UNAVAILABLE": {
+      "code": "DATABASE_UNAVAILABLE",
+      "http_status": 503,
+      "domain": "infrastructure",
+      "retryable": true,
+      "client_action": "queue_retry",
+      "description_en": "PostgreSQL connection pool is exhausted or the database instance is unreachable.",
+      "ui_message_ru": "База данных временно недоступна. Повторите запрос чуть позже.",
+      "ui_message_en": "Service database is temporarily unavailable. Please try again shortly."
+    },
+    "VALIDATION_ERROR": {
+      "code": "VALIDATION_ERROR",
+      "http_status": 422,
+      "domain": "infrastructure",
+      "retryable": false,
+      "client_action": "show_inline",
+      "description_en": "Request payload, path, or query parameters failed Pydantic schema validation.",
+      "ui_message_ru": "Проверьте корректность заполнения полей.",
+      "ui_message_en": "Please check the entered values and try again."
+    },
+    "ROUTE_NOT_FOUND": {
+      "code": "ROUTE_NOT_FOUND",
+      "http_status": 404,
+      "domain": "infrastructure",
+      "retryable": false,
+      "client_action": "none",
+      "description_en": "Requested HTTP route does not exist on this API version.",
+      "ui_message_ru": "Запрошенный ресурс не найден.",
+      "ui_message_en": "The requested resource was not found."
+    },
+    "METHOD_NOT_ALLOWED": {
+      "code": "METHOD_NOT_ALLOWED",
+      "http_status": 405,
+      "domain": "infrastructure",
+      "retryable": false,
+      "client_action": "none",
+      "description_en": "HTTP method is not supported for the target endpoint.",
+      "ui_message_ru": "Метод запроса не поддерживается.",
+      "ui_message_en": "This request method is not supported."
+    },
+    "INVALID_IDEMPOTENCY_KEY": {
+      "code": "INVALID_IDEMPOTENCY_KEY",
+      "http_status": 400,
+      "domain": "infrastructure",
+      "retryable": false,
+      "client_action": "none",
+      "description_en": "Idempotency-Key header is missing or is not a valid UUIDv7 string.",
+      "ui_message_ru": "Некорректный ключ идемпотентности запроса.",
+      "ui_message_en": "Invalid request idempotency key."
+    },
+    "IDEMPOTENCY_KEY_PAYLOAD_MISMATCH": {
+      "code": "IDEMPOTENCY_KEY_PAYLOAD_MISMATCH",
+      "http_status": 409,
+      "domain": "infrastructure",
+      "retryable": false,
+      "client_action": "none",
+      "description_en": "Idempotency-Key was reused with a different request payload or operation.",
+      "ui_message_ru": "Операция с этим ключом уже выполнена с другими параметрами.",
+      "ui_message_en": "This operation key was already used with different parameters."
+    },
+    "IDEMPOTENCY_IN_FLIGHT": {
+      "code": "IDEMPOTENCY_IN_FLIGHT",
+      "http_status": 409,
+      "domain": "infrastructure",
+      "retryable": true,
+      "client_action": "queue_retry",
+      "description_en": "Another concurrent request with the same Idempotency-Key is currently executing.",
+      "ui_message_ru": "Запрос уже обрабатывается сервером. Подождите несколько секунд.",
+      "ui_message_en": "The request is already being processed. Please wait a few seconds."
+    },
+    "RATE_LIMIT_EXCEEDED": {
+      "code": "RATE_LIMIT_EXCEEDED",
+      "http_status": 429,
+      "domain": "infrastructure",
+      "retryable": true,
+      "client_action": "show_banner",
+      "description_en": "Client exceeded per-IP or per-user API request rate limit.",
+      "ui_message_ru": "Слишком много запросов. Повторите попытку через минуту.",
+      "ui_message_en": "Too many requests. Please try again in a minute."
+    },
+    "AUTH_EMAIL_ALREADY_EXISTS": {
+      "code": "AUTH_EMAIL_ALREADY_EXISTS",
+      "http_status": 409,
+      "domain": "auth",
+      "retryable": false,
+      "client_action": "show_inline",
+      "description_en": "An account with the provided email address is already registered.",
+      "ui_message_ru": "Аккаунт с такой электронной почтой уже существует.",
+      "ui_message_en": "An account with this email already exists."
+    },
+    "AUTH_INVALID_CREDENTIALS": {
+      "code": "AUTH_INVALID_CREDENTIALS",
+      "http_status": 401,
+      "domain": "auth",
+      "retryable": false,
+      "client_action": "show_inline",
+      "description_en": "Email or password did not match any active account.",
+      "ui_message_ru": "Неверная электронная почта или пароль.",
+      "ui_message_en": "Incorrect email or password."
+    },
+    "AUTH_TOKEN_MISSING": {
+      "code": "AUTH_TOKEN_MISSING",
+      "http_status": 401,
+      "domain": "auth",
+      "retryable": false,
+      "client_action": "force_logout",
+      "description_en": "Authorization Bearer header is missing on a protected endpoint.",
+      "ui_message_ru": "Требуется вход в аккаунт.",
+      "ui_message_en": "Sign-in is required to continue."
+    },
+    "AUTH_TOKEN_INVALID": {
+      "code": "AUTH_TOKEN_INVALID",
+      "http_status": 401,
+      "domain": "auth",
+      "retryable": false,
+      "client_action": "force_logout",
+      "description_en": "JWT access token signature, issuer, or claims structure is invalid.",
+      "ui_message_ru": "Сессия недействительна. Выполните вход повторно.",
+      "ui_message_en": "Session is invalid. Please sign in again."
+    },
+    "AUTH_TOKEN_EXPIRED": {
+      "code": "AUTH_TOKEN_EXPIRED",
+      "http_status": 401,
+      "domain": "auth",
+      "retryable": true,
+      "client_action": "refresh_token",
+      "description_en": "JWT access token exp claim is in the past; client must refresh via /api/v1/auth/refresh.",
+      "ui_message_ru": "Срок действия сессии истёк. Обновляем доступ...",
+      "ui_message_en": "Session expired. Refreshing access..."
+    },
+    "AUTH_REFRESH_INVALID": {
+      "code": "AUTH_REFRESH_INVALID",
+      "http_status": 401,
+      "domain": "auth",
+      "retryable": false,
+      "client_action": "force_logout",
+      "description_en": "Refresh token hash was not found, expired, or explicitly revoked.",
+      "ui_message_ru": "Сессия завершена. Войдите в аккаунт снова.",
+      "ui_message_en": "Your session has ended. Please sign in again."
+    },
+    "AUTH_REFRESH_REUSE_DETECTED": {
+      "code": "AUTH_REFRESH_REUSE_DETECTED",
+      "http_status": 401,
+      "domain": "auth",
+      "retryable": false,
+      "client_action": "force_logout",
+      "description_en": "A previously rotated refresh token was replayed; the entire token family has been revoked.",
+      "ui_message_ru": "Обнаружено повторное использование токена. Все сессии устройства закрыты.",
+      "ui_message_en": "Token reuse detected. All sessions for this device have been signed out."
+    },
+    "USER_NOT_FOUND": {
+      "code": "USER_NOT_FOUND",
+      "http_status": 404,
+      "domain": "auth",
+      "retryable": false,
+      "client_action": "force_logout",
+      "description_en": "Authenticated user record does not exist in PostgreSQL.",
+      "ui_message_ru": "Профиль пользователя не найден.",
+      "ui_message_en": "User profile was not found."
+    },
+    "AUTH_OAUTH_TOKEN_INVALID": {
+      "code": "AUTH_OAUTH_TOKEN_INVALID",
+      "http_status": 401,
+      "domain": "auth",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "External OAuth or Firebase ID token failed signature, audience, issuer, or exchange verification.",
+      "ui_message_ru": "Не удалось подтвердить вход через внешний сервис. Попробуйте снова.",
+      "ui_message_en": "Could not verify external sign-in. Please try again."
+    },
+    "AUTH_OAUTH_EMAIL_REQUIRED": {
+      "code": "AUTH_OAUTH_EMAIL_REQUIRED",
+      "http_status": 422,
+      "domain": "auth",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "External OAuth identity did not provide a verified email address required for account provisioning.",
+      "ui_message_ru": "Для входа требуется подтверждённая электронная почта аккаунта.",
+      "ui_message_en": "A verified email address is required to sign in."
+    },
+    "AUTH_PROVIDER_NOT_CONFIGURED": {
+      "code": "AUTH_PROVIDER_NOT_CONFIGURED",
+      "http_status": 503,
+      "domain": "auth",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "Requested external OAuth provider is not configured on this server deployment.",
+      "ui_message_ru": "Вход через этот сервис временно недоступен. Используйте почту или Google.",
+      "ui_message_en": "Sign-in with this provider is temporarily unavailable. Use email or Google."
+    },
+    "VOCAB_NOT_FOUND": {
+      "code": "VOCAB_NOT_FOUND",
+      "http_status": 404,
+      "domain": "vocab",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "Requested vocabulary item does not exist or belongs to another user.",
+      "ui_message_ru": "Слово не найдено в словаре пользователя.",
+      "ui_message_en": "Word was not found in your vocabulary."
+    },
+    "VOCAB_ALREADY_EXISTS": {
+      "code": "VOCAB_ALREADY_EXISTS",
+      "http_status": 409,
+      "domain": "vocab",
+      "retryable": false,
+      "client_action": "show_inline",
+      "description_en": "The user already has a vocabulary entry with this word.",
+      "ui_message_ru": "Это слово уже добавлено в ваш словарь.",
+      "ui_message_en": "This word is already in your vocabulary."
+    },
+    "PLACEMENT_NOT_FOUND": {
+      "code": "PLACEMENT_NOT_FOUND",
+      "http_status": 404,
+      "domain": "placement",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "Placement test session does not exist or belongs to another user.",
+      "ui_message_ru": "Сессия вступительного теста не найдена.",
+      "ui_message_en": "Placement session was not found."
+    },
+    "PLACEMENT_ALREADY_FINISHED": {
+      "code": "PLACEMENT_ALREADY_FINISHED",
+      "http_status": 409,
+      "domain": "placement",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "Placement test session is already completed and cannot accept more answers.",
+      "ui_message_ru": "Вступительный тест уже завершён.",
+      "ui_message_en": "Placement test is already finished."
+    },
+    "GRAMMAR_TOPIC_NOT_FOUND": {
+      "code": "GRAMMAR_TOPIC_NOT_FOUND",
+      "http_status": 404,
+      "domain": "lesson",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "Requested grammar knowledge node code was not found in the curriculum graph.",
+      "ui_message_ru": "Грамматическая тема не найдена в программе.",
+      "ui_message_en": "Grammar topic was not found in the curriculum."
+    },
+    "PRESET_NOT_FOUND": {
+      "code": "PRESET_NOT_FOUND",
+      "http_status": 404,
+      "domain": "lesson",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "Requested session preset does not exist.",
+      "ui_message_ru": "Выбранный сценарий тренировки не найден.",
+      "ui_message_en": "The selected training preset was not found."
+    },
+    "LESSON_NOT_FOUND": {
+      "code": "LESSON_NOT_FOUND",
+      "http_status": 404,
+      "domain": "lesson",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "Lesson session does not exist or belongs to another user.",
+      "ui_message_ru": "Сессия урока не найдена.",
+      "ui_message_en": "Lesson session was not found."
+    },
+    "LESSON_INSUFFICIENT_EXERCISES": {
+      "code": "LESSON_INSUFFICIENT_EXERCISES",
+      "http_status": 422,
+      "domain": "lesson",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "Exercise pool does not contain enough exercises to assemble a flow-channel lesson.",
+      "ui_message_ru": "Недостаточно упражнений для формирования урока.",
+      "ui_message_en": "Not enough exercises available to build a lesson."
+    },
+    "LESSON_INVALID_STATE_TRANSITION": {
+      "code": "LESSON_INVALID_STATE_TRANSITION",
+      "http_status": 409,
+      "domain": "lesson",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "Requested lesson FSM event is invalid for the current lesson session state.",
+      "ui_message_ru": "Действие недоступно в текущем состоянии урока.",
+      "ui_message_en": "Action is unavailable in the current lesson state."
+    },
+    "LESSON_HEARTS_EXHAUSTED": {
+      "code": "LESSON_HEARTS_EXHAUSTED",
+      "http_status": 409,
+      "domain": "lesson",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "User has zero hearts remaining and must refill or wait for regeneration.",
+      "ui_message_ru": "Сердца закончились. Восстановите запас, чтобы продолжить урок.",
+      "ui_message_en": "Out of hearts. Refill or wait for regeneration to continue."
+    },
+    "LESSON_EXERCISE_TYPE_MISMATCH": {
+      "code": "LESSON_EXERCISE_TYPE_MISMATCH",
+      "http_status": 422,
+      "domain": "lesson",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "Submitted evaluation endpoint does not match the current exercise type.",
+      "ui_message_ru": "Этот способ ответа не подходит для текущего задания.",
+      "ui_message_en": "This answer method does not match the current exercise."
+    },
+    "INSUFFICIENT_GEMS": {
+      "code": "INSUFFICIENT_GEMS",
+      "http_status": 409,
+      "domain": "economy",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "User gem balance is lower than the required item price.",
+      "ui_message_ru": "Недостаточно кристаллов для совершения покупки.",
+      "ui_message_en": "Not enough gems for this purchase."
+    },
+    "HEARTS_ALREADY_FULL": {
+      "code": "HEARTS_ALREADY_FULL",
+      "http_status": 409,
+      "domain": "economy",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "User hearts are already at the maximum capacity of 5.",
+      "ui_message_ru": "У вас уже максимальный запас сердец.",
+      "ui_message_en": "Your hearts are already full."
+    },
+    "STREAK_FREEZE_LIMIT_REACHED": {
+      "code": "STREAK_FREEZE_LIMIT_REACHED",
+      "http_status": 409,
+      "domain": "economy",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "User already holds the maximum allowed number of streak freezes (2).",
+      "ui_message_ru": "Достигнут лимит заморозок ударного режима.",
+      "ui_message_en": "Maximum number of streak freezes reached."
+    },
+    "CLOCK_TAMPERING_DETECTED": {
+      "code": "CLOCK_TAMPERING_DETECTED",
+      "http_status": 400,
+      "domain": "economy",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "Client-reported timestamp failed server clock drift or monotonicity validation.",
+      "ui_message_ru": "Обнаружено расхождение системного времени устройства. Синхронизируйте часы.",
+      "ui_message_en": "Device clock drift detected. Please sync your system time."
+    },
+    "LEAGUE_NOT_FOUND": {
+      "code": "LEAGUE_NOT_FOUND",
+      "http_status": 404,
+      "domain": "economy",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "No active weekly league was found for the current user or tier.",
+      "ui_message_ru": "Активная лига не найдена.",
+      "ui_message_en": "No active league was found."
+    },
+    "QUEST_NOT_FOUND": {
+      "code": "QUEST_NOT_FOUND",
+      "http_status": 404,
+      "domain": "economy",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "Quest does not exist or has already expired.",
+      "ui_message_ru": "Задание не найдено или уже устарело.",
+      "ui_message_en": "Quest was not found or has expired."
+    },
+    "QUEST_NOT_COMPLETED": {
+      "code": "QUEST_NOT_COMPLETED",
+      "http_status": 409,
+      "domain": "economy",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "Quest target has not been reached yet.",
+      "ui_message_ru": "Задание ещё не выполнено.",
+      "ui_message_en": "Quest is not completed yet."
+    },
+    "QUEST_ALREADY_CLAIMED": {
+      "code": "QUEST_ALREADY_CLAIMED",
+      "http_status": 409,
+      "domain": "economy",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "Reward for this quest has already been claimed.",
+      "ui_message_ru": "Награда за это задание уже получена.",
+      "ui_message_en": "Reward for this quest has already been claimed."
+    },
+    "PASSAGE_NOT_FOUND": {
+      "code": "PASSAGE_NOT_FOUND",
+      "http_status": 404,
+      "domain": "reading",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "Requested reading passage was not found.",
+      "ui_message_ru": "Текст для чтения не найден.",
+      "ui_message_en": "Reading passage was not found."
+    },
+    "READING_SESSION_NOT_FOUND": {
+      "code": "READING_SESSION_NOT_FOUND",
+      "http_status": 404,
+      "domain": "reading",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "Reading session does not exist or belongs to another user.",
+      "ui_message_ru": "Сессия чтения не найдена.",
+      "ui_message_en": "Reading session was not found."
+    },
+    "READING_SESSION_ALREADY_FINISHED": {
+      "code": "READING_SESSION_ALREADY_FINISHED",
+      "http_status": 409,
+      "domain": "reading",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "Reading session has already been submitted and completed.",
+      "ui_message_ru": "Эта сессия чтения уже завершена.",
+      "ui_message_en": "This reading session is already completed."
+    },
+    "MEDIA_REQUIRED_UNAVAILABLE": {
+      "code": "MEDIA_REQUIRED_UNAVAILABLE",
+      "http_status": 422,
+      "domain": "reading",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "Reading passage contains no playable text-only question groups.",
+      "ui_message_ru": "Для этого текста отсутствуют доступные текстовые задания.",
+      "ui_message_en": "No playable text-only questions are available for this passage."
+    },
+    "CRDT_SYNC_CONFLICT": {
+      "code": "CRDT_SYNC_CONFLICT",
+      "http_status": 409,
+      "domain": "sync",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "Offline CRDT merge payload failed invariant checks or contained negative counters.",
+      "ui_message_ru": "Конфликт синхронизации офлайн-данных. Повторите синхронизацию.",
+      "ui_message_en": "Offline sync conflict. Please try syncing again."
+    }
+  }
+}

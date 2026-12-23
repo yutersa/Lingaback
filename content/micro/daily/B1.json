@@ -1,0 +1,117 @@
+[
+  {
+    "id": "ex_exp_026",
+    "source": "micro_expansion:ex_exp_026",
+    "exercise_type": "listening",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "weather",
+      "commute"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1225,
+    "question": "Type the message you hear about the morning commute.",
+    "options": null,
+    "correct_answer": "It was raining heavily when I left the flat",
+    "acceptable_answers": [
+      "It was raining heavily when I left the flat",
+      "It was raining heavily when I left the flat."
+    ],
+    "distractors": [
+      "It rained heavily while I was leaving flat"
+    ],
+    "audio_text": "It was raining heavily when I left the flat",
+    "matching_pairs": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Длительное фоновое действие передаётся Past Continuous (was raining), а однократный момент — Past Simple (left).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_031",
+    "source": "micro_expansion:ex_exp_031",
+    "exercise_type": "word_order",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "weather",
+      "planning"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1305,
+    "question": "Arrange the words: stays / home / rains / at / she / If / it",
+    "options": [
+      "stays",
+      "home",
+      "rains",
+      "at",
+      "she",
+      "If",
+      "it"
+    ],
+    "correct_answer": "If it rains she stays at home",
+    "acceptable_answers": [
+      "If it rains she stays at home",
+      "If it rains, she stays at home.",
+      "If it rains, she stays at home"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Для регулярной реакции на условие в обеих частях используется Present Simple (rains ... stays).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_036",
+    "source": "micro_expansion:ex_exp_036",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "family",
+      "planning"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1380,
+    "question": "If dinner ___ early, we will catch the evening walk.",
+    "options": [
+      "finishes",
+      "started",
+      "leaving",
+      "to bring"
+    ],
+    "correct_answer": "finishes",
+    "acceptable_answers": [
+      "finishes"
+    ],
+    "distractors": [
+      "started",
+      "leaving",
+      "to bring"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "В придаточном условия с if будущее время will не ставится: для реальной ситуации используется Present Simple (finishes).",
+    "requires_passage": false,
+    "requires_media": false
+  }
+]

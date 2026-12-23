@@ -1,0 +1,105 @@
+{
+  "id": "r07_p2_g02",
+  "passage_id": "r07_p2",
+  "source_group_id": "16-21",
+  "question_range": "16-21",
+  "question_type": "yes_no_not_given",
+  "selection_mode": "single",
+  "instruction": "Do the following statements agree with the views of the writer in Reading Passage 2? In boxes 16-21 on your answer sheet write:\nYES if the statement agrees with the views of the writer\nNO if the statement contradicts the views of the writer\nNOT GIVEN if it is impossible to say what the writer thinks about this",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "YES",
+    "NO",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "r07_q16",
+      "question_number": 16,
+      "text": "The reason for the simplicity of the Indian way of life is that Amazonia has always been unable to support a more complex society.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "anthropological myth debunked by discoveries of complex ancient agrarian towns",
+      "cefr_level": "C1",
+      "difficulty_elo": 1860
+    },
+    {
+      "id": "r07_q17",
+      "question_number": 17,
+      "text": "There is a crucial popular misconception about the human history of Amazonia.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "deep-seated assumption that Amazonia was empty wilderness",
+      "cefr_level": "C1",
+      "difficulty_elo": 1860
+    },
+    {
+      "id": "r07_q18",
+      "question_number": 18,
+      "text": "There are lessons to be learned from similar ecosystems in other parts of the world.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Other tropical regions are not evaluated for comparative ecological lessons",
+      "cefr_level": "C1",
+      "difficulty_elo": 1860
+    },
+    {
+      "id": "r07_q19",
+      "question_number": 19,
+      "text": "Most ecologists were aware that the areas of Amazonia they were working in had been shaped by human settlement.",
+      "options": null,
+      "correct_answer": "NO",
+      "acceptable_answers": [
+        "NO"
+      ],
+      "explanation": null,
+      "location_in_text": "ecologists assumed habitats had escaped human influence entirely",
+      "cefr_level": "C1",
+      "difficulty_elo": 1860
+    },
+    {
+      "id": "r07_q20",
+      "question_number": 20,
+      "text": "The indigenous Amazonian Indians are necessary to the well-being of the forest.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": null,
+      "location_in_text": "Historical impact established, but absolute ecological necessity today not evaluated",
+      "cefr_level": "C1",
+      "difficulty_elo": 1860
+    },
+    {
+      "id": "r07_q21",
+      "question_number": 21,
+      "text": "It would be possible for certain parts of Amazonia to support a higher population.",
+      "options": null,
+      "correct_answer": "YES",
+      "acceptable_answers": [
+        "YES"
+      ],
+      "explanation": null,
+      "location_in_text": "fertile terra preta soils demonstrate sustainable intensive cultivation is feasible",
+      "cefr_level": "C1",
+      "difficulty_elo": 1860
+    }
+  ]
+}

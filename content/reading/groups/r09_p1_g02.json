@@ -1,0 +1,74 @@
+{
+  "id": "r09_p1_g02",
+  "passage_id": "r09_p1",
+  "source_group_id": "4-7",
+  "question_range": "4-7",
+  "question_type": "summary_completion",
+  "selection_mode": "single",
+  "instruction": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer. Write your answers in boxes 4-7 on your answer sheet.",
+  "context_title": "COMPILING THE DICTIONARY",
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r09_q04",
+      "question_number": 4,
+      "text": "Johnson employed six copying ... (4) ... to assist with transcribing quotations.",
+      "options": null,
+      "correct_answer": "clerks",
+      "acceptable_answers": [
+        "clerks",
+        "copying clerks"
+      ],
+      "explanation": null,
+      "location_in_text": "copying clerks would work standing up",
+      "cefr_level": "B2",
+      "difficulty_elo": 1690
+    },
+    {
+      "id": "r09_q05",
+      "question_number": 5,
+      "text": "To compile his illustrative examples, Johnson drew upon his extensive personal ... (5) ... of English literature.",
+      "options": null,
+      "correct_answer": "library",
+      "acceptable_answers": [
+        "library"
+      ],
+      "explanation": null,
+      "location_in_text": "consulted his own library and major authors",
+      "cefr_level": "B2",
+      "difficulty_elo": 1690
+    },
+    {
+      "id": "r09_q06",
+      "question_number": 6,
+      "text": "In the 18th century, lexicographers hoped to give the English tongue greater ... (6) ... and standardisation.",
+      "options": null,
+      "correct_answer": "stability",
+      "acceptable_answers": [
+        "stability"
+      ],
+      "explanation": null,
+      "location_in_text": "desire for grammatical stability and regularity",
+      "cefr_level": "B2",
+      "difficulty_elo": 1690
+    },
+    {
+      "id": "r09_q07",
+      "question_number": 7,
+      "text": "Despite fame, Johnson remained financially precarious until King George III granted him a royal ... (7) ... .",
+      "options": null,
+      "correct_answer": "pension",
+      "acceptable_answers": [
+        "pension"
+      ],
+      "explanation": null,
+      "location_in_text": "awarded a royal pension of £300 a year",
+      "cefr_level": "B2",
+      "difficulty_elo": 1690
+    }
+  ]
+}

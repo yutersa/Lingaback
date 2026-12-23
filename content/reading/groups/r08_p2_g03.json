@@ -1,0 +1,59 @@
+{
+  "id": "r08_p2_g03",
+  "passage_id": "r08_p2",
+  "source_group_id": "17-19",
+  "question_range": "17-19",
+  "question_type": "short_answer",
+  "selection_mode": "single",
+  "instruction": "Complete the notes below. Choose NO MORE THAN THREE WORDS from Reading Passage 2 for each answer. Write your answers in boxes 17-19 on your answer sheet.",
+  "context_title": "THREE WAYS IN WHICH THE WSPU RAISED MONEY",
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "r08_q17",
+      "question_number": 17,
+      "text": "the newspapers: mainly through selling ... (17) ...",
+      "options": null,
+      "correct_answer": "advertising",
+      "acceptable_answers": [
+        "advertising"
+      ],
+      "explanation": null,
+      "location_in_text": "selling advertising space in Votes for Women",
+      "cefr_level": "B2",
+      "difficulty_elo": 1690
+    },
+    {
+      "id": "r08_q18",
+      "question_number": 18,
+      "text": "direct appeals: collecting regular ... (18) ... from wealthy supporters",
+      "options": null,
+      "correct_answer": "donations",
+      "acceptable_answers": [
+        "donations"
+      ],
+      "explanation": null,
+      "location_in_text": "substantial private donations and pledges",
+      "cefr_level": "B2",
+      "difficulty_elo": 1690
+    },
+    {
+      "id": "r08_q19",
+      "question_number": 19,
+      "text": "merchandising activities: selling a large variety of ... (19) ...",
+      "options": null,
+      "correct_answer": "merchandise",
+      "acceptable_answers": [
+        "merchandise"
+      ],
+      "explanation": null,
+      "location_in_text": "branded goods in green, white and violet",
+      "cefr_level": "B2",
+      "difficulty_elo": 1690
+    }
+  ]
+}

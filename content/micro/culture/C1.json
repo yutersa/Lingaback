@@ -1,0 +1,149 @@
+[
+  {
+    "id": "ex_exp_059",
+    "source": "micro_expansion:ex_exp_059",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "exhibitions",
+      "history"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1755,
+    "question": "Arrange the words: been / rarely / archive / has / displayed / The / publicly",
+    "options": [
+      "been",
+      "rarely",
+      "archive",
+      "has",
+      "displayed",
+      "The",
+      "publicly"
+    ],
+    "correct_answer": "The archive has rarely been displayed publicly",
+    "acceptable_answers": [
+      "The archive has rarely been displayed publicly",
+      "The archive has rarely been displayed publicly."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В пассивной форме Present Perfect наречие rarely ставится между has и been: has rarely been displayed.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_064",
+    "source": "micro_expansion:ex_exp_064",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "museums",
+      "archiving"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1835,
+    "question": "By the decade's close, archivists had ___ nearly four thousand folk recordings.",
+    "options": [
+      "catalogued",
+      "painting",
+      "curates",
+      "to frame"
+    ],
+    "correct_answer": "catalogued",
+    "acceptable_answers": [
+      "catalogued"
+    ],
+    "distractors": [
+      "painting",
+      "curates",
+      "to frame"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Маркер By the decade's close указывает на завершение работы к конкретному моменту прошлого: had catalogued.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_exp_069",
+    "source": "micro_expansion:ex_exp_069",
+    "exercise_type": "translation",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "architecture",
+      "preservation"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1920,
+    "question": "Translate into English: Считается, что эта фреска была написана неизвестным мастером.",
+    "options": null,
+    "correct_answer": "This fresco is believed to have been painted by an unknown master.",
+    "acceptable_answers": [
+      "This fresco is believed to have been painted by an unknown master.",
+      "It is believed that this fresco was painted by an unknown master."
+    ],
+    "distractors": [
+      "This fresco is believed to be painted by an unknown master."
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Чтобы отнести действие к прошлому относительно глагола мнения (is believed), нужен перфектный пассивный инфинитив: to have been painted.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_seed_19",
+    "source": "schema_yazykoved.sql:01900000-0000-7000-8100-000000000019",
+    "exercise_type": "listening",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "art_restoration"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1880,
+    "question": "Type the curator commentary about the restored fresco.",
+    "options": null,
+    "correct_answer": "Pigment layers were preserved despite centuries of humidity",
+    "acceptable_answers": [
+      "Pigment layers were preserved despite centuries of humidity",
+      "Pigment layers were preserved despite centuries of humidity."
+    ],
+    "distractors": [
+      "Pigment layers are preserving despite centuries of humidity"
+    ],
+    "matching_pairs": null,
+    "audio_text": "Pigment layers were preserved despite centuries of humidity",
+    "required_morpheme_suffix": "ed",
+    "explanation": null,
+    "requires_passage": false,
+    "requires_media": false
+  }
+]
