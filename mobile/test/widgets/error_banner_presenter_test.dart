@@ -12,14 +12,14 @@ import 'package:yazykoved_mobile/l10n/generated/app_localizations.dart';
 void main() {
   group('ErrorCatalogRegistry', () {
     testWidgets(
-      'loads asset and resolves all 41 catalog codes and 6 client actions',
+      'loads asset and resolves all 44 catalog codes and 6 client actions',
       (WidgetTester tester) async {
         final registry = await ErrorCatalogRegistry.loadFromAsset();
         final rawJson = File('assets/errors/error_catalog.json')
             .readAsStringSync();
         final decoded = jsonDecode(rawJson);
         if (decoded case {'errors': final Map<Object?, Object?> errors}) {
-          expect(errors.length, 41);
+          expect(errors.length, 44);
 
           final seenActions = <ClientAction>{};
           for (final entry in errors.entries) {
