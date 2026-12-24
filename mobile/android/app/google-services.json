@@ -12,7 +12,20 @@
           "package_name": "ru.yazykoved.yazykoved_mobile"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "491131100588-fsjjt34rl4d41vf7bjlcfhuelkq8p2p2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "ru.yazykoved.yazykoved_mobile",
+            "certificate_hash": "c6521a5b4fd0497ccfee7972aac72db1f6ba8e2c"
+          }
+        },
+        {
+          "client_id": "491131100588-jvrtiog6ri8iv2a8r1do6v9fgaj8htoj.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyB2cV7IKHyy6V-VBy-lPUsaf4KWGiT3UoA"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "491131100588-jvrtiog6ri8iv2a8r1do6v9fgaj8htoj.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
