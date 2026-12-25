@@ -7,9 +7,11 @@ import 'package:yazykoved_mobile/core/database/outbox_dispatcher.dart';
 import 'package:yazykoved_mobile/core/database/outbox_transport.dart';
 import 'package:yazykoved_mobile/core/error/error_banner_presenter.dart';
 import 'package:yazykoved_mobile/core/error/error_catalog_registry.dart';
+import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/network/api_client.dart';
 import 'package:yazykoved_mobile/core/push/push_notification_service.dart';
 import 'package:yazykoved_mobile/core/router/app_router.dart';
+import 'package:yazykoved_mobile/core/security/haptics_preference_store.dart';
 import 'package:yazykoved_mobile/core/security/onboarding_store.dart';
 import 'package:yazykoved_mobile/core/security/secure_token_store.dart';
 import 'package:yazykoved_mobile/core/security/vocab_guide_store.dart';
@@ -102,6 +104,7 @@ final class AppDependencies._({
     TokenStore? tokenStore,
     OnboardingStore? onboardingStore,
     VocabGuideStore? vocabGuideStore,
+    HapticsPreferenceStore? hapticsPreferenceStore,
     ErrorCatalogRegistry? errorCatalogRegistry,
     ApiClient? apiClient,
     SpeechSynthesizer? speechSynthesizer,
@@ -133,6 +136,12 @@ final class AppDependencies._({
         (database == null && tokenStore == null
             ? SecureVocabGuideStore()
             : InMemoryVocabGuideStore());
+    final resolvedHapticsStore =
+        hapticsPreferenceStore ??
+        (database == null && tokenStore == null
+            ? SecureHapticsPreferenceStore()
+            : InMemoryHapticsPreferenceStore());
+    await AppHaptics.initialize(resolvedHapticsStore);
     final uuidV7 = UuidV7();
     final resolvedDatabase = database ?? AppDatabase.production();
     final accessToken = await resolvedTokenStore.readAccessToken();

@@ -9,10 +9,13 @@ import 'package:lingua_math_core/lingua_math_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yazykoved_mobile/core/error/app_failure.dart';
 import 'package:yazykoved_mobile/core/error/result.dart';
+import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/router/app_routes.dart';
+import 'package:yazykoved_mobile/core/security/haptics_preference_store.dart';
 import 'package:yazykoved_mobile/core/theme/app_theme.dart';
 import 'package:yazykoved_mobile/core/utils/uuid_v7.dart';
 import 'package:yazykoved_mobile/core/utils/wire_mappers.dart';
+import 'package:yazykoved_mobile/core/widgets/editorial_buttons.dart';
 import 'package:yazykoved_mobile/features/auth/domain/auth_models.dart';
 import 'package:yazykoved_mobile/features/league/domain/league_models.dart';
 import 'package:yazykoved_mobile/features/league/domain/league_repository.dart';
@@ -465,7 +468,28 @@ void main() {
       expect(find.text('Наука и технологии'), findsOneWidget);
       _assertFunctionalFlatZeroJargon(tester);
 
-      await tester.scrollUntilVisible(find.text('История кристаллов'), 200);
+      final hapticsStore = InMemoryHapticsPreferenceStore();
+      AppHaptics.configureForTest(store: hapticsStore);
+      addTearDown(AppHaptics.configureForTest);
+
+      await tester.scrollUntilVisible(find.text('Виброотклик'), 200);
+      await Scrollable.ensureVisible(
+        tester.element(find.text('Виброотклик')),
+        alignment: 0.5,
+      );
+      await tester.pumpAndSettle();
+      expect(AppHaptics.isEnabled, isTrue);
+      await tester.tap(find.text('Виброотклик'));
+      await tester.pumpAndSettle();
+      expect(AppHaptics.isEnabled, isFalse);
+      expect(await hapticsStore.isEnabled(), isFalse);
+
+      await tester.scrollUntilVisible(find.text('История кристаллов'), -200);
+      await Scrollable.ensureVisible(
+        tester.element(find.text('История кристаллов')),
+        alignment: 0.5,
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.text('История кристаллов'));
       await tester.pumpAndSettle();
 
@@ -483,7 +507,14 @@ void main() {
       router.pop();
       await tester.pumpAndSettle();
 
-      await tester.scrollUntilVisible(find.text('Выйти из аккаунта'), 200);
+      await tester.scrollUntilVisible(find.text('Удалить аккаунт'), 200);
+      expect(find.byType(DestructiveOutlineButton), findsNothing);
+      await tester.scrollUntilVisible(find.text('Выйти из аккаунта'), -200);
+      await Scrollable.ensureVisible(
+        tester.element(find.text('Выйти из аккаунта')),
+        alignment: 0.5,
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Выйти из аккаунта'));
       await tester.pumpAndSettle();
       expect(find.text('Выйти из аккаунта?'), findsOneWidget);

@@ -403,4 +403,11 @@ abstract final class const AppIcons._() {
     fontPackage: _package,
     matchTextDirection: true,
   );
+
+  static const IconData vibrate = IconData(
+    0xe4d8,
+    fontFamily: _regular,
+    fontPackage: _package,
+    matchTextDirection: true,
+  );
 }

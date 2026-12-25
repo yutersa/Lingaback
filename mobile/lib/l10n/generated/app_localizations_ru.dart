@@ -1393,7 +1393,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ttsModelSystemShort => 'Android TTS';
 
   @override
-  String get ttsModelNeuralShort => 'Piper VITS';
+  String get ttsModelNeuralShort => 'Phonon 31M';
 
   @override
   String ttsModelDownloading(int percent) {
@@ -1403,4 +1403,16 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get ttsModelUnavailable =>
       'Не удалось загрузить или запустить нейросеть озвучки';
+
+  @override
+  String get lessonReadAloudHeading => 'Прочитайте вслух';
+
+  @override
+  String get lessonArrangeWordsHeading => 'Составьте фразу из слов';
+
+  @override
+  String get lessonPlayAudioSlowSpeed => '0.6×';
+
+  @override
+  String get profileHapticsTitle => 'Виброотклик';
 }

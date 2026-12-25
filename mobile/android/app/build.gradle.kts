@@ -52,6 +52,9 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+        }
     }
 
     signingConfigs {
@@ -105,4 +108,5 @@ flutter {
 
 dependencies {
     implementation("com.google.mlkit:genai-text-to-speech:1.0.0-alpha1")
+    implementation("net.java.dev.jna:jna:5.17.0@aar")
 }

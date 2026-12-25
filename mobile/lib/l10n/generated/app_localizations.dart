@@ -2378,7 +2378,7 @@ abstract class AppLocalizations {
   /// No description provided for @ttsModelNeuralShort.
   ///
   /// In ru, this message translates to:
-  /// **'Piper VITS'**
+  /// **'Phonon 31M'**
   String get ttsModelNeuralShort;
 
   /// No description provided for @ttsModelDownloading.
@@ -2392,6 +2392,30 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Не удалось загрузить или запустить нейросеть озвучки'**
   String get ttsModelUnavailable;
+
+  /// No description provided for @lessonReadAloudHeading.
+  ///
+  /// In ru, this message translates to:
+  /// **'Прочитайте вслух'**
+  String get lessonReadAloudHeading;
+
+  /// No description provided for @lessonArrangeWordsHeading.
+  ///
+  /// In ru, this message translates to:
+  /// **'Составьте фразу из слов'**
+  String get lessonArrangeWordsHeading;
+
+  /// No description provided for @lessonPlayAudioSlowSpeed.
+  ///
+  /// In ru, this message translates to:
+  /// **'0.6×'**
+  String get lessonPlayAudioSlowSpeed;
+
+  /// No description provided for @profileHapticsTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Виброотклик'**
+  String get profileHapticsTitle;
 }
 
 class _AppLocalizationsDelegate

@@ -1,10 +1,15 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kReleaseMode;
+
 abstract final class const ApiConfig._() {
-  static const String baseUrl = String.fromEnvironment(
-    'API_BASE_URL',
-    defaultValue: 'http://10.0.2.2:8000',
-  );
+  static const String _envBaseUrl = String.fromEnvironment('API_BASE_URL');
+
+  static const String baseUrl = _envBaseUrl != ''
+      ? _envBaseUrl
+      : (kReleaseMode
+            ? 'https://yazykoved-api.onrender.com'
+            : 'http://10.0.2.2:8000');
 
   static const Duration connectTimeout = Duration(seconds: 10);
   static const Duration receiveTimeout = Duration(seconds: 20);

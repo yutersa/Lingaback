@@ -274,6 +274,83 @@ async def list_playable_exercises(conn: DbConnection) -> tuple[ExerciseRow, ...]
     return tuple(_map_exercise(row) for row in rows)
 
 
+async def get_recent_user_exercise_recency(
+    conn: DbConnection,
+    *,
+    user_id: UUID,
+    before: datetime | None = None,
+    limit_lessons: int = 10,
+    limit_placements: int = 4,
+) -> dict[UUID, int]:
+    recency: dict[UUID, int] = {}
+
+    if before is None:
+        lesson_rows = await conn.fetch(
+            "SELECT id FROM lesson_sessions "
+            "WHERE user_id = $1 "
+            "ORDER BY started_at DESC, id DESC LIMIT $2",
+            user_id,
+            limit_lessons,
+        )
+    else:
+        lesson_rows = await conn.fetch(
+            "SELECT id FROM lesson_sessions "
+            "WHERE user_id = $1 AND started_at < $3 "
+            "ORDER BY started_at DESC, id DESC LIMIT $2",
+            user_id,
+            limit_lessons,
+            before,
+        )
+    lesson_ids = [req_uuid(row, "id") for row in lesson_rows]
+    if lesson_ids:
+        lesson_rank = {lid: idx for idx, lid in enumerate(lesson_ids)}
+        item_rows = await conn.fetch(
+            "SELECT lesson_id, exercise_id FROM lesson_session_items "
+            "WHERE lesson_id = ANY($1::uuid[])",
+            lesson_ids,
+        )
+        for item_row in item_rows:
+            lid = req_uuid(item_row, "lesson_id")
+            eid = req_uuid(item_row, "exercise_id")
+            age = lesson_rank.get(lid, limit_lessons)
+            prev = recency.get(eid)
+            if prev is None or age < prev:
+                recency[eid] = age
+
+    if before is None:
+        placement_rows = await conn.fetch(
+            "SELECT answers_history FROM placement_sessions "
+            "WHERE user_id = $1 "
+            "ORDER BY started_at DESC, id DESC LIMIT $2",
+            user_id,
+            limit_placements,
+        )
+    else:
+        placement_rows = await conn.fetch(
+            "SELECT answers_history FROM placement_sessions "
+            "WHERE user_id = $1 AND started_at < $3 "
+            "ORDER BY started_at DESC, id DESC LIMIT $2",
+            user_id,
+            limit_placements,
+            before,
+        )
+    for age, p_row in enumerate(placement_rows):
+        history = req_json_object_tuple(p_row, "answers_history")
+        for entry in history:
+            raw_id = entry.get("exercise_id")
+            if not isinstance(raw_id, str):
+                continue
+            try:
+                eid = UUID(raw_id)
+            except ValueError:
+                continue
+            prev = recency.get(eid)
+            if prev is None or age < prev:
+                recency[eid] = age
+
+    return recency
+
+
 async def has_recent_completed_placement(
     conn: DbConnection,
     *,

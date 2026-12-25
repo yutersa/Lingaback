@@ -424,7 +424,7 @@
     }
   },
   "ttsModelSystemShort": "Android TTS",
-  "ttsModelNeuralShort": "Piper VITS",
+  "ttsModelNeuralShort": "Phonon 31M",
   "ttsModelDownloading": "Downloading model · {percent}%",
   "@ttsModelDownloading": {
     "placeholders": {
@@ -433,5 +433,9 @@
       }
     }
   },
-  "ttsModelUnavailable": "Could not download or run the neural voice model"
+  "ttsModelUnavailable": "Could not download or run the neural voice model",
+  "lessonReadAloudHeading": "Read aloud",
+  "lessonArrangeWordsHeading": "Arrange the words",
+  "lessonPlayAudioSlowSpeed": "0.6×",
+  "profileHapticsTitle": "Haptic feedback"
 }

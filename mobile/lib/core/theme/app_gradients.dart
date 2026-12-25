@@ -28,11 +28,49 @@ abstract final class const AppGradients._() {
     stops: [0.0, 0.45, 1.0],
   );
 
+  static const LinearGradient topNavScrim = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [
+      Color(0xFF000000),
+      Color(0xF0000000),
+      Color(0x73000000),
+      Color(0x00000000),
+    ],
+    stops: [0.0, 0.46, 0.74, 1.0],
+  );
+
+  static const RadialGradient topLeftCornerScrim = RadialGradient(
+    center: Alignment.topLeft,
+    radius: 1.15,
+    colors: [Color(0x8C000000), Color(0x38000000), Color(0x00000000)],
+    stops: [0.0, 0.48, 1.0],
+  );
+
+  static const RadialGradient topRightCornerScrim = RadialGradient(
+    center: Alignment.topRight,
+    radius: 1.15,
+    colors: [Color(0x8C000000), Color(0x38000000), Color(0x00000000)],
+    stops: [0.0, 0.48, 1.0],
+  );
+
   static const LinearGradient bottomScrim = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
     colors: [Color(0x00000000), Color(0xD9000000), Color(0xFF000000)],
     stops: [0.0, 0.55, 1.0],
+  );
+
+  static const LinearGradient bottomNavScrim = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [
+      Color(0x00000000),
+      Color(0xA3000000),
+      Color(0xF2000000),
+      Color(0xFF000000),
+    ],
+    stops: [0.0, 0.42, 0.74, 1.0],
   );
 
   static const RadialGradient backlightHalo = RadialGradient(

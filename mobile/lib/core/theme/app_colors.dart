@@ -89,8 +89,12 @@ abstract final class const AppColors._() {
   static const Color surfaceDisabled = Color(0xFF4A4A4A);
   static const Color surfaceSelectedMono = Color(0xFFE5E5E5);
   static const Color surfaceActiveSegment = Color(0xFF2A2A2A);
-  static const Color surfaceWeeklyPast = Color(0xFF171717);
-  static const Color surfaceWeeklyFuture = Color(0xFF121212);
+  static const Color surfaceWeeklyPast = Color(0x8A28282C);
+  static const Color surfaceWeeklyFuture = Color(0x6E222226);
+  static const Color borderWeeklySlot = Color(0x22FFFFFF);
+  static const Color borderWeeklyFilledSlot = Color(0x14FFFFFF);
+  static const Color borderWeeklyFutureSlot = Color(0x12FFFFFF);
+  static const Color inkWeeklyPlus = Color(0x8FFFFFFF);
 
   static const Color scrimBarrier = Color(0x73000000);
   static const Color backlightHalo = Color(0x0FFFFFFF);
@@ -115,6 +119,7 @@ abstract final class const AppColors._() {
   static const Color inkSecondary = Color(0xFF8E8E93);
   static const Color inkSubtitleAlt = Color(0xFF9A9A9A);
   static const Color inkTertiary = Color(0xFF6E6E6E);
+  static const Color navIconInactive = Color(0xFF8A8A8F);
   static const Color inkMuted = Color(0xFF7A7A7A);
   static const Color inkBodySoft = Color(0xFFF2F2F2);
   static const Color inkLink = Color(0xFFE5E5E5);

@@ -1,7 +1,12 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:isolate';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yazykoved_mobile/core/speech/phonon_tts_adapter.dart';
 import 'package:yazykoved_mobile/core/speech/speech_recognizer.dart';
 import 'package:yazykoved_mobile/core/speech/speech_synthesizer.dart';
 
@@ -13,7 +18,7 @@ final class _FakeNeuralTtsAdapter() implements NeuralTtsAdapter {
   int disposeCalls = 0;
 
   @override
-  String get shortLabel => 'Piper VITS';
+  String get shortLabel => 'Phonon 31M';
 
   @override
   Future<bool> isModelReady() async => ready;
@@ -135,6 +140,35 @@ final class _FakeFallbackSttClient({
   Future<void> cancel() async {}
 }
 
+final class _FakeHttpClientAdapter(
+  final Map<String, List<int>> _responses,
+) implements HttpClientAdapter {
+  int requestCount = 0;
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    requestCount += 1;
+    final body = _responses[options.uri.toString()];
+    if (body == null) {
+      return ResponseBody.fromString('not found', 404);
+    }
+    return ResponseBody.fromBytes(
+      Uint8List.fromList(body),
+      200,
+      headers: <String, List<String>>{
+        Headers.contentLengthHeader: <String>['${body.length}'],
+      },
+    );
+  }
+
+  @override
+  void close({bool force = false}) {}
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -228,7 +262,7 @@ void main() {
       addTearDown(synth.dispose);
 
       expect(synth.describeEngine(TtsEngineKind.system), 'Android TTS');
-      expect(synth.describeEngine(TtsEngineKind.neural), 'Piper VITS');
+      expect(synth.describeEngine(TtsEngineKind.neural), 'Phonon 31M');
 
       await synth.speakWithEngine(
         'System check',
@@ -292,6 +326,149 @@ void main() {
         'name': 'en-us-x-tpf-local',
         'locale': 'en-US',
       });
+    });
+
+    test('PhononTtsAdapter downloads all four files once, checkpoints completed files, and invokes speakPhonon', () async {
+      final tempDir = await Directory.systemTemp.createTemp('phonon_test_');
+      addTearDown(() async {
+        if (tempDir.existsSync()) {
+          await tempDir.delete(recursive: true);
+        }
+      });
+
+      const baseUrl = 'https://example.test/phonon-31m';
+      final fakeAdapter = _FakeHttpClientAdapter(<String, List<int>>{
+        '$baseUrl/config.json': utf8.encode('{}'),
+        '$baseUrl/tokenizer.json': utf8.encode('{}'),
+        '$baseUrl/default-voice.safetensors': <int>[1, 2, 3, 4],
+        '$baseUrl/model.q8.gguf': <int>[5, 6, 7, 8, 9],
+      });
+      final dio = Dio()..httpClientAdapter = fakeAdapter;
+
+      final invokedMethods = <String>[];
+      Map<Object?, Object?>? speakArgs;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            invokedMethods.add(call.method);
+            if (call.method == 'speakPhonon') {
+              speakArgs = call.arguments as Map<Object?, Object?>?;
+              return true;
+            }
+            return null;
+          });
+
+      final adapter = PhononTtsAdapter(
+        dio: dio,
+        supportDirProvider: () async => tempDir,
+        modelBaseUrl: baseUrl,
+      );
+      addTearDown(adapter.dispose);
+
+      final unsendablePort = ReceivePort();
+      addTearDown(unsendablePort.close);
+      final progressEvents = <double>[];
+
+      await adapter.speak(
+        'Hello from Phonon',
+        rate: 0.6,
+        onDownloadProgress: (progress) {
+          unsendablePort.sendPort;
+          progressEvents.add(progress);
+        },
+      );
+
+      expect(adapter.shortLabel, 'Phonon 31M');
+      expect(await adapter.isModelReady(), isTrue);
+      expect(fakeAdapter.requestCount, 4);
+      expect(progressEvents, isNotEmpty);
+      expect(progressEvents.last, 1.0);
+      expect(invokedMethods, <String>['speakPhonon']);
+      expect(speakArgs?['text'], 'Hello from Phonon');
+      expect(speakArgs?['lang'], 'en');
+      expect(speakArgs?['rate'], 0.6);
+      expect(speakArgs?['gain'], 1.15);
+
+      await adapter.prepareModelForTest();
+      expect(fakeAdapter.requestCount, 4);
+
+      final allFiles = tempDir
+          .listSync(recursive: true)
+          .whereType<File>()
+          .map((file) => file.uri.pathSegments.last)
+          .toList();
+      expect(allFiles, contains('config.json'));
+      expect(allFiles, contains('tokenizer.json'));
+      expect(allFiles, contains('default-voice.safetensors'));
+      expect(allFiles, contains('model.q8.gguf'));
+    });
+
+    test('FlutterTtsAdapter synthesizes boosted wav and falls back to speak when channel returns false', () async {
+      const ttsChannel = MethodChannel('flutter_tts');
+      final tempDir = await Directory.systemTemp.createTemp('tts_boost_test_');
+      addTearDown(() async {
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(ttsChannel, null);
+        if (tempDir.existsSync()) {
+          await tempDir.delete(recursive: true);
+        }
+      });
+
+      final ttsMethods = <String>[];
+      final createdPaths = <String>[];
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(ttsChannel, (call) async {
+            ttsMethods.add(call.method);
+            switch (call.method) {
+              case 'getEngines':
+                return <String>['com.google.android.tts'];
+              case 'getVoices':
+                return <Map<String, String>>[];
+              case 'setLanguage':
+                return 1;
+              case 'synthesizeToFile':
+                final args = call.arguments as Map<Object?, Object?>?;
+                final fileName = args?['fileName'] as String?;
+                if (fileName != null) {
+                  createdPaths.add(fileName);
+                  await File(fileName).writeAsBytes(List<int>.filled(64, 1));
+                }
+                return 1;
+              default:
+                return 1;
+            }
+          });
+
+      var playWavResult = true;
+      double? capturedGain;
+      var playWavCalls = 0;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            if (call.method == 'playWavBoosted') {
+              playWavCalls += 1;
+              final args = call.arguments as Map<Object?, Object?>?;
+              capturedGain = args?['gain'] as double?;
+              return playWavResult;
+            }
+            return null;
+          });
+
+      final adapter = FlutterTtsAdapter(
+        tempDirProvider: () async => tempDir,
+        useBoostedPlaybackOverride: true,
+      );
+
+      await adapter.speak('Hello', locale: 'en-US', rate: 1.0);
+      expect(playWavCalls, 1);
+      expect(capturedGain, 1.35);
+      expect(ttsMethods, contains('synthesizeToFile'));
+      expect(ttsMethods, isNot(contains('speak')));
+      expect(File(createdPaths.last).existsSync(), isFalse);
+
+      playWavResult = false;
+      await adapter.speak('Fallback', locale: 'en-US', rate: 1.0);
+      expect(playWavCalls, 2);
+      expect(ttsMethods, contains('speak'));
+      expect(File(createdPaths.last).existsSync(), isFalse);
     });
   });
 

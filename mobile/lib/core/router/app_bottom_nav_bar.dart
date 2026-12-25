@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/l10n/l10n_extension.dart';
 import 'package:yazykoved_mobile/core/theme/app_colors.dart';
 import 'package:yazykoved_mobile/core/theme/app_gradients.dart';
@@ -11,6 +12,7 @@ final class const AppBottomNavBar({
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
     final labels = [
       l10n.navLearn,
       l10n.navVocab,
@@ -18,27 +20,44 @@ final class const AppBottomNavBar({
       l10n.navProfile,
     ];
 
-    return DecoratedBox(
-      decoration: const BoxDecoration(color: AppColors.canvas),
-      child: Material(
-        color: AppColors.canvas,
-        child: SafeArea(
-          top: false,
-          child: Row(
-            children: [
-              for (var index = 0; index < labels.length; index++)
-                Expanded(
-                  child: _BottomNavItem(
-                    label: labels[index],
-                    index: index,
-                    selected: index == currentIndex,
-                    onTap: () => onTap(index),
-                  ),
-                ),
-            ],
+    return Stack(
+      children: [
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: 36 + bottomInset,
+          child: const IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: AppGradients.bottomNavScrim,
+              ),
+            ),
           ),
         ),
-      ),
+        Material(
+          type: MaterialType.transparency,
+          child: SafeArea(
+            top: false,
+            child: Row(
+              children: [
+                for (var index = 0; index < labels.length; index++)
+                  Expanded(
+                    child: _BottomNavItem(
+                      label: labels[index],
+                      index: index,
+                      selected: index == currentIndex,
+                      onTap: () {
+                        AppHaptics.selection();
+                        onTap(index);
+                      },
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -63,11 +82,14 @@ final class const _BottomNavItem({
       hoverColor: Colors.transparent,
       highlightColor: Colors.transparent,
       child: SizedBox(
-        height: 56,
-        child: Center(
-          child: CustomPaint(
-            size: const Size.square(24),
-            painter: _NavTabIconPainter(index: index, selected: selected),
+        height: 62,
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Center(
+            child: CustomPaint(
+              size: const Size.square(28),
+              painter: _NavTabIconPainter(index: index, selected: selected),
+            ),
           ),
         ),
       ),
@@ -79,20 +101,24 @@ final class const _NavTabIconPainter({
   required final int index,
   required final bool selected,
 }) extends CustomPainter {
-  static const double _strokeWidth = 1.75;
+  static const double _strokeWidth = 2.15;
 
   @override
   void paint(Canvas canvas, Size size) {
+    canvas
+      ..save()
+      ..scale(size.width / 24.0, size.height / 24.0);
     switch (index) {
       case 0:
         _paintHomeRays(canvas);
       case 1:
         _paintCalendar(canvas);
       case 2:
-        _paintFriends(canvas, size);
+        _paintFriends(canvas);
       case 3:
         _paintBench(canvas);
     }
+    canvas.restore();
   }
 
   void _paintHomeRays(Canvas canvas) {
@@ -133,7 +159,7 @@ final class const _NavTabIconPainter({
         paint.shader = AppGradients.cluster(segment.cluster)
             .createShader(segment.bounds);
       } else {
-        paint.color = AppColors.inkTertiary;
+        paint.color = AppColors.navIconInactive;
       }
 
       canvas.drawLine(segment.start, segment.end, paint);
@@ -142,7 +168,7 @@ final class const _NavTabIconPainter({
 
   void _paintCalendar(Canvas canvas) {
     final paint = Paint()
-      ..color = selected ? AppColors.inkPrimary : AppColors.inkTertiary
+      ..color = selected ? AppColors.inkPrimary : AppColors.navIconInactive
       ..style = PaintingStyle.stroke
       ..strokeWidth = _strokeWidth
       ..strokeCap = StrokeCap.round
@@ -161,7 +187,7 @@ final class const _NavTabIconPainter({
       ..drawLine(const Offset(3.5, 10.0), const Offset(20.5, 10.0), paint);
   }
 
-  void _paintFriends(Canvas canvas, Size size) {
+  void _paintFriends(Canvas canvas) {
     final paint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = _strokeWidth
@@ -170,10 +196,10 @@ final class const _NavTabIconPainter({
 
     if (selected) {
       paint.shader = AppGradients.tabSocialActive.createShader(
-        Offset.zero & size,
+        const Rect.fromLTWH(0, 0, 24, 24),
       );
     } else {
-      paint.color = AppColors.inkTertiary;
+      paint.color = AppColors.navIconInactive;
     }
 
     final primaryShoulders = Path()
@@ -194,14 +220,14 @@ final class const _NavTabIconPainter({
 
   void _paintBench(Canvas canvas) {
     final topPaint = Paint()
-      ..color = selected ? AppColors.tabLibraryTop : AppColors.inkTertiary
+      ..color = selected ? AppColors.tabLibraryTop : AppColors.navIconInactive
       ..style = PaintingStyle.stroke
       ..strokeWidth = _strokeWidth
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
 
     final legsPaint = Paint()
-      ..color = selected ? AppColors.tabLibraryLegs : AppColors.inkTertiary
+      ..color = selected ? AppColors.tabLibraryLegs : AppColors.navIconInactive
       ..style = PaintingStyle.stroke
       ..strokeWidth = _strokeWidth
       ..strokeCap = StrokeCap.round

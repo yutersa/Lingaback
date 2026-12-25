@@ -2,11 +2,13 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/theme/app_colors.dart';
 import 'package:yazykoved_mobile/core/theme/app_gradients.dart';
 import 'package:yazykoved_mobile/core/theme/app_tokens.dart';
 import 'package:yazykoved_mobile/core/theme/app_typography.dart';
 import 'package:yazykoved_mobile/core/widgets/editorial_buttons.dart';
+import 'package:yazykoved_mobile/core/widgets/editorial_loader.dart';
 import 'package:yazykoved_mobile/core/widgets/semantic_glyph.dart';
 
 final class const EditorialChoiceRow({
@@ -16,42 +18,50 @@ final class const EditorialChoiceRow({
   super.key,
 }) extends StatelessWidget {
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    selected: selected,
-    enabled: onTap != null,
-    label: label,
-    child: GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: AppMotion.chipTransition,
-        width: double.infinity,
-        constraints: const BoxConstraints(minHeight: 54),
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-        decoration: BoxDecoration(
-          color: selected
-              ? AppColors.surfaceSelectedMono
-              : AppColors.surfaceSecondary,
-          borderRadius: BorderRadius.circular(AppRadii.actionRow),
-          border: Border.all(
+  Widget build(BuildContext context) {
+    final VoidCallback? tapCallback = onTap;
+    return Semantics(
+      button: true,
+      selected: selected,
+      enabled: tapCallback != null,
+      label: label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: tapCallback == null
+            ? null
+            : () {
+                AppHaptics.selection();
+                tapCallback();
+              },
+        child: AnimatedContainer(
+          duration: AppMotion.chipTransition,
+          width: double.infinity,
+          constraints: const BoxConstraints(minHeight: 54),
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+          decoration: BoxDecoration(
             color: selected
                 ? AppColors.surfaceSelectedMono
-                : AppColors.borderChip,
+                : AppColors.surfaceSecondary,
+            borderRadius: BorderRadius.circular(AppRadii.actionRow),
+            border: Border.all(
+              color: selected
+                  ? AppColors.surfaceSelectedMono
+                  : AppColors.borderChip,
+            ),
           ),
-        ),
-        child: Align(
-          alignment: Alignment.centerLeft,
-          child: Text(
-            label,
-            style: AppTypography.rowTitle.copyWith(
-              color: selected ? AppColors.inkOnPureWhite : AppColors.inkPrimary,
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              label,
+              style: AppTypography.rowTitle.copyWith(
+                color: selected ? AppColors.inkOnPureWhite : AppColors.inkPrimary,
+              ),
             ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 final class const EditorialConfirmDialog({
@@ -73,36 +83,39 @@ final class const EditorialConfirmDialog({
     required String cancelLabel,
     int confirmDelaySeconds = 0,
     String Function(int remainingSeconds)? delayedConfirmLabelBuilder,
-  }) => showGeneralDialog<bool>(
-    context: context,
-    barrierDismissible: true,
-    barrierLabel: cancelLabel,
-    barrierColor: AppColors.scrimBarrier,
-    transitionDuration: AppMotion.modalFade,
-    pageBuilder: (dialogContext, _, _) => EditorialConfirmDialog(
-      title: title,
-      body: body,
-      confirmLabel: confirmLabel,
-      cancelLabel: cancelLabel,
-      confirmDelaySeconds: confirmDelaySeconds,
-      delayedConfirmLabelBuilder: delayedConfirmLabelBuilder,
-      onConfirm: () => Navigator.of(dialogContext).pop(true),
-      onCancel: () => Navigator.of(dialogContext).pop(false),
-    ),
-    transitionBuilder: (_, animation, _, child) {
-      final curved = CurvedAnimation(
-        parent: animation,
-        curve: Curves.easeOutCubic,
-      );
-      return FadeTransition(
-        opacity: curved,
-        child: ScaleTransition(
-          scale: Tween<double>(begin: 0.96, end: 1).animate(curved),
-          child: child,
-        ),
-      );
-    },
-  );
+  }) {
+    AppHaptics.warning();
+    return showGeneralDialog<bool>(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: cancelLabel,
+      barrierColor: AppColors.scrimBarrier,
+      transitionDuration: AppMotion.modalFade,
+      pageBuilder: (dialogContext, _, _) => EditorialConfirmDialog(
+        title: title,
+        body: body,
+        confirmLabel: confirmLabel,
+        cancelLabel: cancelLabel,
+        confirmDelaySeconds: confirmDelaySeconds,
+        delayedConfirmLabelBuilder: delayedConfirmLabelBuilder,
+        onConfirm: () => Navigator.of(dialogContext).pop(true),
+        onCancel: () => Navigator.of(dialogContext).pop(false),
+      ),
+      transitionBuilder: (_, animation, _, child) {
+        final curved = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutCubic,
+        );
+        return FadeTransition(
+          opacity: curved,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.96, end: 1).animate(curved),
+            child: child,
+          ),
+        );
+      },
+    );
+  }
 
   @override
   State<EditorialConfirmDialog> createState() => _EditorialConfirmDialogState();
@@ -254,6 +267,7 @@ final class const EditorialEyebrowPill({
 final class const ResourceStatusPill({
   required final String text,
   final IconData? icon,
+  final Widget? leading,
   final String? secondaryText,
   final Color? accentColor,
   final VoidCallback? onTap,
@@ -264,6 +278,7 @@ final class const ResourceStatusPill({
   @override
   Widget build(BuildContext context) {
     final leadingIcon = icon;
+    final leadingWidget = leading;
     final trailingText = secondaryText;
     final resolvedColor = accentColor ?? AppColors.inkPrimary;
     final tapCallback = onTap;
@@ -301,7 +316,10 @@ final class const ResourceStatusPill({
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (leadingIcon != null) ...[
+              if (leadingWidget != null) ...[
+                leadingWidget,
+                const SizedBox(width: 6),
+              ] else if (leadingIcon != null) ...[
                 Icon(leadingIcon, size: 14, color: resolvedColor),
                 const SizedBox(width: 6),
               ],
@@ -341,6 +359,7 @@ final class const EditorialPricePillButton({
   required final String label,
   required final VoidCallback? onPressed,
   final IconData? icon,
+  final Widget? leading,
   final bool isLoading = false,
   super.key,
 }) extends StatelessWidget {
@@ -349,6 +368,7 @@ final class const EditorialPricePillButton({
     final bool enabled = onPressed != null;
     final bool interactive = enabled && !isLoading;
     final IconData? leadingIcon = icon;
+    final Widget? leadingWidget = leading;
 
     return Semantics(
       button: true,
@@ -380,7 +400,10 @@ final class const EditorialPricePillButton({
                     : Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          if (leadingIcon != null) ...[
+                          if (leadingWidget != null) ...[
+                            leadingWidget,
+                            const SizedBox(width: 6),
+                          ] else if (leadingIcon != null) ...[
                             Icon(
                               leadingIcon,
                               size: 16,
@@ -588,7 +611,13 @@ final class _EditorialFlashcardState()
                     child: Material(
                       type: MaterialType.transparency,
                       child: InkWell(
-                        onTap: widget.revealed ? null : widget.onTapReveal,
+                        onTap: switch ((widget.revealed, widget.onTapReveal)) {
+                          (false, final VoidCallback callback) => () {
+                            AppHaptics.lightTap();
+                            callback();
+                          },
+                          _ => null,
+                        },
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 24,
@@ -884,20 +913,7 @@ final class const EditorialLoadingState({
   super.key,
 }) extends StatelessWidget {
   @override
-  Widget build(BuildContext context) => Center(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SemanticGlyph(cluster: cluster, shape: shape, size: 52),
-        const SizedBox(height: 16),
-        const SizedBox.square(
-          dimension: 22,
-          child: CircularProgressIndicator(
-            strokeWidth: 2,
-            color: AppColors.inkPrimary,
-          ),
-        ),
-      ],
-    ),
+  Widget build(BuildContext context) => const Center(
+    child: EditorialOrbitalLoader(size: 52),
   );
 }

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/theme/app_colors.dart';
 import 'package:yazykoved_mobile/core/theme/app_gradients.dart';
 import 'package:yazykoved_mobile/core/theme/app_typography.dart';
@@ -14,7 +15,8 @@ final class const PrimaryPillButton({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final bool enabled = onPressed != null;
+    final VoidCallback? pressCallback = onPressed;
+    final bool enabled = pressCallback != null;
     final bool interactive = enabled && !isLoading;
     final bool activeFill = enabled || isLoading;
     final ShapeDecoration decoration = ShapeDecoration(
@@ -44,7 +46,12 @@ final class const PrimaryPillButton({
               clipBehavior: Clip.antiAlias,
               child: InkWell(
                 customBorder: const StadiumBorder(),
-                onTap: interactive ? onPressed : null,
+                onTap: interactive
+                    ? () {
+                        AppHaptics.mediumImpact();
+                        pressCallback();
+                      }
+                    : null,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
                   child: Center(
@@ -88,7 +95,8 @@ final class const InlinePillButton({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final bool enabled = onPressed != null;
+    final VoidCallback? pressCallback = onPressed;
+    final bool enabled = pressCallback != null;
     final bool interactive = enabled && !isLoading;
     final bool activeFill = enabled || isLoading;
 
@@ -102,7 +110,12 @@ final class const InlinePillButton({
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           customBorder: const StadiumBorder(),
-          onTap: interactive ? onPressed : null,
+          onTap: interactive
+              ? () {
+                  AppHaptics.mediumImpact();
+                  pressCallback();
+                }
+              : null,
           child: SizedBox(
             height: height,
             child: Padding(
@@ -155,7 +168,8 @@ final class const CircularActionButton({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final bool enabled = onPressed != null;
+    final VoidCallback? pressCallback = onPressed;
+    final bool enabled = pressCallback != null;
     final bool interactive = enabled && !isLoading;
     final bool activeFill = enabled || isLoading || activeWhenDisabled;
 
@@ -169,7 +183,12 @@ final class const CircularActionButton({
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           customBorder: const CircleBorder(),
-          onTap: interactive ? onPressed : null,
+          onTap: interactive
+              ? () {
+                  AppHaptics.mediumImpact();
+                  pressCallback();
+                }
+              : null,
           child: SizedBox.square(
             dimension: size,
             child: Center(
@@ -202,17 +221,24 @@ final class const SkipPillButton({
   super.key,
 }) extends StatelessWidget {
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    enabled: onPressed != null,
-    label: label,
-    child: Material(
-      color: AppColors.surfaceSkip,
-      shape: const StadiumBorder(),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        customBorder: const StadiumBorder(),
-        onTap: onPressed,
+  Widget build(BuildContext context) {
+    final VoidCallback? pressCallback = onPressed;
+    return Semantics(
+      button: true,
+      enabled: pressCallback != null,
+      label: label,
+      child: Material(
+        color: AppColors.surfaceSkip,
+        shape: const StadiumBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: pressCallback == null
+              ? null
+              : () {
+                  AppHaptics.lightTap();
+                  pressCallback();
+                },
         child: SizedBox(
           height: 40,
           child: Padding(
@@ -230,7 +256,8 @@ final class const SkipPillButton({
         ),
       ),
     ),
-  );
+    );
+  }
 }
 
 final class const SecondaryGhostPillButton({
@@ -241,7 +268,8 @@ final class const SecondaryGhostPillButton({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final bool enabled = onPressed != null;
+    final VoidCallback? pressCallback = onPressed;
+    final bool enabled = pressCallback != null;
     final bool interactive = enabled && !isLoading;
 
     return Semantics(
@@ -256,7 +284,12 @@ final class const SecondaryGhostPillButton({
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           customBorder: const StadiumBorder(),
-          onTap: interactive ? onPressed : null,
+          onTap: interactive
+              ? () {
+                  AppHaptics.lightTap();
+                  pressCallback();
+                }
+              : null,
           child: SizedBox(
             height: 44,
             child: Padding(
@@ -300,7 +333,8 @@ final class const DestructiveOutlineButton({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final bool enabled = onPressed != null;
+    final VoidCallback? pressCallback = onPressed;
+    final bool enabled = pressCallback != null;
     final bool interactive = enabled && !isLoading;
     final String? disclaimerText = disclaimer;
 
@@ -319,7 +353,12 @@ final class const DestructiveOutlineButton({
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             customBorder: const StadiumBorder(),
-            onTap: interactive ? onPressed : null,
+            onTap: interactive
+                ? () {
+                    AppHaptics.lightTap();
+                    pressCallback();
+                  }
+                : null,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Center(
@@ -380,7 +419,8 @@ final class const AmbientGlassButton({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final bool enabled = onPressed != null;
+    final VoidCallback? pressCallback = onPressed;
+    final bool enabled = pressCallback != null;
 
     return Semantics(
       button: true,
@@ -395,7 +435,12 @@ final class const AmbientGlassButton({
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             customBorder: const StadiumBorder(),
-            onTap: onPressed,
+            onTap: pressCallback == null
+                ? null
+                : () {
+                    AppHaptics.lightTap();
+                    pressCallback();
+                  },
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Center(
@@ -430,7 +475,8 @@ final class const DarkUtilityIconButton({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final bool enabled = onPressed != null;
+    final VoidCallback? pressCallback = onPressed;
+    final bool enabled = pressCallback != null;
     final double iconSize = size > 48 ? 22 : 20;
     final String? tooltipText = tooltip;
 
@@ -448,7 +494,12 @@ final class const DarkUtilityIconButton({
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           customBorder: const CircleBorder(),
-          onTap: onPressed,
+          onTap: pressCallback == null
+              ? null
+              : () {
+                  AppHaptics.lightTap();
+                  pressCallback();
+                },
           child: SizedBox.square(
             dimension: size,
             child: Center(

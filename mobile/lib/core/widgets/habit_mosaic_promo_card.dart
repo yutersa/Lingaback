@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/theme/app_colors.dart';
 import 'package:yazykoved_mobile/core/theme/app_tokens.dart';
 import 'package:yazykoved_mobile/core/theme/app_typography.dart';
@@ -206,6 +207,7 @@ final class _HabitMosaicPromoCardState()
   }
 
   void _handleDotTap(int index) {
+    AppHaptics.selection();
     final dotTap = widget.onDotTap;
     final controlledIndex = widget.activeDotIndex;
     if (dotTap != null) {

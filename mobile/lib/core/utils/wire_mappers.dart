@@ -800,3 +800,79 @@ bool isListeningTranslationExercise(ExerciseDomainModel exercise) {
       lowered.contains('перевед') ||
       lowered.contains('перевод');
 }
+
+String _normalizeForCompare(String value) => value
+    .trim()
+    .toLowerCase()
+    .replaceAll(RegExp(r'[.!?…]+$'), '')
+    .replaceAll(RegExp(r'\s+'), ' ');
+
+String resolveSpeakingHeading(
+  ExerciseDomainModel exercise, {
+  required String defaultReadAloudHeading,
+}) {
+  if (exercise.type != ExerciseType.speaking) {
+    return exercise.question;
+  }
+  final target = resolveSpeakableText(exercise)?.trim() ?? '';
+  if (target.isEmpty) {
+    return exercise.question;
+  }
+  final question = exercise.question.trim();
+  if (RegExp(
+    r'^(read aloud|прочитайте вслух|произнесите вслух)\s*:',
+    caseSensitive: false,
+  ).hasMatch(question)) {
+    return defaultReadAloudHeading;
+  }
+  final colonIndex = question.indexOf(':');
+  if (colonIndex >= 0) {
+    final prefix = question.substring(0, colonIndex).trim();
+    final tail = question.substring(colonIndex + 1);
+    if (_normalizeForCompare(tail) == _normalizeForCompare(target)) {
+      return prefix.isEmpty ? defaultReadAloudHeading : prefix;
+    }
+  }
+  if (_normalizeForCompare(question) == _normalizeForCompare(target)) {
+    return defaultReadAloudHeading;
+  }
+  return question;
+}
+
+String resolveWordOrderHeading(
+  ExerciseDomainModel exercise, {
+  required String defaultArrangeWordsHeading,
+}) {
+  if (exercise.type != ExerciseType.wordOrder) {
+    return exercise.question;
+  }
+  final wordPool =
+      exercise.shuffledWords ?? exercise.options ?? const <String>[];
+  if (wordPool.isEmpty) {
+    return exercise.question;
+  }
+  final question = exercise.question.trim();
+  final colonIndex = question.indexOf(':');
+  if (colonIndex < 0) {
+    return exercise.question;
+  }
+  final tail = question.substring(colonIndex + 1).trim();
+  if (!tail.contains('/')) {
+    return exercise.question;
+  }
+  final slashTokens = tail
+      .split('/')
+      .map(_normalizeForCompare)
+      .where((token) => token.isNotEmpty)
+      .toList();
+  final poolTokens = wordPool
+      .map(_normalizeForCompare)
+      .where((token) => token.isNotEmpty)
+      .toList();
+  if (slashTokens.length == poolTokens.length &&
+      slashTokens.toSet().containsAll(poolTokens) &&
+      poolTokens.toSet().containsAll(slashTokens)) {
+    return defaultArrangeWordsHeading;
+  }
+  return exercise.question;
+}

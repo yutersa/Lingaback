@@ -22,39 +22,39 @@ final class const LearnPage({super.key}) extends StatelessWidget {
     final disableAnimations = MediaQuery.disableAnimationsOf(context);
     return Scaffold(
       backgroundColor: AppColors.canvas,
-      body: SafeArea(
-        bottom: false,
-        child: BlocBuilder<LearnCubit, LearnState>(
-          builder: (context, state) => AnimatedSwitcher(
-            duration: disableAnimations ? Duration.zero : AppMotion.modalFade,
-            switchInCurve: Curves.easeOutCubic,
-            switchOutCurve: Curves.easeInCubic,
-            child: switch (state) {
-              LearnLoading() => const EditorialLoadingState(
-                key: ValueKey<String>('learn-loading'),
-              ),
-              LearnError(:final failure) => _LearnErrorView(
+      body: BlocBuilder<LearnCubit, LearnState>(
+        builder: (context, state) => AnimatedSwitcher(
+          duration: disableAnimations ? Duration.zero : AppMotion.modalFade,
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeInCubic,
+          child: switch (state) {
+            LearnLoading() => const EditorialLoadingState(
+              key: ValueKey<String>('learn-loading'),
+            ),
+            LearnError(:final failure) => SafeArea(
+              bottom: false,
+              child: _LearnErrorView(
                 key: const ValueKey<String>('learn-error'),
                 message: failure.uiMessageRu,
                 onRetry: () => context.read<LearnCubit>().load(),
               ),
-              LearnReady() => _LearnReadyView(
-                key: const ValueKey<String>('learn-ready'),
-                state: state,
-                onRefresh: () => context.read<LearnCubit>().load(silent: true),
-                onStartLesson: ({presetId, focusInterest}) =>
-                    _handleStartLesson(
-                      context,
-                      presetId: presetId,
-                      focusInterest: focusInterest,
-                    ),
-                onRefillHearts: () => _handleRefillHearts(context),
-                onOpenReading: () => context.push(AppRoutes.reading),
-                onOpenLesson: (lessonId) =>
-                    _handleOpenLesson(context, lessonId),
-              ),
-            },
-          ),
+            ),
+            LearnReady() => _LearnReadyView(
+              key: const ValueKey<String>('learn-ready'),
+              state: state,
+              onRefresh: () => context.read<LearnCubit>().load(silent: true),
+              onStartLesson: ({presetId, focusInterest}) =>
+                  _handleStartLesson(
+                    context,
+                    presetId: presetId,
+                    focusInterest: focusInterest,
+                  ),
+              onRefillHearts: () => _handleRefillHearts(context),
+              onOpenReading: () => context.push(AppRoutes.reading),
+              onOpenLesson: (lessonId) =>
+                  _handleOpenLesson(context, lessonId),
+            ),
+          },
         ),
       ),
     );
@@ -136,11 +136,12 @@ final class const _LearnReadyView({
     final isBusy = state.isStartingLesson || state.isRefillingHearts;
     final recentLessons = state.recentLessons.take(3).toList();
     final viewportHeight = MediaQuery.sizeOf(context).height;
+    final topInset = MediaQuery.paddingOf(context).top;
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
     final isCompactViewport = viewportHeight < 640;
     final isShortViewport = viewportHeight < 720;
-    final topClearance = isCompactViewport
-        ? 112.0
-        : (isShortViewport ? 114.0 : 120.0);
+    final topClearance =
+        topInset + (isCompactViewport ? 96.0 : (isShortViewport ? 100.0 : 104.0));
 
     return Stack(
       children: [
@@ -151,7 +152,10 @@ final class const _LearnReadyView({
           onRefresh: onRefresh,
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: EdgeInsets.only(top: topClearance, bottom: 96),
+            padding: EdgeInsets.only(
+              top: topClearance,
+              bottom: 96 + bottomInset,
+            ),
             children: [
               Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -264,18 +268,46 @@ final class const _LearnReadyView({
           top: 0,
           left: 0,
           right: 0,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ColoredBox(
-                color: AppColors.canvas,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                  child: StickyWeeklyTracker(days: weekDays),
-                ),
+          height: topInset + 96,
+          child: const IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(gradient: AppGradients.topNavScrim),
+            ),
+          ),
+        ),
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          height: topInset + 108,
+          child: const IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: AppGradients.topLeftCornerScrim,
               ),
-              const EditorialScrim(direction: ScrimDirection.top, height: 24),
-            ],
+            ),
+          ),
+        ),
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          height: topInset + 108,
+          child: const IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: AppGradients.topRightCornerScrim,
+              ),
+            ),
+          ),
+        ),
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(16, topInset + 8, 16, 8),
+            child: StickyWeeklyTracker(days: weekDays),
           ),
         ),
       ],
@@ -729,7 +761,10 @@ final class const _LearnHeroSection({
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 ResourceStatusPill(
-                  icon: AppIcons.heart,
+                  leading: EditorialResourceIcon.heart(
+                    size: 16,
+                    depleted: !user.isPremium && user.hearts == 0,
+                  ),
                   text: user.isPremium
                       ? '∞'
                       : l10n.learnHeartsValue(user.hearts, 5),
@@ -739,7 +774,7 @@ final class const _LearnHeroSection({
                       : null,
                 ),
                 ResourceStatusPill(
-                  icon: AppIcons.diamond,
+                  leading: const EditorialResourceIcon.gem(size: 16),
                   text: formatNumber(user.gems),
                   onTap: () => context.push(AppRoutes.profileLedger),
                   semanticsLabel: l10n.learnGemsLedgerTooltip,

@@ -60,6 +60,7 @@ class FlowChannelLessonBuilder:
         focus_interest_lower: str | None,
         due_words_lower: set[str],
         chosen_types: set[ExerciseType],
+        recent_ages: Mapping[str, int],
         generator: _FloatGenerator,
     ) -> float:
         score = float(abs(candidate.difficulty - target_difficulty))
@@ -78,7 +79,17 @@ class FlowChannelLessonBuilder:
         is_new_type = candidate.type not in chosen_types
         if is_new_type and len(chosen_types) < self.k_min_distinct_exercise_types:
             score -= 20.0
-        return score + generator.random() * 2.0
+        age = recent_ages.get(candidate.id)
+        if age is not None:
+            if age == 0:
+                score += 1000.0
+            elif age <= 2:
+                score += 600.0
+            elif age <= 5:
+                score += 300.0
+            else:
+                score += 120.0
+        return score + generator.random() * 14.0
 
     def _pick_slot_candidate(
         self,
@@ -93,6 +104,7 @@ class FlowChannelLessonBuilder:
         user_interests_lower: set[str],
         focus_interest_lower: str | None,
         due_words_lower: set[str],
+        recent_ages: Mapping[str, int],
         generator: _FloatGenerator,
     ) -> ExerciseDomainModel:
         target_difficulty = clamp_int(user_elo + self.k_pacing_offsets[slot], 100, 3000)
@@ -119,6 +131,7 @@ class FlowChannelLessonBuilder:
                 focus_interest_lower,
                 due_words_lower,
                 chosen_types,
+                recent_ages,
                 generator,
             )
             if score < best_score:
@@ -142,6 +155,7 @@ class FlowChannelLessonBuilder:
         corridor_margin: int = 100,
         focus_interest: str | None = None,
         seed: int | None = None,
+        recent_exercise_ages: Mapping[str, int] | None = None,
     ) -> list[ExerciseDomainModel]:
         eligible_pool = [e for e in candidate_pool if not e.requires_media]
         if not eligible_pool:
@@ -163,14 +177,24 @@ class FlowChannelLessonBuilder:
             if focus_interest is not None and focus_interest.strip()
             else None
         )
+        recent_ages: Mapping[str, int] = recent_exercise_ages or {}
         user_elo = user.elo_rating
 
-        min_corridor = user_elo - corridor_margin
-        max_corridor = user_elo + corridor_margin
-        in_corridor = [e for e in eligible_pool if min_corridor <= e.difficulty <= max_corridor]
-        pool = (
-            in_corridor if len(in_corridor) >= self.k_lesson_exercise_count else list(eligible_pool)
+        pool: list[ExerciseDomainModel] = list(eligible_pool)
+        margins = (
+            corridor_margin,
+            max(corridor_margin, 200),
+            max(corridor_margin, 350),
+            max(corridor_margin, 550),
         )
+        for margin in margins:
+            min_corridor = user_elo - margin
+            max_corridor = user_elo + margin
+            in_corridor = [e for e in eligible_pool if min_corridor <= e.difficulty <= max_corridor]
+            fresh_count = sum(1 for e in in_corridor if e.id not in recent_ages)
+            if fresh_count >= self.k_lesson_exercise_count:
+                pool = in_corridor
+                break
 
         for slot in range(self.k_lesson_exercise_count):
             picked = self._pick_slot_candidate(
@@ -184,6 +208,7 @@ class FlowChannelLessonBuilder:
                 user_interests_lower=user_interests_lower,
                 focus_interest_lower=focus_interest_lower,
                 due_words_lower=due_words_lower,
+                recent_ages=recent_ages,
                 generator=generator,
             )
             chosen.append(picked)

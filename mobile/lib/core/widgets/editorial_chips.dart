@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/theme/app_colors.dart';
 import 'package:yazykoved_mobile/core/theme/app_icons.dart';
 import 'package:yazykoved_mobile/core/theme/app_tokens.dart';
@@ -19,48 +20,56 @@ final class const EditorialFilterChip({
   super.key,
 }) extends StatelessWidget {
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    selected: selected,
-    enabled: onTap != null,
-    label: label,
-    child: GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: AppMotion.chipTransition,
-        height: 42,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        decoration: ShapeDecoration(
-          color: selected ? cluster.chipFill : AppColors.surfaceSecondary,
-          shape: StadiumBorder(
-            side: BorderSide(
-              color: selected ? cluster.accent : AppColors.borderChip,
-              width: selected ? 1.5 : 1,
-            ),
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Flexible(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTypography.body.copyWith(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: selected ? cluster.accent : AppColors.inkBodySoft,
-                ),
+  Widget build(BuildContext context) {
+    final VoidCallback? tapCallback = onTap;
+    return Semantics(
+      button: true,
+      selected: selected,
+      enabled: tapCallback != null,
+      label: label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: tapCallback == null
+            ? null
+            : () {
+                AppHaptics.selection();
+                tapCallback();
+              },
+        child: AnimatedContainer(
+          duration: AppMotion.chipTransition,
+          height: 42,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          decoration: ShapeDecoration(
+            color: selected ? cluster.chipFill : AppColors.surfaceSecondary,
+            shape: StadiumBorder(
+              side: BorderSide(
+                color: selected ? cluster.accent : AppColors.borderChip,
+                width: selected ? 1.5 : 1,
               ),
             ),
-          ],
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.body.copyWith(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: selected ? cluster.accent : AppColors.inkBodySoft,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 final class const EditorialActionPresetPill({
@@ -73,7 +82,8 @@ final class const EditorialActionPresetPill({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final enabled = onTap != null;
+    final VoidCallback? tapCallback = onTap;
+    final enabled = tapCallback != null;
     final resolvedMeta = trailingMeta?.trim();
 
     return Semantics(
@@ -88,7 +98,12 @@ final class const EditorialActionPresetPill({
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           customBorder: const StadiumBorder(),
-          onTap: onTap,
+          onTap: tapCallback == null
+              ? null
+              : () {
+                  AppHaptics.lightTap();
+                  tapCallback();
+                },
           child: SizedBox(
             height: 44,
             child: Padding(
@@ -150,27 +165,35 @@ final class const EditorialAddChipButton({
   super.key,
 }) extends StatelessWidget {
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    enabled: onTap != null,
-    label: semanticsLabel,
-    child: Material(
-      color: AppColors.surfaceSecondary,
-      shape: const StadiumBorder(side: BorderSide(color: AppColors.borderChip)),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        customBorder: const StadiumBorder(),
-        onTap: onTap,
-        child: const SizedBox(
-          width: 54,
-          height: 42,
-          child: Center(
-            child: Icon(AppIcons.plus, size: 18, color: AppColors.inkPrimary),
+  Widget build(BuildContext context) {
+    final VoidCallback? tapCallback = onTap;
+    return Semantics(
+      button: true,
+      enabled: tapCallback != null,
+      label: semanticsLabel,
+      child: Material(
+        color: AppColors.surfaceSecondary,
+        shape: const StadiumBorder(side: BorderSide(color: AppColors.borderChip)),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: tapCallback == null
+              ? null
+              : () {
+                  AppHaptics.lightTap();
+                  tapCallback();
+                },
+          child: const SizedBox(
+            width: 54,
+            height: 42,
+            child: Center(
+              child: Icon(AppIcons.plus, size: 18, color: AppColors.inkPrimary),
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 final class const MonochromeChoiceCircle({
@@ -216,14 +239,20 @@ final class const MonochromeChoiceCircle({
         ? AspectRatio(aspectRatio: 1, child: circle)
         : SizedBox.square(dimension: fixedDiameter, child: circle);
 
+    final VoidCallback? tapCallback = onTap;
     return Semantics(
       button: true,
       selected: selected,
-      enabled: onTap != null,
+      enabled: tapCallback != null,
       label: label,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: onTap,
+        onTap: tapCallback == null
+            ? null
+            : () {
+                AppHaptics.selection();
+                tapCallback();
+              },
         child: sizedCircle,
       ),
     );
@@ -341,7 +370,10 @@ final class const _ScaleSegmentButton({
     label: label,
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: onTap,
+      onTap: () {
+        AppHaptics.selection();
+        onTap();
+      },
       child: AnimatedContainer(
         duration: AppMotion.chipTransition,
         width: 36,
@@ -371,7 +403,8 @@ final class const _RangeStepperButton({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final bool enabled = onPressed != null;
+    final VoidCallback? pressCallback = onPressed;
+    final bool enabled = pressCallback != null;
 
     return Semantics(
       button: true,
@@ -379,7 +412,12 @@ final class const _RangeStepperButton({
       label: semanticsLabel,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: onPressed,
+        onTap: pressCallback == null
+            ? null
+            : () {
+                AppHaptics.selection();
+                pressCallback();
+              },
         child: SizedBox(
           width: 32,
           height: 36,
@@ -426,45 +464,53 @@ final class const _UnderlineTabItem({
   required final VoidCallback? onTap,
 }) extends StatelessWidget {
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    selected: selected,
-    enabled: onTap != null,
-    label: label,
-    child: InkWell(
-      onTap: onTap,
-      overlayColor: const WidgetStatePropertyAll<Color>(Colors.transparent),
-      child: SizedBox(
-        height: 48,
-        child: Column(
-          children: [
-            Expanded(
-              child: Center(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTypography.rowTitle.copyWith(
-                      color: selected
-                          ? AppColors.inkPrimary
-                          : AppColors.inkSecondary,
+  Widget build(BuildContext context) {
+    final VoidCallback? tapCallback = onTap;
+    return Semantics(
+      button: true,
+      selected: selected,
+      enabled: tapCallback != null,
+      label: label,
+      child: InkWell(
+        onTap: tapCallback == null
+            ? null
+            : () {
+                AppHaptics.selection();
+                tapCallback();
+              },
+        overlayColor: const WidgetStatePropertyAll<Color>(Colors.transparent),
+        child: SizedBox(
+          height: 48,
+          child: Column(
+            children: [
+              Expanded(
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.rowTitle.copyWith(
+                        color: selected
+                            ? AppColors.inkPrimary
+                            : AppColors.inkSecondary,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-            AnimatedContainer(
-              duration: AppMotion.chipTransition,
-              height: 2,
-              color: selected ? AppColors.inkPrimary : Colors.transparent,
-            ),
-          ],
+              AnimatedContainer(
+                duration: AppMotion.chipTransition,
+                height: 2,
+                color: selected ? AppColors.inkPrimary : Colors.transparent,
+              ),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 final class const SegmentedPillBar({
@@ -509,33 +555,41 @@ final class const _SegmentedPillItem({
   required final VoidCallback? onTap,
 }) extends StatelessWidget {
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    selected: selected,
-    enabled: onTap != null,
-    label: label,
-    child: GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: AppMotion.chipTransition,
-        height: double.infinity,
-        alignment: Alignment.center,
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        decoration: ShapeDecoration(
-          shape: const StadiumBorder(),
-          color: selected ? AppColors.surfaceActiveSegment : Colors.transparent,
-        ),
-        child: Text(
-          label,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: AppTypography.caption.copyWith(
-            fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-            color: selected ? AppColors.inkPrimary : AppColors.inkSecondary,
+  Widget build(BuildContext context) {
+    final VoidCallback? tapCallback = onTap;
+    return Semantics(
+      button: true,
+      selected: selected,
+      enabled: tapCallback != null,
+      label: label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: tapCallback == null
+            ? null
+            : () {
+                AppHaptics.selection();
+                tapCallback();
+              },
+        child: AnimatedContainer(
+          duration: AppMotion.chipTransition,
+          height: double.infinity,
+          alignment: Alignment.center,
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          decoration: ShapeDecoration(
+            shape: const StadiumBorder(),
+            color: selected ? AppColors.surfaceActiveSegment : Colors.transparent,
+          ),
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTypography.caption.copyWith(
+              fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+              color: selected ? AppColors.inkPrimary : AppColors.inkSecondary,
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

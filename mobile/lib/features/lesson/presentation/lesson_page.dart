@@ -5,12 +5,14 @@ import 'package:go_router/go_router.dart';
 import 'package:lingua_math_core/lingua_math_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yazykoved_mobile/core/error/error_banner_presenter.dart';
+import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/l10n/l10n_extension.dart';
 import 'package:yazykoved_mobile/core/router/app_routes.dart';
 import 'package:yazykoved_mobile/core/speech/speech_recognizer.dart';
 import 'package:yazykoved_mobile/core/speech/speech_synthesizer.dart';
 import 'package:yazykoved_mobile/core/theme/design_system.dart';
 import 'package:yazykoved_mobile/core/utils/ru_formatters.dart';
+import 'package:yazykoved_mobile/core/utils/wire_mappers.dart';
 import 'package:yazykoved_mobile/features/lesson/domain/lesson_models.dart';
 import 'package:yazykoved_mobile/features/lesson/presentation/lesson_cubit.dart';
 import 'package:yazykoved_mobile/features/lesson/presentation/lesson_state.dart';
@@ -31,6 +33,8 @@ final class _LessonPageState()
     with WidgetsBindingObserver {
   int? _lastExerciseIndex;
   String? _lastLessonId;
+  LessonSessionStatus? _lastSessionStatus;
+  Type? _lastStateType;
 
   @override
   void initState() {
@@ -61,7 +65,20 @@ final class _LessonPageState()
   }
 
   void _handleStateTransition(LessonViewState state) {
+    final previousStatus = _lastSessionStatus;
+    final previousType = _lastStateType;
+    _lastStateType = state.runtimeType;
+
     if (state case final LessonActive active) {
+      final status = active.session.status;
+      if (status != previousStatus) {
+        if (status == LessonSessionStatus.feedbackGood) {
+          AppHaptics.success();
+        } else if (status == LessonSessionStatus.feedbackBad) {
+          AppHaptics.error();
+        }
+      }
+      _lastSessionStatus = status;
       if (_lastExerciseIndex != null &&
           (_lastExerciseIndex != active.session.currentIndex ||
               _lastLessonId != active.session.id)) {
@@ -70,10 +87,18 @@ final class _LessonPageState()
       }
       _lastExerciseIndex = active.session.currentIndex;
       _lastLessonId = active.session.id;
-    } else if (_lastExerciseIndex != null) {
-      unawaited(widget.speechSynthesizer.stop());
-      unawaited(widget.speechRecognizer.stop());
-      _lastExerciseIndex = null;
+    } else {
+      _lastSessionStatus = null;
+      if (state is LessonCompleted && previousType != LessonCompleted) {
+        AppHaptics.celebration();
+      } else if (state is LessonGameOver && previousType != LessonGameOver) {
+        AppHaptics.error();
+      }
+      if (_lastExerciseIndex != null) {
+        unawaited(widget.speechSynthesizer.stop());
+        unawaited(widget.speechRecognizer.stop());
+        _lastExerciseIndex = null;
+      }
     }
   }
 
@@ -393,7 +418,21 @@ final class const _LessonActiveView({
                                     (exercise.sentence?.trim().isEmpty ??
                                         true))) ...[
                                   Text(
-                                    exercise.question,
+                                    switch (exercise.type) {
+                                      ExerciseType.speaking =>
+                                        resolveSpeakingHeading(
+                                          exercise,
+                                          defaultReadAloudHeading:
+                                              l10n.lessonReadAloudHeading,
+                                        ),
+                                      ExerciseType.wordOrder =>
+                                        resolveWordOrderHeading(
+                                          exercise,
+                                          defaultArrangeWordsHeading:
+                                              l10n.lessonArrangeWordsHeading,
+                                        ),
+                                      _ => exercise.question,
+                                    },
                                     style: AppTypography.h2,
                                   ),
                                   const SizedBox(height: 20),
@@ -583,7 +622,10 @@ final class const _LessonTopBar({
             const SizedBox(width: 8),
           ],
           ResourceStatusPill(
-            icon: AppIcons.heart,
+            leading: EditorialResourceIcon.heart(
+              size: 16,
+              depleted: remainingHearts == 0,
+            ),
             text: '$remainingHearts',
             accentColor: remainingHearts <= 1
                 ? SemanticCluster.coral.accent

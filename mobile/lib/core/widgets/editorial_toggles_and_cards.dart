@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/theme/app_colors.dart';
 import 'package:yazykoved_mobile/core/theme/app_icons.dart';
 import 'package:yazykoved_mobile/core/theme/app_tokens.dart';
@@ -17,6 +18,7 @@ final class const EditorialToggleSwitch({
   required final bool value,
   required final ValueChanged<bool>? onChanged,
   final Color activeTrackColor = AppColors.inkPrimary,
+  final bool triggerHaptic = true,
   final String? semanticsLabel,
   super.key,
 }) extends StatelessWidget {
@@ -33,7 +35,14 @@ final class const EditorialToggleSwitch({
       label: semanticsLabel,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: callback == null ? null : () => callback(!value),
+        onTap: callback == null
+            ? null
+            : () {
+                if (triggerHaptic) {
+                  AppHaptics.toggle(isOn: !value);
+                }
+                callback(!value);
+              },
         child: AnimatedContainer(
           duration: AppMotion.toggleTransition,
           width: 52,
@@ -67,6 +76,7 @@ final class const PillToggleCard({
   required final ValueChanged<bool>? onChanged,
   final String? subtitle,
   final Color activeTrackColor = AppColors.inkPrimary,
+  final bool triggerHaptic = true,
   super.key,
 }) extends StatelessWidget {
   @override
@@ -82,7 +92,14 @@ final class const PillToggleCard({
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           customBorder: const StadiumBorder(),
-          onTap: callback == null ? null : () => callback(!value),
+          onTap: callback == null
+              ? null
+              : () {
+                  if (triggerHaptic) {
+                    AppHaptics.toggle(isOn: !value);
+                  }
+                  callback(!value);
+                },
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 66),
             child: Padding(
@@ -121,6 +138,7 @@ final class const PillToggleCard({
                     value: value,
                     onChanged: callback,
                     activeTrackColor: activeTrackColor,
+                    triggerHaptic: triggerHaptic,
                     semanticsLabel: title,
                   ),
                 ],
@@ -137,10 +155,12 @@ final class const SettingsListRow._({
   required final _SettingsRowVariant variant,
   required final String title,
   final IconData? leadingIcon,
+  final Widget? leading,
   final VoidCallback? onTap,
   final bool selected = false,
   final bool value = false,
   final ValueChanged<bool>? onChanged,
+  final bool triggerHaptic = true,
   final String? trailingText,
   final Widget? trailing,
   final bool showDivider = true,
@@ -150,6 +170,7 @@ final class const SettingsListRow._({
     required String title,
     required VoidCallback? onTap,
     IconData? leadingIcon,
+    Widget? leading,
     String? trailingText,
     Widget? trailing,
     bool showDivider = true,
@@ -158,6 +179,7 @@ final class const SettingsListRow._({
     variant: _SettingsRowVariant.navigation,
     title: title,
     leadingIcon: leadingIcon,
+    leading: leading,
     onTap: onTap,
     trailingText: trailingText,
     trailing: trailing,
@@ -185,6 +207,7 @@ final class const SettingsListRow._({
     required bool value,
     required ValueChanged<bool>? onChanged,
     IconData? leadingIcon,
+    bool triggerHaptic = true,
     bool showDivider = true,
     Key? key,
   }) => ._(
@@ -193,6 +216,7 @@ final class const SettingsListRow._({
     leadingIcon: leadingIcon,
     value: value,
     onChanged: onChanged,
+    triggerHaptic: triggerHaptic,
     showDivider: showDivider,
     key: key,
   );
@@ -200,12 +224,33 @@ final class const SettingsListRow._({
   @override
   Widget build(BuildContext context) {
     final IconData? icon = leadingIcon;
+    final Widget? customLeading = leading;
     final ValueChanged<bool>? toggleCallback = onChanged;
     final Widget? customTrailing = trailing;
     final String? trailingLabel = trailingText;
-    final VoidCallback? rowTap = variant == _SettingsRowVariant.toggle
-        ? (toggleCallback == null ? null : () => toggleCallback(!value))
-        : onTap;
+    final VoidCallback? tapCallback = onTap;
+    final VoidCallback? rowTap = switch (variant) {
+      _SettingsRowVariant.toggle => toggleCallback == null
+          ? null
+          : () {
+              if (triggerHaptic) {
+                AppHaptics.toggle(isOn: !value);
+              }
+              toggleCallback(!value);
+            },
+      _SettingsRowVariant.singleChoice => tapCallback == null
+          ? null
+          : () {
+              AppHaptics.selection();
+              tapCallback();
+            },
+      _SettingsRowVariant.navigation => tapCallback == null
+          ? null
+          : () {
+              AppHaptics.lightTap();
+              tapCallback();
+            },
+    };
 
     final bool isNavDisabled =
         variant == _SettingsRowVariant.navigation && rowTap == null;
@@ -245,6 +290,7 @@ final class const SettingsListRow._({
       _SettingsRowVariant.toggle => EditorialToggleSwitch(
         value: value,
         onChanged: toggleCallback,
+        triggerHaptic: triggerHaptic,
         semanticsLabel: title,
       ),
     };
@@ -273,7 +319,10 @@ final class const SettingsListRow._({
                   ),
                   child: Row(
                     children: [
-                      if (icon != null) ...[
+                      if (customLeading != null) ...[
+                        customLeading,
+                        const SizedBox(width: 14),
+                      ] else if (icon != null) ...[
                         Icon(icon, size: 22, color: leadingColor),
                         const SizedBox(width: 14),
                       ],
@@ -389,7 +438,12 @@ final class const CompactHistoryCard({
       label: '$title, $timestamp',
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: tapCallback,
+        onTap: tapCallback == null
+            ? null
+            : () {
+                AppHaptics.lightTap();
+                tapCallback();
+              },
         child: AmbientColorWashCard(
           cluster: cluster,
           height: 134,

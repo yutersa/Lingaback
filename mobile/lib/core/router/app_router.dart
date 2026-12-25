@@ -9,7 +9,6 @@ import 'package:yazykoved_mobile/core/security/onboarding_store.dart';
 import 'package:yazykoved_mobile/core/security/vocab_guide_store.dart';
 import 'package:yazykoved_mobile/core/speech/speech_recognizer.dart';
 import 'package:yazykoved_mobile/core/speech/speech_synthesizer.dart';
-import 'package:yazykoved_mobile/core/theme/design_system.dart';
 import 'package:yazykoved_mobile/core/utils/uuid_v7.dart';
 import 'package:yazykoved_mobile/features/auth/domain/auth_models.dart';
 import 'package:yazykoved_mobile/features/auth/domain/auth_repository.dart';
@@ -340,18 +339,8 @@ final class const _MainShellScaffold({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: Stack(
-      fit: StackFit.expand,
-      children: [
-        navigationShell,
-        const Positioned(
-          left: 0,
-          right: 0,
-          bottom: 0,
-          child: EditorialScrim(direction: ScrimDirection.bottom, height: 64),
-        ),
-      ],
-    ),
+    extendBody: true,
+    body: navigationShell,
     bottomNavigationBar: AppBottomNavBar(
       currentIndex: navigationShell.currentIndex,
       onTap: (index) => navigationShell.goBranch(

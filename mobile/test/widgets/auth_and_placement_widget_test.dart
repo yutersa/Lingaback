@@ -914,8 +914,7 @@ void main() {
       await tester.tap(find.text('Начать тест'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Android TTS'), findsOneWidget);
-      expect(find.text('Piper VITS'), findsOneWidget);
+      expect(find.text('Прослушать'), findsOneWidget);
       expect(find.text('Не могу сейчас слушать'), findsOneWidget);
 
       await tester.tap(find.text('Не могу сейчас слушать'));

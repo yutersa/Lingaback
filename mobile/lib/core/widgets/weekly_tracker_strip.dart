@@ -56,20 +56,25 @@ final class const _WeeklyDayColumn({
         : AppColors.inkPrimary;
 
     final Widget slotContent = switch (day.status) {
-      WeeklySlotStatus.pastEmpty || WeeklySlotStatus.todayEmpty => DecoratedBox(
+      WeeklySlotStatus.pastEmpty || WeeklySlotStatus.todayEmpty => const DecoratedBox(
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: AppColors.surfaceWeeklyPast,
-          border: Border.all(color: AppColors.borderHairline),
+          border: Border.fromBorderSide(
+            BorderSide(color: AppColors.borderWeeklySlot),
+          ),
         ),
-        child: const Center(
-          child: Icon(AppIcons.plus, size: 14, color: AppColors.inkTertiary),
+        child: Center(
+          child: Icon(AppIcons.plus, size: 14, color: AppColors.inkWeeklyPlus),
         ),
       ),
       WeeklySlotStatus.filled => DecoratedBox(
         decoration: const BoxDecoration(
           shape: BoxShape.circle,
           color: AppColors.surfaceWeeklyPast,
+          border: Border.fromBorderSide(
+            BorderSide(color: AppColors.borderWeeklyFilledSlot),
+          ),
         ),
         child: Center(
           child: SemanticGlyph(
@@ -83,6 +88,9 @@ final class const _WeeklyDayColumn({
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: AppColors.surfaceWeeklyFuture,
+          border: Border.fromBorderSide(
+            BorderSide(color: AppColors.borderWeeklyFutureSlot),
+          ),
         ),
       ),
     };

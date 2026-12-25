@@ -64,6 +64,7 @@ final class _VocabPageState() extends State<VocabPage> {
   @override
   Widget build(BuildContext context) {
     final topInset = MediaQuery.paddingOf(context).top;
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
     final topBarOffset = topInset + 76;
 
     return BlocListener<VocabCubit, VocabState>(
@@ -107,7 +108,12 @@ final class _VocabPageState() extends State<VocabPage> {
                     onRefresh: () =>
                         context.read<VocabCubit>().load(silent: true),
                     child: ListView(
-                      padding: EdgeInsets.fromLTRB(20, topBarOffset, 20, 104),
+                      padding: EdgeInsets.fromLTRB(
+                        20,
+                        topBarOffset,
+                        20,
+                        104 + bottomInset,
+                      ),
                       children: [
                         const SyncStatusBanner(),
                         _VocabFilterBar(

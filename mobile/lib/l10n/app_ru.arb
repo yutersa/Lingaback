@@ -798,7 +798,7 @@
     }
   },
   "ttsModelSystemShort": "Android TTS",
-  "ttsModelNeuralShort": "Piper VITS",
+  "ttsModelNeuralShort": "Phonon 31M",
   "ttsModelDownloading": "Загрузка модели · {percent}%",
   "@ttsModelDownloading": {
     "placeholders": {
@@ -807,5 +807,9 @@
       }
     }
   },
-  "ttsModelUnavailable": "Не удалось загрузить или запустить нейросеть озвучки"
+  "ttsModelUnavailable": "Не удалось загрузить или запустить нейросеть озвучки",
+  "lessonReadAloudHeading": "Прочитайте вслух",
+  "lessonArrangeWordsHeading": "Составьте фразу из слов",
+  "lessonPlayAudioSlowSpeed": "0.6×",
+  "profileHapticsTitle": "Виброотклик"
 }

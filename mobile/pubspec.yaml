@@ -31,8 +31,6 @@ dependencies:
   google_mlkit_genai_speech_recognition: ^0.4.2
   flutter_tts: ^4.2.5
   speech_to_text: ^7.5.0
-  sherpa_onnx: ^2.0.4
-  archive: ^4.8.0
   path_provider: ^2.1.7
 
   lingua_math_core:

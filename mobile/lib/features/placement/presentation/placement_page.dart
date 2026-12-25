@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lingua_math_core/lingua_math_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yazykoved_mobile/core/error/error_banner_presenter.dart';
+import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/l10n/l10n_extension.dart';
 import 'package:yazykoved_mobile/core/router/app_routes.dart';
 import 'package:yazykoved_mobile/core/speech/speech_recognizer.dart';
@@ -36,8 +37,6 @@ final class _PlacementPageState()
   String? _activeExerciseId;
   String? _selectedLeftKey;
   bool _hasPlayedAudio = false;
-  TtsEngineKind? _playingEngine;
-  TtsEngineKind _lastSelectedEngine = TtsEngineKind.system;
   double? _playingRate;
   double? _neuralDownloadProgress;
   String? _ttsErrorMessage;
@@ -98,7 +97,6 @@ final class _PlacementPageState()
     _matchedPairs.clear();
     _selectedLeftKey = null;
     _hasPlayedAudio = false;
-    _playingEngine = null;
     _playingRate = null;
     _neuralDownloadProgress = null;
     _ttsErrorMessage = null;
@@ -158,16 +156,15 @@ final class _PlacementPageState()
 
   Future<void> _playAudio(
     String speakable, {
-    TtsEngineKind? engine,
     double rate = 1.0,
   }) async {
     final synthesizer = widget.speechSynthesizer;
     if (synthesizer == null) {
       return;
     }
-    final resolvedEngine = engine ?? _lastSelectedEngine;
     final generation = ++_playGeneration;
-    if (_playingRate != null || _playingEngine != null) {
+    AppHaptics.lightTap();
+    if (_playingRate != null) {
       await synthesizer.stop();
       if (!mounted || generation != _playGeneration) {
         return;
@@ -175,30 +172,23 @@ final class _PlacementPageState()
     }
     setState(() {
       _hasPlayedAudio = true;
-      _lastSelectedEngine = resolvedEngine;
-      _playingEngine = resolvedEngine;
       _playingRate = rate;
       _ttsErrorMessage = null;
-      if (resolvedEngine != TtsEngineKind.neural) {
-        _neuralDownloadProgress = null;
-      }
     });
     try {
       if (synthesizer is MultiEngineSpeechSynthesizer) {
         await synthesizer.speakWithEngine(
           speakable,
-          engine: resolvedEngine,
+          engine: TtsEngineKind.neural,
           rate: rate,
-          onDownloadProgress: resolvedEngine == TtsEngineKind.neural
-              ? (progress) {
-                  if (!mounted || generation != _playGeneration) {
-                    return;
-                  }
-                  setState(() {
-                    _neuralDownloadProgress = progress >= 1.0 ? null : progress;
-                  });
-                }
-              : null,
+          onDownloadProgress: (progress) {
+            if (!mounted || generation != _playGeneration) {
+              return;
+            }
+            setState(() {
+              _neuralDownloadProgress = progress >= 1.0 ? null : progress;
+            });
+          },
         );
       } else {
         await synthesizer.speak(speakable, rate: rate);
@@ -217,11 +207,17 @@ final class _PlacementPageState()
           _ttsErrorMessage = context.l10n.ttsModelUnavailable;
         });
       }
+    } catch (_) {
+      if (mounted && generation == _playGeneration) {
+        setState(() {
+          _neuralDownloadProgress = null;
+          _ttsErrorMessage = context.l10n.ttsModelUnavailable;
+        });
+      }
     } finally {
       if (mounted && generation == _playGeneration) {
         setState(() {
           _playingRate = null;
-          _playingEngine = null;
           _neuralDownloadProgress = null;
         });
       }
@@ -272,6 +268,7 @@ final class _PlacementPageState()
       return;
     }
     if (_isListeningMic) {
+      AppHaptics.lightTap();
       setState(() {
         _isListeningMic = false;
       });
@@ -279,6 +276,7 @@ final class _PlacementPageState()
       return;
     }
 
+    AppHaptics.mediumImpact();
     final available = await recognizer.isAvailable();
     if (!mounted) {
       return;
@@ -329,9 +327,13 @@ final class _PlacementPageState()
     BuildContext context,
   ) => BlocConsumer<PlacementCubit, PlacementState>(
     listenWhen: (previous, current) =>
-        previous.bannerFailure != current.bannerFailure &&
-        current.bannerFailure != null,
+        (previous.bannerFailure != current.bannerFailure &&
+            current.bannerFailure != null) ||
+        previous.runtimeType != current.runtimeType,
     listener: (context, state) {
+      if (state is PlacementCompleted) {
+        AppHaptics.celebration();
+      }
       final failure = state.bannerFailure;
       if (failure == null) {
         return;
@@ -506,11 +508,29 @@ final class _PlacementPageState()
                                 : null,
                           )
                         else
-                          Text(exercise.question, style: AppTypography.h2),
+                          Text(
+                            switch (exercise.type) {
+                              ExerciseType.speaking => resolveSpeakingHeading(
+                                exercise,
+                                defaultReadAloudHeading:
+                                    l10n.lessonReadAloudHeading,
+                              ),
+                              ExerciseType.wordOrder => resolveWordOrderHeading(
+                                exercise,
+                                defaultArrangeWordsHeading:
+                                    l10n.lessonArrangeWordsHeading,
+                              ),
+                              _ => exercise.question,
+                            },
+                            style: AppTypography.h2,
+                          ),
                         if (exercise.sentence case final String sentence
                             when sentence.trim().isNotEmpty &&
-                                sentence.trim() !=
-                                    exercise.question.trim()) ...[
+                                sentence.trim() != exercise.question.trim() &&
+                                !(exercise.type == ExerciseType.speaking &&
+                                    exercise.question.toLowerCase().contains(
+                                      sentence.trim().toLowerCase(),
+                                    ))) ...[
                           const SizedBox(height: 10),
                           if (exercise.type == ExerciseType.fillBlank &&
                               FillBlankPromptText.containsBlank(sentence))
@@ -737,25 +757,34 @@ final class _PlacementPageState()
                 matchedPairs: _matchedPairs,
                 selectedLeftKey: _selectedLeftKey,
                 enabled: !state.isSubmitting,
-                onSelectLeft: (leftKey) => setState(() {
-                  if (_matchedPairs.containsKey(leftKey)) {
-                    _matchedPairs.remove(leftKey);
-                    _selectedLeftKey = null;
-                    context.read<PlacementCubit>().updateAnswer(
-                      _matchedPairs.length == pairs.length
-                          ? encodeMatchingPairs(_matchedPairs, pairs.keys)
-                          : '',
-                    );
-                  } else {
-                    _selectedLeftKey = _selectedLeftKey == leftKey
-                        ? null
-                        : leftKey;
-                  }
-                }),
+                onSelectLeft: (leftKey) {
+                  AppHaptics.selection();
+                  setState(() {
+                    if (_matchedPairs.containsKey(leftKey)) {
+                      _matchedPairs.remove(leftKey);
+                      _selectedLeftKey = null;
+                      context.read<PlacementCubit>().updateAnswer(
+                        _matchedPairs.length == pairs.length
+                            ? encodeMatchingPairs(_matchedPairs, pairs.keys)
+                            : '',
+                      );
+                    } else {
+                      _selectedLeftKey = _selectedLeftKey == leftKey
+                          ? null
+                          : leftKey;
+                    }
+                  });
+                },
                 onSelectRight: (rightValue) {
                   final leftKey = _selectedLeftKey;
                   if (leftKey == null) {
                     return;
+                  }
+                  final isCorrect = pairs[leftKey] == rightValue;
+                  if (isCorrect) {
+                    AppHaptics.success();
+                  } else {
+                    AppHaptics.error();
                   }
                   setState(() {
                     _matchedPairs.removeWhere((_, val) => val == rightValue);
@@ -866,13 +895,6 @@ final class _PlacementPageState()
     final l10n = context.l10n;
     final speakable = resolveSpeakableText(exercise);
     final isTranslationListening = isListeningTranslationExercise(exercise);
-    final synth = widget.speechSynthesizer;
-    final systemLabel = synth is MultiEngineSpeechSynthesizer
-        ? synth.describeEngine(TtsEngineKind.system)
-        : l10n.ttsModelSystemShort;
-    final neuralLabel = synth is MultiEngineSpeechSynthesizer
-        ? synth.describeEngine(TtsEngineKind.neural)
-        : l10n.ttsModelNeuralShort;
     final downloadProgress = _neuralDownloadProgress;
     final ttsError = _ttsErrorMessage;
 
@@ -886,54 +908,38 @@ final class _PlacementPageState()
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: _TtsEnginePillButton(
-                        icon: AppIcons.speakerHigh,
-                        label: systemLabel,
-                        cluster: SemanticCluster.mint,
-                        isActive:
-                            _playingEngine == TtsEngineKind.system &&
-                            _playingRate == 1.0,
-                        onPressed: state.isSubmitting
-                            ? null
-                            : () => unawaited(
-                                _playAudio(
-                                  speakable,
-                                  engine: TtsEngineKind.system,
-                                ),
-                              ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: _TtsEnginePillButton(
-                        icon: AppIcons.speakerHigh,
-                        label: neuralLabel,
-                        cluster: SemanticCluster.sky,
-                        isActive:
-                            _playingEngine == TtsEngineKind.neural &&
-                            _playingRate == 1.0,
-                        onPressed: state.isSubmitting
-                            ? null
-                            : () => unawaited(
-                                _playAudio(
-                                  speakable,
-                                  engine: TtsEngineKind.neural,
-                                ),
-                              ),
-                      ),
-                    ),
-                  ],
+                _TtsEnginePillButton(
+                  icon: AppIcons.speakerHigh,
+                  label: l10n.placementPlayAudio,
+                  cluster: SemanticCluster.mint,
+                  isActive: _playingRate == 1.0,
+                  onPressed: state.isSubmitting
+                      ? null
+                      : () => unawaited(_playAudio(speakable)),
+                ),
+                const SizedBox(height: 10),
+                _PlacementSlowSpeedBar(
+                  label: l10n.lessonPlayAudioSlow,
+                  speedLabel: l10n.lessonPlayAudioSlowSpeed,
+                  cluster: SemanticCluster.mint,
+                  isActive: _playingRate == 0.6,
+                  onPressed: state.isSubmitting
+                      ? null
+                      : () => unawaited(_playAudio(speakable, rate: 0.6)),
                 ),
                 if (downloadProgress != null) ...[
                   const SizedBox(height: 10),
+                  EditorialProgressBar(
+                    progress: downloadProgress,
+                    cluster: SemanticCluster.mint,
+                    height: 3.5,
+                  ),
+                  const SizedBox(height: 6),
                   Text(
                     l10n.ttsModelDownloading((downloadProgress * 100).round()),
                     textAlign: TextAlign.center,
-                    style: AppTypography.meta.copyWith(
-                      color: SemanticCluster.sky.accent,
+                    style: AppTypography.tabular(AppTypography.meta).copyWith(
+                      color: SemanticCluster.mint.accent,
                     ),
                   ),
                 ],
@@ -948,7 +954,7 @@ final class _PlacementPageState()
                   ),
                 ],
                 if (_isAudioTextRevealed) ...[
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 10),
                   DecoratedBox(
                     decoration: BoxDecoration(
                       color: AppColors.surfacePrimary,
@@ -964,54 +970,37 @@ final class _PlacementPageState()
                     ),
                   ),
                 ],
-                const SizedBox(height: 12),
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 10,
-                  runSpacing: 8,
-                  children: [
-                    _ActivePulseHalo(
-                      active: _playingRate == 0.6,
-                      color: SemanticCluster.mint.accent,
-                      child: SecondaryGhostPillButton(
-                        label: l10n.lessonPlayAudioSlow,
-                        onPressed: state.isSubmitting
-                            ? null
-                            : () => unawaited(
-                                _playAudio(
-                                  speakable,
-                                  engine: _lastSelectedEngine,
-                                  rate: 0.6,
-                                ),
-                              ),
-                      ),
-                    ),
-                    if (isTranslationListening && !_isAudioTextRevealed)
-                      SecondaryGhostPillButton(
-                        label: l10n.lessonShowAudioText,
-                        onPressed: state.isSubmitting
-                            ? null
-                            : () => setState(() {
-                                _isAudioTextRevealed = true;
-                              }),
-                      )
-                    else if (!isTranslationListening)
-                      SecondaryGhostPillButton(
-                        label: l10n.lessonCantListenNow,
-                        onPressed: state.isSubmitting
-                            ? null
-                            : () => unawaited(
-                                _confirmAndSkipExerciseType(
-                                  context,
-                                  ExerciseType.listening,
-                                ),
-                              ),
-                      ),
-                  ],
-                ),
               ],
             ),
           ),
+          if (isTranslationListening && !_isAudioTextRevealed) ...[
+            const SizedBox(height: 10),
+            Center(
+              child: SecondaryGhostPillButton(
+                label: l10n.lessonShowAudioText,
+                onPressed: state.isSubmitting
+                    ? null
+                    : () => setState(() {
+                        _isAudioTextRevealed = true;
+                      }),
+              ),
+            ),
+          ] else if (!isTranslationListening) ...[
+            const SizedBox(height: 10),
+            Center(
+              child: SecondaryGhostPillButton(
+                label: l10n.lessonCantListenNow,
+                onPressed: state.isSubmitting
+                    ? null
+                    : () => unawaited(
+                        _confirmAndSkipExerciseType(
+                          context,
+                          ExerciseType.listening,
+                        ),
+                      ),
+              ),
+            ),
+          ],
           const SizedBox(height: 16),
         ],
         if (options.isNotEmpty)
@@ -1631,6 +1620,9 @@ final class const _MatchingPairsInput({
     final leftKeys = pairs.keys.toList(growable: false);
     final rightValues = pairs.values.toList(growable: false);
     final matchedValues = matchedPairs.values.toSet();
+    final rowCount = leftKeys.length > rightValues.length
+        ? leftKeys.length
+        : rightValues.length;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1640,46 +1632,39 @@ final class const _MatchingPairsInput({
           style: AppTypography.meta,
         ),
         const SizedBox(height: 12),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (var i = 0; i < leftKeys.length; i++) ...[
-                    if (i > 0) const SizedBox(height: 10),
-                    _PairButton(
-                      label: leftKeys[i],
-                      isSelected: selectedLeftKey == leftKeys[i],
-                      isMatched: matchedPairs.containsKey(leftKeys[i]),
-                      enabled: enabled,
-                      onTap: () => onSelectLeft(leftKeys[i]),
-                    ),
-                  ],
-                ],
-              ),
+        for (var i = 0; i < rowCount; i++) ...[
+          if (i > 0) const SizedBox(height: 10),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: i < leftKeys.length
+                      ? _PairButton(
+                          label: leftKeys[i],
+                          isSelected: selectedLeftKey == leftKeys[i],
+                          isMatched: matchedPairs.containsKey(leftKeys[i]),
+                          enabled: enabled,
+                          onTap: () => onSelectLeft(leftKeys[i]),
+                        )
+                      : const SizedBox.shrink(),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: i < rightValues.length
+                      ? _PairButton(
+                          label: rightValues[i],
+                          isSelected: false,
+                          isMatched: matchedValues.contains(rightValues[i]),
+                          enabled: enabled,
+                          onTap: () => onSelectRight(rightValues[i]),
+                        )
+                      : const SizedBox.shrink(),
+                ),
+              ],
             ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (var i = 0; i < rightValues.length; i++) ...[
-                    if (i > 0) const SizedBox(height: 10),
-                    _PairButton(
-                      label: rightValues[i],
-                      isSelected: false,
-                      isMatched: matchedValues.contains(rightValues[i]),
-                      enabled: enabled,
-                      onTap: () => onSelectRight(rightValues[i]),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ],
     );
   }
@@ -1723,7 +1708,7 @@ final class const _PairButton({
             borderRadius: BorderRadius.circular(AppRadii.actionRow),
             onTap: enabled ? onTap : null,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 52),
+              constraints: const BoxConstraints(minHeight: 54),
               child: Padding(
                 padding: const EdgeInsets.all(12),
                 child: Center(
@@ -1872,7 +1857,7 @@ final class const _TtsEnginePillButton({
       toggled: isActive,
       label: label,
       child: SizedBox(
-        height: 52,
+        height: 50,
         child: Material(
           color: background,
           shape: StadiumBorder(side: side),
@@ -1899,6 +1884,86 @@ final class const _TtsEnginePillButton({
                     ),
                   ),
                 ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+final class const _PlacementSlowSpeedBar({
+  required final String label,
+  required final String speedLabel,
+  required final SemanticCluster cluster,
+  required final bool isActive,
+  required final VoidCallback? onPressed,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final enabled = onPressed != null;
+    final foreground = isActive
+        ? cluster.accent
+        : (enabled ? AppColors.inkBodySoft : AppColors.inkTertiary);
+    final secondaryColor = isActive
+        ? cluster.accent
+        : (enabled ? AppColors.inkSecondary : AppColors.inkTertiary);
+    final background = isActive ? cluster.chipFill : AppColors.surfacePrimary;
+    final side = isActive
+        ? BorderSide(color: cluster.accent, width: 1.5)
+        : const BorderSide(color: AppColors.borderHairline);
+
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      toggled: isActive,
+      label: '$label $speedLabel',
+      child: SizedBox(
+        width: double.infinity,
+        height: 40,
+        child: Material(
+          color: background,
+          shape: StadiumBorder(side: side),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            customBorder: const StadiumBorder(),
+            onTap: onPressed,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Center(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      AppIcons.clock,
+                      size: 15,
+                      color: isActive
+                          ? cluster.accent
+                          : (enabled
+                                ? AppColors.inkSecondary
+                                : AppColors.inkTertiary),
+                    ),
+                    const SizedBox(width: 7),
+                    Flexible(
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.meta.copyWith(
+                          fontWeight: FontWeight.w500,
+                          color: foreground,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      speedLabel,
+                      style: AppTypography.tabular(AppTypography.caption)
+                          .copyWith(color: secondaryColor),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

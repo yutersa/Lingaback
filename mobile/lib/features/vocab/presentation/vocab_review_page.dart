@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yazykoved_mobile/core/error/error_banner_presenter.dart';
+import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/l10n/l10n_extension.dart';
 import 'package:yazykoved_mobile/core/security/vocab_guide_store.dart';
 import 'package:yazykoved_mobile/core/theme/design_system.dart';
@@ -95,9 +96,14 @@ final class _VocabReviewPageState() extends State<VocabReviewPage> {
       final currTick = current is VocabReviewActive ? current.bannerTick : 0;
       final enteredActive =
           current is VocabReviewActive && previous is! VocabReviewActive;
-      return currTick > prevTick || enteredActive;
+      final enteredCompleted =
+          current is VocabReviewCompleted && previous is! VocabReviewCompleted;
+      return currTick > prevTick || enteredActive || enteredCompleted;
     },
     listener: (context, state) {
+      if (state is VocabReviewCompleted) {
+        AppHaptics.celebration();
+      }
       _scheduleAutoGuideIfNeeded(state);
       if (state case VocabReviewActive(:final bannerFailure?)) {
         ErrorBannerHost.maybeOf(context)?.presentForeground(bannerFailure);
@@ -190,6 +196,15 @@ final class _ReviewActiveViewState() extends State<_ReviewActiveView> {
   int _lastExitDirection = -1;
 
   void _rate(VocabReviewRating rating, int direction) {
+    switch (rating) {
+      case VocabReviewRating.again:
+        AppHaptics.error();
+      case VocabReviewRating.hard:
+        AppHaptics.lightTap();
+      case VocabReviewRating.good:
+      case VocabReviewRating.easy:
+        AppHaptics.success();
+    }
     _lastExitDirection = direction;
     unawaited(context.read<VocabReviewCubit>().rateCurrent(rating));
   }

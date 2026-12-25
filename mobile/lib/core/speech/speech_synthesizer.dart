@@ -1,8 +1,11 @@
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
-import 'package:yazykoved_mobile/core/speech/sherpa_onnx_tts_adapter.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:yazykoved_mobile/core/speech/phonon_tts_adapter.dart';
 
-export 'package:yazykoved_mobile/core/speech/sherpa_onnx_tts_adapter.dart'
+export 'package:yazykoved_mobile/core/speech/phonon_tts_adapter.dart'
     show NeuralTtsAdapter, TtsEngineException;
 
 enum TtsEngineKind() {
@@ -47,8 +50,15 @@ abstract interface class TtsFallbackAdapter() {
   Future<void> stop();
 }
 
-final class FlutterTtsAdapter([FlutterTts? providedTts])
-    implements TtsFallbackAdapter {
+final class FlutterTtsAdapter({
+  FlutterTts? providedTts,
+  MethodChannel playbackChannel = const MethodChannel(
+    'yazykoved/mlkit_genai_tts',
+  ),
+  Future<Directory> Function()? tempDirProvider,
+  double volumeBoostGain = 1.35,
+  bool? useBoostedPlaybackOverride,
+}) implements TtsFallbackAdapter {
   static const List<String> _neuralVoiceMarkers = <String>[
     'tpf',
     'tpd',
@@ -63,9 +73,15 @@ final class FlutterTtsAdapter([FlutterTts? providedTts])
   ];
 
   FlutterTts? _tts = providedTts;
+  final MethodChannel _playbackChannel = playbackChannel;
+  final Future<Directory> Function()? _tempDirProvider = tempDirProvider;
+  final double _volumeBoostGain = volumeBoostGain;
+  final bool? _useBoostedPlaybackOverride = useBoostedPlaybackOverride;
   bool _isConfigured = false;
   String? _configuredLocale;
   String _activeEngineLabel = 'Android TTS';
+  int _speakGeneration = 0;
+  bool _isPlayingBoosted = false;
 
   String get shortLabel => _activeEngineLabel;
 
@@ -158,6 +174,9 @@ final class FlutterTtsAdapter([FlutterTts? providedTts])
 
     await _ignoreErrors(() async {
       await tts.awaitSpeakCompletion(true);
+    });
+    await _ignoreErrors(() async {
+      await tts.awaitSynthCompletion(true);
     });
 
     await _ignoreErrors(() async {
@@ -255,6 +274,63 @@ final class FlutterTtsAdapter([FlutterTts? providedTts])
     }
   }
 
+  Future<void> _stopBoostedPlayback() async {
+    if (!_isPlayingBoosted) {
+      return;
+    }
+    _isPlayingBoosted = false;
+    await _ignoreErrors(() async {
+      await _playbackChannel.invokeMethod<void>('stop');
+    });
+  }
+
+  Future<bool> _speakBoosted(
+    FlutterTts tts,
+    String text,
+    int generation,
+  ) async {
+    File? wavFile;
+    try {
+      final dir = await (_tempDirProvider ?? getTemporaryDirectory)();
+      final file = File(
+        '${dir.path}${Platform.pathSeparator}yazykoved_tts_$generation.wav',
+      );
+      wavFile = file;
+      final Object? synthResult = await tts
+          .synthesizeToFile(text, file.path, true)
+          .timeout(const Duration(seconds: 6), onTimeout: () => 0);
+      if (generation != _speakGeneration) {
+        return true;
+      }
+      final synthOk =
+          synthResult == 1 || synthResult == true || synthResult == '1';
+      if (!synthOk || !file.existsSync() || await file.length() <= 44) {
+        return false;
+      }
+      _isPlayingBoosted = true;
+      final played = await _playbackChannel.invokeMethod<bool>(
+        'playWavBoosted',
+        <String, Object?>{'path': file.path, 'gain': _volumeBoostGain},
+      );
+      return played == true || generation != _speakGeneration;
+    } on MissingPluginException {
+      return false;
+    } on PlatformException {
+      return false;
+    } on Exception {
+      return false;
+    } finally {
+      _isPlayingBoosted = false;
+      if (wavFile != null && wavFile.existsSync()) {
+        try {
+          await wavFile.delete();
+        } on Exception {
+          await Future<void>.value();
+        }
+      }
+    }
+  }
+
   @override
   Future<void> speak(
     String text, {
@@ -262,15 +338,29 @@ final class FlutterTtsAdapter([FlutterTts? providedTts])
     required double rate,
   }) async {
     final tts = _instance;
+    final generation = ++_speakGeneration;
+    await _stopBoostedPlayback();
     await _configureIfNeeded(tts, locale);
     final normalizedRate = (rate * 0.45).clamp(0.15, 0.9);
     await tts.stop();
     await tts.setSpeechRate(normalizedRate);
+    if (generation != _speakGeneration) {
+      return;
+    }
+    final useBoosted = _useBoostedPlaybackOverride ?? Platform.isAndroid;
+    if (useBoosted) {
+      final boostedHandled = await _speakBoosted(tts, text, generation);
+      if (boostedHandled || generation != _speakGeneration) {
+        return;
+      }
+    }
     await tts.speak(text);
   }
 
   @override
   Future<void> stop() async {
+    _speakGeneration += 1;
+    await _stopBoostedPlayback();
     if (_tts == null) {
       return;
     }
@@ -299,11 +389,11 @@ final class HybridSpeechSynthesizer({
   bool _disposed = false;
 
   TtsFallbackAdapter get _fallback => _fallbackInstance ??=
-      _providedFallback ?? FlutterTtsAdapter(_providedFlutterTts);
+      _providedFallback ?? FlutterTtsAdapter(providedTts: _providedFlutterTts);
 
   NeuralTtsAdapter get _neural =>
       _neuralInstance ??=
-          _providedNeural ?? SherpaOnnxTtsAdapter(channel: _channel);
+          _providedNeural ?? PhononTtsAdapter(channel: _channel);
 
   @override
   String describeEngine(TtsEngineKind engine) => switch (engine) {

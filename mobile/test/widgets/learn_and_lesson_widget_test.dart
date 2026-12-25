@@ -21,6 +21,8 @@ import 'package:yazykoved_mobile/features/learn/domain/learn_models.dart';
 import 'package:yazykoved_mobile/features/learn/domain/learn_repository.dart';
 import 'package:yazykoved_mobile/features/lesson/domain/lesson_models.dart';
 import 'package:yazykoved_mobile/features/lesson/domain/lesson_repository.dart';
+import 'package:yazykoved_mobile/features/lesson/presentation/widgets/lesson_exercise_input.dart';
+import 'package:yazykoved_mobile/l10n/generated/app_localizations.dart';
 
 import '../database/sqlite_test_bootstrap.dart';
 
@@ -882,10 +884,10 @@ void main() {
       await tester.tap(find.text('Дальше'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Android TTS'), findsOneWidget);
-      expect(find.text('Piper VITS'), findsOneWidget);
+      expect(find.text('Прослушать'), findsOneWidget);
+      expect(find.text('0.6×'), findsOneWidget);
       expect(find.text('Не могу сейчас слушать'), findsOneWidget);
-      await tester.tap(find.text('Android TTS'));
+      await tester.tap(find.text('Прослушать'));
       await tester.pump();
       await tester.tap(find.text('Медленно'));
       await tester.pump();
@@ -909,6 +911,10 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Дальше'));
       await tester.pumpAndSettle();
+
+      expect(find.text('Read aloud: Hello world'), findsNothing);
+      expect(find.text('Прочитайте вслух'), findsOneWidget);
+      expect(find.text('Hello world'), findsOneWidget);
 
       await tester.tap(find.text('Проверить тишину'));
       await tester.pumpAndSettle();
@@ -1047,6 +1053,70 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();
       await tester.runAsync(deps.dispose);
+    },
+  );
+
+  testWidgets(
+    'LessonExerciseInput equalizes matching pair tile heights when right label wraps',
+    (WidgetTester tester) async {
+      _configureSmallRuViewport(tester);
+      final synth = _FakeSpeechSynthesizer();
+      final recog = _FakeSpeechRecognizer();
+      const longRight = 'посадочный талон для международного рейса';
+      const pairsExercise = ExerciseDomainModel(
+        id: 'ex-pairs-wrap',
+        type: ExerciseType.matchingPairs,
+        question: 'Match pairs',
+        correctAnswer: '',
+        acceptableAnswers: <String>[],
+        pairs: <String, String>{
+          'boarding pass': longRight,
+          'luggage': 'багаж',
+        },
+        topic: 'travel',
+        level: CefrLevel.a1,
+        difficulty: 950,
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('ru'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: Padding(
+              padding: const EdgeInsets.all(20),
+              child: LessonExerciseInput(
+                exercise: pairsExercise,
+                currentAnswer: '',
+                isEnabled: true,
+                isSilenceForgivenessActive: false,
+                speechSynthesizer: synth,
+                speechRecognizer: recog,
+                onAnswerChanged: (_) {},
+                onPronunciationCaptured: (_) async {},
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final leftRect = tester.getRect(
+        find.ancestor(
+          of: find.text('boarding pass'),
+          matching: find.byType(AnimatedContainer),
+        ),
+      );
+      final rightRect = tester.getRect(
+        find.ancestor(
+          of: find.text(longRight),
+          matching: find.byType(AnimatedContainer),
+        ),
+      );
+
+      expect(leftRect.height, rightRect.height);
+      expect(leftRect.height, greaterThan(54));
     },
   );
 }

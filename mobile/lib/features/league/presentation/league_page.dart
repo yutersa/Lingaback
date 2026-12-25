@@ -21,6 +21,7 @@ final class const LeaguePage({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final topInset = MediaQuery.paddingOf(context).top;
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return BlocListener<LeagueCubit, LeagueState>(
       listenWhen: (previous, current) {
@@ -51,7 +52,12 @@ final class const LeaguePage({super.key}) extends StatelessWidget {
                   onRefresh: () =>
                       context.read<LeagueCubit>().load(silent: true),
                   child: ListView(
-                    padding: EdgeInsets.fromLTRB(20, topInset + 116, 20, 100),
+                    padding: EdgeInsets.fromLTRB(
+                      20,
+                      topInset + 116,
+                      20,
+                      100 + bottomInset,
+                    ),
                     children: [
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -138,7 +144,9 @@ final class const LeaguePage({super.key}) extends StatelessWidget {
                                 Padding(
                                   padding: const EdgeInsets.only(top: 2),
                                   child: ResourceStatusPill(
-                                    icon: AppIcons.diamond,
+                                    leading: const EditorialResourceIcon.gem(
+                                      size: 16,
+                                    ),
                                     text: formatNumber(
                                       loaded.dashboard.balance.gems,
                                     ),
@@ -309,10 +317,9 @@ final class const _QuestCard({
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      AppIcons.diamond,
-                      size: 14,
-                      color: SemanticCluster.mint.accent,
+                    const EditorialResourceIcon.gem(
+                      size: 15,
+                      cluster: SemanticCluster.mint,
                     ),
                     const SizedBox(width: 4),
                     Text(
@@ -472,7 +479,7 @@ final class const _ShopItemCard({
                 else
                   EditorialPricePillButton(
                     label: priceText,
-                    icon: AppIcons.diamond,
+                    leading: const EditorialResourceIcon.gem(size: 16),
                     isLoading: isLoading,
                     onPressed: onPressed,
                   ),

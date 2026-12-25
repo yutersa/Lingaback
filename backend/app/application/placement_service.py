@@ -1,3 +1,4 @@
+import hashlib
 from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime, timedelta
 from typing import Final
@@ -53,6 +54,13 @@ def _parse_answer_record(item: Mapping[str, object]) -> PlacementAnswerRecord:
     )
 
 
+def _session_tie_key(session_id: UUID, exercise_id: UUID) -> bytes:
+    return hashlib.blake2b(
+        f"{session_id}:{exercise_id}".encode(),
+        digest_size=8,
+    ).digest()
+
+
 def select_next_exercise(
     exercises: Sequence[ExerciseRow],
     *,
@@ -61,6 +69,7 @@ def select_next_exercise(
     shuffle_secret: str,
     session_id: UUID,
     excluded_types: frozenset[str] = frozenset(),
+    prior_seen_ids: frozenset[UUID] = frozenset(),
 ) -> ExerciseSummary | None:
     if not exercises:
         return None
@@ -68,13 +77,15 @@ def select_next_exercise(
     candidate_pool = eligible if eligible else list(exercises)
     unused = [ex for ex in candidate_pool if ex.id not in answered_ids]
     pool = unused if unused else candidate_pool
+    fresh = [ex for ex in pool if ex.id not in prior_seen_ids]
+    selection_pool = fresh if fresh else pool
     calc = EloIrtCalculator()
     chosen = min(
-        pool,
+        selection_pool,
         key=lambda ex: (
-            -calc.calculate_fisher_information(target_difficulty, ex.difficulty_elo),
-            abs(ex.difficulty_elo - target_difficulty),
-            str(ex.id),
+            abs(ex.difficulty_elo - target_difficulty) // 60,
+            -round(calc.calculate_fisher_information(target_difficulty, ex.difficulty_elo), 2),
+            _session_tie_key(session_id, ex.id),
         ),
     )
     return build_exercise_summary(
@@ -89,6 +100,7 @@ def _build_placement_response(
     exercises: Sequence[ExerciseRow],
     *,
     shuffle_secret: str,
+    prior_seen_ids: frozenset[UUID] = frozenset(),
 ) -> PlacementSessionResponse:
     history = [_parse_answer_record(item) for item in session.answers_history]
     answered_ids = {rec.exercise_id for rec in history}
@@ -102,6 +114,7 @@ def _build_placement_response(
             shuffle_secret=shuffle_secret,
             session_id=session.id,
             excluded_types=frozenset(session.excluded_types),
+            prior_seen_ids=prior_seen_ids,
         )
     )
     estimated_level = CefrLevel(DomainCefrLevel.from_elo(session.current_estimated_elo).label)
@@ -189,10 +202,18 @@ async def start_placement_test(
             initial_elo=initial_state.current_estimated_elo,
             initial_target_difficulty=initial_state.current_target_difficulty,
         )
+        prior_seen_ids = frozenset(
+            await lesson_repo.get_recent_user_exercise_recency(
+                conn,
+                user_id=principal.user_id,
+                before=session.started_at,
+            )
+        )
         return _build_placement_response(
             session,
             exercises,
             shuffle_secret=settings.jwt_secret_key.get_secret_value(),
+            prior_seen_ids=prior_seen_ids,
         )
 
     replay = await replay_mutation(
@@ -225,10 +246,18 @@ async def get_placement_state(
     if session is None:
         raise CatalogException("PLACEMENT_NOT_FOUND")
     exercises = await lesson_repo.list_playable_exercises(conn)
+    prior_seen_ids = frozenset(
+        await lesson_repo.get_recent_user_exercise_recency(
+            conn,
+            user_id=principal.user_id,
+            before=session.started_at,
+        )
+    )
     return _build_placement_response(
         session,
         exercises,
         shuffle_secret=settings.jwt_secret_key.get_secret_value(),
+        prior_seen_ids=prior_seen_ids,
     )
 
 
@@ -294,6 +323,13 @@ async def submit_placement_answer(
                 "VALIDATION_ERROR",
                 details=(ErrorDetailItem(field="exercise_id", issue="exercise already answered"),),
             )
+        prior_seen_ids = frozenset(
+            await lesson_repo.get_recent_user_exercise_recency(
+                conn,
+                user_id=principal.user_id,
+                before=session.started_at,
+            )
+        )
         expected_next = select_next_exercise(
             all_exercises,
             target_difficulty=session.current_target_difficulty,
@@ -301,6 +337,7 @@ async def submit_placement_answer(
             shuffle_secret=settings.jwt_secret_key.get_secret_value(),
             session_id=session.id,
             excluded_types=frozenset(session.excluded_types),
+            prior_seen_ids=prior_seen_ids,
         )
         if expected_next is None or expected_next.id != request_body.exercise_id:
             raise CatalogException(
@@ -362,6 +399,7 @@ async def submit_placement_answer(
             saved_session,
             all_exercises,
             shuffle_secret=settings.jwt_secret_key.get_secret_value(),
+            prior_seen_ids=prior_seen_ids,
         )
 
     payload: dict[str, object] = {
@@ -407,6 +445,13 @@ async def skip_placement_exercise_type(
         all_exercises = await lesson_repo.list_playable_exercises(conn)
         existing_history = [_parse_answer_record(item) for item in session.answers_history]
         answered_ids = {rec.exercise_id for rec in existing_history}
+        prior_seen_ids = frozenset(
+            await lesson_repo.get_recent_user_exercise_recency(
+                conn,
+                user_id=principal.user_id,
+                before=session.started_at,
+            )
+        )
         expected_next = select_next_exercise(
             all_exercises,
             target_difficulty=session.current_target_difficulty,
@@ -414,6 +459,7 @@ async def skip_placement_exercise_type(
             shuffle_secret=settings.jwt_secret_key.get_secret_value(),
             session_id=session.id,
             excluded_types=frozenset(session.excluded_types),
+            prior_seen_ids=prior_seen_ids,
         )
         if (
             expected_next is None
@@ -442,6 +488,7 @@ async def skip_placement_exercise_type(
             saved_session,
             all_exercises,
             shuffle_secret=settings.jwt_secret_key.get_secret_value(),
+            prior_seen_ids=prior_seen_ids,
         )
 
     payload: dict[str, object] = {

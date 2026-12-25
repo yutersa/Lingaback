@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lingua_math_core/lingua_math_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yazykoved_mobile/core/error/error_banner_presenter.dart';
+import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/l10n/l10n_extension.dart';
 import 'package:yazykoved_mobile/core/router/app_routes.dart';
 import 'package:yazykoved_mobile/core/theme/design_system.dart';
@@ -61,6 +62,7 @@ final class _ProfilePageState() extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     final topInset = MediaQuery.paddingOf(context).top;
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return BlocListener<ProfileCubit, ProfileState>(
       listenWhen: (previous, current) {
@@ -93,7 +95,12 @@ final class _ProfilePageState() extends State<ProfilePage> {
                   onRefresh: () =>
                       context.read<ProfileCubit>().load(silent: true),
                   child: ListView(
-                    padding: EdgeInsets.fromLTRB(0, topInset + 84, 0, 108),
+                    padding: EdgeInsets.fromLTRB(
+                      0,
+                      topInset + 84,
+                      0,
+                      108 + bottomInset,
+                    ),
                     children: [
                       const Padding(
                         padding: EdgeInsets.symmetric(horizontal: 20),
@@ -391,10 +398,22 @@ final class const _SettingsSection({
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SettingsListRow.navigation(
-          leadingIcon: AppIcons.diamond,
+          leading: const EditorialResourceIcon.gem(size: 20),
           title: l10n.profileLedgerTitle,
           trailingText: formatNumber(user.gems),
           onTap: isBusy ? null : onOpenLedger,
+        ),
+        ValueListenableBuilder<bool>(
+          valueListenable: AppHaptics.enabledListenable,
+          builder: (context, hapticsEnabled, _) => SettingsListRow.toggle(
+            leadingIcon: AppIcons.vibrate,
+            title: l10n.profileHapticsTitle,
+            value: hapticsEnabled,
+            triggerHaptic: false,
+            onChanged: isBusy
+                ? null
+                : (next) => unawaited(AppHaptics.setEnabled(next)),
+          ),
         ),
         Padding(
           padding: const EdgeInsets.all(20),
@@ -481,23 +500,132 @@ final class const _AccountActionsSection({
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SettingsListRow.navigation(
-          leadingIcon: AppIcons.signOut,
-          title: l10n.profileLogoutAction,
-          showDivider: false,
-          onTap: isBusy ? null : onLogout,
-        ),
-        const SizedBox(height: 16),
-        DestructiveOutlineButton(
-          label: l10n.profileDeleteAction,
-          disclaimer: l10n.profileDeleteDisclaimer,
-          isLoading: isDeleting,
-          onPressed: isBusy ? null : onDelete,
-        ),
-      ],
+    final logoutEnabled = !isBusy;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            button: true,
+            enabled: logoutEnabled,
+            label: l10n.profileLogoutAction,
+            child: Material(
+              color: AppColors.surfaceSecondary,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppRadii.actionRow),
+                side: const BorderSide(color: AppColors.borderHairline),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(AppRadii.actionRow),
+                onTap: logoutEnabled
+                    ? () {
+                        AppHaptics.lightTap();
+                        onLogout();
+                      }
+                    : null,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 54),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 14,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          AppIcons.signOut,
+                          size: 19,
+                          color: logoutEnabled
+                              ? AppColors.inkSecondary
+                              : AppColors.inkTertiary,
+                        ),
+                        const SizedBox(width: 10),
+                        Flexible(
+                          child: Text(
+                            l10n.profileLogoutAction,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTypography.rowTitle.copyWith(
+                              color: logoutEnabled
+                                  ? AppColors.inkPrimary
+                                  : AppColors.inkTertiary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 20),
+          Center(
+            child: Semantics(
+              button: true,
+              enabled: !isBusy,
+              label: l10n.profileDeleteAction,
+              child: Material(
+                type: MaterialType.transparency,
+                shape: const StadiumBorder(),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  customBorder: const StadiumBorder(),
+                  onTap: isBusy
+                      ? null
+                      : () {
+                          AppHaptics.lightTap();
+                          onDelete();
+                        },
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
+                    child: isDeleting
+                        ? const SizedBox.square(
+                            dimension: 16,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: AppColors.inkSecondary,
+                            ),
+                          )
+                        : Text(
+                            l10n.profileDeleteAction,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTypography.meta.copyWith(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                              color: isBusy
+                                  ? AppColors.inkTertiary
+                                  : AppColors.inkSecondary,
+                            ),
+                          ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 280),
+              child: Text(
+                l10n.profileDeleteDisclaimer,
+                textAlign: TextAlign.center,
+                style: AppTypography.caption.copyWith(
+                  color: AppColors.inkTertiary,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

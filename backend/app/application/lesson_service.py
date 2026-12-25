@@ -1,3 +1,4 @@
+import hashlib
 import json
 from collections.abc import Sequence
 from datetime import UTC, datetime
@@ -313,6 +314,10 @@ async def generate_lesson(
             limit=200,
             offset=0,
         )
+        recent_recency = await lesson_repo.get_recent_user_exercise_recency(
+            conn,
+            user_id=user.id,
+        )
         domain_exercises = [exercise_row_to_domain(row) for row in eligible_rows]
         selected = FlowChannelLessonBuilder().build_lesson(
             user=user_row_to_domain(user, interests),
@@ -321,6 +326,7 @@ async def generate_lesson(
             corridor_margin=body.corridor_margin,
             focus_interest=effective_focus,
             seed=int(mutation_key.int & 0xFFFFFFFFFFFFFFFF),
+            recent_exercise_ages={str(ex_id): age for ex_id, age in recent_recency.items()},
         )
         if len(selected) < FlowChannelLessonBuilder.k_lesson_exercise_count:
             raise CatalogException("LESSON_INSUFFICIENT_EXERCISES")
@@ -1084,6 +1090,10 @@ async def skip_lesson_exercise_type(
         used_ids = {
             ex.id for idx, ex in enumerate(exercises) if idx not in slots_to_replace
         }
+        recent_recency = await lesson_repo.get_recent_user_exercise_recency(
+            conn,
+            user_id=user.id,
+        )
         updated_exercises = list(exercises)
         replacements: dict[int, UUID] = {}
         offsets = FlowChannelLessonBuilder.k_pacing_offsets
@@ -1094,7 +1104,15 @@ async def skip_lesson_exercise_type(
             pool = candidates if candidates else allowed
             chosen = min(
                 pool,
-                key=lambda ex: (abs(ex.difficulty_elo - target_elo), str(ex.id)),
+                key=lambda ex: (
+                    1 if ex.id in recent_recency else 0,
+                    -recent_recency.get(ex.id, 999),
+                    abs(ex.difficulty_elo - target_elo),
+                    hashlib.blake2b(
+                        f"{lesson_id}:{slot_idx}:{ex.id}".encode(),
+                        digest_size=8,
+                    ).digest(),
+                ),
             )
             replacements[slot_idx] = chosen.id
             updated_exercises[slot_idx] = chosen
