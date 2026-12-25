@@ -18,6 +18,7 @@ from app.schemas.lesson import (
     LessonEvaluationResponse,
     LessonPronunciationRequest,
     LessonSessionResponse,
+    LessonSkipTypeRequest,
 )
 
 router = APIRouter(prefix="/api/v1/lessons", tags=["Lessons"])
@@ -167,5 +168,29 @@ async def refill_lesson_hearts_route(
         settings=settings,
         principal=principal,
         lesson_id=lesson_id,
+        mutation_key=mutation_key,
+    )
+
+
+@router.post(
+    "/{lesson_id}/skip-type",
+    status_code=status.HTTP_200_OK,
+    operation_id="skipLessonExerciseType",
+    response_model=LessonSessionResponse,
+)
+async def skip_lesson_exercise_type_route(
+    lesson_id: UUID,
+    body: LessonSkipTypeRequest,
+    conn: Db,
+    settings: AppSettings,
+    principal: AuthUser,
+    mutation_key: MutationKey,
+) -> LessonSessionResponse:
+    return await lesson_service.skip_lesson_exercise_type(
+        conn,
+        settings=settings,
+        principal=principal,
+        lesson_id=lesson_id,
+        request_body=body,
         mutation_key=mutation_key,
     )

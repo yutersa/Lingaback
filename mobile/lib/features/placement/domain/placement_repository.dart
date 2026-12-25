@@ -21,4 +21,10 @@ abstract interface class PlacementRepository() {
     required double responseTimeSeconds,
     String? idempotencyKey,
   });
+
+  Future<Result<PlacementSession, AppFailure>> skipExerciseType({
+    required String sessionId,
+    required String exerciseType,
+    String? idempotencyKey,
+  });
 }

@@ -5,6 +5,44 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:yazykoved_mobile/core/speech/speech_recognizer.dart';
 import 'package:yazykoved_mobile/core/speech/speech_synthesizer.dart';
 
+final class _FakeNeuralTtsAdapter() implements NeuralTtsAdapter {
+  bool ready = false;
+  bool throwOnSpeak = false;
+  final List<String> spokenTexts = <String>[];
+  int stopCalls = 0;
+  int disposeCalls = 0;
+
+  @override
+  String get shortLabel => 'Piper VITS';
+
+  @override
+  Future<bool> isModelReady() async => ready;
+
+  @override
+  Future<void> speak(
+    String text, {
+    required double rate,
+    void Function(double progress)? onDownloadProgress,
+  }) async {
+    if (throwOnSpeak) {
+      throw const TtsEngineException('offline');
+    }
+    onDownloadProgress?.call(0.5);
+    onDownloadProgress?.call(1.0);
+    spokenTexts.add('$rate:$text');
+  }
+
+  @override
+  Future<void> stop() async {
+    stopCalls += 1;
+  }
+
+  @override
+  Future<void> dispose() async {
+    disposeCalls += 1;
+  }
+}
+
 final class _FakeTtsFallback() implements TtsFallbackAdapter {
   bool available = true;
   final List<String> spokenTexts = <String>[];
@@ -178,6 +216,82 @@ void main() {
 
       await synthMissing.speak('Fallback');
       expect(missingFallback.spokenTexts, ['en-US:1.0:Fallback']);
+    });
+
+    test('speakWithEngine routes explicitly to system or neural without silent fallback on neural failure', () async {
+      final fallback = _FakeTtsFallback();
+      final neural = _FakeNeuralTtsAdapter();
+      final synth = HybridSpeechSynthesizer(
+        fallbackAdapter: fallback,
+        neuralAdapter: neural,
+      );
+      addTearDown(synth.dispose);
+
+      expect(synth.describeEngine(TtsEngineKind.system), 'Android TTS');
+      expect(synth.describeEngine(TtsEngineKind.neural), 'Piper VITS');
+
+      await synth.speakWithEngine(
+        'System check',
+        engine: TtsEngineKind.system,
+      );
+      expect(fallback.spokenTexts, ['en-US:1.0:System check']);
+      expect(neural.spokenTexts, isEmpty);
+
+      await synth.speakWithEngine(
+        'Neural check',
+        engine: TtsEngineKind.neural,
+        rate: 0.6,
+      );
+      expect(neural.spokenTexts, ['0.6:Neural check']);
+      expect(fallback.spokenTexts, ['en-US:1.0:System check']);
+
+      neural.throwOnSpeak = true;
+      await expectLater(
+        () => synth.speakWithEngine(
+          'Should fail',
+          engine: TtsEngineKind.neural,
+        ),
+        throwsA(isA<TtsEngineException>()),
+      );
+      expect(fallback.spokenTexts, ['en-US:1.0:System check']);
+    });
+
+    test('FlutterTtsAdapter.pickBestVoice skips notInstalled and prefers high quality installed English voice', () {
+      final chosen = FlutterTtsAdapter.pickBestVoice(<Map<String, String>>[
+        <String, String>{
+          'name': 'ru-ru-x-ruf-local',
+          'locale': 'ru-RU',
+          'quality': 'very high',
+          'network_required': '0',
+          'features': '',
+        },
+        <String, String>{
+          'name': 'en-us-x-missing-local',
+          'locale': 'en-US',
+          'quality': 'very high',
+          'network_required': '0',
+          'features': 'notInstalled',
+        },
+        <String, String>{
+          'name': 'en-us-x-low-local',
+          'locale': 'en-US',
+          'quality': 'low',
+          'network_required': '0',
+          'features': '',
+        },
+        <String, String>{
+          'name': 'en-us-x-tpf-local',
+          'locale': 'en-US',
+          'quality': 'high',
+          'network_required': '0',
+          'features': '',
+        },
+      ], 'en-US');
+
+      expect(chosen, <String, String>{
+        'name': 'en-us-x-tpf-local',
+        'locale': 'en-US',
+      });
     });
   });
 

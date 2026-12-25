@@ -26,28 +26,87 @@ final class const HabitMosaicPromoCard({
 
 final class _HabitMosaicPromoCardState()
     extends State<HabitMosaicPromoCard>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
+  static const Duration _storyDuration = Duration(milliseconds: 5000);
+
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1680),
   );
+  late final AnimationController _storyController = AnimationController(
+    vsync: this,
+    duration: _storyDuration,
+  );
 
   ScrollPosition? _scrollPosition;
   bool _hasStartedAnimation = false;
+  bool _isVisibleInViewport = false;
   bool _visibilityCheckScheduled = false;
-  bool _hasUserSelectedDot = false;
+  bool _disableAnimations = false;
   int _selectedDotIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.addStatusListener(_handleIntroStatus);
+    _storyController.addStatusListener(_handleStoryStatus);
+  }
+
+  void _handleIntroStatus(AnimationStatus status) {
+    if (status == AnimationStatus.completed && mounted) {
+      _syncStoryPlayback();
+    }
+  }
+
+  void _handleStoryStatus(AnimationStatus status) {
+    if (status != AnimationStatus.completed ||
+        !mounted ||
+        widget.activeDotIndex != null) {
+      return;
+    }
+    final safeDotCount = widget.dotCount < 1 ? 1 : widget.dotCount;
+    if (safeDotCount <= 1) {
+      return;
+    }
+    setState(() {
+      _selectedDotIndex = (_selectedDotIndex + 1) % safeDotCount;
+    });
+    if (_isVisibleInViewport && !_disableAnimations) {
+      _storyController.forward(from: 0);
+    }
+  }
+
+  void _syncStoryPlayback() {
+    final safeDotCount = widget.dotCount < 1 ? 1 : widget.dotCount;
+    final canAutoPlay =
+        _hasStartedAnimation &&
+        _controller.isCompleted &&
+        _isVisibleInViewport &&
+        !_disableAnimations &&
+        widget.activeDotIndex == null &&
+        safeDotCount > 1;
+    if (canAutoPlay) {
+      if (!_storyController.isAnimating) {
+        if (_storyController.isCompleted) {
+          _storyController.forward(from: 0);
+        } else {
+          _storyController.forward();
+        }
+      }
+    } else if (_storyController.isAnimating) {
+      _storyController.stop();
+    }
+  }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _disableAnimations = MediaQuery.disableAnimationsOf(context);
     final nextPosition = Scrollable.maybeOf(context)?.position;
     if (_scrollPosition != nextPosition) {
       _scrollPosition?.removeListener(_checkViewportVisibility);
       _scrollPosition = nextPosition;
-      if (!_hasStartedAnimation) {
-        _scrollPosition?.addListener(_checkViewportVisibility);
-      }
+      _scrollPosition?.addListener(_checkViewportVisibility);
     }
     _scheduleVisibilityCheck();
   }
@@ -59,10 +118,14 @@ final class _HabitMosaicPromoCardState()
     if (_selectedDotIndex >= safeDotCount) {
       _selectedDotIndex = 0;
     }
+    if (oldWidget.activeDotIndex != widget.activeDotIndex ||
+        oldWidget.dotCount != widget.dotCount) {
+      _syncStoryPlayback();
+    }
   }
 
   void _scheduleVisibilityCheck() {
-    if (_hasStartedAnimation || _visibilityCheckScheduled) {
+    if (_visibilityCheckScheduled) {
       return;
     }
     _visibilityCheckScheduled = true;
@@ -73,16 +136,22 @@ final class _HabitMosaicPromoCardState()
   }
 
   void _checkViewportVisibility() {
-    if (!mounted || _hasStartedAnimation) {
+    if (!mounted) {
       return;
     }
-    if (MediaQuery.disableAnimationsOf(context)) {
+    final disableAnimations = MediaQuery.disableAnimationsOf(context);
+    _disableAnimations = disableAnimations;
+    if (disableAnimations) {
+      _isVisibleInViewport = true;
       _startAnimation(instant: true);
+      _storyController.stop();
       return;
     }
     final scrollPosition = _scrollPosition;
     if (scrollPosition == null) {
+      _isVisibleInViewport = true;
       _startAnimation();
+      _syncStoryPlayback();
       return;
     }
     final renderObject = context.findRenderObject();
@@ -113,8 +182,14 @@ final class _HabitMosaicPromoCardState()
     }
     final overlap =
         math.min(cardBottom, visibleBottom) - math.max(cardTop, visibleTop);
-    if (overlap > 0 && overlap / cardHeight >= 0.45) {
+    final ratio = overlap > 0 ? overlap / cardHeight : 0.0;
+    if (ratio >= 0.45) {
+      _isVisibleInViewport = true;
       _startAnimation();
+      _syncStoryPlayback();
+    } else if (ratio < 0.35 && _isVisibleInViewport) {
+      _isVisibleInViewport = false;
+      _syncStoryPlayback();
     }
   }
 
@@ -123,7 +198,6 @@ final class _HabitMosaicPromoCardState()
       return;
     }
     _hasStartedAnimation = true;
-    _scrollPosition?.removeListener(_checkViewportVisibility);
     if (instant) {
       _controller.value = 1;
       return;
@@ -139,17 +213,20 @@ final class _HabitMosaicPromoCardState()
     }
     if (controlledIndex == null) {
       setState(() {
-        _hasUserSelectedDot = true;
         _selectedDotIndex = index;
       });
       if (!_hasStartedAnimation || _controller.value < 1) {
         _hasStartedAnimation = true;
-        _scrollPosition?.removeListener(_checkViewportVisibility);
-        if (MediaQuery.disableAnimationsOf(context)) {
+        if (_disableAnimations) {
           _controller.value = 1;
         } else {
-          _controller.forward();
+          _controller.value = 1;
         }
+      }
+      if (!_disableAnimations && _isVisibleInViewport) {
+        _storyController.forward(from: 0);
+      } else if (!_disableAnimations) {
+        _storyController.value = 0;
       }
     }
   }
@@ -159,20 +236,18 @@ final class _HabitMosaicPromoCardState()
     if (controlledIndex != null) {
       return controlledIndex.clamp(0, safeDotCount - 1);
     }
-    if (_hasUserSelectedDot) {
-      return _selectedDotIndex.clamp(0, safeDotCount - 1);
-    }
-    final progress = _controller.value;
-    if (progress <= 0) {
-      return 0;
-    }
-    return (progress * safeDotCount).floor().clamp(0, safeDotCount - 1);
+    return _selectedDotIndex.clamp(0, safeDotCount - 1);
   }
 
   @override
   void dispose() {
     _scrollPosition?.removeListener(_checkViewportVisibility);
-    _controller.dispose();
+    _controller
+      ..removeStatusListener(_handleIntroStatus)
+      ..dispose();
+    _storyController
+      ..removeStatusListener(_handleStoryStatus)
+      ..dispose();
     super.dispose();
   }
 
@@ -194,11 +269,11 @@ final class _HabitMosaicPromoCardState()
       SemanticGlyphShape.concaveSail,
     ];
     const focusSlides = <(SemanticCluster, SemanticGlyphShape)>[
-      (SemanticCluster.sky, SemanticGlyphShape.roundedHexagon),
-      (SemanticCluster.mint, SemanticGlyphShape.flower),
-      (SemanticCluster.coral, SemanticGlyphShape.butterfly),
-      (SemanticCluster.sky, SemanticGlyphShape.chevronStar),
       (SemanticCluster.amber, SemanticGlyphShape.crown),
+      (SemanticCluster.mint, SemanticGlyphShape.flower),
+      (SemanticCluster.sky, SemanticGlyphShape.roundedHexagon),
+      (SemanticCluster.coral, SemanticGlyphShape.butterfly),
+      (SemanticCluster.mint, SemanticGlyphShape.chevronStar),
     ];
     final safeDotCount = widget.dotCount < 1 ? 1 : widget.dotCount;
     final ctaInteractive = widget.enabled && !widget.isLoading;
@@ -259,21 +334,11 @@ final class _HabitMosaicPromoCardState()
                             startGlyphSize +
                             (endGlyphSize - startGlyphSize) * curvedZoom;
                         final activeDot = _resolveActiveDot(safeDotCount);
-                        final slideIndex =
-                            (_hasUserSelectedDot ||
-                                widget.activeDotIndex != null)
-                            ? activeDot
-                            : focusSlides.length - 1;
+                        final slideIndex = activeDot;
                         final (focusCluster, focusShape) =
                             focusSlides[slideIndex % focusSlides.length];
-                        final clusterShift =
-                            _hasUserSelectedDot || widget.activeDotIndex != null
-                            ? (slideIndex + 1) % mosaicClusters.length
-                            : 0;
-                        final shapeShift =
-                            _hasUserSelectedDot || widget.activeDotIndex != null
-                            ? slideIndex
-                            : 0;
+                        final clusterShift = slideIndex % mosaicClusters.length;
+                        final shapeShift = slideIndex;
 
                         return Stack(
                           alignment: Alignment.center,
@@ -338,9 +403,7 @@ final class _HabitMosaicPromoCardState()
                                                               mosaicShapes
                                                                   .length],
                                                       dimmed:
-                                                          (_hasUserSelectedDot ||
-                                                              widget.activeDotIndex !=
-                                                                  null) &&
+                                                          zoomT > 0.5 &&
                                                           mosaicClusters[(row +
                                                                       col +
                                                                       clusterShift) %
@@ -443,12 +506,19 @@ final class _HabitMosaicPromoCardState()
                           ),
                           const SizedBox(width: 12),
                           AnimatedBuilder(
-                            animation: _controller,
+                            animation: _storyController,
                             builder: (context, _) {
                               final activeDot = _resolveActiveDot(safeDotCount);
-                              return CarouselDotIndicator(
-                                count: safeDotCount,
+                              final fill = disableAnimations
+                                  ? 1.0
+                                  : (_controller.isCompleted
+                                        ? _storyController.value
+                                        : 0.0);
+                              return StoryProgressBar(
+                                itemCount: safeDotCount,
                                 activeIndex: activeDot,
+                                activeProgress: fill,
+                                activeTrackWidth: 30,
                                 onSelect: interactiveDots
                                     ? _handleDotTap
                                     : null,

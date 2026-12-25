@@ -437,6 +437,38 @@ paths:
         '422':
           $ref: '#/components/responses/UnprocessableEntityError'
 
+  /api/v1/placement/{session_id}/skip-type:
+    post:
+      tags: [Placement]
+      operationId: skipPlacementExerciseType
+      summary: Exclude speaking or listening tasks for the rest of the placement session and replace current exercise
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKeyHeader'
+        - $ref: '#/components/parameters/SessionIdPathParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlacementSkipTypeRequest'
+      responses:
+        '200':
+          description: Exercise type excluded and replacement exercise returned
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlacementSessionResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntityError'
+
   /api/v1/lessons/grammar:
     get:
       tags: [Lessons]
@@ -611,6 +643,38 @@ paths:
           $ref: '#/components/responses/NotFoundError'
         '409':
           $ref: '#/components/responses/ConflictError'
+
+  /api/v1/lessons/{lesson_id}/skip-type:
+    post:
+      tags: [Lessons]
+      operationId: skipLessonExerciseType
+      summary: Exclude speaking or listening tasks for the rest of the lesson and replace remaining matching slots
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKeyHeader'
+        - $ref: '#/components/parameters/LessonIdPathParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LessonSkipTypeRequest'
+      responses:
+        '200':
+          description: Exercise types excluded and remaining matching slots replaced
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LessonSessionResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntityError'
 
   /api/v1/economy/balance:
     get:
@@ -1805,6 +1869,15 @@ components:
           minimum: 0.0
           maximum: 600.0
 
+    PlacementSkipTypeRequest:
+      type: object
+      additionalProperties: false
+      required: [exercise_type]
+      properties:
+        exercise_type:
+          type: string
+          enum: [speaking, listening]
+
     PlacementSessionResponse:
       type: object
       required:
@@ -2025,6 +2098,19 @@ components:
           default: []
         is_silent_or_noise:
           type: [boolean, 'null']
+
+    LessonSkipTypeRequest:
+      type: object
+      additionalProperties: false
+      required: [excluded_types]
+      properties:
+        excluded_types:
+          type: array
+          minItems: 1
+          maxItems: 2
+          items:
+            type: string
+            enum: [speaking, listening]
 
     LessonEvaluationResponse:
       type: object

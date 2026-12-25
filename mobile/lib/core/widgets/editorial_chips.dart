@@ -3,6 +3,7 @@ import 'package:yazykoved_mobile/core/theme/app_colors.dart';
 import 'package:yazykoved_mobile/core/theme/app_icons.dart';
 import 'package:yazykoved_mobile/core/theme/app_tokens.dart';
 import 'package:yazykoved_mobile/core/theme/app_typography.dart';
+import 'package:yazykoved_mobile/core/widgets/semantic_glyph.dart';
 
 enum AnalyticsScale() {
   week,
@@ -60,6 +61,87 @@ final class const EditorialFilterChip({
       ),
     ),
   );
+}
+
+final class const EditorialActionPresetPill({
+  required final String label,
+  required final SemanticCluster cluster,
+  required final SemanticGlyphShape glyphShape,
+  required final VoidCallback? onTap,
+  final String? trailingMeta,
+  super.key,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final enabled = onTap != null;
+    final resolvedMeta = trailingMeta?.trim();
+
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      label: label,
+      child: Material(
+        color: AppColors.surfaceSecondary,
+        shape: const StadiumBorder(
+          side: BorderSide(color: AppColors.borderChip),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: onTap,
+          child: SizedBox(
+            height: 44,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Opacity(
+                    opacity: enabled ? 1.0 : 0.45,
+                    child: SemanticGlyph(
+                      cluster: cluster,
+                      shape: glyphShape,
+                      size: 15,
+                    ),
+                  ),
+                  const SizedBox(width: 9),
+                  Flexible(
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.body.copyWith(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        color: enabled
+                            ? AppColors.inkPrimary
+                            : AppColors.inkTertiary,
+                      ),
+                    ),
+                  ),
+                  if (resolvedMeta != null && resolvedMeta.isNotEmpty) ...[
+                    const SizedBox(width: 8),
+                    Text(
+                      resolvedMeta,
+                      style: AppTypography.tabular(AppTypography.meta),
+                    ),
+                  ],
+                  const SizedBox(width: 8),
+                  Icon(
+                    AppIcons.arrowRight,
+                    size: 14,
+                    color: enabled
+                        ? AppColors.inkSecondary
+                        : AppColors.inkTertiary,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 final class const EditorialAddChipButton({

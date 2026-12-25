@@ -780,5 +780,32 @@
   "startupConfigErrorBody": "Сборка не настроена для подключения к серверу. Переустановите официальную версию или свяжитесь с поддержкой.",
   "lessonMicPermissionDeniedHint": "Разрешите доступ к микрофону, чтобы записать произношение. Вы также можете ввести фразу вручную ниже.",
   "lessonMicPermissionPermanentlyDeniedHint": "Доступ к микрофону отключён в настройках устройства. Откройте настройки приложения или введите фразу вручную.",
-  "lessonMicOpenSettingsButton": "Открыть настройки"
+  "lessonMicOpenSettingsButton": "Открыть настройки",
+  "lessonCantSpeakNow": "Не могу сейчас говорить",
+  "lessonCantListenNow": "Не могу сейчас слушать",
+  "lessonShowAudioText": "Показать текст",
+  "placementSkipTypeDialogTitle": "Лучше пройти тест целиком",
+  "placementSkipTypeSpeakingBody": "Входной тест точнее определяет уровень, когда вы отвечаете голосом. Если сейчас неудобно говорить, мы заменим задания с микрофоном до конца теста.",
+  "placementSkipTypeListeningBody": "Входной тест точнее определяет уровень, когда в нём есть аудирование. Если сейчас неудобно слушать, мы заменим задания со звуком до конца теста.",
+  "placementSkipTypeCancel": "Оставить",
+  "placementSkipTypeConfirm": "Заменить задания",
+  "placementSkipTypeConfirmCountdown": "Заменить ({seconds} с)",
+  "@placementSkipTypeConfirmCountdown": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "ttsModelSystemShort": "Android TTS",
+  "ttsModelNeuralShort": "Piper VITS",
+  "ttsModelDownloading": "Загрузка модели · {percent}%",
+  "@ttsModelDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "ttsModelUnavailable": "Не удалось загрузить или запустить нейросеть озвучки"
 }

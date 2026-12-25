@@ -90,6 +90,19 @@ final class LessonRemoteDataSource(final ApiClient _apiClient) {
     decoder: _decodeSession,
   );
 
+  Future<Result<LessonSessionSnapshot, AppFailure>> skipExerciseType({
+    required String lessonId,
+    required List<String> excludedTypes,
+    required String idempotencyKey,
+  }) => _apiClient.post<LessonSessionSnapshot>(
+    '/api/v1/lessons/${Uri.encodeComponent(lessonId)}/skip-type',
+    data: <String, Object?>{'excluded_types': excludedTypes},
+    extra: <String, Object?>{
+      IdempotencyKeyInterceptor.extraKey: idempotencyKey,
+    },
+    decoder: _decodeSession,
+  );
+
   static Result<LessonSessionSnapshot, AppFailure> _decodeSession(
     Object? data,
   ) {

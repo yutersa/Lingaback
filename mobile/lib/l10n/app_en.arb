@@ -406,5 +406,32 @@
   "startupConfigErrorBody": "This build is missing a valid server address. Reinstall the official release or contact support.",
   "lessonMicPermissionDeniedHint": "Allow microphone access to record pronunciation, or type the phrase below.",
   "lessonMicPermissionPermanentlyDeniedHint": "Microphone access is disabled in system settings. Open app settings or type the phrase below.",
-  "lessonMicOpenSettingsButton": "Open settings"
+  "lessonMicOpenSettingsButton": "Open settings",
+  "lessonCantSpeakNow": "Can't speak right now",
+  "lessonCantListenNow": "Can't listen right now",
+  "lessonShowAudioText": "Show text",
+  "placementSkipTypeDialogTitle": "Best taken with all formats",
+  "placementSkipTypeSpeakingBody": "The placement test measures your level more accurately with speaking tasks. If you can't speak right now, we'll replace microphone tasks for the rest of this test.",
+  "placementSkipTypeListeningBody": "The placement test measures your level more accurately with listening tasks. If you can't listen right now, we'll replace audio tasks for the rest of this test.",
+  "placementSkipTypeCancel": "Keep",
+  "placementSkipTypeConfirm": "Replace tasks",
+  "placementSkipTypeConfirmCountdown": "Replace ({seconds}s)",
+  "@placementSkipTypeConfirmCountdown": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "ttsModelSystemShort": "Android TTS",
+  "ttsModelNeuralShort": "Piper VITS",
+  "ttsModelDownloading": "Downloading model · {percent}%",
+  "@ttsModelDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "ttsModelUnavailable": "Could not download or run the neural voice model"
 }

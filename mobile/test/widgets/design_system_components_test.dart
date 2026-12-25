@@ -805,4 +805,107 @@ void main() {
       expect(promoTapped, 1);
     },
   );
+
+  testWidgets(
+    'FillBlankPromptText, EditorialActionPresetPill, GrammarMasteryEmblem, interactive StoryProgressBar, and HabitMosaicPromoCard story loop work cleanly',
+    (WidgetTester tester) async {
+      var clearedBlank = 0;
+      var presetTapped = 0;
+      var selectedStoryIndex = -1;
+
+      await tester.pumpWidget(
+        _wrapWithDarkTheme(
+          SingleChildScrollView(
+            child: Column(
+              children: [
+                const FillBlankPromptText(
+                  text: 'She ___ to work.',
+                  filledAnswer: '',
+                  cluster: SemanticCluster.sky,
+                ),
+                FillBlankPromptText(
+                  text: 'She ___ to work.',
+                  filledAnswer: 'goes',
+                  cluster: SemanticCluster.sky,
+                  onClearAnswer: () => clearedBlank++,
+                ),
+                EditorialActionPresetPill(
+                  label: 'Работа и бизнес',
+                  cluster: SemanticCluster.amber,
+                  glyphShape: SemanticGlyphShape.crown,
+                  onTap: () => presetTapped++,
+                ),
+                const Row(
+                  children: [
+                    GrammarMasteryEmblem(
+                      mastery: 0.45,
+                      cluster: SemanticCluster.sky,
+                      glyphShape: SemanticGlyphShape.squircle,
+                    ),
+                    GrammarMasteryEmblem(
+                      mastery: 0.85,
+                      cluster: SemanticCluster.mint,
+                      glyphShape: SemanticGlyphShape.roundedHexagon,
+                    ),
+                    GrammarMasteryEmblem(
+                      mastery: 0.0,
+                      cluster: SemanticCluster.sky,
+                      glyphShape: SemanticGlyphShape.flower,
+                      isLocked: true,
+                    ),
+                  ],
+                ),
+                StoryProgressBar(
+                  itemCount: 4,
+                  activeIndex: 1,
+                  activeProgress: 0.4,
+                  onSelect: (idx) => selectedStoryIndex = idx,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      _expectNoBoxShadows(tester);
+      await tester.tap(find.text('goes'));
+      await tester.tap(find.text('Работа и бизнес'));
+      await tester.tap(find.bySemanticsLabel('3'));
+      await tester.pump();
+
+      expect(clearedBlank, 1);
+      expect(presetTapped, 1);
+      expect(selectedStoryIndex, 2);
+
+      await tester.pumpWidget(
+        _wrapWithDarkTheme(
+          Center(
+            child: HabitMosaicPromoCard(
+              title: 'Ритм дня',
+              body: 'Короткий урок каждый день.',
+              ctaLabel: 'Начать',
+              dotCount: 3,
+              onCtaTap: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 1700));
+      await tester.pump(const Duration(milliseconds: 500));
+
+      var storyBar = tester.widget<StoryProgressBar>(
+        find.byType(StoryProgressBar),
+      );
+      expect(storyBar.activeIndex, 0);
+      expect(storyBar.activeProgress, greaterThan(0));
+
+      await tester.pump(const Duration(milliseconds: 5000));
+      storyBar = tester.widget<StoryProgressBar>(
+        find.byType(StoryProgressBar),
+      );
+      expect(storyBar.activeIndex, 1);
+    },
+  );
 }

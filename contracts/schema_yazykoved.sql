@@ -285,6 +285,7 @@ CREATE TABLE placement_sessions (
     current_estimated_elo INTEGER NOT NULL DEFAULT 1300 CHECK (current_estimated_elo BETWEEN 100 AND 3000),
     current_target_difficulty INTEGER NOT NULL DEFAULT 1300 CHECK (current_target_difficulty BETWEEN 100 AND 3000),
     answers_history JSONB NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(answers_history) = 'array'),
+    excluded_types JSONB NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(excluded_types) = 'array'),
     is_finished BOOLEAN NOT NULL DEFAULT FALSE,
     started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     completed_at TIMESTAMPTZ

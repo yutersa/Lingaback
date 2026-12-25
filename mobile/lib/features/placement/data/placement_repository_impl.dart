@@ -97,6 +97,17 @@ final class PlacementRepositoryImpl(
     return result;
   }
 
+  @override
+  Future<Result<PlacementSession, AppFailure>> skipExerciseType({
+    required String sessionId,
+    required String exerciseType,
+    String? idempotencyKey,
+  }) => _remoteDataSource.skipExerciseType(
+    sessionId: sessionId,
+    exerciseType: exerciseType,
+    idempotencyKey: idempotencyKey,
+  );
+
   Future<void> _setActivePlacementId(String userId, String? sessionId) async {
     await _database.customUpdate(
       'UPDATE local_user_profile SET active_placement_session_id = ?, updated_at_ms = ? WHERE user_id = ?',

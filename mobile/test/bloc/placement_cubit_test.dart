@@ -108,6 +108,24 @@ final class _FakePlacementRepository() implements PlacementRepository {
     String sessionId,
   ) async => Ok(_makeSession(id: sessionId));
 
+  final List<({String sessionId, String exerciseType, String? idempotencyKey})>
+  skipCalls = [];
+  Result<PlacementSession, AppFailure>? skipResult;
+
+  @override
+  Future<Result<PlacementSession, AppFailure>> skipExerciseType({
+    required String sessionId,
+    required String exerciseType,
+    String? idempotencyKey,
+  }) async {
+    skipCalls.add((
+      sessionId: sessionId,
+      exerciseType: exerciseType,
+      idempotencyKey: idempotencyKey,
+    ));
+    return skipResult ?? Ok(_makeSession(id: sessionId));
+  }
+
   @override
   Future<Result<PlacementSession, AppFailure>> submitAnswer({
     required String sessionId,
@@ -425,6 +443,46 @@ void main() {
         await cubit.submitAnswer();
 
         expect(repo.submitCalls.single.responseTimeSeconds, 3.5);
+      });
+
+      test('skipCurrentExerciseType replaces speaking or listening without incrementing questionsCompleted', () async {
+        const speakingExercise = ExerciseDomainModel(
+          id: 'p-speak',
+          type: ExerciseType.speaking,
+          question: 'Read aloud',
+          correctAnswer: 'Hello',
+          acceptableAnswers: <String>[],
+          expectedText: 'Hello',
+          topic: 'greetings',
+          level: CefrLevel.a1,
+          difficulty: 1200,
+        );
+        const translationExercise = ExerciseDomainModel(
+          id: 'p-trans',
+          type: ExerciseType.translation,
+          question: 'Translate',
+          correctAnswer: 'Hello',
+          acceptableAnswers: <String>[],
+          topic: 'greetings',
+          level: CefrLevel.a1,
+          difficulty: 1200,
+        );
+        repo
+          ..onStart = (({required totalQuestions, required idempotencyKey}) async =>
+              Ok(_makeSession(nextExercise: speakingExercise)))
+          ..skipResult = Ok(
+            _makeSession(nextExercise: translationExercise),
+          );
+
+        final cubit = buildCubit();
+        addTearDown(cubit.close);
+        await cubit.startTest();
+        await cubit.skipCurrentExerciseType();
+
+        expect(repo.skipCalls.single.exerciseType, 'speaking');
+        final active = cubit.state as PlacementQuestionActive;
+        expect(active.session.questionsCompleted, 0);
+        expect(active.exercise.type, ExerciseType.translation);
       });
     },
   );

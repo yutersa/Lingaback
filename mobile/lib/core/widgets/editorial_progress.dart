@@ -215,57 +215,154 @@ final class const _ProgressRingPainter({
       oldDelegate.cluster != cluster;
 }
 
+final class const GrammarMasteryEmblem({
+  required final double mastery,
+  required final SemanticCluster cluster,
+  required final SemanticGlyphShape glyphShape,
+  final bool isLocked = false,
+  final double size = 38,
+  super.key,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final clamped = mastery.clamp(0.0, 1.0);
+    return SizedBox.square(
+      dimension: size,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          CustomPaint(
+            size: Size.square(size),
+            painter: _GrammarMasteryRingPainter(
+              progress: clamped,
+              cluster: cluster,
+            ),
+          ),
+          Opacity(
+            opacity: isLocked ? 0.38 : 1.0,
+            child: SemanticGlyph(
+              cluster: cluster,
+              shape: glyphShape,
+              size: size * 0.44,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+final class const _GrammarMasteryRingPainter({
+  required final double progress,
+  required final SemanticCluster cluster,
+}) extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    const strokeWidth = 2.8;
+    final radius = (size.shortestSide - strokeWidth) * 0.5;
+    if (radius <= 0) {
+      return;
+    }
+    final center = size.center(Offset.zero);
+    final rect = Rect.fromCircle(center: center, radius: radius);
+    final trackPaint = Paint()
+      ..color = AppColors.trackRing
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = strokeWidth;
+    canvas.drawCircle(center, radius, trackPaint);
+
+    if (progress <= 0.005) {
+      return;
+    }
+    final arcPaint = Paint()
+      ..shader = AppGradients.clusterSweep(cluster).createShader(rect)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = strokeWidth
+      ..strokeCap = StrokeCap.round;
+    canvas.drawArc(rect, -math.pi / 2, 2 * math.pi * progress, false, arcPaint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _GrammarMasteryRingPainter oldDelegate) =>
+      oldDelegate.progress != progress || oldDelegate.cluster != cluster;
+}
+
 final class const StoryProgressBar({
   required final int itemCount,
   required final int activeIndex,
   required final double activeProgress,
+  final ValueChanged<int>? onSelect,
+  final double activeTrackWidth = 48,
   super.key,
 }) extends StatelessWidget {
   @override
-  Widget build(BuildContext context) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      for (var index = 0; index < itemCount; index++) ...[
-        if (index > 0) const SizedBox(width: 6),
-        if (index == activeIndex)
-          SizedBox(
-            width: 48,
-            height: 4.5,
-            child: DecoratedBox(
-              decoration: const BoxDecoration(
-                color: AppColors.trackInactive,
-                borderRadius: BorderRadius.all(Radius.circular(AppRadii.pill)),
+  Widget build(BuildContext context) {
+    final selectCallback = onSelect;
+    final clampedProgress = activeProgress.clamp(0.0, 1.0);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var index = 0; index < itemCount; index++) ...[
+          if (index > 0) SizedBox(width: selectCallback == null ? 6 : 2),
+          if (selectCallback == null)
+            _buildSegment(index == activeIndex, clampedProgress)
+          else
+            Semantics(
+              button: true,
+              selected: index == activeIndex,
+              label: '${index + 1}',
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => selectCallback(index),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 2,
+                    vertical: 8,
+                  ),
+                  child: _buildSegment(index == activeIndex, clampedProgress),
+                ),
               ),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: SizedBox(
-                  width: 48 * activeProgress.clamp(0.0, 1.0),
-                  height: 4.5,
-                  child: const DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: AppColors.inkPrimary,
-                      borderRadius: BorderRadius.all(
-                        Radius.circular(AppRadii.pill),
-                      ),
+            ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildSegment(bool isActive, double clampedProgress) => isActive
+      ? SizedBox(
+          width: activeTrackWidth,
+          height: 4.5,
+          child: DecoratedBox(
+            decoration: const BoxDecoration(
+              color: AppColors.trackInactive,
+              borderRadius: BorderRadius.all(Radius.circular(AppRadii.pill)),
+            ),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: SizedBox(
+                width: activeTrackWidth * clampedProgress,
+                height: 4.5,
+                child: const DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: AppColors.inkPrimary,
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(AppRadii.pill),
                     ),
                   ),
                 ),
               ),
             ),
-          )
-        else
-          const SizedBox.square(
-            dimension: 4.5,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: AppColors.trackInactive,
-                shape: BoxShape.circle,
-              ),
+          ),
+        )
+      : const SizedBox.square(
+          dimension: 4.5,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: AppColors.trackInactive,
+              shape: BoxShape.circle,
             ),
           ),
-      ],
-    ],
-  );
+        );
 }
 
 final class const CarouselDotIndicator({

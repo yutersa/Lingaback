@@ -14,6 +14,7 @@ from app.application import placement_service
 from app.schemas.placement import (
     PlacementAnswerRequest,
     PlacementSessionResponse,
+    PlacementSkipTypeRequest,
     StartPlacementRequest,
 )
 
@@ -79,6 +80,30 @@ async def submit_placement_answer_route(
     mutation_key: MutationKey,
 ) -> PlacementSessionResponse:
     return await placement_service.submit_placement_answer(
+        conn,
+        settings=settings,
+        principal=principal,
+        session_id=session_id,
+        request_body=body,
+        mutation_key=mutation_key,
+    )
+
+
+@router.post(
+    "/{session_id}/skip-type",
+    status_code=status.HTTP_200_OK,
+    operation_id="skipPlacementExerciseType",
+    response_model=PlacementSessionResponse,
+)
+async def skip_placement_exercise_type_route(
+    session_id: UUID,
+    body: PlacementSkipTypeRequest,
+    conn: Db,
+    settings: AppSettings,
+    principal: AuthUser,
+    mutation_key: MutationKey,
+) -> PlacementSessionResponse:
+    return await placement_service.skip_placement_exercise_type(
         conn,
         settings=settings,
         principal=principal,

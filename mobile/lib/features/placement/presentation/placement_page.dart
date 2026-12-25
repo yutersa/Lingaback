@@ -36,7 +36,13 @@ final class _PlacementPageState()
   String? _activeExerciseId;
   String? _selectedLeftKey;
   bool _hasPlayedAudio = false;
-  bool _isPlayingAudio = false;
+  TtsEngineKind? _playingEngine;
+  TtsEngineKind _lastSelectedEngine = TtsEngineKind.system;
+  double? _playingRate;
+  double? _neuralDownloadProgress;
+  String? _ttsErrorMessage;
+  bool _isAudioTextRevealed = false;
+  int _playGeneration = 0;
   bool _isListeningMic = false;
   bool _micUnavailable = false;
   bool _micRetryHint = false;
@@ -92,7 +98,12 @@ final class _PlacementPageState()
     _matchedPairs.clear();
     _selectedLeftKey = null;
     _hasPlayedAudio = false;
-    _isPlayingAudio = false;
+    _playingEngine = null;
+    _playingRate = null;
+    _neuralDownloadProgress = null;
+    _ttsErrorMessage = null;
+    _isAudioTextRevealed = false;
+    _playGeneration += 1;
     _isListeningMic = false;
     _micUnavailable = false;
     _micRetryHint = false;
@@ -102,7 +113,13 @@ final class _PlacementPageState()
       final synthesizer = widget.speechSynthesizer;
       if (speakable != null && synthesizer != null) {
         _hasPlayedAudio = true;
-        unawaited(synthesizer.speak(speakable));
+        final scheduledId = nextId;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted || _activeExerciseId != scheduledId) {
+            return;
+          }
+          unawaited(_playAudio(speakable));
+        });
       }
     }
   }
@@ -139,23 +156,97 @@ final class _PlacementPageState()
     }
   }
 
-  Future<void> _playAudio(String speakable) async {
+  Future<void> _playAudio(
+    String speakable, {
+    TtsEngineKind? engine,
+    double rate = 1.0,
+  }) async {
     final synthesizer = widget.speechSynthesizer;
-    if (synthesizer == null || _isPlayingAudio) {
+    if (synthesizer == null) {
       return;
+    }
+    final resolvedEngine = engine ?? _lastSelectedEngine;
+    final generation = ++_playGeneration;
+    if (_playingRate != null || _playingEngine != null) {
+      await synthesizer.stop();
+      if (!mounted || generation != _playGeneration) {
+        return;
+      }
     }
     setState(() {
       _hasPlayedAudio = true;
-      _isPlayingAudio = true;
+      _lastSelectedEngine = resolvedEngine;
+      _playingEngine = resolvedEngine;
+      _playingRate = rate;
+      _ttsErrorMessage = null;
+      if (resolvedEngine != TtsEngineKind.neural) {
+        _neuralDownloadProgress = null;
+      }
     });
     try {
-      await synthesizer.speak(speakable);
-    } finally {
-      if (mounted) {
+      if (synthesizer is MultiEngineSpeechSynthesizer) {
+        await synthesizer.speakWithEngine(
+          speakable,
+          engine: resolvedEngine,
+          rate: rate,
+          onDownloadProgress: resolvedEngine == TtsEngineKind.neural
+              ? (progress) {
+                  if (!mounted || generation != _playGeneration) {
+                    return;
+                  }
+                  setState(() {
+                    _neuralDownloadProgress = progress >= 1.0 ? null : progress;
+                  });
+                }
+              : null,
+        );
+      } else {
+        await synthesizer.speak(speakable, rate: rate);
+      }
+    } on TtsEngineException {
+      if (mounted && generation == _playGeneration) {
         setState(() {
-          _isPlayingAudio = false;
+          _neuralDownloadProgress = null;
+          _ttsErrorMessage = context.l10n.ttsModelUnavailable;
         });
       }
+    } on Exception {
+      if (mounted && generation == _playGeneration) {
+        setState(() {
+          _neuralDownloadProgress = null;
+          _ttsErrorMessage = context.l10n.ttsModelUnavailable;
+        });
+      }
+    } finally {
+      if (mounted && generation == _playGeneration) {
+        setState(() {
+          _playingRate = null;
+          _playingEngine = null;
+          _neuralDownloadProgress = null;
+        });
+      }
+    }
+  }
+
+  Future<void> _confirmAndSkipExerciseType(
+    BuildContext context,
+    ExerciseType type,
+  ) async {
+    _stopSpeechServices();
+    final l10n = context.l10n;
+    final confirmed = await EditorialConfirmDialog.show(
+      context: context,
+      title: l10n.placementSkipTypeDialogTitle,
+      body: type == ExerciseType.speaking
+          ? l10n.placementSkipTypeSpeakingBody
+          : l10n.placementSkipTypeListeningBody,
+      cancelLabel: l10n.placementSkipTypeCancel,
+      confirmLabel: l10n.placementSkipTypeConfirm,
+      confirmDelaySeconds: 3,
+      delayedConfirmLabelBuilder: l10n.placementSkipTypeConfirmCountdown,
+    );
+    if (confirmed == true && context.mounted) {
+      unawaited(context.read<PlacementCubit>().skipCurrentExerciseType());
     }
   }
 
@@ -395,13 +486,52 @@ final class _PlacementPageState()
                           ),
                         ),
                         const SizedBox(height: 12),
-                        Text(exercise.question, style: AppTypography.h2),
+                        if (exercise.type == ExerciseType.fillBlank &&
+                            FillBlankPromptText.containsBlank(
+                              exercise.question,
+                            ))
+                          FillBlankPromptText(
+                            text: exercise.question,
+                            filledAnswer: state.currentAnswer,
+                            cluster: cluster,
+                            onClearAnswer:
+                                !state.isSubmitting &&
+                                    state.currentAnswer.trim().isNotEmpty
+                                ? () {
+                                    _textController.clear();
+                                    context.read<PlacementCubit>().updateAnswer(
+                                      '',
+                                    );
+                                  }
+                                : null,
+                          )
+                        else
+                          Text(exercise.question, style: AppTypography.h2),
                         if (exercise.sentence case final String sentence
                             when sentence.trim().isNotEmpty &&
                                 sentence.trim() !=
                                     exercise.question.trim()) ...[
                           const SizedBox(height: 10),
-                          Text(sentence, style: AppTypography.subtitle),
+                          if (exercise.type == ExerciseType.fillBlank &&
+                              FillBlankPromptText.containsBlank(sentence))
+                            FillBlankPromptText(
+                              text: sentence,
+                              filledAnswer: state.currentAnswer,
+                              cluster: cluster,
+                              style: AppTypography.subtitle,
+                              onClearAnswer:
+                                  !state.isSubmitting &&
+                                      state.currentAnswer.trim().isNotEmpty
+                                  ? () {
+                                      _textController.clear();
+                                      context
+                                          .read<PlacementCubit>()
+                                          .updateAnswer('');
+                                    }
+                                  : null,
+                            )
+                          else
+                            Text(sentence, style: AppTypography.subtitle),
                         ],
                       ],
                     ),
@@ -501,7 +631,7 @@ final class _PlacementPageState()
                   secondaryActive:
                       (exercise.type == ExerciseType.speaking &&
                           _isListeningMic) ||
-                      (speakableForAccessory != null && _isPlayingAudio),
+                      (speakableForAccessory != null && _playingRate != null),
                   onSecondaryPressed: exercise.type == ExerciseType.speaking
                       ? (state.isSubmitting
                             ? null
@@ -657,47 +787,53 @@ final class _PlacementPageState()
                 onChanged: (value) =>
                     context.read<PlacementCubit>().updateAnswer(value),
               ),
-      ExerciseType.fillBlank => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          EditorialTextField(
-            controller: _textController,
-            enabled: !state.isSubmitting,
-            hintText: l10n.placementAnswerInputHint,
-            maxLines: 3,
-            textInputAction: TextInputAction.done,
-            cluster: SemanticCluster.sky,
-            onChanged: (value) =>
-                context.read<PlacementCubit>().updateAnswer(value),
-          ),
-          if (options.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 10,
-              children: [
-                for (final option in options)
-                  EditorialFilterChip(
-                    label: option,
-                    selected: state.currentAnswer.trim() == option,
-                    cluster: SemanticCluster.sky,
-                    onTap: state.isSubmitting
-                        ? null
-                        : () {
-                            _textController.value = TextEditingValue(
-                              text: option,
-                              selection: TextSelection.collapsed(
-                                offset: option.length,
-                              ),
-                            );
-                            context.read<PlacementCubit>().updateAnswer(option);
-                          },
-                  ),
-              ],
-            ),
-          ],
-        ],
-      ),
+      ExerciseType.fillBlank =>
+        options.isNotEmpty
+            ? Wrap(
+                spacing: 8,
+                runSpacing: 10,
+                children: [
+                  for (final option in options)
+                    Builder(
+                      builder: (context) {
+                        final isSelected = state.currentAnswer.trim() == option;
+                        return AnimatedOpacity(
+                          duration: AppMotion.chipTransition,
+                          opacity: isSelected ? 0.42 : 1.0,
+                          child: EditorialFilterChip(
+                            label: option,
+                            selected: isSelected,
+                            cluster: SemanticCluster.sky,
+                            onTap: state.isSubmitting
+                                ? null
+                                : () {
+                                    final nextAnswer = isSelected ? '' : option;
+                                    _textController.value = TextEditingValue(
+                                      text: nextAnswer,
+                                      selection: TextSelection.collapsed(
+                                        offset: nextAnswer.length,
+                                      ),
+                                    );
+                                    context.read<PlacementCubit>().updateAnswer(
+                                      nextAnswer,
+                                    );
+                                  },
+                          ),
+                        );
+                      },
+                    ),
+                ],
+              )
+            : EditorialTextField(
+                controller: _textController,
+                enabled: !state.isSubmitting,
+                hintText: l10n.placementAnswerInputHint,
+                maxLines: 3,
+                textInputAction: TextInputAction.done,
+                cluster: SemanticCluster.sky,
+                onChanged: (value) =>
+                    context.read<PlacementCubit>().updateAnswer(value),
+              ),
       ExerciseType.translation => BorderlessAuraTextField(
         controller: _textController,
         enabled: !state.isSubmitting,
@@ -729,52 +865,152 @@ final class _PlacementPageState()
   ) {
     final l10n = context.l10n;
     final speakable = resolveSpeakableText(exercise);
-    final playLabel = _hasPlayedAudio
-        ? l10n.placementReplayAudio
-        : l10n.placementPlayAudio;
+    final isTranslationListening = isListeningTranslationExercise(exercise);
+    final synth = widget.speechSynthesizer;
+    final systemLabel = synth is MultiEngineSpeechSynthesizer
+        ? synth.describeEngine(TtsEngineKind.system)
+        : l10n.ttsModelSystemShort;
+    final neuralLabel = synth is MultiEngineSpeechSynthesizer
+        ? synth.describeEngine(TtsEngineKind.neural)
+        : l10n.ttsModelNeuralShort;
+    final downloadProgress = _neuralDownloadProgress;
+    final ttsError = _ttsErrorMessage;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (speakable != null) ...[
-          Row(
-            children: [
-              _ActivePulseHalo(
-                active: _isPlayingAudio,
-                color: SemanticCluster.mint.accent,
-                child: DarkUtilityIconButton(
-                  icon: AppIcons.speakerHigh,
-                  size: 56,
-                  outlined: _isPlayingAudio,
-                  semanticsLabel: playLabel,
-                  onPressed: state.isSubmitting
-                      ? null
-                      : () => unawaited(_playAudio(speakable)),
-                ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: ExcludeSemantics(
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: state.isSubmitting
-                        ? null
-                        : () => unawaited(_playAudio(speakable)),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      child: Text(
-                        playLabel,
-                        style: AppTypography.rowTitle.copyWith(
-                          color: state.isSubmitting
-                              ? AppColors.inkTertiary
-                              : AppColors.inkPrimary,
-                        ),
+          AmbientColorWashCard(
+            cluster: SemanticCluster.mint,
+            borderRadius: AppRadii.card,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: _TtsEnginePillButton(
+                        icon: AppIcons.speakerHigh,
+                        label: systemLabel,
+                        cluster: SemanticCluster.mint,
+                        isActive:
+                            _playingEngine == TtsEngineKind.system &&
+                            _playingRate == 1.0,
+                        onPressed: state.isSubmitting
+                            ? null
+                            : () => unawaited(
+                                _playAudio(
+                                  speakable,
+                                  engine: TtsEngineKind.system,
+                                ),
+                              ),
                       ),
                     ),
-                  ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _TtsEnginePillButton(
+                        icon: AppIcons.speakerHigh,
+                        label: neuralLabel,
+                        cluster: SemanticCluster.sky,
+                        isActive:
+                            _playingEngine == TtsEngineKind.neural &&
+                            _playingRate == 1.0,
+                        onPressed: state.isSubmitting
+                            ? null
+                            : () => unawaited(
+                                _playAudio(
+                                  speakable,
+                                  engine: TtsEngineKind.neural,
+                                ),
+                              ),
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-            ],
+                if (downloadProgress != null) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    l10n.ttsModelDownloading((downloadProgress * 100).round()),
+                    textAlign: TextAlign.center,
+                    style: AppTypography.meta.copyWith(
+                      color: SemanticCluster.sky.accent,
+                    ),
+                  ),
+                ],
+                if (ttsError != null) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    ttsError,
+                    textAlign: TextAlign.center,
+                    style: AppTypography.meta.copyWith(
+                      color: SemanticCluster.amber.accent,
+                    ),
+                  ),
+                ],
+                if (_isAudioTextRevealed) ...[
+                  const SizedBox(height: 12),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: AppColors.surfacePrimary,
+                      borderRadius: BorderRadius.circular(AppRadii.actionRow),
+                      border: Border.all(color: AppColors.borderHairline),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 12,
+                      ),
+                      child: Text(speakable, style: AppTypography.body),
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 12),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 10,
+                  runSpacing: 8,
+                  children: [
+                    _ActivePulseHalo(
+                      active: _playingRate == 0.6,
+                      color: SemanticCluster.mint.accent,
+                      child: SecondaryGhostPillButton(
+                        label: l10n.lessonPlayAudioSlow,
+                        onPressed: state.isSubmitting
+                            ? null
+                            : () => unawaited(
+                                _playAudio(
+                                  speakable,
+                                  engine: _lastSelectedEngine,
+                                  rate: 0.6,
+                                ),
+                              ),
+                      ),
+                    ),
+                    if (isTranslationListening && !_isAudioTextRevealed)
+                      SecondaryGhostPillButton(
+                        label: l10n.lessonShowAudioText,
+                        onPressed: state.isSubmitting
+                            ? null
+                            : () => setState(() {
+                                _isAudioTextRevealed = true;
+                              }),
+                      )
+                    else if (!isTranslationListening)
+                      SecondaryGhostPillButton(
+                        label: l10n.lessonCantListenNow,
+                        onPressed: state.isSubmitting
+                            ? null
+                            : () => unawaited(
+                                _confirmAndSkipExerciseType(
+                                  context,
+                                  ExerciseType.listening,
+                                ),
+                              ),
+                      ),
+                  ],
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 16),
         ],
@@ -892,6 +1128,17 @@ final class _PlacementPageState()
               context.read<PlacementCubit>().updateAnswer(value),
           onSubmitted: (value) => _handleTextSubmitted(context, value),
         ),
+        const SizedBox(height: 14),
+        Center(
+          child: SecondaryGhostPillButton(
+            label: l10n.lessonCantSpeakNow,
+            onPressed: state.isSubmitting
+                ? null
+                : () => unawaited(
+                    _confirmAndSkipExerciseType(context, ExerciseType.speaking),
+                  ),
+          ),
+        ),
       ],
     );
   }
@@ -913,10 +1160,10 @@ final class _PlacementPageState()
     final wordPool = exercise.shuffledWords ?? options;
     final pairs = exercise.pairs ?? const <String, String>{};
     return switch (exercise.type) {
-      ExerciseType.translation ||
-      ExerciseType.speaking ||
-      ExerciseType.fillBlank => true,
-      ExerciseType.listening || ExerciseType.multipleChoice => options.isEmpty,
+      ExerciseType.translation || ExerciseType.speaking => true,
+      ExerciseType.fillBlank ||
+      ExerciseType.listening ||
+      ExerciseType.multipleChoice => options.isEmpty,
       ExerciseType.wordOrder => wordPool.isEmpty,
       ExerciseType.matchingPairs => pairs.isEmpty && options.isEmpty,
     };
@@ -1171,7 +1418,9 @@ final class const _CompletedView({
                         session.totalQuestions,
                       ),
                       textAlign: TextAlign.center,
-                      style: AppTypography.tabular(AppTypography.rowTitle),
+                      style: AppTypography.tabular(
+                        AppTypography.subtitle,
+                      ).copyWith(color: AppColors.inkSkip),
                     ),
                     const SizedBox(height: 8),
                     Text(
@@ -1593,6 +1842,68 @@ final class _ActivePulseHaloState()
         );
       },
       child: widget.child,
+    );
+  }
+}
+
+final class const _TtsEnginePillButton({
+  required final IconData icon,
+  required final String label,
+  required final SemanticCluster cluster,
+  required final bool isActive,
+  required final VoidCallback? onPressed,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final enabled = onPressed != null;
+    final foreground = isActive
+        ? cluster.accent
+        : (enabled ? AppColors.inkPrimary : AppColors.inkTertiary);
+    final background = isActive
+        ? cluster.chipFill
+        : AppColors.surfaceAmbientButton;
+    final side = isActive
+        ? BorderSide(color: cluster.accent, width: 1.5)
+        : BorderSide.none;
+
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      toggled: isActive,
+      label: label,
+      child: SizedBox(
+        height: 52,
+        child: Material(
+          color: background,
+          shape: StadiumBorder(side: side),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            customBorder: const StadiumBorder(),
+            onTap: onPressed,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(icon, size: 18, color: foreground),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.body.copyWith(
+                        fontWeight: FontWeight.w500,
+                        color: foreground,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

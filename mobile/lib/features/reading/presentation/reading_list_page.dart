@@ -383,9 +383,14 @@ final class const _ReadingEmptyCard({required final String message, super.key})
           const SemanticGlyph(
             cluster: SemanticCluster.sky,
             shape: SemanticGlyphShape.cloud,
+            size: 44,
           ),
           const SizedBox(height: 16),
-          Text(message, style: AppTypography.h2, textAlign: TextAlign.center),
+          Text(
+            message,
+            style: AppTypography.subtitle,
+            textAlign: TextAlign.center,
+          ),
         ],
       ),
     ),

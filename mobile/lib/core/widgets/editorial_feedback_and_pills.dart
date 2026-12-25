@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -60,14 +61,18 @@ final class const EditorialConfirmDialog({
   required final String cancelLabel,
   required final VoidCallback onConfirm,
   required final VoidCallback onCancel,
+  final int confirmDelaySeconds = 0,
+  final String Function(int remainingSeconds)? delayedConfirmLabelBuilder,
   super.key,
-}) extends StatelessWidget {
+}) extends StatefulWidget {
   static Future<bool?> show({
     required BuildContext context,
     required String title,
     required String body,
     required String confirmLabel,
     required String cancelLabel,
+    int confirmDelaySeconds = 0,
+    String Function(int remainingSeconds)? delayedConfirmLabelBuilder,
   }) => showGeneralDialog<bool>(
     context: context,
     barrierDismissible: true,
@@ -79,6 +84,8 @@ final class const EditorialConfirmDialog({
       body: body,
       confirmLabel: confirmLabel,
       cancelLabel: cancelLabel,
+      confirmDelaySeconds: confirmDelaySeconds,
+      delayedConfirmLabelBuilder: delayedConfirmLabelBuilder,
       onConfirm: () => Navigator.of(dialogContext).pop(true),
       onCancel: () => Navigator.of(dialogContext).pop(false),
     ),
@@ -98,53 +105,105 @@ final class const EditorialConfirmDialog({
   );
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: FractionallySizedBox(
-      widthFactor: 0.84,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 340),
-        child: Dialog(
-          backgroundColor: AppColors.surfaceElevated,
-          insetPadding: EdgeInsets.zero,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadii.modal),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  title,
-                  textAlign: TextAlign.center,
-                  style: AppTypography.h2,
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  body,
-                  textAlign: TextAlign.center,
-                  style: AppTypography.subtitle,
-                ),
-                const SizedBox(height: 24),
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 12,
-                  runSpacing: 10,
-                  children: [
-                    SecondaryGhostPillButton(
-                      label: cancelLabel,
-                      onPressed: onCancel,
-                    ),
-                    InlinePillButton(label: confirmLabel, onPressed: onConfirm),
-                  ],
-                ),
-              ],
+  State<EditorialConfirmDialog> createState() => _EditorialConfirmDialogState();
+}
+
+final class _EditorialConfirmDialogState()
+    extends State<EditorialConfirmDialog> {
+  Timer? _countdownTimer;
+  late int _remainingSeconds;
+
+  @override
+  void initState() {
+    super.initState();
+    _remainingSeconds = widget.confirmDelaySeconds > 0
+        ? widget.confirmDelaySeconds
+        : 0;
+    if (_remainingSeconds > 0) {
+      _countdownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+        if (!mounted) {
+          timer.cancel();
+          return;
+        }
+        if (_remainingSeconds <= 1) {
+          timer.cancel();
+          setState(() {
+            _remainingSeconds = 0;
+          });
+        } else {
+          setState(() {
+            _remainingSeconds -= 1;
+          });
+        }
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _countdownTimer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isLocked = _remainingSeconds > 0;
+    final resolvedConfirmLabel = isLocked
+        ? (widget.delayedConfirmLabelBuilder?.call(_remainingSeconds) ??
+              '${widget.confirmLabel} ($_remainingSeconds)')
+        : widget.confirmLabel;
+
+    return Center(
+      child: FractionallySizedBox(
+        widthFactor: 0.84,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 340),
+          child: Dialog(
+            backgroundColor: AppColors.surfaceElevated,
+            insetPadding: EdgeInsets.zero,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppRadii.modal),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    widget.title,
+                    textAlign: TextAlign.center,
+                    style: AppTypography.h2,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    widget.body,
+                    textAlign: TextAlign.center,
+                    style: AppTypography.subtitle,
+                  ),
+                  const SizedBox(height: 24),
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 12,
+                    runSpacing: 10,
+                    children: [
+                      SecondaryGhostPillButton(
+                        label: widget.cancelLabel,
+                        onPressed: widget.onCancel,
+                      ),
+                      InlinePillButton(
+                        label: resolvedConfirmLabel,
+                        onPressed: isLocked ? null : widget.onConfirm,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 final class const EditorialEyebrowPill({
@@ -734,6 +793,86 @@ final class const _SrsRatingPill({
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+final class const FillBlankPromptText({
+  required final String text,
+  required final String filledAnswer,
+  required final SemanticCluster cluster,
+  final TextStyle? style,
+  final VoidCallback? onClearAnswer,
+  super.key,
+}) extends StatelessWidget {
+  static final RegExp _blankPattern = RegExp('_{2,}');
+
+  static bool containsBlank(String text) => _blankPattern.hasMatch(text);
+
+  @override
+  Widget build(BuildContext context) {
+    final baseStyle = style ?? AppTypography.h2;
+    final match = _blankPattern.firstMatch(text);
+    if (match == null) {
+      return Text(text, style: baseStyle);
+    }
+
+    final before = text.substring(0, match.start);
+    final after = text.substring(match.end);
+    final trimmedAnswer = filledAnswer.trim();
+    final hasAnswer = trimmedAnswer.isNotEmpty;
+    final clearCallback = onClearAnswer;
+    final blankPill = AnimatedContainer(
+      duration: AppMotion.chipTransition,
+      curve: Curves.easeOutCubic,
+      constraints: const BoxConstraints(minWidth: 74),
+      margin: const EdgeInsets.symmetric(horizontal: 2),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+      decoration: BoxDecoration(
+        color: hasAnswer ? cluster.chipFill : AppColors.surfaceUtilityDark,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: hasAnswer
+              ? cluster.accent
+              : cluster.accent.withValues(alpha: 0.42),
+          width: hasAnswer ? 1.5 : 1.0,
+        ),
+      ),
+      child: Text(
+        hasAnswer ? trimmedAnswer : '\u00A0\u00A0\u00A0',
+        textAlign: TextAlign.center,
+        style: baseStyle.copyWith(
+          color: hasAnswer ? cluster.accent : AppColors.inkSecondary,
+          fontWeight: hasAnswer ? FontWeight.w600 : baseStyle.fontWeight,
+        ),
+      ),
+    );
+
+    final blankSpanChild = hasAnswer && clearCallback != null
+        ? Semantics(
+            button: true,
+            label: trimmedAnswer,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: clearCallback,
+              child: blankPill,
+            ),
+          )
+        : blankPill;
+
+    return Text.rich(
+      TextSpan(
+        style: baseStyle,
+        children: [
+          if (before.isNotEmpty) TextSpan(text: before),
+          WidgetSpan(
+            alignment: PlaceholderAlignment.baseline,
+            baseline: TextBaseline.alphabetic,
+            child: blankSpanChild,
+          ),
+          if (after.isNotEmpty) TextSpan(text: after),
+        ],
       ),
     );
   }

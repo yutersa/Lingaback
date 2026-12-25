@@ -10,8 +10,8 @@ import yaml
 
 PACKAGE_PREFIX: Final[str] = "package:yazykoved_mobile/"
 MIN_DART_SDK: Final[tuple[int, int, int]] = (3, 14, 0)
-EXPECTED_OPENAPI_PATHS: Final[int] = 36
-EXPECTED_OPENAPI_OPERATIONS: Final[int] = 39
+EXPECTED_OPENAPI_PATHS: Final[int] = 38
+EXPECTED_OPENAPI_OPERATIONS: Final[int] = 41
 MIN_ERROR_CODES: Final[int] = 41
 EXPECTED_CLIENT_ACTION_COUNT: Final[int] = 6
 HTTP_METHODS: Final[frozenset[str]] = frozenset({"get", "post", "put", "patch", "delete"})

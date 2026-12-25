@@ -311,6 +311,13 @@ final class _FakeLessonRepository() implements LessonRepository {
   }) => onRefill!(lessonId);
 
   @override
+  Future<Result<LessonSessionSnapshot, AppFailure>> skipExerciseType({
+    required String lessonId,
+    required List<String> excludedTypes,
+    required String idempotencyKey,
+  }) async => Err(AppFailure.unexpected());
+
+  @override
   Future<LessonCompletionContext> loadCompletionContext(String userId) async =>
       const LessonCompletionContext();
 }
@@ -543,6 +550,29 @@ void main() {
                 ),
               ],
             ),
+            presets: const <SessionPreset>[
+              SessionPreset(
+                id: 'interest_business',
+                titleRu: 'Работа и экономика',
+                titleEn: 'Work & Economics',
+                sessionMode: PresetSessionMode.interestPreset,
+                minCefrLevel: CefrLevel.a1,
+                recommendedForLevels: <CefrLevel>[CefrLevel.b1],
+                interestCodes: <String>['business'],
+                targetDurationMinutes: 5,
+                isRecommended: true,
+              ),
+              SessionPreset(
+                id: 'interest_culture',
+                titleRu: 'Культура и история',
+                titleEn: 'Culture & History',
+                sessionMode: PresetSessionMode.interestPreset,
+                minCefrLevel: CefrLevel.a1,
+                recommendedForLevels: <CefrLevel>[CefrLevel.b1],
+                interestCodes: <String>['culture'],
+                targetDurationMinutes: 5,
+              ),
+            ],
             nextHeartTargetUtc: DateTime.timestamp().add(
               const Duration(minutes: 15),
             ),
@@ -580,9 +610,12 @@ void main() {
       expect(find.text('140'), findsOneWidget);
       expect(find.textContaining('+1 через'), findsOneWidget);
       expect(find.text('Начать урок'), findsOneWidget);
+      expect(find.byType(EditorialActionPresetPill), findsNWidgets(2));
       expect(find.byType(HabitMosaicPromoCard), findsOneWidget);
       expect(find.text('Привычка без перегрузки'), findsOneWidget);
       expect(find.text('Темы и грамматика'), findsOneWidget);
+      expect(find.text('1/2'), findsOneWidget);
+      expect(find.byType(GrammarMasteryEmblem), findsOneWidget);
       expect(find.text('45%'), findsOneWidget);
       expect(find.text('85%'), findsOneWidget);
       expect(
@@ -828,6 +861,7 @@ void main() {
       await tester.tap(find.text('Дальше'));
       await tester.pumpAndSettle();
 
+      expect(find.byType(TextField), findsNothing);
       final chipFinder = find.byType(EditorialFilterChip);
       expect(chipFinder, findsNWidgets(2));
       expect(
@@ -836,12 +870,22 @@ void main() {
       );
       await tester.tap(find.text('goes'));
       await tester.pump();
+      expect(
+        find.descendant(
+          of: find.byType(FillBlankPromptText),
+          matching: find.text('goes'),
+        ),
+        findsOneWidget,
+      );
       await tester.tap(find.text('Проверить'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Дальше'));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Прослушать'));
+      expect(find.text('Android TTS'), findsOneWidget);
+      expect(find.text('Piper VITS'), findsOneWidget);
+      expect(find.text('Не могу сейчас слушать'), findsOneWidget);
+      await tester.tap(find.text('Android TTS'));
       await tester.pump();
       await tester.tap(find.text('Медленно'));
       await tester.pump();

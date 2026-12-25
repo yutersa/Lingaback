@@ -193,6 +193,13 @@ final class _FakeLessonRepository() implements LessonRepository {
   }) async => Err(AppFailure.unexpected());
 
   @override
+  Future<Result<LessonSessionSnapshot, AppFailure>> skipExerciseType({
+    required String lessonId,
+    required List<String> excludedTypes,
+    required String idempotencyKey,
+  }) async => Err(AppFailure.unexpected());
+
+  @override
   Future<LessonCompletionContext> loadCompletionContext(String userId) async =>
       const LessonCompletionContext();
 }

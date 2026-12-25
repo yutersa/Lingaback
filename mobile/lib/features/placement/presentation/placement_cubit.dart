@@ -19,6 +19,8 @@ final class PlacementCubit(
   final int Function() _nowMs = nowMsProvider ?? _defaultNowMs;
 
   String? _pendingStartIdempotencyKey;
+  String? _pendingSkipTypeKey;
+  String? _pendingSkipTypeExerciseId;
   bool _isStarting = false;
   int _accumulatedQuestionMs = 0;
   int? _questionResumedAtMs;
@@ -96,6 +98,8 @@ final class PlacementCubit(
     }
     _isStarting = true;
     final key = _pendingStartIdempotencyKey ??= _uuidV7.generate();
+    _pendingSkipTypeKey = null;
+    _pendingSkipTypeExerciseId = null;
     emit(const PlacementLoading());
 
     try {
@@ -236,6 +240,75 @@ final class PlacementCubit(
         emit(error.copyWith(clearBannerFailure: true));
       default:
         return;
+    }
+  }
+
+  Future<void> skipCurrentExerciseType() async {
+    final active = state;
+    if (active is! PlacementQuestionActive || active.isSubmitting) {
+      return;
+    }
+    final type = active.exercise.type;
+    if (type != ExerciseType.speaking && type != ExerciseType.listening) {
+      return;
+    }
+    final wireType = switch (type) {
+      ExerciseType.speaking => 'speaking',
+      ExerciseType.listening => 'listening',
+      _ => null,
+    };
+    if (wireType == null) {
+      return;
+    }
+    if (_pendingSkipTypeExerciseId != active.exercise.id) {
+      _pendingSkipTypeExerciseId = active.exercise.id;
+      _pendingSkipTypeKey = _uuidV7.generate();
+    }
+    final key = _pendingSkipTypeKey ??= _uuidV7.generate();
+
+    emit(
+      active.copyWith(
+        isSubmitting: true,
+        clearValidationError: true,
+        clearServerValidationMessage: true,
+        clearBannerFailure: true,
+      ),
+    );
+
+    final result = await _repository.skipExerciseType(
+      sessionId: active.session.id,
+      exerciseType: wireType,
+      idempotencyKey: key,
+    );
+    if (isClosed) {
+      return;
+    }
+
+    switch (result) {
+      case Ok(value: final nextSession):
+        _pendingSkipTypeKey = null;
+        _pendingSkipTypeExerciseId = null;
+        _emitSessionState(nextSession);
+      case Err(:final failure):
+        if (failure.clientAction == ClientAction.showInline) {
+          final inlineMessage = failure.details.isNotEmpty
+              ? failure.details.first.issue
+              : failure.uiMessageRu;
+          emit(
+            active.copyWith(
+              isSubmitting: false,
+              serverValidationMessage: inlineMessage,
+              clearBannerFailure: true,
+            ),
+          );
+        } else {
+          emit(
+            active.copyWith(
+              isSubmitting: false,
+              bannerFailure: _bannerForFailure(failure),
+            ),
+          );
+        }
     }
   }
 

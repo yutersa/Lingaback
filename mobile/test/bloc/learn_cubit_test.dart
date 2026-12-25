@@ -239,6 +239,13 @@ final class _FakeLessonRepository() implements LessonRepository {
   }) async => Ok(_makeLessonSession(id: lessonId));
 
   @override
+  Future<Result<LessonSessionSnapshot, AppFailure>> skipExerciseType({
+    required String lessonId,
+    required List<String> excludedTypes,
+    required String idempotencyKey,
+  }) async => Ok(_makeLessonSession(id: lessonId));
+
+  @override
   Future<LessonCompletionContext> loadCompletionContext(String userId) async =>
       const LessonCompletionContext();
 }

@@ -35,18 +35,21 @@ _SQL_INSERT_PLACEMENT: Final[str] = (
     "(id, user_id, total_questions, current_estimated_elo, current_target_difficulty) "
     "VALUES ($1, $2, $3, $4, $5) "
     "RETURNING id, user_id, questions_completed, total_questions, current_estimated_elo, "
-    "current_target_difficulty, answers_history, is_finished, started_at, completed_at"
+    "current_target_difficulty, answers_history, excluded_types, is_finished, "
+    "started_at, completed_at"
 )
 
 _SQL_GET_PLACEMENT: Final[str] = (
     "SELECT id, user_id, questions_completed, total_questions, current_estimated_elo, "
-    "current_target_difficulty, answers_history, is_finished, started_at, completed_at "
+    "current_target_difficulty, answers_history, excluded_types, is_finished, "
+    "started_at, completed_at "
     "FROM placement_sessions WHERE user_id = $1 AND id = $2"
 )
 
 _SQL_GET_PLACEMENT_LOCK: Final[str] = (
     "SELECT id, user_id, questions_completed, total_questions, current_estimated_elo, "
-    "current_target_difficulty, answers_history, is_finished, started_at, completed_at "
+    "current_target_difficulty, answers_history, excluded_types, is_finished, "
+    "started_at, completed_at "
     "FROM placement_sessions WHERE user_id = $1 AND id = $2 FOR UPDATE"
 )
 
@@ -57,7 +60,17 @@ _SQL_UPDATE_PLACEMENT: Final[str] = (
     "is_finished = $7, completed_at = $8 "
     "WHERE user_id = $1 AND id = $2 "
     "RETURNING id, user_id, questions_completed, total_questions, current_estimated_elo, "
-    "current_target_difficulty, answers_history, is_finished, started_at, completed_at"
+    "current_target_difficulty, answers_history, excluded_types, is_finished, "
+    "started_at, completed_at"
+)
+
+_SQL_UPDATE_PLACEMENT_EXCLUDED_TYPES: Final[str] = (
+    "UPDATE placement_sessions "
+    "SET excluded_types = $3::jsonb "
+    "WHERE user_id = $1 AND id = $2 "
+    "RETURNING id, user_id, questions_completed, total_questions, current_estimated_elo, "
+    "current_target_difficulty, answers_history, excluded_types, is_finished, "
+    "started_at, completed_at"
 )
 
 _SQL_INSERT_LESSON: Final[str] = (
@@ -162,6 +175,7 @@ class PlacementRow:
     is_finished: bool
     started_at: datetime
     completed_at: datetime | None
+    excluded_types: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -227,6 +241,7 @@ def _map_placement(record: asyncpg.Record) -> PlacementRow:
         current_estimated_elo=req_int(record, "current_estimated_elo"),
         current_target_difficulty=req_int(record, "current_target_difficulty"),
         answers_history=req_json_object_tuple(record, "answers_history"),
+        excluded_types=req_str_tuple(record, "excluded_types"),
         is_finished=req_bool(record, "is_finished"),
         started_at=req_datetime(record, "started_at"),
         completed_at=opt_datetime(record, "completed_at"),
@@ -426,6 +441,55 @@ async def update_placement_session(
         completed_at,
     )
     return _map_placement(row) if row is not None else None
+
+
+async def update_placement_excluded_types(
+    conn: DbConnection,
+    *,
+    user_id: UUID,
+    session_id: UUID,
+    excluded_types: Sequence[str],
+) -> PlacementRow | None:
+    row = await conn.fetchrow(
+        _SQL_UPDATE_PLACEMENT_EXCLUDED_TYPES,
+        user_id,
+        session_id,
+        list(excluded_types),
+    )
+    return _map_placement(row) if row is not None else None
+
+
+async def replace_lesson_session_items(
+    conn: DbConnection,
+    *,
+    lesson_id: UUID,
+    replacements: Mapping[int, UUID],
+) -> None:
+    if not replacements:
+        return
+    await conn.executemany(
+        "UPDATE lesson_session_items SET exercise_id = $3 WHERE lesson_id = $1 AND slot_index = $2",
+        [(lesson_id, slot_idx, exercise_id) for slot_idx, exercise_id in replacements.items()],
+    )
+
+
+async def reset_lesson_silence_forgiveness(
+    conn: DbConnection,
+    *,
+    user_id: UUID,
+    lesson_id: UUID,
+) -> LessonSessionRow | None:
+    row = await conn.fetchrow(
+        "UPDATE lesson_sessions SET has_used_silence_forgiveness = FALSE "
+        "WHERE user_id = $1 AND id = $2 "
+        "RETURNING id, user_id, started_at, completed_at, state::text AS state, current_index, "
+        "remaining_hearts, combo_streak, correct_count, has_used_silence_forgiveness, "
+        "freeze_expires_at, accuracy_ratio, xp_earned, hearts_lost, "
+        "perfect_count, speaking_correct_count",
+        user_id,
+        lesson_id,
+    )
+    return _map_lesson(row) if row is not None else None
 
 
 async def create_lesson_session(

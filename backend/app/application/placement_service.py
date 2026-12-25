@@ -29,6 +29,7 @@ from app.schemas.placement import (
     PlacementAnswerRecord,
     PlacementAnswerRequest,
     PlacementSessionResponse,
+    PlacementSkipTypeRequest,
     StartPlacementRequest,
 )
 
@@ -52,18 +53,21 @@ def _parse_answer_record(item: Mapping[str, object]) -> PlacementAnswerRecord:
     )
 
 
-def _select_next_exercise(
+def select_next_exercise(
     exercises: Sequence[ExerciseRow],
     *,
     target_difficulty: int,
     answered_ids: set[UUID],
     shuffle_secret: str,
     session_id: UUID,
+    excluded_types: frozenset[str] = frozenset(),
 ) -> ExerciseSummary | None:
     if not exercises:
         return None
-    unused = [ex for ex in exercises if ex.id not in answered_ids]
-    pool = unused if unused else list(exercises)
+    eligible = [ex for ex in exercises if ex.exercise_type not in excluded_types]
+    candidate_pool = eligible if eligible else list(exercises)
+    unused = [ex for ex in candidate_pool if ex.id not in answered_ids]
+    pool = unused if unused else candidate_pool
     calc = EloIrtCalculator()
     chosen = min(
         pool,
@@ -91,12 +95,13 @@ def _build_placement_response(
     next_exercise = (
         None
         if session.is_finished
-        else _select_next_exercise(
+        else select_next_exercise(
             exercises,
             target_difficulty=session.current_target_difficulty,
             answered_ids=answered_ids,
             shuffle_secret=shuffle_secret,
             session_id=session.id,
+            excluded_types=frozenset(session.excluded_types),
         )
     )
     estimated_level = CefrLevel(DomainCefrLevel.from_elo(session.current_estimated_elo).label)
@@ -289,12 +294,13 @@ async def submit_placement_answer(
                 "VALIDATION_ERROR",
                 details=(ErrorDetailItem(field="exercise_id", issue="exercise already answered"),),
             )
-        expected_next = _select_next_exercise(
+        expected_next = select_next_exercise(
             all_exercises,
             target_difficulty=session.current_target_difficulty,
             answered_ids=answered_ids,
             shuffle_secret=settings.jwt_secret_key.get_secret_value(),
             session_id=session.id,
+            excluded_types=frozenset(session.excluded_types),
         )
         if expected_next is None or expected_next.id != request_body.exercise_id:
             raise CatalogException(
@@ -367,6 +373,86 @@ async def submit_placement_answer(
         scope=f"user:{principal.user_id}:placement:answer:{session_id}",
         key=mutation_key,
         operation="submitPlacementAnswer",
+        payload=payload,
+        execute=_execute,
+        encode=encode_model,
+        decode=model_decoder(PlacementSessionResponse),
+        user_id=principal.user_id,
+        ttl_seconds=settings.idempotency_receipt_ttl_seconds,
+    )
+    return replay.value
+
+
+async def skip_placement_exercise_type(
+    conn: DbConnection,
+    *,
+    settings: Settings,
+    principal: Principal,
+    session_id: UUID,
+    request_body: PlacementSkipTypeRequest,
+    mutation_key: UUID,
+) -> PlacementSessionResponse:
+    async def _execute() -> PlacementSessionResponse:
+        session = await lesson_repo.get_placement_session(
+            conn,
+            user_id=principal.user_id,
+            session_id=session_id,
+            for_update=True,
+        )
+        if session is None:
+            raise CatalogException("PLACEMENT_NOT_FOUND")
+        if session.is_finished:
+            raise CatalogException("PLACEMENT_ALREADY_FINISHED")
+
+        all_exercises = await lesson_repo.list_playable_exercises(conn)
+        existing_history = [_parse_answer_record(item) for item in session.answers_history]
+        answered_ids = {rec.exercise_id for rec in existing_history}
+        expected_next = select_next_exercise(
+            all_exercises,
+            target_difficulty=session.current_target_difficulty,
+            answered_ids=answered_ids,
+            shuffle_secret=settings.jwt_secret_key.get_secret_value(),
+            session_id=session.id,
+            excluded_types=frozenset(session.excluded_types),
+        )
+        if (
+            expected_next is None
+            or expected_next.exercise_type.value != request_body.exercise_type
+        ):
+            raise CatalogException(
+                "VALIDATION_ERROR",
+                details=(
+                    ErrorDetailItem(
+                        field="exercise_type",
+                        issue="current exercise type does not match",
+                    ),
+                ),
+            )
+
+        next_excluded = list(dict.fromkeys([*session.excluded_types, request_body.exercise_type]))
+        saved_session = await lesson_repo.update_placement_excluded_types(
+            conn,
+            user_id=principal.user_id,
+            session_id=session_id,
+            excluded_types=next_excluded,
+        )
+        if saved_session is None:
+            raise CatalogException("PLACEMENT_NOT_FOUND")
+        return _build_placement_response(
+            saved_session,
+            all_exercises,
+            shuffle_secret=settings.jwt_secret_key.get_secret_value(),
+        )
+
+    payload: dict[str, object] = {
+        "session_id": str(session_id),
+        **request_body.model_dump(mode="json"),
+    }
+    replay = await replay_mutation(
+        conn,
+        scope=f"user:{principal.user_id}:placement:skip_type:{session_id}",
+        key=mutation_key,
+        operation="skipPlacementExerciseType",
         payload=payload,
         execute=_execute,
         encode=encode_model,

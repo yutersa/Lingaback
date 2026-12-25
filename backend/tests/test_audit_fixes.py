@@ -86,7 +86,7 @@ def test_fastapi_openapi_operations_match_contract_in_process() -> None:
     live_schema = app.openapi()
     live_ops = _extract_operation_ids(live_schema["paths"])
 
-    assert len(contract_ops) == 39
+    assert len(contract_ops) == 41
     assert set(live_ops.keys()) == set(contract_ops.keys())
     assert live_ops == contract_ops
 

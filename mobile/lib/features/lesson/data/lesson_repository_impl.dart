@@ -136,6 +136,26 @@ final class LessonRepositoryImpl(
   }
 
   @override
+  Future<Result<LessonSessionSnapshot, AppFailure>> skipExerciseType({
+    required String lessonId,
+    required List<String> excludedTypes,
+    required String idempotencyKey,
+  }) async {
+    final result = await _remote.skipExerciseType(
+      lessonId: lessonId,
+      excludedTypes: excludedTypes,
+      idempotencyKey: idempotencyKey,
+    );
+    switch (result) {
+      case Ok(:final value):
+        await _persistSession(value);
+        return Ok(value);
+      case Err(:final failure):
+        return Err(failure);
+    }
+  }
+
+  @override
   Future<LessonCompletionContext> loadCompletionContext(String userId) =>
       _local.readCompletionContext(userId);
 

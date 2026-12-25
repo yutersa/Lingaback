@@ -621,21 +621,30 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('ВОПРОС 3 ИЗ 5'), findsOneWidget);
-      tester.view.viewInsets = const FakeViewPadding(bottom: 260);
-      addTearDown(tester.view.resetViewInsets);
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField), 'goes');
+      expect(find.byType(TextField), findsNothing);
+      await tester.tap(find.text('goes'));
       await tester.pump();
-      await tester.tap(find.bySemanticsLabel('Ответить'));
-      await tester.pumpAndSettle();
-      tester.view.resetViewInsets();
+      expect(find.byType(FillBlankPromptText), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(FillBlankPromptText),
+          matching: find.text('goes'),
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Ответить'));
       await tester.pumpAndSettle();
 
       expect(find.text('ВОПРОС 4 ИЗ 5'), findsOneWidget);
       expect(synthesizer.spokenTexts, contains('Good morning'));
+      tester.view.viewInsets = const FakeViewPadding(bottom: 260);
+      addTearDown(tester.view.resetViewInsets);
+      await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField), 'Good morning');
       await tester.pump();
-      await tester.tap(find.text('Ответить'));
+      await tester.tap(find.bySemanticsLabel('Ответить'));
+      await tester.pumpAndSettle();
+      tester.view.resetViewInsets();
       await tester.pumpAndSettle();
 
       expect(find.text('ВОПРОС 5 ИЗ 5'), findsOneWidget);
@@ -825,6 +834,109 @@ void main() {
       _assertFlatZeroJargonZeroEloScreen(tester);
 
       await tester.pump(const Duration(seconds: 4));
+      await _disposeApp(tester, deps);
+    },
+  );
+
+  testWidgets(
+    'placement listening shows dual TTS buttons, cant-listen opens 3s delayed confirm dialog, and confirm calls skip-type',
+    (WidgetTester tester) async {
+      _configureRussianLocaleAndCompactViewport(tester);
+      final skippedTypes = <String>[];
+      final tokenStore = InMemoryTokenStore(
+        deviceFingerprint: 'fp-widget-skip',
+      );
+      final deps = await _bootstrapWithAdapter(
+        catalog: catalog,
+        tokenStore: tokenStore,
+        handler: (options, _) async {
+          final path = options.uri.path;
+          if (path == '/api/v1/placement/start') {
+            return _jsonResponse(
+              201,
+              _placementJson(
+                questionsCompleted: 0,
+                totalQuestions: 15,
+                isFinished: false,
+                nextExercise: _exerciseJson(
+                  id: 'ex-listen-1',
+                  exerciseType: 'listening',
+                  question: 'Type the sentence you hear',
+                  expectedText: 'Good morning',
+                ),
+              ),
+            );
+          }
+          if (path == '/api/v1/placement/placement-sess-1/skip-type') {
+            final body = options.data;
+            if (body is Map<Object?, Object?>) {
+              final rawType = body['exercise_type'];
+              if (rawType is String) {
+                skippedTypes.add(rawType);
+              }
+            }
+            return _jsonResponse(
+              200,
+              _placementJson(
+                questionsCompleted: 0,
+                totalQuestions: 15,
+                isFinished: false,
+                nextExercise: _exerciseJson(
+                  id: 'ex-trans-1',
+                  exerciseType: 'translation',
+                  question: 'Translate: Привет',
+                ),
+              ),
+            );
+          }
+          return _jsonResponse(404, const <String, Object?>{
+            'error_code': 'ROUTE_NOT_FOUND',
+          });
+        },
+      );
+
+      await deps.database.customStatement(
+        'INSERT INTO local_user_profile (user_id, email, display_name, last_heart_regen_at_ms, updated_at_ms) VALUES (?, ?, ?, ?, ?);',
+        ['user-1', 'u@example.com', 'Анна', 1700000000000, 1700000000000],
+      );
+
+      await tester.pumpWidget(YazykovedApp(dependencies: deps));
+      await tester.pumpAndSettle();
+
+      deps.authSessionNotifier.markAuthenticated(openPlacement: true);
+      await tester.pumpAndSettle();
+
+      await tokenStore.saveTokens(
+        accessToken: 'access-1',
+        refreshToken: 'refresh-1',
+      );
+
+      await tester.tap(find.text('Начать тест'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Android TTS'), findsOneWidget);
+      expect(find.text('Piper VITS'), findsOneWidget);
+      expect(find.text('Не могу сейчас слушать'), findsOneWidget);
+
+      await tester.tap(find.text('Не могу сейчас слушать'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Лучше пройти тест целиком'), findsOneWidget);
+      expect(find.text('Заменить (3 с)'), findsOneWidget);
+
+      await tester.tap(find.text('Заменить (3 с)'));
+      await tester.pump();
+      expect(skippedTypes, isEmpty);
+
+      await tester.pump(const Duration(seconds: 3));
+      expect(find.text('Заменить задания'), findsOneWidget);
+
+      await tester.tap(find.text('Заменить задания'));
+      await tester.pumpAndSettle();
+
+      expect(skippedTypes, ['listening']);
+      expect(find.text('Translate: Привет'), findsOneWidget);
+
       await _disposeApp(tester, deps);
     },
   );

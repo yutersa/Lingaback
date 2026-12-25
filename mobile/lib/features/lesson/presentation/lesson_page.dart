@@ -304,7 +304,8 @@ final class const _LessonActiveView({
         exercise != null &&
         (exercise.type == ExerciseType.translation ||
             exercise.type == ExerciseType.speaking ||
-            exercise.type == ExerciseType.fillBlank ||
+            (exercise.type == ExerciseType.fillBlank &&
+                (exercise.options ?? const <String>[]).isEmpty) ||
             isListeningDictationExercise(exercise));
     final showKeyboardAccessory =
         isTextEntryExercise &&
@@ -388,11 +389,16 @@ final class const _LessonActiveView({
                                   ),
                                 ),
                                 const SizedBox(height: 8),
-                                Text(
-                                  exercise.question,
-                                  style: AppTypography.h2,
-                                ),
-                                const SizedBox(height: 20),
+                                if (!(exercise.type == ExerciseType.fillBlank &&
+                                    (exercise.sentence?.trim().isEmpty ??
+                                        true))) ...[
+                                  Text(
+                                    exercise.question,
+                                    style: AppTypography.h2,
+                                  ),
+                                  const SizedBox(height: 20),
+                                ] else
+                                  const SizedBox(height: 4),
                                 LessonExerciseInput(
                                   key: ValueKey(exercise.id),
                                   exercise: exercise,
@@ -406,6 +412,16 @@ final class const _LessonActiveView({
                                   onPronunciationCaptured: (capture) async {
                                     final failure = await cubit
                                         .submitPronunciationCapture(capture);
+                                    if (failure != null && context.mounted) {
+                                      ErrorBannerHost.maybeOf(context)
+                                          ?.presentForeground(failure);
+                                    }
+                                  },
+                                  onSkipExerciseType: () async {
+                                    unawaited(speechSynthesizer.stop());
+                                    unawaited(speechRecognizer.stop());
+                                    final failure = await cubit
+                                        .skipCurrentExerciseType();
                                     if (failure != null && context.mounted) {
                                       ErrorBannerHost.maybeOf(context)
                                           ?.presentForeground(failure);
@@ -694,9 +710,7 @@ final class const _LessonFeedbackBar({
                 const SizedBox(height: 6),
                 Text(
                   subtitle,
-                  style: AppTypography.body.copyWith(
-                    color: AppColors.inkPrimary,
-                  ),
+                  style: AppTypography.body.copyWith(color: AppColors.inkSkip),
                 ),
               ],
               const SizedBox(height: 16),

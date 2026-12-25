@@ -1357,4 +1357,50 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get lessonMicOpenSettingsButton => 'Открыть настройки';
+
+  @override
+  String get lessonCantSpeakNow => 'Не могу сейчас говорить';
+
+  @override
+  String get lessonCantListenNow => 'Не могу сейчас слушать';
+
+  @override
+  String get lessonShowAudioText => 'Показать текст';
+
+  @override
+  String get placementSkipTypeDialogTitle => 'Лучше пройти тест целиком';
+
+  @override
+  String get placementSkipTypeSpeakingBody =>
+      'Входной тест точнее определяет уровень, когда вы отвечаете голосом. Если сейчас неудобно говорить, мы заменим задания с микрофоном до конца теста.';
+
+  @override
+  String get placementSkipTypeListeningBody =>
+      'Входной тест точнее определяет уровень, когда в нём есть аудирование. Если сейчас неудобно слушать, мы заменим задания со звуком до конца теста.';
+
+  @override
+  String get placementSkipTypeCancel => 'Оставить';
+
+  @override
+  String get placementSkipTypeConfirm => 'Заменить задания';
+
+  @override
+  String placementSkipTypeConfirmCountdown(int seconds) {
+    return 'Заменить ($seconds с)';
+  }
+
+  @override
+  String get ttsModelSystemShort => 'Android TTS';
+
+  @override
+  String get ttsModelNeuralShort => 'Piper VITS';
+
+  @override
+  String ttsModelDownloading(int percent) {
+    return 'Загрузка модели · $percent%';
+  }
+
+  @override
+  String get ttsModelUnavailable =>
+      'Не удалось загрузить или запустить нейросеть озвучки';
 }

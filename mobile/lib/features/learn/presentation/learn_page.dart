@@ -224,12 +224,34 @@ final class const _LearnReadyView({
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Text(
-                          l10n.learnGrammarSectionTitle,
-                          style: AppTypography.h2,
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.baseline,
+                          textBaseline: TextBaseline.alphabetic,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                l10n.learnGrammarSectionTitle,
+                                style: AppTypography.h2,
+                              ),
+                            ),
+                            if (state.grammar.nodes.isNotEmpty) ...[
+                              const SizedBox(width: 12),
+                              Text(
+                                '${state.grammar.nodes.where((n) => n.mastery >= 0.75).length}/${state.grammar.nodes.length}',
+                                style: AppTypography.tabular(
+                                  AppTypography.meta,
+                                ),
+                              ),
+                            ],
+                          ],
                         ),
                         const SizedBox(height: 14),
-                        _GrammarTopicsCard(grammar: state.grammar),
+                        _GrammarTopicsCard(
+                          grammar: state.grammar,
+                          onPracticeFocus: !isBusy && hasHearts
+                              ? () => unawaited(onStartLesson())
+                              : null,
+                        ),
                       ],
                     ),
                   ),
@@ -736,6 +758,29 @@ final class const _InterestPresetsStrip({
   required final bool enabled,
   required final void Function(SessionPreset preset) onSelectPreset,
 }) extends StatelessWidget {
+  static (SemanticCluster, SemanticGlyphShape) _visualForPreset(
+    SessionPreset preset,
+    int index,
+  ) {
+    final primaryCode = preset.interestCodes.isNotEmpty
+        ? preset.interestCodes.first.toLowerCase()
+        : '';
+    return switch (primaryCode) {
+      'business' => (SemanticCluster.amber, SemanticGlyphShape.crown),
+      'culture' => (SemanticCluster.coral, SemanticGlyphShape.flower),
+      'daily' => (SemanticCluster.mint, SemanticGlyphShape.roundedHexagon),
+      'science' ||
+      'technology' => (SemanticCluster.sky, SemanticGlyphShape.chevronStar),
+      'travel' => (SemanticCluster.mint, SemanticGlyphShape.concaveSail),
+      _ => const <(SemanticCluster, SemanticGlyphShape)>[
+        (SemanticCluster.amber, SemanticGlyphShape.crown),
+        (SemanticCluster.coral, SemanticGlyphShape.flower),
+        (SemanticCluster.mint, SemanticGlyphShape.roundedHexagon),
+        (SemanticCluster.sky, SemanticGlyphShape.chevronStar),
+      ][index % 4],
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -755,11 +800,18 @@ final class const _InterestPresetsStrip({
             children: [
               for (var i = 0; i < presets.length; i++) ...[
                 if (i > 0) const SizedBox(width: 8),
-                EditorialFilterChip(
-                  label: useEnglish ? presets[i].titleEn : presets[i].titleRu,
-                  selected: presets[i].isRecommended,
-                  cluster: SemanticCluster.amber,
-                  onTap: enabled ? () => onSelectPreset(presets[i]) : null,
+                Builder(
+                  builder: (context) {
+                    final (cluster, shape) = _visualForPreset(presets[i], i);
+                    return EditorialActionPresetPill(
+                      label: useEnglish
+                          ? presets[i].titleEn
+                          : presets[i].titleRu,
+                      cluster: cluster,
+                      glyphShape: shape,
+                      onTap: enabled ? () => onSelectPreset(presets[i]) : null,
+                    );
+                  },
                 ),
               ],
             ],
@@ -806,7 +858,18 @@ final class const _LongReadingCard({required final VoidCallback onOpenReading})
 
 final class const _GrammarTopicsCard({
   required final GrammarGraphSnapshot grammar,
+  final VoidCallback? onPracticeFocus,
 }) extends StatelessWidget {
+  static const List<SemanticGlyphShape> _shapes = <SemanticGlyphShape>[
+    SemanticGlyphShape.roundedHexagon,
+    SemanticGlyphShape.squircle,
+    SemanticGlyphShape.flower,
+    SemanticGlyphShape.chevronStar,
+    SemanticGlyphShape.softPlus,
+    SemanticGlyphShape.concaveSail,
+    SemanticGlyphShape.crown,
+  ];
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -824,76 +887,247 @@ final class const _GrammarTopicsCard({
       );
     }
 
+    int? focusIndex;
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].mastery < 0.75 &&
+          grammar.resolveFirstWeakTitle(nodes[i]) == null) {
+        focusIndex = i;
+        break;
+      }
+    }
+
+    final grouped = <CefrLevel, List<(int, GrammarNode)>>{};
+    for (var i = 0; i < nodes.length; i++) {
+      if (i == focusIndex) {
+        continue;
+      }
+      grouped.putIfAbsent(nodes[i].cefrLevel, () => []).add((i, nodes[i]));
+    }
+    const levelOrder = <CefrLevel>[
+      CefrLevel.a1,
+      CefrLevel.a2,
+      CefrLevel.b1,
+      CefrLevel.b2,
+      CefrLevel.c1,
+      CefrLevel.c2,
+    ];
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (var i = 0; i < nodes.length; i++) ...[
-          if (i > 0) const SizedBox(height: 10),
-          _GrammarTopicRow(
-            node: nodes[i],
-            weakTopicTitle: grammar.resolveFirstWeakTitle(nodes[i]),
+        if (focusIndex case final idx?) ...[
+          _GrammarFocusCard(
+            node: nodes[idx],
+            glyphShape: _shapes[idx % _shapes.length],
+            onTap: onPracticeFocus,
           ),
         ],
+        for (final level in levelOrder)
+          if (grouped[level] case final entries? when entries.isNotEmpty) ...[
+            SizedBox(height: focusIndex != null || level != levelOrder.first ? 18 : 0),
+            Row(
+              children: [
+                Text(
+                  level.name.toUpperCase(),
+                  style: AppTypography.eyebrow.copyWith(
+                    color: AppColors.inkSecondary,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                const Expanded(
+                  child: SizedBox(
+                    height: 1,
+                    child: ColoredBox(color: AppColors.borderDivider),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: AppColors.surfacePrimary,
+                borderRadius: BorderRadius.circular(AppRadii.card),
+                border: Border.all(color: AppColors.borderDivider),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var j = 0; j < entries.length; j++) ...[
+                    if (j > 0) const HairlineDivider(horizontalIndent: 16),
+                    _GrammarTopicRow(
+                      node: entries[j].$2,
+                      glyphShape: _shapes[entries[j].$1 % _shapes.length],
+                      weakTopicTitle: grammar.resolveFirstWeakTitle(
+                        entries[j].$2,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
       ],
+    );
+  }
+}
+
+final class const _GrammarFocusCard({
+  required final GrammarNode node,
+  required final SemanticGlyphShape glyphShape,
+  required final VoidCallback? onTap,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final percent = (node.mastery * 100).round();
+    final content = AmbientColorWashCard(
+      cluster: SemanticCluster.sky,
+      glowAlignment: const Alignment(0.85, -0.35),
+      borderRadius: AppRadii.card,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              EditorialEyebrowPill(
+                label: node.cefrLevel.name.toUpperCase(),
+                cluster: SemanticCluster.sky,
+              ),
+              const Spacer(),
+              SemanticGlyph(
+                cluster: SemanticCluster.sky,
+                shape: glyphShape,
+                size: 32,
+              ),
+              if (onTap != null) ...[
+                const SizedBox(width: 10),
+                const Icon(
+                  AppIcons.arrowRight,
+                  size: 18,
+                  color: AppColors.inkArrow,
+                ),
+              ],
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(node.title, style: AppTypography.h2),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: EditorialProgressBar(
+                  progress: node.mastery,
+                  cluster: SemanticCluster.sky,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Text(
+                '$percent%',
+                style: AppTypography.tabular(AppTypography.meta).copyWith(
+                  color: AppColors.inkPrimary,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+
+    if (onTap == null) {
+      return content;
+    }
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppRadii.card),
+      child: Semantics(
+        button: true,
+        label: node.title,
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(onTap: onTap, child: content),
+        ),
+      ),
     );
   }
 }
 
 final class const _GrammarTopicRow({
   required final GrammarNode node,
+  required final SemanticGlyphShape glyphShape,
   required final String? weakTopicTitle,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final percent = (node.mastery * 100).round();
-    final cluster = node.mastery >= 0.75
-        ? SemanticCluster.mint
-        : SemanticCluster.sky;
+    final isMastered = node.mastery >= 0.75;
+    final cluster = isMastered ? SemanticCluster.mint : SemanticCluster.sky;
+    final isLocked = weakTopicTitle != null && !isMastered;
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: AppColors.surfacePrimary,
-        borderRadius: BorderRadius.circular(AppRadii.card),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      child: Row(
+        children: [
+          GrammarMasteryEmblem(
+            mastery: node.mastery,
+            cluster: cluster,
+            glyphShape: glyphShape,
+            isLocked: isLocked,
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                EditorialEyebrowPill(
-                  label: node.cefrLevel.name.toUpperCase(),
-                  cluster: cluster,
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(node.title, style: AppTypography.rowTitle),
-                ),
-                const SizedBox(width: 10),
                 Text(
-                  '$percent%',
-                  style: AppTypography.tabular(AppTypography.meta).copyWith(
-                    color: AppColors.inkPrimary,
-                    fontWeight: FontWeight.w600,
+                  node.title,
+                  style: AppTypography.rowTitle.copyWith(
+                    color: isLocked ? AppColors.inkSkip : AppColors.inkPrimary,
                   ),
                 ),
+                if (weakTopicTitle case final title?) ...[
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      SizedBox.square(
+                        dimension: 5,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: SemanticCluster.amber.accent.withValues(
+                              alpha: 0.72,
+                            ),
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          l10n.learnRefreshTopicHint(title),
+                          style: AppTypography.meta.copyWith(
+                            color: AppColors.inkSecondary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ],
             ),
-            const SizedBox(height: 12),
-            EditorialProgressBar(progress: node.mastery, cluster: cluster),
-            if (weakTopicTitle case final title?) ...[
-              const SizedBox(height: 10),
-              Text(
-                l10n.learnRefreshTopicHint(title),
-                style: AppTypography.meta.copyWith(
-                  color: SemanticCluster.amber.accent,
-                ),
-              ),
-            ],
-          ],
-        ),
+          ),
+          const SizedBox(width: 12),
+          Text(
+            '$percent%',
+            style: AppTypography.tabular(AppTypography.meta).copyWith(
+              color: isMastered
+                  ? SemanticCluster.mint.accent
+                  : (node.mastery > 0
+                        ? AppColors.inkPrimary
+                        : AppColors.inkSecondary),
+              fontWeight: node.mastery > 0 ? FontWeight.w600 : FontWeight.w400,
+            ),
+          ),
+        ],
       ),
     );
   }

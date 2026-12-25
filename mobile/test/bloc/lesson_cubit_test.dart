@@ -145,6 +145,8 @@ final class _FakeLessonRepository() implements LessonRepository {
   submitPronunciationCalls = [];
   final List<({String lessonId, String idempotencyKey})> nextCalls = [];
   final List<({String lessonId, String idempotencyKey})> refillCalls = [];
+  final List<({String lessonId, List<String> excludedTypes, String idempotencyKey})>
+  skipCalls = [];
 
   Future<Result<LessonSessionSnapshot, AppFailure>> Function(String lessonId)?
   onLoad;
@@ -172,6 +174,12 @@ final class _FakeLessonRepository() implements LessonRepository {
     String idempotencyKey,
   )?
   onRefill;
+  Future<Result<LessonSessionSnapshot, AppFailure>> Function(
+    String lessonId,
+    List<String> excludedTypes,
+    String idempotencyKey,
+  )?
+  onSkipType;
 
   void configure({
     Future<Result<LessonSessionSnapshot, AppFailure>> Function(String lessonId)?
@@ -344,6 +352,24 @@ final class _FakeLessonRepository() implements LessonRepository {
     return Future<Result<LessonSessionSnapshot, AppFailure>>.value(
       Ok(_makeSession(id: lessonId)),
     );
+  }
+
+  @override
+  Future<Result<LessonSessionSnapshot, AppFailure>> skipExerciseType({
+    required String lessonId,
+    required List<String> excludedTypes,
+    required String idempotencyKey,
+  }) async {
+    skipCalls.add((
+      lessonId: lessonId,
+      excludedTypes: List<String>.unmodifiable(excludedTypes),
+      idempotencyKey: idempotencyKey,
+    ));
+    final handler = onSkipType;
+    if (handler != null) {
+      return await handler(lessonId, excludedTypes, idempotencyKey);
+    }
+    return Ok(_makeSession(id: lessonId));
   }
 
   @override
@@ -773,6 +799,62 @@ void main() {
       final failure = await cubit.submitTextAnswer();
       expect(failure, isNull);
       expect(repo.submitAnswerCalls.single.responseTimeSeconds, 5.0);
+    });
+
+    test('skipCurrentExerciseType accumulates excluded types and replaces current slot', () async {
+      final cubit = buildCubit();
+      addTearDown(cubit.close);
+      final base = _sevenTypeExercises();
+
+      repo
+        ..onLoad = ((lessonId) async => Ok(
+          _makeSession(id: lessonId, currentIndex: 4),
+        ))
+        ..onSkipType = ((lessonId, excluded, _) async => Ok(
+          _makeSession(
+            id: lessonId,
+            currentIndex: 4,
+            exercises: <ExerciseDomainModel>[
+              ...base.take(4),
+              base[5],
+              base[5],
+              base[6],
+            ],
+          ),
+        ));
+
+      await cubit.load('lesson-skip');
+      final firstSkip = await cubit.skipCurrentExerciseType();
+      expect(firstSkip, isNull);
+      expect(repo.skipCalls.single.excludedTypes, ['listening']);
+      expect(
+        (cubit.state as LessonActive).session.currentExercise?.type,
+        ExerciseType.translation,
+      );
+
+      repo
+        ..onLoad = ((lessonId) async => Ok(
+          _makeSession(id: lessonId, currentIndex: 6),
+        ))
+        ..onSkipType = ((lessonId, excluded, _) async => Ok(
+          _makeSession(
+            id: lessonId,
+            currentIndex: 6,
+            exercises: <ExerciseDomainModel>[
+              ...base.take(6),
+              base[5],
+            ],
+          ),
+        ));
+
+      await cubit.load('lesson-skip');
+      final secondSkip = await cubit.skipCurrentExerciseType();
+      expect(secondSkip, isNull);
+      expect(repo.skipCalls.last.excludedTypes, ['speaking']);
+      expect(
+        (cubit.state as LessonActive).session.currentExercise?.type,
+        ExerciseType.translation,
+      );
     });
   });
 }

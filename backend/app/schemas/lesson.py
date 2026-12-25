@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -74,6 +75,12 @@ class LessonPronunciationRequest(BaseModel):
     transcript: str | None = Field(default=None, max_length=500)
     mispronounced_phonemes: list[str] = Field(default_factory=list, max_length=64)
     is_silent_or_noise: bool | None = None
+
+
+class LessonSkipTypeRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    excluded_types: list[Literal["speaking", "listening"]] = Field(min_length=1, max_length=2)
 
 
 class LessonEvaluationResponse(BaseModel):

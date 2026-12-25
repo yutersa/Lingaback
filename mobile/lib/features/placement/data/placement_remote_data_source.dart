@@ -43,6 +43,19 @@ final class PlacementRemoteDataSource(final ApiClient _apiClient) {
     decoder: _decodeSession,
   );
 
+  Future<Result<PlacementSession, AppFailure>> skipExerciseType({
+    required String sessionId,
+    required String exerciseType,
+    String? idempotencyKey,
+  }) => _apiClient.post<PlacementSession>(
+    '/api/v1/placement/$sessionId/skip-type',
+    data: <String, Object?>{'exercise_type': exerciseType},
+    extra: idempotencyKey == null
+        ? null
+        : <String, Object?>{IdempotencyKeyInterceptor.extraKey: idempotencyKey},
+    decoder: _decodeSession,
+  );
+
   static Result<PlacementSession, AppFailure> _decodeSession(Object? data) {
     if (data case final Map<Object?, Object?> map) {
       return PlacementSession.fromJson(map);

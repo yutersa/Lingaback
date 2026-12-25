@@ -2314,6 +2314,84 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Открыть настройки'**
   String get lessonMicOpenSettingsButton;
+
+  /// No description provided for @lessonCantSpeakNow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не могу сейчас говорить'**
+  String get lessonCantSpeakNow;
+
+  /// No description provided for @lessonCantListenNow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не могу сейчас слушать'**
+  String get lessonCantListenNow;
+
+  /// No description provided for @lessonShowAudioText.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показать текст'**
+  String get lessonShowAudioText;
+
+  /// No description provided for @placementSkipTypeDialogTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Лучше пройти тест целиком'**
+  String get placementSkipTypeDialogTitle;
+
+  /// No description provided for @placementSkipTypeSpeakingBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Входной тест точнее определяет уровень, когда вы отвечаете голосом. Если сейчас неудобно говорить, мы заменим задания с микрофоном до конца теста.'**
+  String get placementSkipTypeSpeakingBody;
+
+  /// No description provided for @placementSkipTypeListeningBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Входной тест точнее определяет уровень, когда в нём есть аудирование. Если сейчас неудобно слушать, мы заменим задания со звуком до конца теста.'**
+  String get placementSkipTypeListeningBody;
+
+  /// No description provided for @placementSkipTypeCancel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оставить'**
+  String get placementSkipTypeCancel;
+
+  /// No description provided for @placementSkipTypeConfirm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заменить задания'**
+  String get placementSkipTypeConfirm;
+
+  /// No description provided for @placementSkipTypeConfirmCountdown.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заменить ({seconds} с)'**
+  String placementSkipTypeConfirmCountdown(int seconds);
+
+  /// No description provided for @ttsModelSystemShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'Android TTS'**
+  String get ttsModelSystemShort;
+
+  /// No description provided for @ttsModelNeuralShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'Piper VITS'**
+  String get ttsModelNeuralShort;
+
+  /// No description provided for @ttsModelDownloading.
+  ///
+  /// In ru, this message translates to:
+  /// **'Загрузка модели · {percent}%'**
+  String ttsModelDownloading(int percent);
+
+  /// No description provided for @ttsModelUnavailable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось загрузить или запустить нейросеть озвучки'**
+  String get ttsModelUnavailable;
 }
 
 class _AppLocalizationsDelegate

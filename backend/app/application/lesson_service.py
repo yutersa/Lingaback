@@ -72,6 +72,7 @@ from app.schemas.lesson import (
     LessonEvaluationResponse,
     LessonPronunciationRequest,
     LessonSessionResponse,
+    LessonSkipTypeRequest,
 )
 
 _LESSON_REWARD_GEMS: Final[int] = 25
@@ -1031,6 +1032,105 @@ async def refill_lesson_hearts(
         key=mutation_key,
         operation="refillLessonHearts",
         payload={"lesson_id": str(lesson_id)},
+        execute=_execute,
+        encode=encode_model,
+        decode=model_decoder(LessonSessionResponse),
+        user_id=principal.user_id,
+        ttl_seconds=settings.idempotency_receipt_ttl_seconds,
+    )
+    return replay.value
+
+
+async def skip_lesson_exercise_type(
+    conn: DbConnection,
+    *,
+    settings: Settings,
+    principal: Principal,
+    lesson_id: UUID,
+    request_body: LessonSkipTypeRequest,
+    mutation_key: UUID,
+) -> LessonSessionResponse:
+    async def _execute() -> LessonSessionResponse:
+        user, session, exercises = await _load_locked_lesson_and_user(
+            conn,
+            user_id=principal.user_id,
+            lesson_id=lesson_id,
+        )
+        if session.state != "in_progress" or session.current_index >= len(exercises):
+            raise CatalogException("LESSON_INVALID_STATE_TRANSITION")
+        excluded_set = frozenset(request_body.excluded_types)
+        current_ex = exercises[session.current_index]
+        if current_ex.exercise_type not in excluded_set:
+            raise CatalogException(
+                "VALIDATION_ERROR",
+                details=(
+                    ErrorDetailItem(
+                        field="excluded_types",
+                        issue="current exercise type is not in excluded_types",
+                    ),
+                ),
+            )
+
+        all_playable = await lesson_repo.list_playable_exercises(conn)
+        allowed = [ex for ex in all_playable if ex.exercise_type not in excluded_set]
+        if not allowed:
+            raise CatalogException("LESSON_INSUFFICIENT_EXERCISES")
+
+        slots_to_replace = [
+            idx
+            for idx in range(session.current_index, len(exercises))
+            if exercises[idx].exercise_type in excluded_set
+        ]
+        used_ids = {
+            ex.id for idx, ex in enumerate(exercises) if idx not in slots_to_replace
+        }
+        updated_exercises = list(exercises)
+        replacements: dict[int, UUID] = {}
+        offsets = FlowChannelLessonBuilder.k_pacing_offsets
+        for slot_idx in slots_to_replace:
+            offset = offsets[slot_idx] if slot_idx < len(offsets) else 0
+            target_elo = clamp_int(user.elo_rating + offset, 100, 3000)
+            candidates = [ex for ex in allowed if ex.id not in used_ids]
+            pool = candidates if candidates else allowed
+            chosen = min(
+                pool,
+                key=lambda ex: (abs(ex.difficulty_elo - target_elo), str(ex.id)),
+            )
+            replacements[slot_idx] = chosen.id
+            updated_exercises[slot_idx] = chosen
+            used_ids.add(chosen.id)
+
+        await lesson_repo.replace_lesson_session_items(
+            conn,
+            lesson_id=lesson_id,
+            replacements=replacements,
+        )
+        saved_session = session
+        if session.has_used_silence_forgiveness:
+            reset_row = await lesson_repo.reset_lesson_silence_forgiveness(
+                conn,
+                user_id=user.id,
+                lesson_id=lesson_id,
+            )
+            if reset_row is not None:
+                saved_session = reset_row
+
+        return _build_lesson_response(
+            saved_session,
+            updated_exercises,
+            shuffle_secret=settings.jwt_secret_key.get_secret_value(),
+        )
+
+    payload: dict[str, object] = {
+        "lesson_id": str(lesson_id),
+        "excluded_types": sorted(set(request_body.excluded_types)),
+    }
+    replay = await replay_mutation(
+        conn,
+        scope=f"user:{principal.user_id}:lesson:skip_type:{lesson_id}",
+        key=mutation_key,
+        operation="skipLessonExerciseType",
+        payload=payload,
         execute=_execute,
         encode=encode_model,
         decode=model_decoder(LessonSessionResponse),

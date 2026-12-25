@@ -31,6 +31,9 @@ final class LessonCubit(
   (int, bool)? _pendingPronunciationSignature;
   String? _pendingNextKey;
   String? _pendingRefillKey;
+  String? _pendingSkipKey;
+  ExerciseType? _pendingSkipType;
+  final Set<ExerciseType> _excludedTypes = <ExerciseType>{};
   int _accumulatedExerciseMs = 0;
   DateTime? _exerciseResumedAtUtc;
   bool _isTimerPaused = false;
@@ -41,6 +44,8 @@ final class LessonCubit(
     _pendingSubmitResponseTimeSeconds = null;
     _pendingPronunciationKey = null;
     _pendingPronunciationSignature = null;
+    _pendingSkipKey = null;
+    _pendingSkipType = null;
   }
 
   void _resetActiveTimer() {
@@ -96,6 +101,7 @@ final class LessonCubit(
     _clearPendingSubmissionState();
     _pendingNextKey = null;
     _pendingRefillKey = null;
+    _excludedTypes.clear();
     emit(const LessonLoading());
 
     final result = await _repository.loadLesson(lessonId);
@@ -373,6 +379,63 @@ final class LessonCubit(
       case Err(:final failure):
         if (state case final LessonGameOver gameOver) {
           emit(gameOver.copyWith(isRefilling: false));
+        }
+        return failure;
+    }
+  }
+
+  Future<AppFailure?> skipCurrentExerciseType() async {
+    final current = state;
+    if (current is! LessonActive) {
+      return null;
+    }
+    if (current.isSubmitting ||
+        current.evaluation != null ||
+        current.session.status != LessonSessionStatus.inProgress) {
+      return null;
+    }
+    final exercise = current.session.currentExercise;
+    if (exercise == null) {
+      return null;
+    }
+    final type = exercise.type;
+    if (type != ExerciseType.speaking && type != ExerciseType.listening) {
+      return null;
+    }
+
+    final nextExcluded = <ExerciseType>{..._excludedTypes, type};
+    final wireExcluded = <String>[
+      for (final item in nextExcluded) exerciseTypeToWire(item),
+    ]..sort();
+    if (_pendingSkipType != type) {
+      _pendingSkipType = type;
+      _pendingSkipKey = _uuidV7.generate();
+    }
+    final key = _pendingSkipKey ??= _uuidV7.generate();
+    final lessonId = _lessonId ?? current.session.id;
+
+    emit(
+      current.copyWith(isSubmitting: true, isSilenceForgivenessActive: false),
+    );
+
+    final result = await _repository.skipExerciseType(
+      lessonId: lessonId,
+      excludedTypes: wireExcluded,
+      idempotencyKey: key,
+    );
+    if (isClosed) {
+      return null;
+    }
+
+    switch (result) {
+      case Ok(value: final session):
+        _excludedTypes.add(type);
+        _clearPendingSubmissionState();
+        await _emitForSession(session);
+        return null;
+      case Err(:final failure):
+        if (state case final LessonActive active) {
+          emit(active.copyWith(isSubmitting: false));
         }
         return failure;
     }

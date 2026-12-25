@@ -378,7 +378,7 @@ final class const _VocabItemCard({
                                 contextText,
                                 style: hasSentence
                                     ? AppTypography.body.copyWith(
-                                        color: AppColors.inkBodySoft,
+                                        color: AppColors.inkSkip,
                                       )
                                     : AppTypography.meta,
                               ),
@@ -430,9 +430,13 @@ final class const _VocabEmptyCard({
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SemanticGlyph(cluster: cluster, shape: shape, size: 52),
+            SemanticGlyph(cluster: cluster, shape: shape, size: 44),
             const SizedBox(height: 16),
-            Text(message, textAlign: TextAlign.center, style: AppTypography.h2),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: AppTypography.subtitle,
+            ),
           ],
         ),
       ),

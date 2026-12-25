@@ -204,17 +204,28 @@ final class _OnboardingHexLensVisualState()
     super.dispose();
   }
 
-  static SemanticGlyphShape? _glyphShapeForCell(int q, int r) =>
-      switch ((q, r)) {
-        (0, 0) => SemanticGlyphShape.flower,
-        (1, 0) => SemanticGlyphShape.butterfly,
-        (-1, 0) => SemanticGlyphShape.chevronStar,
-        (0, 1) => SemanticGlyphShape.concaveSail,
-        (0, -1) => SemanticGlyphShape.roundedHexagon,
-        (1, -1) => SemanticGlyphShape.crown,
-        (-1, 1) => SemanticGlyphShape.squircle,
-        _ => null,
-      };
+  static const List<String> _englishFlagPool = <String>[
+    'uk',
+    'us',
+    'ca',
+    'au',
+    'ie',
+    'nz',
+  ];
+
+  static String _flagCodeForCell(int q, int r) => switch ((q, r)) {
+    (0, 0) => 'uk',
+    (1, 0) => 'us',
+    (-1, 0) => 'ca',
+    (0, 1) => 'au',
+    (0, -1) => 'ie',
+    (1, -1) => 'nz',
+    (-1, 1) => 'uk',
+    _ =>
+      _englishFlagPool[(((q * 7 + r * 13 + 31) % _englishFlagPool.length) +
+              _englishFlagPool.length) %
+          _englishFlagPool.length],
+  };
 
   static SemanticCluster _clusterForCell(int q, int r) {
     final index =
@@ -295,14 +306,16 @@ final class _OnboardingHexLensVisualState()
                   final left = cx + rawX + panX + nx * push - diameter * 0.5;
                   final top = cy + rawY + panY + ny * push - diameter * 0.5;
                   final cluster = _clusterForCell(q, r);
-                  final glyphShape = _glyphShapeForCell(q, r);
                   final isClosestCell = q == closestQ && r == closestR;
-                  final glyphMorph = isClosestCell && glyphShape != null
+                  final flagCode = isClosestCell
+                      ? _flagCodeForCell(q, r)
+                      : null;
+                  final flagMorph = isClosestCell
                       ? Curves.easeOutCubic.transform(
-                          ((focus - 0.872) / 0.078).clamp(0.0, 1.0),
+                          ((focus - 0.74) / 0.20).clamp(0.0, 1.0),
                         )
                       : 0.0;
-                  final plateVisibility = (1.0 - glyphMorph).clamp(0.0, 1.0);
+                  final plateVisibility = (1.0 - flagMorph).clamp(0.0, 1.0);
                   final topAlpha = ((0.36 + 0.42 * focus) * plateVisibility)
                       .clamp(0.0, 0.84);
                   final bottomAlpha = ((0.14 + 0.24 * focus) * plateVisibility)
@@ -337,15 +350,19 @@ final class _OnboardingHexLensVisualState()
                                   ),
                                 ),
                               ),
-                            if (glyphShape != null && glyphMorph > 0.01)
+                            if (flagCode != null && flagMorph > 0.01)
                               Opacity(
-                                opacity: glyphMorph,
+                                opacity: flagMorph,
                                 child: Transform.scale(
-                                  scale: 0.78 + 0.22 * glyphMorph,
-                                  child: SemanticGlyph(
-                                    cluster: cluster,
-                                    shape: glyphShape,
-                                    size: diameter,
+                                  scale: 0.86 + 0.14 * flagMorph,
+                                  child: RepaintBoundary(
+                                    child: CustomPaint(
+                                      size: Size.square(diameter),
+                                      painter: _CircularFlagPainter(
+                                        code: flagCode,
+                                        opacity: flagMorph,
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),
@@ -737,4 +754,196 @@ final class const _ParticleSpherePainter({required final double progress})
   @override
   bool shouldRepaint(covariant _ParticleSpherePainter oldDelegate) =>
       oldDelegate.progress != progress;
+}
+
+final class const _CircularFlagPainter({
+  required final String code,
+  required final double opacity,
+}) extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = size.center(Offset.zero);
+    final r = size.shortestSide * 0.5;
+    final rect = Rect.fromCircle(center: center, radius: r);
+    final x = rect.left;
+    final y = rect.top;
+    final d = rect.width;
+
+    canvas
+      ..save()
+      ..clipPath(Path()..addOval(rect));
+
+    switch (code) {
+      case 'uk':
+        _paintUk(canvas, x, y, d, r, center);
+      case 'us':
+        _paintUs(canvas, x, y, d, r);
+      case 'ca':
+        _paintCa(canvas, x, y, d, r, center);
+      case 'au':
+        _paintSouthernCross(canvas, x, y, d, r, center, redStars: false);
+      case 'nz':
+        _paintSouthernCross(canvas, x, y, d, r, center, redStars: true);
+      case 'ie':
+        _paintIe(canvas, x, y, d);
+      default:
+        _paintUk(canvas, x, y, d, r, center);
+    }
+
+    final vignettePaint = Paint()
+      ..shader = const RadialGradient(
+        center: Alignment(0, -0.2),
+        radius: 1.0,
+        colors: <Color>[
+          Color(0x05000000),
+          Color(0x24000000),
+          Color(0x61000000),
+        ],
+        stops: <double>[0.15, 0.75, 1.0],
+      ).createShader(rect);
+    canvas
+      ..drawRect(rect, vignettePaint)
+      ..restore();
+
+    final rimPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.0
+      ..color = const Color(0x73FFFFFF).withValues(alpha: 0.35 * opacity);
+    canvas.drawCircle(center, r - 0.5, rimPaint);
+  }
+
+  static void _paintUk(
+    Canvas canvas,
+    double x,
+    double y,
+    double d,
+    double r,
+    Offset center,
+  ) {
+    final bg = Paint()..color = const Color(0xFF0D2A6B);
+    final whiteStroke = Paint()
+      ..color = const Color(0xFFF2F4F8)
+      ..strokeWidth = r * 0.34
+      ..style = PaintingStyle.stroke;
+    final redStroke = Paint()
+      ..color = const Color(0xFFD93040)
+      ..strokeWidth = r * 0.14
+      ..style = PaintingStyle.stroke;
+    final whiteFill = Paint()..color = const Color(0xFFF2F4F8);
+    final redFill = Paint()..color = const Color(0xFFD93040);
+
+    canvas
+      ..drawRect(Rect.fromLTWH(x, y, d, d), bg)
+      ..drawLine(Offset(x, y), Offset(x + d, y + d), whiteStroke)
+      ..drawLine(Offset(x + d, y), Offset(x, y + d), whiteStroke)
+      ..drawLine(Offset(x, y), Offset(x + d, y + d), redStroke)
+      ..drawLine(Offset(x + d, y), Offset(x, y + d), redStroke)
+      ..drawRect(Rect.fromLTWH(x, center.dy - r * 0.28, d, r * 0.56), whiteFill)
+      ..drawRect(Rect.fromLTWH(center.dx - r * 0.28, y, r * 0.56, d), whiteFill)
+      ..drawRect(Rect.fromLTWH(x, center.dy - r * 0.16, d, r * 0.32), redFill)
+      ..drawRect(Rect.fromLTWH(center.dx - r * 0.16, y, r * 0.32, d), redFill);
+  }
+
+  static void _paintUs(Canvas canvas, double x, double y, double d, double r) {
+    final white = Paint()..color = const Color(0xFFF2F4F8);
+    final red = Paint()..color = const Color(0xFFC9323E);
+    final blue = Paint()..color = const Color(0xFF193366);
+    canvas.drawRect(Rect.fromLTWH(x, y, d, d), white);
+    final stripe = d / 11;
+    for (var i = 0; i < 11; i += 2) {
+      canvas.drawRect(Rect.fromLTWH(x, y + i * stripe, d, stripe), red);
+    }
+    canvas.drawRect(Rect.fromLTWH(x, y, d * 0.54, d * 0.52), blue);
+    for (var row = 0; row < 3; row++) {
+      for (var col = 0; col < 3; col++) {
+        canvas.drawCircle(
+          Offset(x + d * (0.16 + col * 0.13), y + d * (0.17 + row * 0.13)),
+          r * 0.055,
+          white,
+        );
+      }
+    }
+  }
+
+  static void _paintCa(
+    Canvas canvas,
+    double x,
+    double y,
+    double d,
+    double r,
+    Offset center,
+  ) {
+    final red = Paint()..color = const Color(0xFFD42E3B);
+    final white = Paint()..color = const Color(0xFFF2F4F8);
+    final cx = center.dx;
+    final cy = center.dy;
+    final leaf = Path()
+      ..moveTo(cx, cy - r * 0.34)
+      ..lineTo(cx + r * 0.12, cy - r * 0.08)
+      ..lineTo(cx + r * 0.30, cy - r * 0.04)
+      ..lineTo(cx + r * 0.14, cy + r * 0.12)
+      ..lineTo(cx + r * 0.18, cy + r * 0.28)
+      ..lineTo(cx, cy + r * 0.20)
+      ..lineTo(cx - r * 0.18, cy + r * 0.28)
+      ..lineTo(cx - r * 0.14, cy + r * 0.12)
+      ..lineTo(cx - r * 0.30, cy - r * 0.04)
+      ..lineTo(cx - r * 0.12, cy - r * 0.08)
+      ..close();
+    canvas
+      ..drawRect(Rect.fromLTWH(x, y, d * 0.27, d), red)
+      ..drawRect(Rect.fromLTWH(x + d * 0.27, y, d * 0.46, d), white)
+      ..drawRect(Rect.fromLTWH(x + d * 0.73, y, d * 0.27, d), red)
+      ..drawPath(leaf, red);
+  }
+
+  static void _paintSouthernCross(
+    Canvas canvas,
+    double x,
+    double y,
+    double d,
+    double r,
+    Offset center, {
+    required bool redStars,
+  }) {
+    final bg = Paint()..color = const Color(0xFF0F2B6E);
+    final white = Paint()..color = const Color(0xFFF2F4F8);
+    final red = Paint()..color = const Color(0xFFD93040);
+    final starPaint = Paint()
+      ..color = redStars ? const Color(0xFFE24450) : const Color(0xFFF2F4F8);
+
+    canvas
+      ..drawRect(Rect.fromLTWH(x, y, d, d), bg)
+      ..drawRect(Rect.fromLTWH(x, y + r * 0.42, r, r * 0.20), white)
+      ..drawRect(Rect.fromLTWH(x + r * 0.42, y, r * 0.20, r), white)
+      ..drawRect(Rect.fromLTWH(x, y + r * 0.47, r, r * 0.10), red)
+      ..drawRect(Rect.fromLTWH(x + r * 0.47, y, r * 0.10, r), red);
+
+    const stars = <(double, double)>[
+      (0.42, -0.22),
+      (0.56, 0.05),
+      (0.34, 0.26),
+      (0.16, 0.42),
+    ];
+    for (final (sx, sy) in stars) {
+      canvas.drawCircle(
+        Offset(center.dx + r * sx, center.dy + r * sy),
+        r * 0.08,
+        starPaint,
+      );
+    }
+  }
+
+  static void _paintIe(Canvas canvas, double x, double y, double d) {
+    final green = Paint()..color = const Color(0xFF1C8A52);
+    final white = Paint()..color = const Color(0xFFF2F4F8);
+    final orange = Paint()..color = const Color(0xFFE8833A);
+    canvas
+      ..drawRect(Rect.fromLTWH(x, y, d / 3, d), green)
+      ..drawRect(Rect.fromLTWH(x + d / 3, y, d / 3, d), white)
+      ..drawRect(Rect.fromLTWH(x + (d * 2) / 3, y, d / 3 + 1, d), orange);
+  }
+
+  @override
+  bool shouldRepaint(covariant _CircularFlagPainter oldDelegate) =>
+      oldDelegate.code != code || oldDelegate.opacity != opacity;
 }

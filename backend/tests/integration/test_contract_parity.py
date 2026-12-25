@@ -37,7 +37,7 @@ async def test_live_fastapi_openapi_matches_contract_paths_and_methods(
     assert isinstance(contract_raw, dict)
     contract_doc = cast(dict[object, object], contract_raw)
     contract_ops = _extract_path_operations(contract_doc.get("paths"))
-    assert len(contract_ops) == 36
+    assert len(contract_ops) == 41
 
     live_schema = live_app.openapi()
     live_ops = _extract_path_operations(live_schema.get("paths"))

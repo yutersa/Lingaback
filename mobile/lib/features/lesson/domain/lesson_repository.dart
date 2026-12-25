@@ -38,5 +38,11 @@ abstract interface class LessonRepository() {
     required String idempotencyKey,
   });
 
+  Future<Result<LessonSessionSnapshot, AppFailure>> skipExerciseType({
+    required String lessonId,
+    required List<String> excludedTypes,
+    required String idempotencyKey,
+  });
+
   Future<LessonCompletionContext> loadCompletionContext(String userId);
 }

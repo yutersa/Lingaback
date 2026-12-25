@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -27,6 +28,12 @@ class PlacementAnswerRequest(BaseModel):
     exercise_id: UUID
     user_answer: str = Field(max_length=500)
     response_time_seconds: float = Field(ge=0.0, le=600.0)
+
+
+class PlacementSkipTypeRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    exercise_type: Literal["speaking", "listening"]
 
 
 class PlacementSessionResponse(BaseModel):

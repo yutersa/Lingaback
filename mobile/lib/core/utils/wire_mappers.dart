@@ -790,3 +790,13 @@ LocalDate? _tryParseLocalDate(Object? raw) {
   }
   return LocalDate(year, month, day);
 }
+
+bool isListeningTranslationExercise(ExerciseDomainModel exercise) {
+  if (exercise.type != ExerciseType.listening) {
+    return false;
+  }
+  final lowered = exercise.question.toLowerCase();
+  return lowered.contains('translat') ||
+      lowered.contains('перевед') ||
+      lowered.contains('перевод');
+}

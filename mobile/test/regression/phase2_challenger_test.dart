@@ -1111,9 +1111,16 @@ void main() {
         _assertNoBannedTextOrErrors(tester);
 
         for (var i = 0; i < 5; i++) {
-          await tester.enterText(find.byType(TextField), 'answer $i');
-          await tester.pump();
-          await tester.tap(find.bySemanticsLabel('Ответить'));
+          final textFieldFinder = find.byType(TextField);
+          if (textFieldFinder.evaluate().isNotEmpty) {
+            await tester.enterText(textFieldFinder, 'answer $i');
+            await tester.pump();
+            await tester.tap(find.bySemanticsLabel('Ответить'));
+          } else {
+            await tester.tap(find.text('goes'));
+            await tester.pump();
+            await tester.tap(find.text('Ответить'));
+          }
           await tester.pumpAndSettle();
           _assertNoBannedTextOrErrors(tester);
         }

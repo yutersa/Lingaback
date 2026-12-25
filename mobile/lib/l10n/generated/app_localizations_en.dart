@@ -1336,4 +1336,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lessonMicOpenSettingsButton => 'Open settings';
+
+  @override
+  String get lessonCantSpeakNow => 'Can\'t speak right now';
+
+  @override
+  String get lessonCantListenNow => 'Can\'t listen right now';
+
+  @override
+  String get lessonShowAudioText => 'Show text';
+
+  @override
+  String get placementSkipTypeDialogTitle => 'Best taken with all formats';
+
+  @override
+  String get placementSkipTypeSpeakingBody =>
+      'The placement test measures your level more accurately with speaking tasks. If you can\'t speak right now, we\'ll replace microphone tasks for the rest of this test.';
+
+  @override
+  String get placementSkipTypeListeningBody =>
+      'The placement test measures your level more accurately with listening tasks. If you can\'t listen right now, we\'ll replace audio tasks for the rest of this test.';
+
+  @override
+  String get placementSkipTypeCancel => 'Keep';
+
+  @override
+  String get placementSkipTypeConfirm => 'Replace tasks';
+
+  @override
+  String placementSkipTypeConfirmCountdown(int seconds) {
+    return 'Replace (${seconds}s)';
+  }
+
+  @override
+  String get ttsModelSystemShort => 'Android TTS';
+
+  @override
+  String get ttsModelNeuralShort => 'Piper VITS';
+
+  @override
+  String ttsModelDownloading(int percent) {
+    return 'Downloading model · $percent%';
+  }
+
+  @override
+  String get ttsModelUnavailable =>
+      'Could not download or run the neural voice model';
 }
