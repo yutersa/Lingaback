@@ -1,13 +1,23 @@
 from datetime import datetime
-from typing import Annotated
+from typing import Annotated, Literal
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from app.schemas.common import CefrLevel, ExerciseType, MatchingPayload
 from app.schemas.economy import EconomyBalanceResponse
+from app.schemas.reading import ReadingAnswerInput, ReadingPassageDetail
 
 
 def _strip_str(value: object) -> object:
     return value.strip() if isinstance(value, str) else value
+
+
+def _strip_optional_str(value: object) -> object:
+    if not isinstance(value, str):
+        return value
+    cleaned = value.strip()
+    return cleaned if cleaned else None
 
 
 class CrdtVocabUpdateItem(BaseModel):
@@ -15,6 +25,7 @@ class CrdtVocabUpdateItem(BaseModel):
 
     word: str = Field(min_length=1, max_length=120)
     translation: str = Field(min_length=1, max_length=200)
+    context_sentence: str | None = Field(default=None, max_length=500)
     stability: float = Field(gt=0.0, le=36500.0)
     difficulty_fsrs: float = Field(ge=1.0, le=10.0)
     easiness_factor: float = Field(ge=1.3, le=10.0)
@@ -32,6 +43,82 @@ class CrdtVocabUpdateItem(BaseModel):
     def _strip_vocab(cls, value: object) -> object:
         return _strip_str(value)
 
+    @field_validator("context_sentence", mode="before")
+    @classmethod
+    def _strip_context_sentence(cls, value: object) -> object:
+        return _strip_optional_str(value)
+
+
+class OfflineExercisePackItem(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    id: UUID
+    exercise_type: ExerciseType
+    topic: str
+    question: str
+    distractors: list[str] = Field(default_factory=list)
+    options: list[str] = Field(default_factory=list)
+    matching: MatchingPayload | None = None
+    audio_text: str | None = None
+    expected_text: str | None = None
+    explanation_available: bool = False
+    explanation: str | None = None
+    selection_mode: Literal["single", "multiple"] = "single"
+    required_morpheme_suffix: str | None = None
+    difficulty_elo: int = Field(ge=100, le=3000)
+    cefr_level: CefrLevel
+    correct_answer: str
+    acceptable_answers: list[str] = Field(default_factory=list)
+
+
+class OfflineReadingPackItem(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    passage: ReadingPassageDetail
+    answer_keys: dict[str, list[str]]
+    explanations: dict[str, str | None]
+
+
+class OfflineSyncPackResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    exercises: list[OfflineExercisePackItem]
+    reading_passages: list[OfflineReadingPackItem]
+    generated_at: datetime
+
+
+class OfflineLessonAnswerItem(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    exercise_id: UUID
+    user_answer: str = Field(max_length=500)
+    response_time_seconds: float = Field(ge=0.0, le=600.0)
+    is_pronunciation: bool = False
+    accuracy_score: int | None = Field(default=None, ge=0, le=100)
+
+
+class OfflineLessonSubmission(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    lesson_id: UUID
+    started_at: datetime
+    completed_at: datetime
+    answers: list[OfflineLessonAnswerItem] = Field(min_length=1, max_length=7)
+
+
+class OfflineReadingSubmission(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    session_id: UUID
+    passage_id: str = Field(min_length=1, max_length=64)
+    duration_seconds: int = Field(ge=0, le=7200)
+    answers: list[ReadingAnswerInput] = Field(max_length=40)
+
+    @field_validator("passage_id", mode="before")
+    @classmethod
+    def _strip_passage_id(cls, value: object) -> object:
+        return _strip_str(value)
+
 
 class CrdtSyncRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -44,6 +131,14 @@ class CrdtSyncRequest(BaseModel):
         default_factory=dict,
     )
     vocab_updates: list[CrdtVocabUpdateItem] = Field(max_length=500)
+    offline_lesson_submissions: list[OfflineLessonSubmission] = Field(
+        default_factory=list,
+        max_length=20,
+    )
+    offline_reading_submissions: list[OfflineReadingSubmission] = Field(
+        default_factory=list,
+        max_length=10,
+    )
 
     @field_validator("device_id", mode="before")
     @classmethod
