@@ -43,6 +43,7 @@ final class const LessonSessionSnapshot({
   required final List<ExerciseDomainModel> exercises,
   required final DateTime startedAtUtc,
   final DateTime? completedAtUtc,
+  final bool isOffline = false,
 }) {
   ExerciseDomainModel? get currentExercise =>
       currentIndex >= 0 && currentIndex < exercises.length

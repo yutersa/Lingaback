@@ -11,16 +11,37 @@ enum SyncActivityStatus() {
   authPaused,
 }
 
+final class const OfflinePackStats({
+  required final int cachedExerciseCount,
+  required final int cachedPassageCount,
+});
+
 final class const SyncStatusSnapshot({
   required final SyncActivityStatus status,
   final int pendingMutationCount = 0,
   final bool hasPendingCrdt = false,
+  final int cachedExerciseCount = 0,
+  final int cachedPassageCount = 0,
 }) {
   bool get isOffline => status == SyncActivityStatus.offline;
 
   bool get isSyncing => status == SyncActivityStatus.syncing;
 
   bool get shouldShowBanner => isOffline || isSyncing;
+
+  SyncStatusSnapshot copyWith({
+    SyncActivityStatus? status,
+    int? pendingMutationCount,
+    bool? hasPendingCrdt,
+    int? cachedExerciseCount,
+    int? cachedPassageCount,
+  }) => SyncStatusSnapshot(
+    status: status ?? this.status,
+    pendingMutationCount: pendingMutationCount ?? this.pendingMutationCount,
+    hasPendingCrdt: hasPendingCrdt ?? this.hasPendingCrdt,
+    cachedExerciseCount: cachedExerciseCount ?? this.cachedExerciseCount,
+    cachedPassageCount: cachedPassageCount ?? this.cachedPassageCount,
+  );
 }
 
 final class const CrdtCounterSnapshot({

@@ -8,6 +8,7 @@ abstract interface class LessonRepository() {
     int corridorMargin = 100,
     String? presetId,
     String? focusInterest,
+    String? grammarTopicCode,
   });
 
   Future<Result<LessonSessionSnapshot, AppFailure>> loadLesson(String lessonId);

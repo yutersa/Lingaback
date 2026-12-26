@@ -7,6 +7,7 @@ import 'package:lingua_math_core/lingua_math_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yazykoved_mobile/core/error/error_banner_presenter.dart';
 import 'package:yazykoved_mobile/core/error/result.dart';
+import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/l10n/l10n_extension.dart';
 import 'package:yazykoved_mobile/core/router/app_routes.dart';
 import 'package:yazykoved_mobile/core/theme/design_system.dart';
@@ -43,22 +44,31 @@ final class const LearnPage({super.key}) extends StatelessWidget {
               key: const ValueKey<String>('learn-ready'),
               state: state,
               onRefresh: () => context.read<LearnCubit>().load(silent: true),
-              onStartLesson: ({presetId, focusInterest}) =>
+              onStartLesson: ({presetId, focusInterest, grammarTopicCode}) =>
                   _handleStartLesson(
                     context,
                     presetId: presetId,
                     focusInterest: focusInterest,
+                    grammarTopicCode: grammarTopicCode,
                   ),
-              onRefillHearts: () =>
-                  unawaited(_confirmAndRefillHearts(context)),
+              onRefillHearts: () => unawaited(_confirmAndRefillHearts(context)),
+              onPracticeVocabForHeart: () =>
+                  unawaited(_handlePracticeVocabForHeart(context)),
               onOpenReading: () => context.push(AppRoutes.reading),
-              onOpenLesson: (lessonId) =>
-                  _handleOpenLesson(context, lessonId),
+              onOpenLesson: (lessonId) => _handleOpenLesson(context, lessonId),
             ),
           },
         ),
       ),
     );
+  }
+
+  Future<void> _handlePracticeVocabForHeart(BuildContext context) async {
+    final cubit = context.read<LearnCubit>();
+    await context.push<bool>(AppRoutes.vocabReview);
+    if (context.mounted) {
+      await cubit.load(silent: true);
+    }
   }
 
   Future<void> _handleOpenLesson(BuildContext context, String lessonId) async {
@@ -73,11 +83,13 @@ final class const LearnPage({super.key}) extends StatelessWidget {
     BuildContext context, {
     String? presetId,
     String? focusInterest,
+    String? grammarTopicCode,
   }) async {
     final cubit = context.read<LearnCubit>();
     final result = await cubit.startLesson(
       presetId: presetId,
       focusInterest: focusInterest,
+      grammarTopicCode: grammarTopicCode,
     );
     if (!context.mounted) {
       return;
@@ -124,9 +136,11 @@ final class const _LearnReadyView({
   required final Future<void> Function({
     String? presetId,
     String? focusInterest,
+    String? grammarTopicCode,
   })
   onStartLesson,
   required final VoidCallback onRefillHearts,
+  required final VoidCallback onPracticeVocabForHeart,
   required final VoidCallback onOpenReading,
   required final ValueChanged<String> onOpenLesson,
   super.key,
@@ -156,7 +170,8 @@ final class const _LearnReadyView({
     final isCompactViewport = viewportHeight < 640;
     final isShortViewport = viewportHeight < 720;
     final topClearance =
-        topInset + (isCompactViewport ? 96.0 : (isShortViewport ? 100.0 : 104.0));
+        topInset +
+        (isCompactViewport ? 96.0 : (isShortViewport ? 100.0 : 104.0));
 
     return Stack(
       children: [
@@ -185,6 +200,7 @@ final class const _LearnReadyView({
                       state: state,
                       onStartLesson: onStartLesson,
                       onRefillHearts: onRefillHearts,
+                      onPracticeVocabForHeart: onPracticeVocabForHeart,
                     ),
                   ),
                   if (interestPresets.isNotEmpty) ...[
@@ -210,26 +226,39 @@ final class const _LearnReadyView({
                   const SizedBox(height: 28),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: HabitMosaicPromoCard(
-                      title: l10n.learnHabitPromoTitle,
-                      body: l10n.learnHabitPromoBody,
-                      ctaLabel: hasHearts
-                          ? l10n.learnHabitPromoCta
-                          : l10n.learnRefillHeartsButton,
-                      isLoading: hasHearts
-                          ? state.isStartingLesson
-                          : state.isRefillingHearts,
-                      enabled: !isBusy,
-                      onCtaTap: () {
-                        if (isBusy) {
-                          return;
-                        }
-                        if (hasHearts) {
-                          unawaited(onStartLesson());
-                        } else {
-                          onRefillHearts();
-                        }
-                      },
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        HabitMosaicPromoCard(
+                          title: l10n.learnHabitPromoTitle,
+                          body: l10n.learnHabitPromoBody,
+                          ctaLabel: hasHearts
+                              ? l10n.learnHabitPromoCta
+                              : l10n.learnRefillHeartsButton,
+                          isLoading: hasHearts
+                              ? state.isStartingLesson
+                              : state.isRefillingHearts,
+                          enabled: !isBusy,
+                          onCtaTap: () {
+                            if (isBusy) {
+                              return;
+                            }
+                            if (hasHearts) {
+                              unawaited(onStartLesson());
+                            } else {
+                              onRefillHearts();
+                            }
+                          },
+                        ),
+                        if (!hasHearts) ...[
+                          const SizedBox(height: 10),
+                          AmbientGlassButton(
+                            label: l10n.learnPracticeVocabForHeart,
+                            height: 48,
+                            onPressed: isBusy ? null : onPracticeVocabForHeart,
+                          ),
+                        ],
+                      ],
                     ),
                   ),
                   if (recentLessons.isNotEmpty) ...[
@@ -271,8 +300,10 @@ final class const _LearnReadyView({
                         const SizedBox(height: 14),
                         _GrammarTopicsCard(
                           grammar: state.grammar,
-                          onPracticeFocus: !isBusy && hasHearts
-                              ? () => unawaited(onStartLesson())
+                          onSelectTopic: !isBusy && hasHearts
+                              ? (topicCode) => unawaited(
+                                  onStartLesson(grammarTopicCode: topicCode),
+                                )
                               : null,
                         ),
                       ],
@@ -603,6 +634,7 @@ final class const _LearnHeroSection({
   required final LearnReady state,
   required final VoidCallback onStartLesson,
   required final VoidCallback onRefillHearts,
+  required final VoidCallback onPracticeVocabForHeart,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -744,6 +776,14 @@ final class const _LearnHeroSection({
                         onPressed: state.isRefillingHearts
                             ? null
                             : onRefillHearts,
+                      ),
+                      const SizedBox(height: 10),
+                      AmbientGlassButton(
+                        label: l10n.learnPracticeVocabForHeart,
+                        height: 48,
+                        onPressed: state.isRefillingHearts
+                            ? null
+                            : onPracticeVocabForHeart,
                       ),
                     ],
                   ),
@@ -912,7 +952,7 @@ final class const _LongReadingCard({required final VoidCallback onOpenReading})
 
 final class const _GrammarTopicsCard({
   required final GrammarGraphSnapshot grammar,
-  final VoidCallback? onPracticeFocus,
+  final ValueChanged<String>? onSelectTopic,
 }) extends StatelessWidget {
   static const List<SemanticGlyphShape> _shapes = <SemanticGlyphShape>[
     SemanticGlyphShape.roundedHexagon,
@@ -966,6 +1006,7 @@ final class const _GrammarTopicsCard({
       CefrLevel.c2,
     ];
 
+    final topicSelector = onSelectTopic;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -973,12 +1014,16 @@ final class const _GrammarTopicsCard({
           _GrammarFocusCard(
             node: nodes[idx],
             glyphShape: _shapes[idx % _shapes.length],
-            onTap: onPracticeFocus,
+            onTap: topicSelector != null
+                ? () => topicSelector(nodes[idx].code)
+                : null,
           ),
         ],
         for (final level in levelOrder)
           if (grouped[level] case final entries? when entries.isNotEmpty) ...[
-            SizedBox(height: focusIndex != null || level != levelOrder.first ? 18 : 0),
+            SizedBox(
+              height: focusIndex != null || level != levelOrder.first ? 18 : 0,
+            ),
             Row(
               children: [
                 Text(
@@ -997,25 +1042,31 @@ final class const _GrammarTopicsCard({
               ],
             ),
             const SizedBox(height: 10),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: AppColors.surfacePrimary,
-                borderRadius: BorderRadius.circular(AppRadii.card),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (var j = 0; j < entries.length; j++) ...[
-                    if (j > 0) const HairlineDivider(horizontalIndent: 16),
-                    _GrammarTopicRow(
-                      node: entries[j].$2,
-                      glyphShape: _shapes[entries[j].$1 % _shapes.length],
-                      weakTopicTitle: grammar.resolveFirstWeakTitle(
-                        entries[j].$2,
+            ClipRRect(
+              borderRadius: BorderRadius.circular(AppRadii.card),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: AppColors.surfacePrimary,
+                  borderRadius: BorderRadius.circular(AppRadii.card),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (var j = 0; j < entries.length; j++) ...[
+                      if (j > 0) const HairlineDivider(horizontalIndent: 16),
+                      _GrammarTopicRow(
+                        node: entries[j].$2,
+                        glyphShape: _shapes[entries[j].$1 % _shapes.length],
+                        weakTopicTitle: grammar.resolveFirstWeakTitle(
+                          entries[j].$2,
+                        ),
+                        onTap: topicSelector != null
+                            ? () => topicSelector(entries[j].$2.code)
+                            : null,
                       ),
-                    ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ],
@@ -1031,6 +1082,8 @@ final class const _GrammarFocusCard({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final tapCallback = onTap;
     final percent = (node.mastery * 100).round();
     final content = AmbientColorWashCard(
       cluster: SemanticCluster.sky,
@@ -1051,7 +1104,7 @@ final class const _GrammarFocusCard({
                 shape: glyphShape,
                 size: 32,
               ),
-              if (onTap != null) ...[
+              if (tapCallback != null) ...[
                 const SizedBox(width: 10),
                 const Icon(
                   AppIcons.arrowRight,
@@ -1082,11 +1135,18 @@ final class const _GrammarFocusCard({
               ),
             ],
           ),
+          if (tapCallback != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              l10n.learnGrammarTapHint,
+              style: AppTypography.meta.copyWith(color: AppColors.inkSecondary),
+            ),
+          ],
         ],
       ),
     );
 
-    if (onTap == null) {
+    if (tapCallback == null) {
       return content;
     }
 
@@ -1094,10 +1154,17 @@ final class const _GrammarFocusCard({
       borderRadius: BorderRadius.circular(AppRadii.card),
       child: Semantics(
         button: true,
-        label: node.title,
+        label: l10n.learnGrammarLessonTitle(node.title),
+        hint: l10n.learnGrammarTapHint,
         child: Material(
           type: MaterialType.transparency,
-          child: InkWell(onTap: onTap, child: content),
+          child: InkWell(
+            onTap: () {
+              AppHaptics.selection();
+              tapCallback();
+            },
+            child: content,
+          ),
         ),
       ),
     );
@@ -1108,16 +1175,18 @@ final class const _GrammarTopicRow({
   required final GrammarNode node,
   required final SemanticGlyphShape glyphShape,
   required final String? weakTopicTitle,
+  final VoidCallback? onTap,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final tapCallback = onTap;
     final percent = (node.mastery * 100).round();
     final isMastered = node.mastery >= 0.75;
     final cluster = isMastered ? SemanticCluster.mint : SemanticCluster.sky;
     final isLocked = weakTopicTitle != null && !isMastered;
 
-    return Padding(
+    final rowContent = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       child: Row(
         children: [
@@ -1164,6 +1233,14 @@ final class const _GrammarTopicRow({
                       ),
                     ],
                   ),
+                ] else if (tapCallback != null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.learnGrammarTapHint,
+                    style: AppTypography.meta.copyWith(
+                      color: AppColors.inkSecondary,
+                    ),
+                  ),
                 ],
               ],
             ),
@@ -1180,7 +1257,35 @@ final class const _GrammarTopicRow({
               fontWeight: node.mastery > 0 ? FontWeight.w600 : FontWeight.w400,
             ),
           ),
+          if (tapCallback != null) ...[
+            const SizedBox(width: 8),
+            const Icon(
+              AppIcons.arrowRight,
+              size: 16,
+              color: AppColors.inkArrow,
+            ),
+          ],
         ],
+      ),
+    );
+
+    if (tapCallback == null) {
+      return rowContent;
+    }
+
+    return Semantics(
+      button: true,
+      label: l10n.learnGrammarLessonTitle(node.title),
+      hint: l10n.learnGrammarTapHint,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: () {
+            AppHaptics.selection();
+            tapCallback();
+          },
+          child: rowContent,
+        ),
       ),
     );
   }

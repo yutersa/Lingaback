@@ -22,3 +22,12 @@ abstract interface class SyncRepository() {
 
   Future<Result<SyncOutcome, AppFailure>> syncNow({String? idempotencyKey});
 }
+
+abstract interface class OfflinePackSyncPort() {
+  Future<Result<OfflinePackStats, AppFailure>> downloadOfflinePack({
+    int exerciseLimit = 40,
+    int readingLimit = 5,
+  });
+
+  Future<OfflinePackStats> loadOfflinePackStats();
+}

@@ -183,6 +183,7 @@ final class _FakeLearnRepository() implements LearnRepository {
 
 final class _FakeLessonRepository() implements LessonRepository {
   final List<String> generateKeys = <String>[];
+  final List<String?> generateGrammarTopics = <String?>[];
   Future<Result<LessonSessionSnapshot, AppFailure>> Function(String key)?
   onGenerate;
 
@@ -192,8 +193,10 @@ final class _FakeLessonRepository() implements LessonRepository {
     int corridorMargin = 100,
     String? presetId,
     String? focusInterest,
+    String? grammarTopicCode,
   }) {
     generateKeys.add(idempotencyKey);
+    generateGrammarTopics.add(grammarTopicCode);
     final handler = onGenerate;
     if (handler != null) {
       return handler(idempotencyKey);
@@ -521,6 +524,24 @@ void main() {
       expect(nextResult.valueOrNull, 'lesson-777');
       expect(lessonRepo.generateKeys.length, 3);
       expect(lessonRepo.generateKeys[2], isNot(firstKey));
+    });
+
+    test('startGrammarLesson passes grammarTopicCode and rotates idempotencyKey per topic', () async {
+      final cubit = buildCubit();
+      addTearDown(cubit.close);
+      await cubit.load();
+
+      lessonRepo.onGenerate = (_) async =>
+          Err(AppFailure.networkOffline(clientAction: ClientAction.showBanner));
+      await cubit.startGrammarLesson('present_simple');
+      final firstKey = lessonRepo.generateKeys.single;
+
+      await cubit.startGrammarLesson('past_simple');
+      expect(lessonRepo.generateGrammarTopics, <String?>[
+        'present_simple',
+        'past_simple',
+      ]);
+      expect(lessonRepo.generateKeys[1], isNot(firstKey));
     });
 
     test(

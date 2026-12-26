@@ -10,18 +10,27 @@ final class LessonRemoteDataSource(final ApiClient _apiClient) {
     int corridorMargin = 100,
     String? presetId,
     String? focusInterest,
-  }) => _apiClient.post<LessonSessionSnapshot>(
-    '/api/v1/lessons/generate',
-    data: <String, Object?>{
-      'corridor_margin': corridorMargin.clamp(20, 500),
-      'preset_id': ?presetId,
-      'focus_interest': ?focusInterest,
-    },
-    extra: <String, Object?>{
-      IdempotencyKeyInterceptor.extraKey: idempotencyKey,
-    },
-    decoder: _decodeSession,
-  );
+    String? grammarTopicCode,
+  }) {
+    final normalizedGrammar = grammarTopicCode?.trim();
+    final effectiveGrammar =
+        normalizedGrammar != null && normalizedGrammar.isNotEmpty
+        ? normalizedGrammar
+        : null;
+    return _apiClient.post<LessonSessionSnapshot>(
+      '/api/v1/lessons/generate',
+      data: <String, Object?>{
+        'corridor_margin': corridorMargin.clamp(20, 500),
+        'preset_id': ?presetId,
+        'focus_interest': ?focusInterest,
+        'grammar_topic_code': ?effectiveGrammar,
+      },
+      extra: <String, Object?>{
+        IdempotencyKeyInterceptor.extraKey: idempotencyKey,
+      },
+      decoder: _decodeSession,
+    );
+  }
 
   Future<Result<LessonSessionSnapshot, AppFailure>> getLesson(
     String lessonId,

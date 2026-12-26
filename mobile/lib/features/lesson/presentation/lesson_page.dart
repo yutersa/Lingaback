@@ -360,6 +360,11 @@ final class const _LessonActiveView({
               cluster: cluster,
               onClose: onClose,
             ),
+            if (session.isOffline)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 6),
+                child: _LessonOfflineBanner(label: l10n.lessonOfflineBanner),
+              ),
             Expanded(
               child: Stack(
                 children: [
@@ -417,24 +422,21 @@ final class const _LessonActiveView({
                                 if (!(exercise.type == ExerciseType.fillBlank &&
                                     (exercise.sentence?.trim().isEmpty ??
                                         true))) ...[
-                                  Text(
-                                    switch (exercise.type) {
-                                      ExerciseType.speaking =>
-                                        resolveSpeakingHeading(
-                                          exercise,
-                                          defaultReadAloudHeading:
-                                              l10n.lessonReadAloudHeading,
-                                        ),
-                                      ExerciseType.wordOrder =>
-                                        resolveWordOrderHeading(
-                                          exercise,
-                                          defaultArrangeWordsHeading:
-                                              l10n.lessonArrangeWordsHeading,
-                                        ),
-                                      _ => exercise.question,
-                                    },
-                                    style: AppTypography.h2,
-                                  ),
+                                  Text(switch (exercise.type) {
+                                    ExerciseType.speaking =>
+                                      resolveSpeakingHeading(
+                                        exercise,
+                                        defaultReadAloudHeading:
+                                            l10n.lessonReadAloudHeading,
+                                      ),
+                                    ExerciseType.wordOrder =>
+                                      resolveWordOrderHeading(
+                                        exercise,
+                                        defaultArrangeWordsHeading:
+                                            l10n.lessonArrangeWordsHeading,
+                                      ),
+                                    _ => exercise.question,
+                                  }, style: AppTypography.h2),
                                   const SizedBox(height: 20),
                                 ] else
                                   const SizedBox(height: 4),
@@ -571,6 +573,42 @@ final class const _LessonActiveView({
         ExerciseType.translation => l10n.exerciseTypeTranslation,
         ExerciseType.speaking => l10n.exerciseTypeSpeaking,
       };
+}
+
+final class const _LessonOfflineBanner({required final String label})
+    extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: true,
+    child: DecoratedBox(
+      decoration: ShapeDecoration(
+        color: SemanticCluster.amber.chipFill,
+        shape: const StadiumBorder(),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              AppIcons.wifiSlash,
+              size: 14,
+              color: SemanticCluster.amber.accent,
+            ),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                label,
+                style: AppTypography.meta.copyWith(
+                  color: AppColors.inkBodySoft,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 final class const _LessonTopBar({

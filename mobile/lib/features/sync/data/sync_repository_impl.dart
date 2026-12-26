@@ -19,7 +19,7 @@ final class SyncRepositoryImpl({
   required final ConnectivityMonitor connectivityMonitor,
   required final TokenStore tokenStore,
   UuidV7? uuidV7,
-}) implements SyncRepository {
+}) implements SyncRepository, OfflinePackSyncPort {
   final UuidV7 _uuidV7 = uuidV7 ?? UuidV7();
 
   final StreamController<SyncStatusSnapshot> _statusController =
@@ -109,6 +109,39 @@ final class SyncRepositoryImpl({
       throw ArgumentError.value(gemsDelta, 'gemsDelta', 'Must be non-negative');
     }
     await _refreshStatus();
+  }
+
+  @override
+  Future<OfflinePackStats> loadOfflinePackStats() =>
+      localDataSource.countOfflinePackStats();
+
+  @override
+  Future<Result<OfflinePackStats, AppFailure>> downloadOfflinePack({
+    int exerciseLimit = 40,
+    int readingLimit = 5,
+  }) async {
+    if (!_isOnline) {
+      await _refreshStatus();
+      return Err(AppFailure.networkOffline());
+    }
+    final result = await remoteDataSource.fetchOfflinePack(
+      exerciseLimit: exerciseLimit,
+      readingLimit: readingLimit,
+    );
+    switch (result) {
+      case Ok(:final value):
+        await localDataSource.saveOfflinePack(value);
+        final stats = await localDataSource.countOfflinePackStats();
+        await _refreshStatus();
+        return Ok(stats);
+      case Err(:final failure):
+        if (failure.errorCode == 'NETWORK_OFFLINE') {
+          _isOnline = false;
+          outboxDispatcher.setOnline(false);
+          await _refreshStatus();
+        }
+        return Err(failure);
+    }
   }
 
   @override
@@ -230,6 +263,7 @@ final class SyncRepositoryImpl({
     final userId = await localDataSource.readActiveUserId();
     final hasCrdt =
         userId != null && await localDataSource.hasPendingCrdt(userId);
+    final packStats = await localDataSource.countOfflinePackStats();
 
     final outboxState = outboxDispatcher.currentState;
     final SyncActivityStatus status;
@@ -249,6 +283,8 @@ final class SyncRepositoryImpl({
       status: status,
       pendingMutationCount: pendingOutbox,
       hasPendingCrdt: hasCrdt,
+      cachedExerciseCount: packStats.cachedExerciseCount,
+      cachedPassageCount: packStats.cachedPassageCount,
     );
     if (!_sameStatus(next, _currentStatus)) {
       _currentStatus = next;
@@ -261,5 +297,7 @@ final class SyncRepositoryImpl({
   static bool _sameStatus(SyncStatusSnapshot a, SyncStatusSnapshot b) =>
       a.status == b.status &&
       a.pendingMutationCount == b.pendingMutationCount &&
-      a.hasPendingCrdt == b.hasPendingCrdt;
+      a.hasPendingCrdt == b.hasPendingCrdt &&
+      a.cachedExerciseCount == b.cachedExerciseCount &&
+      a.cachedPassageCount == b.cachedPassageCount;
 }

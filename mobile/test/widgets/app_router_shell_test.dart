@@ -161,6 +161,7 @@ final class _FakeLessonRepository() implements LessonRepository {
     int corridorMargin = 100,
     String? presetId,
     String? focusInterest,
+    String? grammarTopicCode,
   }) async => Ok(_sampleSession('42'));
 
   @override

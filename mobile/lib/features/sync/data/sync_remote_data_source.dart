@@ -13,7 +13,9 @@ final class SyncRemoteDataSource(final ApiClient _apiClient) {
   }) => _apiClient.post<CrdtSyncResult>(
     '/api/v1/sync/crdt',
     data: payload.toJson(),
-    extra: <String, Object?>{IdempotencyKeyInterceptor.extraKey: idempotencyKey},
+    extra: <String, Object?>{
+      IdempotencyKeyInterceptor.extraKey: idempotencyKey,
+    },
     decoder: (data) {
       final map = _asJsonMap(data);
       if (map == null) {
@@ -86,6 +88,24 @@ final class SyncRemoteDataSource(final ApiClient _apiClient) {
       }
     }
   }
+
+  Future<Result<OfflineSyncPackWire, AppFailure>> fetchOfflinePack({
+    int exerciseLimit = 40,
+    int readingLimit = 5,
+  }) => _apiClient.get<OfflineSyncPackWire>(
+    '/api/v1/sync/offline-pack',
+    queryParameters: <String, Object?>{
+      'exercise_limit': exerciseLimit.clamp(1, 200),
+      'reading_limit': readingLimit.clamp(1, 20),
+    },
+    decoder: (data) {
+      final map = _asJsonMap(data);
+      if (map == null) {
+        return Err(AppFailure.validation());
+      }
+      return offlineSyncPackFromJson(map);
+    },
+  );
 
   static Map<String, Object?>? _asJsonMap(Object? raw) {
     if (raw is Map<Object?, Object?>) {

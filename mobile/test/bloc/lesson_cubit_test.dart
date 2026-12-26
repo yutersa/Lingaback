@@ -145,7 +145,9 @@ final class _FakeLessonRepository() implements LessonRepository {
   submitPronunciationCalls = [];
   final List<({String lessonId, String idempotencyKey})> nextCalls = [];
   final List<({String lessonId, String idempotencyKey})> refillCalls = [];
-  final List<({String lessonId, List<String> excludedTypes, String idempotencyKey})>
+  final List<
+    ({String lessonId, List<String> excludedTypes, String idempotencyKey})
+  >
   skipCalls = [];
 
   Future<Result<LessonSessionSnapshot, AppFailure>> Function(String lessonId)?
@@ -232,6 +234,7 @@ final class _FakeLessonRepository() implements LessonRepository {
     int corridorMargin = 100,
     String? presetId,
     String? focusInterest,
+    String? grammarTopicCode,
   }) async => Ok(_makeSession());
 
   @override
@@ -807,9 +810,8 @@ void main() {
       final base = _sevenTypeExercises();
 
       repo
-        ..onLoad = ((lessonId) async => Ok(
-          _makeSession(id: lessonId, currentIndex: 4),
-        ))
+        ..onLoad = ((lessonId) async =>
+            Ok(_makeSession(id: lessonId, currentIndex: 4)))
         ..onSkipType = ((lessonId, excluded, _) async => Ok(
           _makeSession(
             id: lessonId,
@@ -833,17 +835,13 @@ void main() {
       );
 
       repo
-        ..onLoad = ((lessonId) async => Ok(
-          _makeSession(id: lessonId, currentIndex: 6),
-        ))
+        ..onLoad = ((lessonId) async =>
+            Ok(_makeSession(id: lessonId, currentIndex: 6)))
         ..onSkipType = ((lessonId, excluded, _) async => Ok(
           _makeSession(
             id: lessonId,
             currentIndex: 6,
-            exercises: <ExerciseDomainModel>[
-              ...base.take(6),
-              base[5],
-            ],
+            exercises: <ExerciseDomainModel>[...base.take(6), base[5]],
           ),
         ));
 

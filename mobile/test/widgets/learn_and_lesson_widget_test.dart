@@ -200,6 +200,7 @@ final class _FakeLearnRepository() implements LearnRepository {
 final class _FakeLessonRepository() implements LessonRepository {
   final List<String> submittedAnswers = <String>[];
   final List<({int accuracyScore, bool? isSilentOrNoise})> submittedSpeech = [];
+  final List<String?> generatedGrammarTopics = <String?>[];
 
   Future<Result<LessonSessionSnapshot, AppFailure>> Function()? onGenerate;
   Future<Result<LessonSessionSnapshot, AppFailure>> Function(String lessonId)?
@@ -266,7 +267,11 @@ final class _FakeLessonRepository() implements LessonRepository {
     int corridorMargin = 100,
     String? presetId,
     String? focusInterest,
-  }) => onGenerate!();
+    String? grammarTopicCode,
+  }) {
+    generatedGrammarTopics.add(grammarTopicCode);
+    return onGenerate!();
+  }
 
   @override
   Future<Result<LessonSessionSnapshot, AppFailure>> loadLesson(
@@ -641,6 +646,7 @@ void main() {
 
       expect(find.text('Сердца закончились'), findsOneWidget);
       expect(find.text('Восстановить за 100 кристаллов'), findsNWidgets(2));
+      expect(find.text('Повторить словарь (+1 сердце)'), findsNWidgets(2));
       await tester.tap(find.text('Восстановить за 100 кристаллов').first);
       await tester.pumpAndSettle();
       expect(find.text('Восстановить сердца?'), findsOneWidget);
@@ -1073,10 +1079,7 @@ void main() {
         question: 'Match pairs',
         correctAnswer: '',
         acceptableAnswers: <String>[],
-        pairs: <String, String>{
-          'boarding pass': longRight,
-          'luggage': 'багаж',
-        },
+        pairs: <String, String>{'boarding pass': longRight, 'luggage': 'багаж'},
         topic: 'travel',
         level: CefrLevel.a1,
         difficulty: 950,
@@ -1121,6 +1124,101 @@ void main() {
 
       expect(leftRect.height, rightRect.height);
       expect(leftRect.height, greaterThan(54));
+    },
+  );
+
+  testWidgets(
+    '/learn grammar row tap triggers targeted grammarTopicCode and 0-heart rescue CTA renders alongside refill',
+    (WidgetTester tester) async {
+      _configureSmallRuViewport(tester);
+      final learnRepo = _FakeLearnRepository();
+      final lessonRepo = _FakeLessonRepository()
+        ..configure(
+          onGenerate: () async => Ok(
+            _sessionAt(
+              id: 'lesson-grammar',
+              exercises: const <ExerciseDomainModel>[
+                ExerciseDomainModel(
+                  id: 'ex-g1',
+                  type: ExerciseType.multipleChoice,
+                  question: 'Choose past tense',
+                  correctAnswer: 'went',
+                  acceptableAnswers: <String>[],
+                  options: <String>['went', 'go'],
+                  topic: 'past_simple',
+                  level: CefrLevel.a2,
+                  difficulty: 1000,
+                ),
+              ],
+            ),
+          ),
+          onLoad: (lessonId) async => Ok(
+            LessonSessionSnapshot(
+              id: lessonId,
+              userId: 'user-1',
+              status: LessonSessionStatus.inProgress,
+              currentIndex: 0,
+              remainingHearts: 3,
+              comboStreak: 0,
+              correctCount: 0,
+              hasUsedSilenceForgiveness: false,
+              accuracyRatio: 0,
+              xpEarned: 0,
+              heartsLost: 0,
+              exercises: const <ExerciseDomainModel>[
+                ExerciseDomainModel(
+                  id: 'ex-g1',
+                  type: ExerciseType.multipleChoice,
+                  question: 'Choose past tense',
+                  correctAnswer: 'went',
+                  acceptableAnswers: <String>[],
+                  options: <String>['went', 'go'],
+                  topic: 'past_simple',
+                  level: CefrLevel.a2,
+                  difficulty: 1000,
+                ),
+              ],
+              startedAtUtc: DateTime.utc(2026, 5, 1, 10),
+              isOffline: true,
+            ),
+          ),
+        );
+
+      final db = AppDatabase(NativeDatabase.memory());
+      final deps = await AppDependencies.bootstrap(
+        database: db,
+        tokenStore: InMemoryTokenStore(accessToken: 'jwt-1'),
+        errorCatalogRegistry: catalog,
+        speechSynthesizer: _FakeSpeechSynthesizer(),
+        speechRecognizer: _FakeSpeechRecognizer(),
+        learnRepository: learnRepo,
+        lessonRepository: lessonRepo,
+        startOutbox: false,
+      );
+
+      await tester.pumpWidget(YazykovedApp(dependencies: deps));
+      await tester.pump(const Duration(milliseconds: 50));
+      await tester.pump(const Duration(milliseconds: 50));
+
+      await tester.scrollUntilVisible(
+        find.text('Past Simple'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Past Simple'));
+      await tester.pumpAndSettle();
+
+      expect(lessonRepo.generatedGrammarTopics, <String?>['past_simple']);
+      expect(
+        find.text('Оффлайн-урок: прогресс синхронизируется при появлении сети'),
+        findsOneWidget,
+      );
+      _assertFlatZeroJargonScreen(tester);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+      await tester.runAsync(deps.dispose);
     },
   );
 }

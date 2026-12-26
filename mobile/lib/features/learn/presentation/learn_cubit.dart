@@ -24,7 +24,7 @@ final class LearnCubit(
   DateTime? _nextHeartTargetUtc;
   String? _pendingRegenKey;
   String? _pendingStartLessonKey;
-  (String?, String?)? _pendingStartLessonArgs;
+  (String?, String?, String?)? _pendingStartLessonArgs;
   String? _pendingShopRefillKey;
   bool _isRefreshingRegen = false;
   bool _autoRegenPaused = false;
@@ -81,9 +81,13 @@ final class LearnCubit(
     }
   }
 
+  Future<Result<String, AppFailure>> startGrammarLesson(String topicCode) =>
+      startLesson(grammarTopicCode: topicCode);
+
   Future<Result<String, AppFailure>> startLesson({
     String? presetId,
     String? focusInterest,
+    String? grammarTopicCode,
   }) async {
     final current = state;
     if (current is! LearnReady) {
@@ -93,7 +97,7 @@ final class LearnCubit(
       return Err(AppFailure.unexpected());
     }
     emit(current.copyWith(isStartingLesson: true));
-    final args = (presetId, focusInterest);
+    final args = (presetId, focusInterest, grammarTopicCode);
     if (_pendingStartLessonArgs != args) {
       _pendingStartLessonKey = null;
       _pendingStartLessonArgs = args;
@@ -103,6 +107,7 @@ final class LearnCubit(
       idempotencyKey: key,
       presetId: presetId,
       focusInterest: focusInterest,
+      grammarTopicCode: grammarTopicCode,
     );
     if (isClosed) {
       return result.map((session) => session.id);

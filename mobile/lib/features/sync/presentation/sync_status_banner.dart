@@ -16,8 +16,15 @@ final class const SyncStatusBanner({
       final isOffline = snapshot.isOffline;
       final disableAnimations = MediaQuery.disableAnimationsOf(context);
       final duration = disableAnimations ? Duration.zero : AppMotion.modalFade;
+      final hasOfflinePack =
+          snapshot.cachedExerciseCount > 0 || snapshot.cachedPassageCount > 0;
       final label = isOffline
-          ? context.l10n.offlineBannerText
+          ? (hasOfflinePack
+                ? context.l10n.syncOfflinePackAvailable(
+                    snapshot.cachedExerciseCount,
+                    snapshot.cachedPassageCount,
+                  )
+                : context.l10n.offlineBannerText)
           : context.l10n.syncingBannerText;
 
       return AnimatedSize(

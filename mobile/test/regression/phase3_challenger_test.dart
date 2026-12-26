@@ -1002,6 +1002,7 @@ final class _ProbeLessonRepository() implements LessonRepository {
     int corridorMargin = 100,
     String? presetId,
     String? focusInterest,
+    String? grammarTopicCode,
   }) async => Err(AppFailure.unexpected());
 
   @override

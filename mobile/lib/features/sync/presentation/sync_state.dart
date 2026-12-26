@@ -28,6 +28,8 @@ final class const SyncState({
           snapshot.pendingMutationCount ==
               other.snapshot.pendingMutationCount &&
           snapshot.hasPendingCrdt == other.snapshot.hasPendingCrdt &&
+          snapshot.cachedExerciseCount == other.snapshot.cachedExerciseCount &&
+          snapshot.cachedPassageCount == other.snapshot.cachedPassageCount &&
           lastFailure == other.lastFailure &&
           failureTick == other.failureTick;
 
@@ -36,6 +38,8 @@ final class const SyncState({
     snapshot.status,
     snapshot.pendingMutationCount,
     snapshot.hasPendingCrdt,
+    snapshot.cachedExerciseCount,
+    snapshot.cachedPassageCount,
     lastFailure,
     failureTick,
   );

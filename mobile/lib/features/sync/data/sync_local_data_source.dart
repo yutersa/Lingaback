@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:drift/drift.dart';
@@ -431,5 +432,255 @@ final class SyncLocalDataSource(
         );
       }
     });
+  }
+
+  Future<void> saveOfflinePack(OfflineSyncPackWire pack) async {
+    final nowMs = _nowMsProvider();
+    await _db.transaction(() async {
+      for (final item in pack.exercises) {
+        final exercise = item.exercise;
+        final optionsList =
+            exercise.options ?? exercise.shuffledWords ?? const <String>[];
+        final optionsJson = jsonEncode(optionsList);
+        final correctAnswer = item.correctAnswer.isNotEmpty
+            ? item.correctAnswer
+            : exercise.correctAnswer;
+        final acceptableAnswers = item.acceptableAnswers.isNotEmpty
+            ? item.acceptableAnswers
+            : exercise.acceptableAnswers;
+        final acceptableJson = jsonEncode(acceptableAnswers);
+        final matchingPairsJson = _encodeMatchingPairsJson(exercise.pairs);
+        final selectionMode = exercise.selectionMode == 'multiple'
+            ? 'multiple'
+            : 'single';
+        final audioText = exercise.audioText ?? exercise.expectedText;
+
+        await _db.customStatement(
+          '''
+          INSERT INTO cached_exercises (
+            id,
+            exercise_type,
+            topic,
+            question,
+            correct_answer,
+            acceptable_answers_json,
+            distractors_json,
+            options_json,
+            matching_pairs_json,
+            audio_text,
+            explanation,
+            selection_mode,
+            difficulty_elo,
+            cefr_level,
+            updated_at_ms
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          ON CONFLICT(id) DO UPDATE SET
+            exercise_type = excluded.exercise_type,
+            topic = excluded.topic,
+            question = excluded.question,
+            correct_answer = CASE
+              WHEN excluded.correct_answer <> '' THEN excluded.correct_answer
+              ELSE cached_exercises.correct_answer
+            END,
+            acceptable_answers_json = CASE
+              WHEN excluded.acceptable_answers_json <> '[]' THEN excluded.acceptable_answers_json
+              ELSE cached_exercises.acceptable_answers_json
+            END,
+            distractors_json = excluded.distractors_json,
+            options_json = excluded.options_json,
+            matching_pairs_json = excluded.matching_pairs_json,
+            audio_text = COALESCE(excluded.audio_text, cached_exercises.audio_text),
+            explanation = COALESCE(excluded.explanation, cached_exercises.explanation),
+            selection_mode = excluded.selection_mode,
+            difficulty_elo = excluded.difficulty_elo,
+            cefr_level = excluded.cefr_level,
+            updated_at_ms = excluded.updated_at_ms;
+          ''',
+          [
+            exercise.id,
+            exerciseTypeToWire(exercise.type),
+            exercise.topic,
+            exercise.question,
+            correctAnswer,
+            acceptableJson,
+            optionsJson,
+            optionsJson,
+            matchingPairsJson,
+            audioText,
+            exercise.explanation,
+            selectionMode,
+            exercise.difficulty.clamp(100, 3000),
+            cefrToWire(exercise.level),
+            nowMs,
+          ],
+        );
+      }
+
+      for (final readingPack in pack.readingPassages) {
+        final passage = readingPack.passage;
+        final bodyText = [for (final p in passage.paragraphs) p.text]
+            .join('\n\n');
+        final paragraphsJson = jsonEncode([
+          for (final p in passage.paragraphs) {'id': p.id, 'text': p.text},
+        ]);
+
+        await _db.customStatement(
+          '''
+          INSERT INTO cached_reading_passages (
+            id,
+            source_test_id,
+            passage_number,
+            title,
+            subtitle,
+            body_text,
+            paragraphs_json,
+            word_count,
+            estimated_minutes,
+            primary_interest,
+            interest_codes_json,
+            subtopics_json,
+            cefr_level,
+            difficulty_elo,
+            updated_at_ms
+          ) VALUES (?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, '[]', ?, ?, ?)
+          ON CONFLICT(id) DO UPDATE SET
+            title = excluded.title,
+            subtitle = excluded.subtitle,
+            body_text = excluded.body_text,
+            paragraphs_json = excluded.paragraphs_json,
+            word_count = excluded.word_count,
+            estimated_minutes = excluded.estimated_minutes,
+            primary_interest = excluded.primary_interest,
+            interest_codes_json = excluded.interest_codes_json,
+            cefr_level = excluded.cefr_level,
+            difficulty_elo = excluded.difficulty_elo,
+            updated_at_ms = excluded.updated_at_ms;
+          ''',
+          [
+            passage.id,
+            passage.id,
+            passage.title,
+            passage.subtitle,
+            bodyText,
+            paragraphsJson,
+            if (passage.wordCount < 1) 1 else passage.wordCount,
+            if (passage.estimatedMinutes < 1) 1 else passage.estimatedMinutes,
+            passage.primaryInterest,
+            jsonEncode(passage.interestCodes),
+            cefrToWire(passage.cefrLevel),
+            passage.difficultyElo.clamp(100, 3000),
+            nowMs,
+          ],
+        );
+
+        await _db.customStatement(
+          'DELETE FROM cached_reading_groups WHERE passage_id = ?;',
+          [passage.id],
+        );
+
+        for (final group in passage.groups) {
+          await _db.customStatement(
+            '''
+            INSERT INTO cached_reading_groups (
+              id,
+              passage_id,
+              sort_order,
+              question_type,
+              selection_mode,
+              instruction,
+              context_title,
+              context_text,
+              has_word_bank,
+              requires_media,
+              media_status,
+              options_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'not_required', ?);
+            ''',
+            [
+              group.id,
+              passage.id,
+              if (group.sortOrder < 0) 0 else group.sortOrder,
+              group.questionType,
+              if (group.selectionMode == 'multiple') 'multiple' else 'single',
+              group.instruction,
+              group.contextTitle,
+              group.contextText,
+              if (group.hasWordBank) 1 else 0,
+              jsonEncode(group.options),
+            ],
+          );
+
+          for (final question in group.questions) {
+            final answerKey =
+                readingPack.answerKeys[question.id] ?? const <String>[];
+            final explanation = readingPack.explanations[question.id];
+            await _db.customStatement(
+              '''
+              INSERT INTO cached_reading_questions (
+                id,
+                group_id,
+                question_number,
+                prompt_text,
+                options_json,
+                answer_key_json,
+                explanation,
+                cefr_level,
+                difficulty_elo
+              ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+              ''',
+              [
+                question.id,
+                group.id,
+                if (question.questionNumber < 1) 1 else question.questionNumber,
+                question.text,
+                if (question.options == null)
+                  null
+                else
+                  jsonEncode(question.options),
+                jsonEncode(answerKey),
+                explanation,
+                cefrToWire(question.cefrLevel),
+                question.difficultyElo.clamp(100, 3000),
+              ],
+            );
+          }
+        }
+      }
+    });
+  }
+
+  Future<OfflinePackStats> countOfflinePackStats() async {
+    final exerciseRows = await _db.customSelect('''
+      SELECT COUNT(*) AS cnt
+      FROM cached_exercises
+      WHERE TRIM(correct_answer) <> '';
+      ''').get();
+    final passageRows = await _db.customSelect('''
+      SELECT COUNT(DISTINCT g.passage_id) AS cnt
+      FROM cached_reading_groups g
+      INNER JOIN cached_reading_questions q ON q.group_id = g.id
+      WHERE TRIM(q.answer_key_json) <> ''
+        AND TRIM(q.answer_key_json) <> '[]';
+      ''').get();
+    final cachedExerciseCount = exerciseRows.isEmpty
+        ? 0
+        : math.max(0, exerciseRows.first.read<int>('cnt'));
+    final cachedPassageCount = passageRows.isEmpty
+        ? 0
+        : math.max(0, passageRows.first.read<int>('cnt'));
+    return OfflinePackStats(
+      cachedExerciseCount: cachedExerciseCount,
+      cachedPassageCount: cachedPassageCount,
+    );
+  }
+
+  static String? _encodeMatchingPairsJson(Map<String, String>? pairs) {
+    if (pairs == null || pairs.isEmpty) {
+      return null;
+    }
+    return jsonEncode([
+      for (final entry in pairs.entries)
+        {'left': entry.key, 'right': entry.value},
+    ]);
   }
 }
