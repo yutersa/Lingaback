@@ -3,10 +3,12 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:yazykoved_mobile/core/push/push_notification_service.dart';
 import 'package:yazykoved_mobile/core/router/app_bottom_nav_bar.dart';
 import 'package:yazykoved_mobile/core/router/app_routes.dart';
 import 'package:yazykoved_mobile/core/security/onboarding_store.dart';
 import 'package:yazykoved_mobile/core/security/vocab_guide_store.dart';
+import 'package:yazykoved_mobile/core/security/voice_preference_store.dart';
 import 'package:yazykoved_mobile/core/speech/speech_recognizer.dart';
 import 'package:yazykoved_mobile/core/speech/speech_synthesizer.dart';
 import 'package:yazykoved_mobile/core/utils/uuid_v7.dart';
@@ -37,6 +39,7 @@ import 'package:yazykoved_mobile/features/reading/presentation/reading_list_cubi
 import 'package:yazykoved_mobile/features/reading/presentation/reading_list_page.dart';
 import 'package:yazykoved_mobile/features/reading/presentation/reading_session_cubit.dart';
 import 'package:yazykoved_mobile/features/reading/presentation/reading_session_page.dart';
+import 'package:yazykoved_mobile/features/sync/domain/sync_repository.dart';
 import 'package:yazykoved_mobile/features/vocab/domain/vocab_repository.dart';
 import 'package:yazykoved_mobile/features/vocab/presentation/vocab_cubit.dart';
 import 'package:yazykoved_mobile/features/vocab/presentation/vocab_page.dart';
@@ -199,9 +202,26 @@ final class AppRouter({
                 path: AppRoutes.profile,
                 builder: (context, state) => BlocProvider<ProfileCubit>(
                   create: (context) {
+                    final resolvedSynthesizer =
+                        _speechSynthesizer ?? context.read<SpeechSynthesizer>();
+                    final Object syncRepository = context
+                        .read<SyncRepository>();
                     final cubit = ProfileCubit(
                       context.read<ProfileRepository>(),
                       context.read<AuthSessionCoordinator>(),
+                      speechSynthesizer: switch (resolvedSynthesizer) {
+                        final MultiEngineSpeechSynthesizer multiEngine =>
+                          multiEngine,
+                        _ => null,
+                      },
+                      voicePreferenceStore: context
+                          .read<VoicePreferenceStore>(),
+                      pushNotificationService: context
+                          .read<PushNotificationService>(),
+                      offlinePackPort: switch (syncRepository) {
+                        final OfflinePackSyncPort port => port,
+                        _ => null,
+                      },
                     );
                     unawaited(cubit.load());
                     return cubit;
@@ -339,6 +359,25 @@ final class AppRouter({
   );
 
   GoRouter get router => _router;
+
+  bool handlePushRoute(String? route) {
+    final sanitized = FirebasePushNotificationService.sanitizeRoute(route);
+    if (sanitized == null || !authSessionNotifier.isAuthenticated) {
+      return false;
+    }
+    switch (sanitized) {
+      case AppRoutes.vocabReview || AppRoutes.reading:
+        unawaited(_router.push(sanitized));
+      case AppRoutes.learn ||
+          AppRoutes.vocab ||
+          AppRoutes.league ||
+          AppRoutes.profile:
+        _router.go(sanitized);
+      default:
+        return false;
+    }
+    return true;
+  }
 }
 
 final class const _MainShellScaffold({

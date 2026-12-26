@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:yazykoved_mobile/core/auth/social_auth_service.dart';
 import 'package:yazykoved_mobile/core/database/app_database.dart';
 import 'package:yazykoved_mobile/core/database/local_wipe_service.dart';
@@ -15,6 +16,7 @@ import 'package:yazykoved_mobile/core/security/haptics_preference_store.dart';
 import 'package:yazykoved_mobile/core/security/onboarding_store.dart';
 import 'package:yazykoved_mobile/core/security/secure_token_store.dart';
 import 'package:yazykoved_mobile/core/security/vocab_guide_store.dart';
+import 'package:yazykoved_mobile/core/security/voice_preference_store.dart';
 import 'package:yazykoved_mobile/core/speech/speech_recognizer.dart';
 import 'package:yazykoved_mobile/core/speech/speech_synthesizer.dart';
 import 'package:yazykoved_mobile/core/utils/uuid_v7.dart';
@@ -83,6 +85,7 @@ final class AppDependencies._({
   required final OutboxDispatcher outboxDispatcher,
   required final SpeechSynthesizer speechSynthesizer,
   required final SpeechRecognizer speechRecognizer,
+  required final VoicePreferenceStore voicePreferenceStore,
   required final SocialAuthService socialAuthService,
   required final PushNotificationService pushNotificationService,
   required final ConnectivityMonitor connectivityMonitor,
@@ -105,6 +108,7 @@ final class AppDependencies._({
     OnboardingStore? onboardingStore,
     VocabGuideStore? vocabGuideStore,
     HapticsPreferenceStore? hapticsPreferenceStore,
+    VoicePreferenceStore? voicePreferenceStore,
     ErrorCatalogRegistry? errorCatalogRegistry,
     ApiClient? apiClient,
     SpeechSynthesizer? speechSynthesizer,
@@ -139,6 +143,11 @@ final class AppDependencies._({
         (database == null && tokenStore == null
             ? SecureHapticsPreferenceStore()
             : InMemoryHapticsPreferenceStore());
+    final resolvedVoicePreferenceStore =
+        voicePreferenceStore ??
+        (database == null && tokenStore == null
+            ? SecureVoicePreferenceStore()
+            : InMemoryVoicePreferenceStore());
     final registryFuture = errorCatalogRegistry != null
         ? Future<ErrorCatalogRegistry>.value(errorCatalogRegistry)
         : ErrorCatalogRegistry.loadFromAsset();
@@ -224,7 +233,23 @@ final class AppDependencies._({
     );
 
     final resolvedSpeechSynthesizer =
-        speechSynthesizer ?? HybridSpeechSynthesizer();
+        speechSynthesizer ??
+        HybridSpeechSynthesizer(
+          canPrefetchNeural: () async {
+            try {
+              final wifiOnly = await resolvedVoicePreferenceStore
+                  .readWifiOnly();
+              if (!wifiOnly) {
+                return true;
+              }
+              final results = await Connectivity().checkConnectivity();
+              return results.contains(ConnectivityResult.wifi) ||
+                  results.contains(ConnectivityResult.ethernet);
+            } on Object {
+              return false;
+            }
+          },
+        );
     final resolvedSpeechRecognizer =
         speechRecognizer ?? HybridSpeechRecognizer();
     final isProductionDefaults = database == null && tokenStore == null;
@@ -240,6 +265,7 @@ final class AppDependencies._({
                 apiClient: resolvedApiClient,
                 tokenStore: resolvedTokenStore,
                 uuidV7: uuidV7,
+                voicePreferenceStore: resolvedVoicePreferenceStore,
               )
             : const NoopPushNotificationService());
     final authSessionCoordinator = _RouterAuthSessionCoordinator(
@@ -368,6 +394,7 @@ final class AppDependencies._({
       outboxDispatcher: outboxDispatcher,
       speechSynthesizer: resolvedSpeechSynthesizer,
       speechRecognizer: resolvedSpeechRecognizer,
+      voicePreferenceStore: resolvedVoicePreferenceStore,
       socialAuthService: resolvedSocialAuthService,
       pushNotificationService: resolvedPushNotificationService,
       connectivityMonitor: resolvedConnectivityMonitor,

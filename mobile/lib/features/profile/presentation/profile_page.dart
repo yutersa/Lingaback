@@ -138,6 +138,12 @@ final class _ProfilePageState() extends State<ProfilePage> {
                       _SettingsSection(
                         profile: loaded.profile,
                         isBusy: loaded.isPerformingAccountAction,
+                        interestsNoticeMessage: loaded.interestsNoticeFailure
+                            ?.localizedMessage(
+                              Localizations.maybeLocaleOf(context)
+                                      ?.languageCode ??
+                                  'ru',
+                            ),
                         onOpenLedger: () =>
                             unawaited(context.push(AppRoutes.profileLedger)),
                         onSelectDailyGoal: (goal) => unawaited(
@@ -149,6 +155,66 @@ final class _ProfilePageState() extends State<ProfilePage> {
                         onSelectSessionMode: (mode) => unawaited(
                           context.read<ProfileCubit>().selectSessionMode(mode),
                         ),
+                      ),
+                      const SizedBox(height: 28),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: Text(
+                          context.l10n.profileVoiceSectionTitle,
+                          style: AppTypography.h2,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      _VoiceSection(
+                        status: loaded.voiceStatus,
+                        sizeBytes: loaded.voiceSizeBytes,
+                        downloadProgress: loaded.voiceDownloadProgress,
+                        wifiOnly: loaded.wifiOnlyVoiceDownload,
+                        hasVoiceManager: loaded.hasVoiceManager,
+                        isBusy: loaded.isPerformingAccountAction,
+                        onDownload: () => unawaited(
+                          context.read<ProfileCubit>().downloadVoice(),
+                        ),
+                        onDelete: () => unawaited(
+                          context.read<ProfileCubit>().deleteVoice(),
+                        ),
+                        onToggleWifiOnly: (next) => unawaited(
+                          context.read<ProfileCubit>().setWifiOnly(next),
+                        ),
+                      ),
+                      const SizedBox(height: 28),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: Text(
+                          context.l10n.profileOfflineSectionTitle,
+                          style: AppTypography.h2,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      _OfflinePackSection(
+                        cachedExercises: loaded.cachedExerciseCount,
+                        cachedPassages: loaded.cachedPassageCount,
+                        status: loaded.offlinePackStatus,
+                        hasOfflinePackPort: loaded.hasOfflinePackPort,
+                        isBusy: loaded.isPerformingAccountAction,
+                        onRefreshPack: () => unawaited(
+                          context.read<ProfileCubit>().refreshOfflinePack(),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      _ProfileToggleRow(
+                        leadingIcon: AppIcons.bell,
+                        title: context.l10n.profileNotificationsTitle,
+                        subtitle: context.l10n.profileNotificationsSubtitle,
+                        value: loaded.notificationsEnabled,
+                        showDivider: false,
+                        onChanged: loaded.isPerformingAccountAction
+                            ? null
+                            : (next) => unawaited(
+                                context
+                                    .read<ProfileCubit>()
+                                    .setNotificationsEnabled(next),
+                              ),
                       ),
                       const SizedBox(height: 28),
                       Padding(
@@ -357,6 +423,7 @@ final class const _LevelAndStreakCard({
 final class const _SettingsSection({
   required final ProfileSnapshot profile,
   required final bool isBusy,
+  required final String? interestsNoticeMessage,
   required final VoidCallback onOpenLedger,
   required final ValueChanged<int> onSelectDailyGoal,
   required final ValueChanged<String> onToggleInterest,
@@ -369,7 +436,6 @@ final class const _SettingsSection({
     'business',
     'culture',
     'science',
-    'technology',
   ];
 
   String _interestLabel(AppLocalizations l10n, String code) => switch (code) {
@@ -378,7 +444,6 @@ final class const _SettingsSection({
     'business' => l10n.authInterestBusiness,
     'culture' => l10n.authInterestCulture,
     'science' => l10n.authInterestScience,
-    'technology' => l10n.authInterestTechnology,
     _ => code,
   };
 
@@ -459,6 +524,10 @@ final class const _SettingsSection({
                     ),
                 ],
               ),
+              if (interestsNoticeMessage case final String notice) ...[
+                const SizedBox(height: 10),
+                EditorialFormErrorNotice(message: notice),
+              ],
             ],
           ),
         ),
@@ -486,6 +555,289 @@ final class const _SettingsSection({
             ],
           ),
         ),
+      ],
+    );
+  }
+}
+
+final class const _ProfileToggleRow({
+  required final IconData leadingIcon,
+  required final String title,
+  required final bool value,
+  required final ValueChanged<bool>? onChanged,
+  final String? subtitle,
+  final bool showDivider = true,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final callback = onChanged;
+    final subtitleText = subtitle;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Semantics(
+          toggled: value,
+          enabled: callback != null,
+          label: title,
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              onTap: callback == null
+                  ? null
+                  : () {
+                      AppHaptics.toggle(isOn: !value);
+                      callback(!value);
+                    },
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 62),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 12,
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        leadingIcon,
+                        size: 22,
+                        color: AppColors.inkToggleIcon,
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              title,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTypography.rowTitle,
+                            ),
+                            if (subtitleText != null &&
+                                subtitleText.isNotEmpty) ...[
+                              const SizedBox(height: 2),
+                              Text(
+                                subtitleText,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppTypography.meta,
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      EditorialToggleSwitch(
+                        value: value,
+                        onChanged: callback,
+                        semanticsLabel: title,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        if (showDivider) const HairlineDivider(),
+      ],
+    );
+  }
+}
+
+final class const _VoiceSection({
+  required final ProfileVoiceStatus status,
+  required final int sizeBytes,
+  required final double downloadProgress,
+  required final bool wifiOnly,
+  required final bool hasVoiceManager,
+  required final bool isBusy,
+  required final VoidCallback onDownload,
+  required final VoidCallback onDelete,
+  required final ValueChanged<bool> onToggleWifiOnly,
+}) extends StatelessWidget {
+  String _formatSizeMb(BuildContext context) {
+    final mb = sizeBytes / (1024 * 1024);
+    final langCode = Localizations.maybeLocaleOf(context)?.languageCode ?? 'ru';
+    if (langCode == 'ru') {
+      return formatDecimal(mb);
+    }
+    return mb.toStringAsFixed(1);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final percent = (downloadProgress * 100).round().clamp(0, 100);
+    final statusLabel = switch (status) {
+      ProfileVoiceStatus.ready => l10n.profileVoiceStatusReady(
+        _formatSizeMb(context),
+      ),
+      ProfileVoiceStatus.downloading => l10n.profileVoiceStatusDownloading(
+        percent,
+      ),
+      ProfileVoiceStatus.missing => l10n.profileVoiceStatusMissing,
+    };
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 1),
+                    child: Icon(
+                      AppIcons.speakerHigh,
+                      size: 20,
+                      color: status == ProfileVoiceStatus.ready
+                          ? SemanticCluster.mint.accent
+                          : AppColors.inkSecondary,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      statusLabel,
+                      style: AppTypography.tabular(AppTypography.subtitle)
+                          .copyWith(
+                            color: status == ProfileVoiceStatus.ready
+                                ? AppColors.inkBodySoft
+                                : AppColors.inkSecondary,
+                          ),
+                    ),
+                  ),
+                ],
+              ),
+              if (status == ProfileVoiceStatus.downloading) ...[
+                const SizedBox(height: 12),
+                EditorialProgressBar(
+                  progress: downloadProgress,
+                  cluster: SemanticCluster.sky,
+                ),
+              ],
+              const SizedBox(height: 14),
+              switch (status) {
+                ProfileVoiceStatus.missing => InlinePillButton(
+                  label: l10n.profileVoiceDownloadAction,
+                  onPressed: isBusy || !hasVoiceManager ? null : onDownload,
+                ),
+                ProfileVoiceStatus.downloading => SecondaryGhostPillButton(
+                  label: l10n.profileVoiceStatusDownloading(percent),
+                  isLoading: true,
+                  onPressed: null,
+                ),
+                ProfileVoiceStatus.ready => SecondaryGhostPillButton(
+                  label: l10n.profileVoiceDeleteAction,
+                  onPressed: isBusy || !hasVoiceManager ? null : onDelete,
+                ),
+              },
+            ],
+          ),
+        ),
+        const HairlineDivider(),
+        _ProfileToggleRow(
+          leadingIcon: AppIcons.globe,
+          title: l10n.profileVoiceWifiOnlyTitle,
+          value: wifiOnly,
+          onChanged: isBusy ? null : onToggleWifiOnly,
+        ),
+      ],
+    );
+  }
+}
+
+final class const _OfflinePackSection({
+  required final int cachedExercises,
+  required final int cachedPassages,
+  required final ProfileOfflinePackStatus status,
+  required final bool hasOfflinePackPort,
+  required final bool isBusy,
+  required final VoidCallback onRefreshPack,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final isUpdating = status == ProfileOfflinePackStatus.updating;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.only(top: 1),
+                    child: Icon(
+                      AppIcons.arrowsClockwise,
+                      size: 20,
+                      color: AppColors.inkSecondary,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      l10n.profileOfflinePackSummary(
+                        cachedExercises,
+                        cachedPassages,
+                      ),
+                      style: AppTypography.tabular(AppTypography.subtitle)
+                          .copyWith(color: AppColors.inkBodySoft),
+                    ),
+                  ),
+                ],
+              ),
+              if (isUpdating) ...[
+                const SizedBox(height: 8),
+                Text(
+                  l10n.profileOfflinePackUpdating,
+                  style: AppTypography.meta,
+                ),
+              ] else if (status == ProfileOfflinePackStatus.updated) ...[
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Icon(
+                      AppIcons.checkCircle,
+                      size: 16,
+                      color: SemanticCluster.mint.accent,
+                    ),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        l10n.profileOfflinePackUpdated,
+                        style: AppTypography.meta.copyWith(
+                          color: SemanticCluster.mint.accent,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+              const SizedBox(height: 14),
+              SecondaryGhostPillButton(
+                label: l10n.profileOfflinePackRefresh,
+                isLoading: isUpdating,
+                onPressed: isBusy || isUpdating || !hasOfflinePackPort
+                    ? null
+                    : onRefreshPack,
+              ),
+            ],
+          ),
+        ),
+        const HairlineDivider(),
       ],
     );
   }
