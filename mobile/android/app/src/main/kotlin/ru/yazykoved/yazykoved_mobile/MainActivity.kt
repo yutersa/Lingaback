@@ -1,6 +1,7 @@
 package ru.yazykoved.yazykoved_mobile
 
 import android.Manifest
+import android.content.ComponentCallbacks2
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -58,6 +59,7 @@ class MainActivity : FlutterActivity() {
         private const val REQUEST_RECORD_AUDIO_CODE = 4401
         private const val DEFAULT_LOCALE = "en-US"
         private const val PHONON_SAMPLE_RATE = 24000
+        private const val PHONON_IDLE_UNLOAD_MS = 180_000L
     }
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -81,6 +83,7 @@ class MainActivity : FlutterActivity() {
     private var phononLang: String? = null
     private var phononEnvConfigured: Boolean = false
     private var activeSpeakJob: Job? = null
+    private var phononIdleUnloadJob: Job? = null
     private var activeAudioTrack: AudioTrack? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -132,19 +135,33 @@ class MainActivity : FlutterActivity() {
         hapticsChannel = vibChannel
     }
 
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (level >= ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN && activeSpeakJob?.isActive != true) {
+            val expectedGeneration = phononGeneration.get()
+            enqueuePhononUnload(expectedGeneration)
+        }
+    }
+
     override fun onDestroy() {
         phononGeneration.incrementAndGet()
         stopAudioTrack()
+        phononIdleUnloadJob?.cancel()
+        phononIdleUnloadJob = null
         activeSpeakJob?.cancel()
         activeSpeakJob = null
         scope.cancel()
-        synchronized(phononLock) {
-            runCatching { phononTts?.close() }
-            phononTts = null
-            phononModelDir = null
-            phononLang = null
+        runCatching {
+            phononExecutor.execute {
+                synchronized(phononLock) {
+                    runCatching { phononTts?.close() }
+                    phononTts = null
+                    phononModelDir = null
+                    phononLang = null
+                }
+            }
         }
-        phononExecutor.shutdownNow()
+        phononExecutor.shutdown()
         synchronized(synthesizerLock) {
             synthesizer?.let { client ->
                 runCatching { client.stop() }
@@ -615,7 +632,6 @@ class MainActivity : FlutterActivity() {
             runCatching { track.pause() }
             runCatching { track.flush() }
             runCatching { track.stop() }
-            runCatching { track.release() }
         }
     }
 
@@ -630,6 +646,8 @@ class MainActivity : FlutterActivity() {
             return
         }
         val myGeneration = phononGeneration.incrementAndGet()
+        phononIdleUnloadJob?.cancel()
+        phononIdleUnloadJob = null
         stopAudioTrack()
         activeSpeakJob?.cancel()
         activeSpeakJob = null
@@ -678,24 +696,38 @@ class MainActivity : FlutterActivity() {
                             .setPitch(1.0f)
                     }
                 }
+                if (phononGeneration.get() != myGeneration || !currentCoroutineContext().isActive) {
+                    postSuccessOnce(replied, result, true)
+                    return@launch
+                }
                 synchronized(audioTrackLock) {
                     activeAudioTrack = created
                 }
                 created.play()
 
-                tts.speak(text) { pcm ->
-                    if (phononGeneration.get() != myGeneration || pcm.isEmpty()) {
-                        return@speak false
+                synchronized(phononLock) {
+                    if (
+                        phononTts !== tts ||
+                        phononGeneration.get() != myGeneration ||
+                        !currentCoroutineContext().isActive
+                    ) {
+                        postSuccessOnce(replied, result, true)
+                        return@launch
                     }
-                    val out = if (kotlin.math.abs(gain - 1.0f) > 0.01f) {
-                        FloatArray(pcm.size) { i -> applySoftBoost(pcm[i], gain) }
-                    } else {
-                        pcm
+                    tts.speak(text) { pcm ->
+                        if (phononGeneration.get() != myGeneration || pcm.isEmpty()) {
+                            return@speak false
+                        }
+                        if (kotlin.math.abs(gain - 1.0f) > 0.01f) {
+                            for (i in pcm.indices) {
+                                pcm[i] = applySoftBoost(pcm[i], gain)
+                            }
+                        }
+                        val written = runCatching {
+                            created.write(pcm, 0, pcm.size, AudioTrack.WRITE_BLOCKING)
+                        }.getOrDefault(-1)
+                        written > 0 && phononGeneration.get() == myGeneration
                     }
-                    val written = runCatching {
-                        created.write(out, 0, out.size, AudioTrack.WRITE_BLOCKING)
-                    }.getOrDefault(-1)
-                    written > 0 && phononGeneration.get() == myGeneration
                 }
                 if (phononGeneration.get() == myGeneration && currentCoroutineContext().isActive) {
                     runCatching { created.stop() }
@@ -726,6 +758,37 @@ class MainActivity : FlutterActivity() {
                     runCatching { toRelease.flush() }
                     runCatching { toRelease.release() }
                 }
+                if (phononGeneration.get() == myGeneration) {
+                    mainHandler.post {
+                        if (phononGeneration.get() == myGeneration) {
+                            schedulePhononIdleUnload(myGeneration)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private fun schedulePhononIdleUnload(expectedGeneration: Long) {
+        phononIdleUnloadJob?.cancel()
+        phononIdleUnloadJob = scope.launch {
+            delay(PHONON_IDLE_UNLOAD_MS)
+            if (phononGeneration.get() == expectedGeneration && activeSpeakJob?.isActive != true) {
+                enqueuePhononUnload(expectedGeneration)
+            }
+        }
+    }
+
+    private fun enqueuePhononUnload(expectedGeneration: Long) {
+        scope.launch(phononDispatcher) {
+            synchronized(phononLock) {
+                if (phononGeneration.get() != expectedGeneration || activeSpeakJob?.isActive == true) {
+                    return@launch
+                }
+                runCatching { phononTts?.close() }
+                phononTts = null
+                phononModelDir = null
+                phononLang = null
             }
         }
     }
@@ -733,6 +796,8 @@ class MainActivity : FlutterActivity() {
     private fun handleDisposePhonon(result: MethodChannel.Result) {
         phononGeneration.incrementAndGet()
         stopAudioTrack()
+        phononIdleUnloadJob?.cancel()
+        phononIdleUnloadJob = null
         activeSpeakJob?.cancel()
         activeSpeakJob = null
         scope.launch(phononDispatcher) {

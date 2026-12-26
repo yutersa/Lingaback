@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart';
@@ -15,6 +16,10 @@ abstract interface class NeuralTtsAdapter() {
   String get shortLabel;
 
   Future<bool> isModelReady();
+
+  Future<bool> prefetchModel({
+    void Function(double progress)? onDownloadProgress,
+  });
 
   Future<void> speak(
     String text, {
@@ -31,6 +36,7 @@ final class const _PhononDownloadSpec({
   required final String fileName,
   required final double startProgress,
   required final double endProgress,
+  required final int maxBytes,
 });
 
 final class PhononTtsAdapter({
@@ -40,11 +46,13 @@ final class PhononTtsAdapter({
   String modelBaseUrl = defaultModelBaseUrl,
   String modelLabel = defaultModelLabel,
   String weightsFileName = defaultWeightsFileName,
+  Map<String, String>? expectedSha256ByFile,
   double volumeBoostGain = 1.15,
 }) implements NeuralTtsAdapter {
   static const String defaultModelBaseUrl = String.fromEnvironment(
     'PHONON_MODEL_BASE_URL',
-    defaultValue: 'https://huggingface.co/gradium/phonon-31m-en/resolve/main',
+    defaultValue:
+        'https://huggingface.co/gradium/phonon-31m-en/resolve/a924866d9e6e2ad91fc3c797d3ef28587f021026',
   );
   static const String defaultModelLabel = String.fromEnvironment(
     'PHONON_MODEL_LABEL',
@@ -54,11 +62,29 @@ final class PhononTtsAdapter({
     'PHONON_WEIGHTS_FILE',
     defaultValue: 'model.q8.gguf',
   );
+  static const Map<String, String> defaultExpectedSha256ByFile =
+      <String, String>{
+        'config.json':
+            'b5d0f88353638370d94035b7d73d7d6577c0554d78f8d7ecfd40490aae39ae85',
+        'tokenizer.json':
+            '691a00068fa7b989f2f3e5ae5daa2d1a5bb319f2d5360deafcfb19a8bb6e7936',
+        'default-voice.safetensors':
+            'dc537478eaadc1a5257fcda2e3501ab81e14c111a5d95a5838f350db2afd0f1a',
+        'model.q8.gguf':
+            'a7d9aad2cd6dc66473f24a08bc6d2939030ef4d751ef82349361fbef3272dbae',
+      };
   static const String _modelSubdir = 'tts_models/phonon_en';
-  static const String _readyMarkerName = '.ready_phonon_v1';
+  static const String _readyMarkerName = '.ready_phonon_v2';
 
   final MethodChannel _channel = channel;
-  final Dio _dio = dio ?? Dio();
+  final Dio _dio =
+      dio ??
+      Dio(
+        BaseOptions(
+          connectTimeout: const Duration(seconds: 20),
+          receiveTimeout: const Duration(seconds: 120),
+        ),
+      );
   final Future<Directory> Function() _supportDirProvider =
       supportDirProvider ?? getApplicationSupportDirectory;
   final String _modelBaseUrl = modelBaseUrl.endsWith('/')
@@ -66,6 +92,12 @@ final class PhononTtsAdapter({
       : modelBaseUrl;
   final String _modelLabel = modelLabel;
   final String _weightsFileName = weightsFileName;
+  final Map<String, String> _expectedSha256ByFile =
+      expectedSha256ByFile ??
+      (modelBaseUrl == defaultModelBaseUrl &&
+              weightsFileName == defaultWeightsFileName
+          ? defaultExpectedSha256ByFile
+          : const <String, String>{});
   final double _volumeBoostGain = volumeBoostGain;
 
   Future<Directory>? _downloadInFlight;
@@ -79,21 +111,25 @@ final class PhononTtsAdapter({
       fileName: 'config.json',
       startProgress: 0.00,
       endProgress: 0.01,
+      maxBytes: 128 * 1024,
     ),
     const _PhononDownloadSpec(
       fileName: 'tokenizer.json',
       startProgress: 0.01,
       endProgress: 0.03,
+      maxBytes: 2 * 1024 * 1024,
     ),
     const _PhononDownloadSpec(
       fileName: 'default-voice.safetensors',
       startProgress: 0.03,
       endProgress: 0.05,
+      maxBytes: 2 * 1024 * 1024,
     ),
     _PhononDownloadSpec(
       fileName: _weightsFileName,
       startProgress: 0.05,
       endProgress: 0.99,
+      maxBytes: 100 * 1024 * 1024,
     ),
   ];
 
@@ -142,6 +178,30 @@ final class PhononTtsAdapter({
       }
       return await _hasAllFiles(modelDir);
     } on Exception {
+      return false;
+    }
+  }
+
+  Future<bool> _verifySha256(File file, String fileName) async {
+    final expected = _expectedSha256ByFile[fileName]?.trim().toLowerCase();
+    if (expected == null || expected.isEmpty) {
+      return true;
+    }
+    final digest = await sha256.bind(file.openRead()).first;
+    return digest.toString().toLowerCase() == expected;
+  }
+
+  @override
+  Future<bool> prefetchModel({
+    void Function(double progress)? onDownloadProgress,
+  }) async {
+    if (_disposed) {
+      return false;
+    }
+    try {
+      await _ensureModelReady(onDownloadProgress: onDownloadProgress);
+      return !_disposed;
+    } on Object {
       return false;
     }
   }
@@ -196,26 +256,77 @@ final class PhononTtsAdapter({
       _notifyProgress(0.0);
       for (final spec in _requiredFiles) {
         final finalFile = File('${modelDir.path}$sep${spec.fileName}');
-        if (finalFile.existsSync() && await finalFile.length() > 0) {
-          _notifyProgress(spec.endProgress);
-          continue;
+        if (finalFile.existsSync()) {
+          final existingSize = await finalFile.length();
+          if (existingSize > 0 &&
+              existingSize <= spec.maxBytes &&
+              await _verifySha256(finalFile, spec.fileName)) {
+            _notifyProgress(spec.endProgress);
+            continue;
+          }
+          await finalFile.delete();
         }
         final partFile = File('${modelDir.path}$sep.${spec.fileName}.part');
+        if (partFile.existsSync()) {
+          await partFile.delete();
+        }
         partFiles.add(partFile);
         final url = '$_modelBaseUrl/${spec.fileName}';
-        await _dio.download(
-          url,
-          partFile.path,
-          onReceiveProgress: (received, total) {
-            if (total > 0) {
-              final ratio = (received / total).clamp(0.0, 1.0);
-              final span = spec.endProgress - spec.startProgress;
-              _notifyProgress(spec.startProgress + ratio * span);
-            }
-          },
-        );
-        if (!partFile.existsSync() || await partFile.length() == 0) {
+        final cancelToken = CancelToken();
+        var exceededLimit = false;
+        try {
+          await _dio.download(
+            url,
+            partFile.path,
+            cancelToken: cancelToken,
+            onReceiveProgress: (received, total) {
+              if (received > spec.maxBytes || total > spec.maxBytes) {
+                exceededLimit = true;
+                if (!cancelToken.isCancelled) {
+                  cancelToken.cancel(
+                    'File exceeds size limit: ${spec.fileName}',
+                  );
+                }
+                return;
+              }
+              if (total > 0) {
+                final ratio = (received / total).clamp(0.0, 1.0);
+                final span = spec.endProgress - spec.startProgress;
+                _notifyProgress(spec.startProgress + ratio * span);
+              }
+            },
+          );
+        } on DioException {
+          if (exceededLimit) {
+            throw TtsEngineException(
+              'Downloaded file exceeds size limit: ${spec.fileName}',
+            );
+          }
+          rethrow;
+        }
+        if (exceededLimit) {
+          throw TtsEngineException(
+            'Downloaded file exceeds size limit: ${spec.fileName}',
+          );
+        }
+        if (!partFile.existsSync()) {
           throw TtsEngineException('Downloaded file is empty: ${spec.fileName}');
+        }
+        final downloadedSize = await partFile.length();
+        if (downloadedSize == 0) {
+          throw TtsEngineException('Downloaded file is empty: ${spec.fileName}');
+        }
+        if (downloadedSize > spec.maxBytes) {
+          await partFile.delete();
+          throw TtsEngineException(
+            'Downloaded file exceeds size limit: ${spec.fileName}',
+          );
+        }
+        if (!await _verifySha256(partFile, spec.fileName)) {
+          await partFile.delete();
+          throw TtsEngineException(
+            'Downloaded file failed SHA-256 check: ${spec.fileName}',
+          );
         }
         if (finalFile.existsSync()) {
           await finalFile.delete();
@@ -226,7 +337,7 @@ final class PhononTtsAdapter({
       if (!await _hasAllFiles(modelDir)) {
         throw const TtsEngineException('Downloaded Phonon model is incomplete');
       }
-      await marker.writeAsString('v1', flush: true);
+      await marker.writeAsString('v2', flush: true);
       _notifyProgress(1.0);
       return modelDir;
     } on TtsEngineException {

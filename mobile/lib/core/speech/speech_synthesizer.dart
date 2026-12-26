@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -439,7 +440,12 @@ final class HybridSpeechSynthesizer({
       } on Exception {
         await Future<void>.value();
       }
+      if (!_disposed) {
+        await _speakWithFallback(text, locale: locale, rate: rate);
+      }
+      return;
     }
+    unawaited(_neural.prefetchModel());
     if (await _isPrimaryAvailable(locale)) {
       try {
         await _channel.invokeMethod<void>('speak', <String, Object?>{

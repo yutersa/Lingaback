@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
+import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,7 +14,9 @@ import 'package:yazykoved_mobile/core/speech/speech_synthesizer.dart';
 final class _FakeNeuralTtsAdapter() implements NeuralTtsAdapter {
   bool ready = false;
   bool throwOnSpeak = false;
+  bool prefetchResult = true;
   final List<String> spokenTexts = <String>[];
+  int prefetchCalls = 0;
   int stopCalls = 0;
   int disposeCalls = 0;
 
@@ -22,6 +25,15 @@ final class _FakeNeuralTtsAdapter() implements NeuralTtsAdapter {
 
   @override
   Future<bool> isModelReady() async => ready;
+
+  @override
+  Future<bool> prefetchModel({
+    void Function(double progress)? onDownloadProgress,
+  }) async {
+    prefetchCalls += 1;
+    onDownloadProgress?.call(1.0);
+    return prefetchResult;
+  }
 
   @override
   Future<void> speak(
@@ -400,6 +412,113 @@ void main() {
       expect(allFiles, contains('tokenizer.json'));
       expect(allFiles, contains('default-voice.safetensors'));
       expect(allFiles, contains('model.q8.gguf'));
+      expect(allFiles, contains('.ready_phonon_v2'));
+    });
+
+    test('PhononTtsAdapter verifies SHA-256 digests and rejects tampered files or stale pre-existing files', () async {
+      final tempDir = await Directory.systemTemp.createTemp('phonon_sha_test_');
+      addTearDown(() async {
+        if (tempDir.existsSync()) {
+          await tempDir.delete(recursive: true);
+        }
+      });
+
+      const baseUrl = 'https://example.test/phonon-sha';
+      final validConfig = utf8.encode('{"ok":true}');
+      final validTokenizer = utf8.encode('{"tok":1}');
+      final validVoice = <int>[1, 2, 3, 4];
+      final validWeights = <int>[5, 6, 7, 8, 9];
+      String digestOf(List<int> bytes) => sha256.convert(bytes).toString();
+
+      final expectedHashes = <String, String>{
+        'config.json': digestOf(validConfig),
+        'tokenizer.json': digestOf(validTokenizer),
+        'default-voice.safetensors': digestOf(validVoice),
+        'model.q8.gguf': digestOf(validWeights),
+      };
+
+      final tamperedAdapter = _FakeHttpClientAdapter(<String, List<int>>{
+        '$baseUrl/config.json': validConfig,
+        '$baseUrl/tokenizer.json': validTokenizer,
+        '$baseUrl/default-voice.safetensors': validVoice,
+        '$baseUrl/model.q8.gguf': <int>[9, 9, 9, 9],
+      });
+      final badDio = Dio()..httpClientAdapter = tamperedAdapter;
+      final badPhonon = PhononTtsAdapter(
+        dio: badDio,
+        supportDirProvider: () async => tempDir,
+        modelBaseUrl: baseUrl,
+        expectedSha256ByFile: expectedHashes,
+      );
+      addTearDown(badPhonon.dispose);
+
+      expect(await badPhonon.prefetchModel(), isFalse);
+      await expectLater(
+        badPhonon.prepareModelForTest,
+        throwsA(isA<TtsEngineException>()),
+      );
+      expect(await badPhonon.isModelReady(), isFalse);
+
+      final modelDir = Directory(
+        '${tempDir.path}${Platform.pathSeparator}tts_models${Platform.pathSeparator}phonon_en',
+      );
+      await modelDir.create(recursive: true);
+      await File(
+        '${modelDir.path}${Platform.pathSeparator}config.json',
+      ).writeAsBytes(utf8.encode('corrupted'));
+      await File(
+        '${modelDir.path}${Platform.pathSeparator}.ready_phonon_v1',
+      ).writeAsString('v1');
+
+      final goodAdapter = _FakeHttpClientAdapter(<String, List<int>>{
+        '$baseUrl/config.json': validConfig,
+        '$baseUrl/tokenizer.json': validTokenizer,
+        '$baseUrl/default-voice.safetensors': validVoice,
+        '$baseUrl/model.q8.gguf': validWeights,
+      });
+      final goodDio = Dio()..httpClientAdapter = goodAdapter;
+      final goodPhonon = PhononTtsAdapter(
+        dio: goodDio,
+        supportDirProvider: () async => tempDir,
+        modelBaseUrl: baseUrl,
+        expectedSha256ByFile: expectedHashes,
+      );
+      addTearDown(goodPhonon.dispose);
+
+      expect(await goodPhonon.prefetchModel(), isTrue);
+      expect(await goodPhonon.isModelReady(), isTrue);
+      expect(goodAdapter.requestCount, 2);
+      expect(
+        File(
+          '${modelDir.path}${Platform.pathSeparator}.ready_phonon_v2',
+        ).existsSync(),
+        isTrue,
+      );
+    });
+
+    test('HybridSpeechSynthesizer falls back immediately to System TTS and prefetches Phonon when not ready', () async {
+      final fallback = _FakeTtsFallback();
+      final neural = _FakeNeuralTtsAdapter();
+      final synth = HybridSpeechSynthesizer(
+        fallbackAdapter: fallback,
+        neuralAdapter: neural,
+      );
+      addTearDown(synth.dispose);
+
+      await synth.speak('Immediate playback', rate: 0.9);
+      expect(fallback.spokenTexts, ['en-US:0.9:Immediate playback']);
+      expect(neural.spokenTexts, isEmpty);
+      expect(neural.prefetchCalls, 1);
+
+      neural
+        ..ready = true
+        ..throwOnSpeak = true;
+      await synth.speak('Recovered playback', locale: 'en-GB');
+      expect(fallback.spokenTexts, [
+        'en-US:0.9:Immediate playback',
+        'en-GB:1.0:Recovered playback',
+      ]);
+      expect(neural.prefetchCalls, 1);
     });
 
     test('FlutterTtsAdapter synthesizes boosted wav and falls back to speak when channel returns false', () async {

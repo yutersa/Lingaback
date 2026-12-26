@@ -50,6 +50,7 @@ class PhononTTS(modelDir: String, lang: String) : AutoCloseable {
 
     fun setSeed(seed: Long) = lib.ptts_set_seed(open(), seed)
 
+    @Synchronized
     fun speak(text: String, onAudio: (FloatArray) -> Boolean): Result {
         this.onAudio = onAudio
         thrown = null
@@ -63,6 +64,7 @@ class PhononTTS(modelDir: String, lang: String) : AutoCloseable {
         return out
     }
 
+    @Synchronized
     override fun close() {
         handle?.let { lib.ptts_free(it) }
         handle = null

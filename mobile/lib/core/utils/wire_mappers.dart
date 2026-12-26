@@ -449,6 +449,20 @@ Result<VocabItemDomainModel, AppFailure> vocabItemFromJson(
         return Err(AppFailure.validation());
     }
 
+    final DateTime? updatedAtUtc;
+    switch (json['updated_at']) {
+      case null:
+        updatedAtUtc = null;
+      case final String rawUpdatedAt:
+        final parsed = DateTime.tryParse(rawUpdatedAt);
+        if (parsed == null) {
+          return Err(AppFailure.validation());
+        }
+        updatedAtUtc = parsed.toUtc();
+      default:
+        return Err(AppFailure.validation());
+    }
+
     final contextSentence = switch (json['context_sentence']) {
       final String s => s,
       _ => null,
@@ -456,7 +470,7 @@ Result<VocabItemDomainModel, AppFailure> vocabItemFromJson(
 
     final stabilityValue = rawStability.toDouble();
     final safeStability = stabilityValue.isFinite && stabilityValue > 0.0
-        ? stabilityValue
+        ? stabilityValue.clamp(0.01, 36500.0)
         : 0.4;
 
     final difficultyValue = rawDifficultyFsrs.toDouble();
@@ -465,7 +479,9 @@ Result<VocabItemDomainModel, AppFailure> vocabItemFromJson(
         : 5.0;
 
     final efValue = rawEasinessFactor.toDouble();
-    final safeEf = efValue.isFinite ? (efValue < 1.3 ? 1.3 : efValue) : 2.5;
+    final safeEf = efValue.isFinite ? efValue.clamp(1.3, 10.0) : 2.5;
+
+    final safeInterval = intervalDays.clamp(0, 36500);
 
     return Ok(
       VocabItemDomainModel(
@@ -475,7 +491,7 @@ Result<VocabItemDomainModel, AppFailure> vocabItemFromJson(
         translation: translation,
         contextSentence: contextSentence,
         repetition: repetition < 0 ? 0 : repetition,
-        interval: intervalDays < 0 ? 0 : intervalDays,
+        interval: safeInterval,
         easinessFactor: safeEf,
         nextReviewDateUtc: parsedNextReview.toUtc(),
         lapseCount: lapseCount < 0 ? 0 : lapseCount,
@@ -484,6 +500,7 @@ Result<VocabItemDomainModel, AppFailure> vocabItemFromJson(
         consecutiveFailures: consecutiveFailures < 0 ? 0 : consecutiveFailures,
         isLeech: isLeech,
         lastReviewedAtUtc: lastReviewedAtUtc,
+        updatedAtUtc: updatedAtUtc,
       ),
     );
   }
@@ -496,14 +513,15 @@ Map<String, Object?> vocabItemToCrdtJson(
   DateTime? fallbackNextReviewAtUtc,
 }) {
   final safeStability = item.stability.isFinite && item.stability > 0.0
-      ? item.stability
+      ? item.stability.clamp(0.01, 36500.0)
       : 0.4;
   final safeDifficulty = item.difficultyFsrs.isFinite
       ? item.difficultyFsrs.clamp(1.0, 10.0)
       : 5.0;
   final safeEf = item.easinessFactor.isFinite
-      ? (item.easinessFactor < 1.3 ? 1.3 : item.easinessFactor)
+      ? item.easinessFactor.clamp(1.3, 10.0)
       : 2.5;
+  final safeInterval = item.interval.clamp(0, 36500);
   final nextReview =
       (item.nextReviewDateUtc ?? fallbackNextReviewAtUtc ?? updatedAtUtc)
           .toUtc();
@@ -514,7 +532,7 @@ Map<String, Object?> vocabItemToCrdtJson(
     'stability': safeStability,
     'difficulty_fsrs': safeDifficulty,
     'easiness_factor': safeEf,
-    'interval_days': item.interval < 0 ? 0 : item.interval,
+    'interval_days': safeInterval,
     'repetition': item.repetition < 0 ? 0 : item.repetition,
     'lapse_count': item.lapseCount < 0 ? 0 : item.lapseCount,
     'consecutive_failures': item.consecutiveFailures < 0

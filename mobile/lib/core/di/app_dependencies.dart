@@ -123,8 +123,6 @@ final class AppDependencies._({
     ReadingRepository? readingRepository,
     bool startOutbox = true,
   }) async {
-    final resolvedRegistry =
-        errorCatalogRegistry ?? await ErrorCatalogRegistry.loadFromAsset();
     final resolvedTokenStore = tokenStore ?? SecureTokenStore();
     final resolvedOnboardingStore =
         onboardingStore ??
@@ -141,11 +139,23 @@ final class AppDependencies._({
         (database == null && tokenStore == null
             ? SecureHapticsPreferenceStore()
             : InMemoryHapticsPreferenceStore());
-    await AppHaptics.initialize(resolvedHapticsStore);
+    final registryFuture = errorCatalogRegistry != null
+        ? Future<ErrorCatalogRegistry>.value(errorCatalogRegistry)
+        : ErrorCatalogRegistry.loadFromAsset();
+    final hapticsFuture = AppHaptics.initialize(resolvedHapticsStore);
+    final accessTokenFuture = resolvedTokenStore.readAccessToken();
+    final onboardingFuture = resolvedOnboardingStore.isCompleted();
+    await Future.wait<Object?>([
+      registryFuture,
+      hapticsFuture,
+      accessTokenFuture,
+      onboardingFuture,
+    ]);
+    final resolvedRegistry = await registryFuture;
+    final accessToken = await accessTokenFuture;
+    final onboardingCompleted = await onboardingFuture;
     final uuidV7 = UuidV7();
     final resolvedDatabase = database ?? AppDatabase.production();
-    final accessToken = await resolvedTokenStore.readAccessToken();
-    final onboardingCompleted = await resolvedOnboardingStore.isCompleted();
     final isAuthenticated = accessToken != null && accessToken.isNotEmpty;
     final authSessionNotifier = AuthSessionNotifier(
       initialAuthenticated: isAuthenticated,
@@ -246,8 +256,14 @@ final class AppDependencies._({
           socialAuthService: resolvedSocialAuthService,
           onAuthenticated: () async {
             if (startOutbox) {
-              await resolvedSyncRepository.start();
-              await outboxDispatcher.start();
+              unawaited(() async {
+                try {
+                  await resolvedSyncRepository.start();
+                  await outboxDispatcher.start();
+                } on Object {
+                  return;
+                }
+              }());
             }
             unawaited(resolvedPushNotificationService.initializeAndSync());
           },
@@ -325,8 +341,14 @@ final class AppDependencies._({
     );
 
     if (startOutbox && isAuthenticated) {
-      await resolvedSyncRepository.start();
-      await outboxDispatcher.start();
+      unawaited(() async {
+        try {
+          await resolvedSyncRepository.start();
+          await outboxDispatcher.start();
+        } on Object {
+          return;
+        }
+      }());
     }
     if (isAuthenticated) {
       unawaited(resolvedPushNotificationService.initializeAndSync());
