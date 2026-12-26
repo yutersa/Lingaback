@@ -43,3 +43,5 @@ services:
         sync: false
       - key: VK_OAUTH_CLIENT_ID
         value: ""
+      - key: INTERNAL_CRON_SECRET
+        sync: false
