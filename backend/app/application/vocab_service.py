@@ -10,7 +10,7 @@ from app.application import (
 )
 from app.application.context import Principal
 from app.config import Settings
-from app.domain.rounding import clamp_float, delta_ms_trunc
+from app.domain.rounding import clamp_float, clamp_int, delta_ms_trunc
 from app.domain.srs import LeechDetector, Sm2FsrsHybridEngine, SrsEngineMode
 from app.errors import CatalogException
 from app.infrastructure.db.idempotency import replay_mutation
@@ -149,10 +149,10 @@ async def review_vocab_item(
             conn,
             user_id=principal.user_id,
             vocab_id=vocab_id,
-            stability=max(updated.stability, 0.01),
+            stability=clamp_float(updated.stability, 0.01, 36500.0),
             difficulty_fsrs=updated.difficulty_fsrs,
-            easiness_factor=updated.easiness_factor,
-            interval_days=updated.interval,
+            easiness_factor=clamp_float(updated.easiness_factor, 1.3, 10.0),
+            interval_days=clamp_int(updated.interval, 0, 36500),
             repetition=updated.repetition,
             lapse_count=updated.lapse_count,
             consecutive_failures=updated.consecutive_failures,

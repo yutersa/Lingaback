@@ -45,6 +45,7 @@ from app.schemas.reading import (
 )
 
 _READING_REWARD_GEMS: Final[int] = 30
+_PLAYABLE_MEDIA_STATUSES: Final[frozenset[str]] = frozenset({"ready", "not_required"})
 
 
 def _build_passage_detail(
@@ -304,7 +305,7 @@ async def list_reading_passages(
     has_unavailable: dict[str, bool] = {}
     for passage_id, media_status, q_count in groups_meta:
         total_counts[passage_id] = total_counts.get(passage_id, 0) + q_count
-        if media_status == "ready":
+        if media_status in _PLAYABLE_MEDIA_STATUSES:
             ready_counts[passage_id] = ready_counts.get(passage_id, 0) + q_count
         else:
             has_unavailable[passage_id] = True

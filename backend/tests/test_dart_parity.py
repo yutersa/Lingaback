@@ -126,6 +126,7 @@ def _assert_srs_parity(golden: dict[str, Any], t0: datetime) -> None:
     assert leech_sm2.is_leech is golden["leech_sm2"]["leech"]
     assert leech_fsrs.interval == golden["leech_fsrs"]["interval"]
     assert leech_fsrs.is_leech is golden["leech_fsrs"]["leech"]
+    assert leech_fsrs.is_leech is True
     assert leech_fsrs.repetition == golden["leech_fsrs"]["rep"]
 
     grader = ObjectiveQualityGrader()

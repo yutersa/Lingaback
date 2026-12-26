@@ -13,7 +13,7 @@ from app.application.context import Principal
 from app.config import Settings
 from app.domain.crdt import CrdtStateMerger
 from app.domain.models import VocabItemDomainModel
-from app.domain.rounding import ensure_utc
+from app.domain.rounding import clamp_float, clamp_int, ensure_utc
 from app.errors import CatalogException
 from app.infrastructure.db.idempotency import replay_mutation
 from app.infrastructure.db.pool import DbConnection
@@ -157,10 +157,10 @@ async def _merge_and_upsert_vocab(
                 vocab_id=existing_row.id if existing_row is not None else uuid7(),
                 word=existing_row.word if existing_row is not None else merged.word,
                 translation=merged.translation,
-                stability=max(merged.stability, 0.01),
+                stability=clamp_float(merged.stability, 0.01, 36500.0),
                 difficulty_fsrs=merged.difficulty_fsrs,
-                easiness_factor=merged.easiness_factor,
-                interval_days=merged.interval,
+                easiness_factor=clamp_float(merged.easiness_factor, 1.3, 10.0),
+                interval_days=clamp_int(merged.interval, 0, 36500),
                 repetition=merged.repetition,
                 lapse_count=merged.lapse_count,
                 consecutive_failures=merged.consecutive_failures,

@@ -92,6 +92,7 @@ class LessonEvaluationResponse(BaseModel):
     message_key: str
     expected_answer: str | None = None
     matched_answer: str | None = None
+    explanation: str | None = None
     xp_awarded: int = Field(ge=0)
     elo_delta: int
     session: LessonSessionResponse

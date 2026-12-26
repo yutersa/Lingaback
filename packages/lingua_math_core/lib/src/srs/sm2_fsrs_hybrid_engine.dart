@@ -57,8 +57,9 @@ final class const Sm2FsrsHybridEngine({
     if (stability <= 0.0) return 1;
     final powerTerm = math.pow(rReq, -1.0 / w20).toDouble() - 1.0;
     final raw = (stability / factorW20) * powerTerm;
-    final interval = raw.round();
-    return math.max(1, interval);
+    if (raw.isNaN || raw <= 1.0) return 1;
+    if (raw.isInfinite || raw >= 36500.0) return 36500;
+    return raw.round().clamp(1, 36500);
   }
 
   VocabItemDomainModel scheduleFsrs6({
@@ -67,8 +68,7 @@ final class const Sm2FsrsHybridEngine({
     required DateTime reviewTimeUtc,
   }) {
     final gClamped = grade.clamp(1, 4);
-    final isFirstReview =
-        item.repetition == 0 || item.lastReviewedAtUtc == null;
+    final isFirstReview = item.lastReviewedAtUtc == null;
 
     final double elapsedDays;
     if (item.lastReviewedAtUtc != null) {
@@ -80,7 +80,7 @@ final class const Sm2FsrsHybridEngine({
       elapsedDays = 0.0;
     }
 
-    final double newStability;
+    final double rawStability;
     final double newDifficulty;
     final int newConsecutiveFailures;
     final int newLapseCount;
@@ -89,7 +89,7 @@ final class const Sm2FsrsHybridEngine({
     final d0of4 = (w[4] - math.exp(w[5] * 3.0) + 1.0).clamp(1.0, 10.0);
 
     if (isFirstReview) {
-      newStability = w[gClamped - 1];
+      rawStability = w[gClamped - 1];
       newDifficulty = (w[4] - math.exp(w[5] * (gClamped - 1.0)) + 1.0).clamp(
         1.0,
         10.0,
@@ -103,7 +103,7 @@ final class const Sm2FsrsHybridEngine({
       newDifficulty = (w[7] * d0of4 + (1.0 - w[7]) * dTemp).clamp(1.0, 10.0);
 
       if (elapsedDays < 1.0) {
-        newStability =
+        rawStability =
             item.stability *
             math.exp(w[17] * (gClamped - 3.0 + w[18])) *
             math.pow(item.stability, -w[19]).toDouble();
@@ -114,7 +114,7 @@ final class const Sm2FsrsHybridEngine({
           final easyBonus = gClamped == 4 ? w[16] : 1.0;
           final sPower = math.pow(item.stability, -w[9]).toDouble();
           final expTerm = math.exp(w[10] * (1.0 - r)) - 1.0;
-          newStability =
+          rawStability =
               item.stability *
               (1.0 +
                   math.exp(w[8]) *
@@ -129,7 +129,7 @@ final class const Sm2FsrsHybridEngine({
               math.pow(item.stability + 1.0, w[13]).toDouble() - 1.0;
           final expTerm = math.exp(w[14] * (1.0 - r));
           final rawSf = w[11] * dPower * sPlusOnePower * expTerm;
-          newStability = math.min(item.stability, rawSf);
+          rawStability = math.min(item.stability, rawSf);
         }
       }
 
@@ -142,6 +142,7 @@ final class const Sm2FsrsHybridEngine({
       }
     }
 
+    final newStability = rawStability.clamp(0.01, 36500.0);
     final newInterval = calculateOptimalInterval(newStability);
     final becomesLeech = LeechDetector.isLeech(newConsecutiveFailures);
 
@@ -176,7 +177,7 @@ final class const Sm2FsrsHybridEngine({
     }
 
     final efDelta = 0.1 - (5 - qClamped) * (0.08 + (5 - qClamped) * 0.02);
-    var newEf = math.max(1.3, item.easinessFactor + efDelta);
+    var newEf = (item.easinessFactor + efDelta).clamp(1.3, 10.0);
 
     final int newRepetition;
     final int newInterval;
@@ -216,15 +217,17 @@ final class const Sm2FsrsHybridEngine({
       }
     }
 
+    final clampedInterval = newInterval.clamp(0, 36500);
+
     return item.copyWith(
       repetition: newRepetition,
-      interval: newInterval,
+      interval: clampedInterval,
       easinessFactor: newEf,
       lapseCount: newLapseCount,
       consecutiveFailures: newConsecutiveFailures,
       isLeech: newIsLeech,
       lastReviewedAtUtc: reviewTimeUtc,
-      nextReviewDateUtc: reviewTimeUtc.add(Duration(days: newInterval)),
+      nextReviewDateUtc: reviewTimeUtc.add(Duration(days: clampedInterval)),
     );
   }
 

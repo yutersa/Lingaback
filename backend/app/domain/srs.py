@@ -160,7 +160,11 @@ class Sm2FsrsHybridEngine:
             return 1
         power_term = (r_req ** (-1.0 / self.w20)) - 1.0
         raw = (stability / self.factor_w20) * power_term
-        return max(1, round_half_away(raw))
+        if math.isnan(raw) or raw <= 1.0:
+            return 1
+        if math.isinf(raw) or raw >= 36500.0:
+            return 36500
+        return clamp_int(round_half_away(raw), 1, 36500)
 
     @staticmethod
     def _elapsed_days(item: VocabItemDomainModel, rev_utc: datetime) -> float:
@@ -220,7 +224,7 @@ class Sm2FsrsHybridEngine:
         rev_utc = ensure_utc(review_time_utc)
         g_clamped = clamp_int(grade, 1, 4)
         w = self.fsrs_weights
-        is_first_review = (item.repetition == 0) or (item.last_reviewed_at_utc is None)
+        is_first_review = item.last_reviewed_at_utc is None
         elapsed_days = self._elapsed_days(item, rev_utc)
 
         if is_first_review:
@@ -242,6 +246,7 @@ class Sm2FsrsHybridEngine:
                 new_consecutive_failures = 0
                 new_lapse_count = item.lapse_count
 
+        new_stability = clamp_float(new_stability, 0.01, 36500.0)
         new_interval = self.calculate_optimal_interval(new_stability)
         becomes_leech = LeechDetector.is_leech(new_consecutive_failures)
         return item.copy_with(
@@ -268,7 +273,7 @@ class Sm2FsrsHybridEngine:
         elapsed_days = self._elapsed_days(item, rev_utc)
 
         ef_delta = 0.1 - (5 - q_clamped) * (0.08 + (5 - q_clamped) * 0.02)
-        new_ef = max(1.3, item.easiness_factor + ef_delta)
+        new_ef = clamp_float(item.easiness_factor + ef_delta, 1.3, 10.0)
         new_is_leech = item.is_leech
 
         if q_clamped >= 3:
@@ -295,6 +300,8 @@ class Sm2FsrsHybridEngine:
             if new_consecutive_failures >= LeechDetector.k_leech_threshold:
                 new_is_leech = True
                 new_ef = 1.3
+
+        new_interval = clamp_int(new_interval, 0, 36500)
 
         return item.copy_with(
             repetition=new_repetition,

@@ -35,7 +35,7 @@ final class const VocabItemDomainModel({
     interval: 0,
     easinessFactor: 2.5,
     lapseCount: 0,
-    stability: 0.0,
+    stability: 0.4,
     difficultyFsrs: 5.0,
     consecutiveFailures: 0,
     isLeech: false,

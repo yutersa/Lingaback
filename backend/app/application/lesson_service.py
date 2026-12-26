@@ -473,6 +473,13 @@ def _parse_multi_select_user_answers(raw: str) -> list[str]:
     return [part.strip() for part in stripped.split(",") if part.strip()]
 
 
+def _exercise_allows_typos(exercise: ExerciseRow) -> bool:
+    is_closed_set = exercise.exercise_type in {"multiple_choice", "matching_pairs"} or (
+        exercise.exercise_type == "fill_blank" and bool(exercise.options or exercise.distractors)
+    )
+    return not is_closed_set
+
+
 def evaluate_exercise_answer(
     exercise: ExerciseRow,
     user_answer: str,
@@ -486,16 +493,12 @@ def evaluate_exercise_answer(
         )
         fsm_answer = exercise.correct_answer if result.is_correct else ""
         return result, fsm_answer
-    is_closed_set = exercise.exercise_type in {"multiple_choice", "matching_pairs"} or (
-        exercise.exercise_type == "fill_blank" and bool(exercise.options or exercise.distractors)
-    )
-    allow_typos = not is_closed_set
     result = matcher.match(
         user_answer=user_answer,
         correct_answer=exercise.correct_answer,
         acceptable_answers=exercise.acceptable_answers,
         required_morpheme_suffix=exercise.required_morpheme_suffix,
-        allow_typos=allow_typos,
+        allow_typos=_exercise_allows_typos(exercise),
     )
     return result, user_answer
 
@@ -529,6 +532,7 @@ async def submit_lesson_answer(
             LessonSubmitAnswerEvent(
                 answer=fsm_answer,
                 response_seconds=request_body.response_time_seconds,
+                allow_typos=_exercise_allows_typos(current_ex),
             ),
             now,
         )
@@ -593,6 +597,11 @@ async def submit_lesson_answer(
             message_key=message_key,
             expected_answer=current_ex.correct_answer,
             matched_answer=matched_answer,
+            explanation=(
+                current_ex.explanation.strip()
+                if current_ex.explanation and current_ex.explanation.strip()
+                else None
+            ),
             xp_awarded=xp_awarded,
             elo_delta=elo_delta,
             session=_build_lesson_response(
@@ -760,6 +769,11 @@ async def submit_lesson_pronunciation(
             message_key=message_key,
             expected_answer=current_ex.correct_answer,
             matched_answer=matched_answer,
+            explanation=(
+                current_ex.explanation.strip()
+                if current_ex.explanation and current_ex.explanation.strip()
+                else None
+            ),
             xp_awarded=xp_awarded,
             elo_delta=elo_delta,
             session=_build_lesson_response(

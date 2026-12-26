@@ -23,6 +23,8 @@ from app.infrastructure.db.repositories.row_codec import (
     req_uuid,
 )
 
+_PLAYABLE_MEDIA_STATUSES: Final[frozenset[str]] = frozenset({"ready", "not_required"})
+
 _SQL_LIST_PRESETS: Final[str] = (
     "SELECT id, title_ru, title_en, session_mode::text AS session_mode, "
     "min_cefr_level::text AS min_cefr_level, recommended_for_levels, interest_codes, "
@@ -295,7 +297,7 @@ async def load_passage_bundle(
     if passage is None:
         return None
     groups = await _list_groups_for_passage(conn, passage.id)
-    ready_groups = tuple(g for g in groups if g.media_status == "ready")
+    ready_groups = tuple(g for g in groups if g.media_status in _PLAYABLE_MEDIA_STATUSES)
     questions = await _list_questions_for_groups(conn, [g.id for g in ready_groups])
     return passage, ready_groups, questions
 

@@ -2135,6 +2135,8 @@ components:
           type: [string, 'null']
         matched_answer:
           type: [string, 'null']
+        explanation:
+          type: [string, 'null']
         xp_awarded:
           type: integer
           minimum: 0

@@ -86,6 +86,7 @@ class LessonSubmitAnswerEvent:
     answer: str
     response_seconds: float = 0.0
     used_hint: bool = False
+    allow_typos: bool = True
 
 
 @dataclass(frozen=True)
@@ -290,6 +291,7 @@ class LessonStateMachine:
             correct_answer=ex.correct_answer,
             acceptable_answers=ex.acceptable_answers,
             required_morpheme_suffix=ex.required_morpheme_suffix,
+            allow_typos=event.allow_typos,
         )
         if match_res.is_correct:
             return self._record_correct_answer(curr, event.response_seconds, event.used_hint)

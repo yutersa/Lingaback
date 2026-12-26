@@ -580,7 +580,7 @@ class VocabItemDomainModel:
             easiness_factor=2.5,
             next_review_date_utc=None,
             lapse_count=0,
-            stability=0.0,
+            stability=0.4,
             difficulty_fsrs=5.0,
             consecutive_failures=0,
             is_leech=False,
