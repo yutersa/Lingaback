@@ -640,7 +640,11 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
 
       expect(find.text('Сердца закончились'), findsOneWidget);
-      await tester.tap(find.text('Восстановить за 100 кристаллов'));
+      expect(find.text('Восстановить за 100 кристаллов'), findsNWidgets(2));
+      await tester.tap(find.text('Восстановить за 100 кристаллов').first);
+      await tester.pumpAndSettle();
+      expect(find.text('Восстановить сердца?'), findsOneWidget);
+      await tester.tap(find.text('Восстановить'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));
       expect(find.text('Недостаточно кристаллов для покупки.'), findsOneWidget);

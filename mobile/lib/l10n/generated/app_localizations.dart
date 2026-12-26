@@ -2416,6 +2416,36 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Виброотклик'**
   String get profileHapticsTitle;
+
+  /// No description provided for @vocabSpeakTooltip.
+  ///
+  /// In ru, this message translates to:
+  /// **'Озвучить слово'**
+  String get vocabSpeakTooltip;
+
+  /// No description provided for @learnRefillConfirmTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Восстановить сердца?'**
+  String get learnRefillConfirmTitle;
+
+  /// No description provided for @learnRefillConfirmBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Будет списано 100 кристаллов. Запас сердец пополнится до 5.'**
+  String get learnRefillConfirmBody;
+
+  /// No description provided for @learnRefillConfirmAction.
+  ///
+  /// In ru, this message translates to:
+  /// **'Восстановить'**
+  String get learnRefillConfirmAction;
+
+  /// No description provided for @learnRefillCancelAction.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отмена'**
+  String get learnRefillCancelAction;
 }
 
 class _AppLocalizationsDelegate

@@ -1394,4 +1394,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileHapticsTitle => 'Haptic feedback';
+
+  @override
+  String get vocabSpeakTooltip => 'Pronounce word';
+
+  @override
+  String get learnRefillConfirmTitle => 'Restore hearts?';
+
+  @override
+  String get learnRefillConfirmBody =>
+      'This will spend 100 gems and refill your hearts to 5.';
+
+  @override
+  String get learnRefillConfirmAction => 'Restore';
+
+  @override
+  String get learnRefillCancelAction => 'Cancel';
 }

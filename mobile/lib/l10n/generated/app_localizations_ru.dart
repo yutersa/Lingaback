@@ -1415,4 +1415,20 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get profileHapticsTitle => 'Виброотклик';
+
+  @override
+  String get vocabSpeakTooltip => 'Озвучить слово';
+
+  @override
+  String get learnRefillConfirmTitle => 'Восстановить сердца?';
+
+  @override
+  String get learnRefillConfirmBody =>
+      'Будет списано 100 кристаллов. Запас сердец пополнится до 5.';
+
+  @override
+  String get learnRefillConfirmAction => 'Восстановить';
+
+  @override
+  String get learnRefillCancelAction => 'Отмена';
 }
