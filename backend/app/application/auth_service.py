@@ -248,8 +248,15 @@ async def register_account(
             encode=encode_registered_receipt,
             decode=decode_registered_receipt,
             resolve_user_id=lambda receipt: receipt.user_id,
-            ttl_seconds=settings.idempotency_receipt_ttl_seconds,
+            ttl_seconds=min(settings.idempotency_receipt_ttl_seconds, 300),
         )
+        if replay.replayed:
+            existing_user = await user_repo.find_user(conn, user_id=replay.value.user_id)
+            if existing_user is None or existing_user.password_hash is None:
+                with contextlib.suppress(CatalogException):
+                    await verify_password_async(_DUMMY_PASSWORD_HASH, request_body.password)
+                raise CatalogException("AUTH_INVALID_CREDENTIALS")
+            await verify_password_async(existing_user.password_hash, request_body.password)
         async with conn.transaction():
             return await _create_auth_session_response(
                 conn,
@@ -327,14 +334,28 @@ async def _resolve_or_create_oauth_user(
     if can_link_by_email:
         existing_user = await user_repo.find_user(conn, email=resolved_email)
         if existing_user is not None:
-            await auth_repo.upsert_auth_identity(
+            locked_user = await user_repo.find_user(
                 conn,
                 user_id=existing_user.id,
+                for_update=True,
+            )
+            if locked_user is None:
+                raise CatalogException("USER_NOT_FOUND")
+            if locked_user.email_verified_at is None:
+                await user_repo.clear_password_and_verify_email(
+                    conn,
+                    user_id=locked_user.id,
+                    verified_at=now,
+                )
+                await auth_repo.revoke_all_user_sessions(conn, locked_user.id)
+            await auth_repo.upsert_auth_identity(
+                conn,
+                user_id=locked_user.id,
                 provider=identity.provider.value,
                 provider_subject=identity.subject,
                 provider_email=identity.email,
             )
-            return existing_user.id, False
+            return locked_user.id, False
 
     display_name = _resolve_oauth_display_name(identity, resolved_email)
     created_user = await user_repo.create_user(
@@ -345,6 +366,7 @@ async def _resolve_or_create_oauth_user(
         native_language=request_body.native_language.strip(),
         target_language=request_body.target_language.strip(),
         timezone=timezone,
+        email_verified_at=now if can_link_by_email else None,
     )
     await auth_repo.upsert_auth_identity(
         conn,
@@ -541,11 +563,27 @@ async def update_current_user(
             if request_body.preferred_session_mode is not None
             else user.preferred_session_mode
         )
-        timezone = (
-            validate_timezone(request_body.timezone)
-            if request_body.timezone is not None
-            else user.timezone
-        )
+        now = datetime.now(UTC)
+        timezone_updated_at: datetime | None = None
+        if request_body.timezone is not None:
+            validated_tz = validate_timezone(request_body.timezone)
+            if validated_tz != user.timezone:
+                if user.timezone_updated_at is not None and (
+                    now - user.timezone_updated_at
+                ) < timedelta(hours=24):
+                    raise CatalogException(
+                        "RATE_LIMIT_EXCEEDED",
+                        details=(
+                            ErrorDetailItem(
+                                field="timezone",
+                                issue="timezone change cooldown active",
+                            ),
+                        ),
+                    )
+                timezone_updated_at = now
+            timezone = validated_tz
+        else:
+            timezone = user.timezone
         updated_user = await user_repo.update_user_profile(
             conn,
             user_id=user.id,
@@ -553,6 +591,7 @@ async def update_current_user(
             daily_goal_xp=daily_goal_xp,
             preferred_session_mode=preferred_session_mode,
             timezone=timezone,
+            timezone_updated_at=timezone_updated_at,
         )
         if request_body.interests is not None:
             interests = await user_repo.replace_user_interests(

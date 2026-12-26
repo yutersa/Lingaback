@@ -171,16 +171,27 @@ def get_rate_limiter(request: Request) -> SlidingWindowRateLimiter:
     return created
 
 
+def get_auth_rate_limiter(request: Request) -> SlidingWindowRateLimiter:
+    limiter: object = getattr(request.app.state, "auth_rate_limiter", None)
+    if isinstance(limiter, SlidingWindowRateLimiter):
+        return limiter
+    settings = get_settings(request)
+    created = SlidingWindowRateLimiter(max_keys=settings.rate_limit_max_keys)
+    request.app.state.auth_rate_limiter = created
+    return created
+
+
 async def enforce_rate_limit_key(
     request: Request,
     *,
     key: str,
     max_requests: int,
+    use_auth_limiter: bool = False,
 ) -> None:
     settings = get_settings(request)
     if not settings.rate_limit_enabled:
         return
-    limiter = get_rate_limiter(request)
+    limiter = get_auth_rate_limiter(request) if use_auth_limiter else get_rate_limiter(request)
     allowed = await limiter.allow(
         key=key,
         max_requests=max_requests,
@@ -202,6 +213,7 @@ async def enforce_auth_rate_limit(
         request,
         key=f"{action}:{client_key}",
         max_requests=max_requests,
+        use_auth_limiter=True,
     )
 
 
@@ -300,7 +312,12 @@ async def limit_heavy_user_requests(
     principal: AuthUser,
     settings: AppSettings,
 ) -> None:
-    route_key = f"{request.method}:{request.url.path}"
+    route: object = request.scope.get("route")
+    raw_route_path: object = getattr(route, "path", None)
+    route_path = (
+        raw_route_path if isinstance(raw_route_path, str) and raw_route_path else request.url.path
+    )
+    route_key = f"{request.method}:{route_path}"
     await enforce_rate_limit_key(
         request,
         key=f"heavy:{principal.user_id}:{route_key}",

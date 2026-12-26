@@ -485,10 +485,14 @@ async def list_quests(
         now=now,
     )
     if not rows:
-        user = await user_repo.find_user(conn, user_id=principal.user_id)
-        if user is None:
-            raise CatalogException("USER_NOT_FOUND")
         async with conn.transaction():
+            user = await user_repo.find_user(
+                conn,
+                user_id=principal.user_id,
+                for_update=True,
+            )
+            if user is None:
+                raise CatalogException("USER_NOT_FOUND")
             rows = await economy_repo.ensure_default_quests(
                 conn,
                 user_id=principal.user_id,
@@ -516,7 +520,8 @@ async def claim_quest_reward(
             quest_id=quest_id,
             for_update=True,
         )
-        if quest_row is None:
+        now = datetime.now(UTC)
+        if quest_row is None or quest_row.expires_at <= now:
             raise CatalogException("QUEST_NOT_FOUND")
         if quest_row.reward_claimed:
             raise CatalogException("QUEST_ALREADY_CLAIMED")
@@ -524,7 +529,6 @@ async def claim_quest_reward(
             raise CatalogException("QUEST_NOT_COMPLETED")
 
         action = _DB_TO_DOMAIN_QUEST_ACTION[quest_row.action_type]
-        now = datetime.now(UTC)
         local_date = resolve_user_local_date(now, user.timezone)
         claim = QuestProgressTracker().claim_quest_reward(
             user=user_row_to_domain(user),

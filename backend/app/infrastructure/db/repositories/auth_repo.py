@@ -144,6 +144,17 @@ async def _revoke_family(conn: DbConnection, family_id: UUID) -> int:
     return len(rows)
 
 
+async def revoke_all_user_sessions(conn: DbConnection, user_id: UUID) -> int:
+    rows = await conn.fetch(
+        "UPDATE auth_refresh_sessions "
+        "SET revoked_at = NOW() "
+        "WHERE user_id = $1 AND revoked_at IS NULL "
+        "RETURNING id",
+        user_id,
+    )
+    return len(rows)
+
+
 async def revoke_sessions(
     conn: DbConnection,
     *,

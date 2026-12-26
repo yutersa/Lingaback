@@ -26,13 +26,11 @@ from app.application.runtime import (
     close_database_pool,
     open_database_pool,
     ping_database,
-    purge_expired_receipts,
 )
 from app.config import Settings, load_settings
 from app.errors import CatalogException, ErrorDetailItem, load_catalog
 
 _LOGGER = logging.getLogger("yazykoved.api")
-_RECEIPT_PURGE_INTERVAL_SECONDS: Final[float] = 300.0
 _READINESS_TIMEOUT_SECONDS: Final[float] = 5.0
 
 
@@ -50,16 +48,6 @@ class ReadinessStatusResponse(BaseModel):
     status: Literal["ready"]
     database: Literal["ok"]
     timestamp: datetime
-
-
-async def _receipt_purge_worker(app: FastAPI) -> None:
-    while True:
-        await asyncio.sleep(_RECEIPT_PURGE_INTERVAL_SECONDS)
-        pool: object = getattr(app.state, "db_pool", None)
-        try:
-            await purge_expired_receipts(pool, timeout_seconds=_READINESS_TIMEOUT_SECONDS)
-        except Exception:
-            _LOGGER.warning("Failed to purge expired mutation receipts")
 
 
 async def _validation_exception_handler(request: Request, exc: Exception) -> JSONResponse:
@@ -106,6 +94,9 @@ def _build_lifespan(
         app.state.rate_limiter = SlidingWindowRateLimiter(
             max_keys=active_settings.rate_limit_max_keys,
         )
+        app.state.auth_rate_limiter = SlidingWindowRateLimiter(
+            max_keys=active_settings.rate_limit_max_keys,
+        )
         app.state.db_pool_lock = asyncio.Lock()
         app.state.db_pool_last_attempt = 0.0
 
@@ -117,13 +108,9 @@ def _build_lifespan(
                 _LOGGER.warning("Database pool unavailable during startup; continuing degraded")
                 app.state.db_pool = None
 
-        purge_task = asyncio.create_task(_receipt_purge_worker(app))
         try:
             yield
         finally:
-            purge_task.cancel()
-            with contextlib.suppress(asyncio.CancelledError):
-                await purge_task
             active_pool: object = getattr(app.state, "db_pool", None)
             await close_database_pool(active_pool)
             app.state.db_pool = None
@@ -177,6 +164,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.db_pool_lock = asyncio.Lock()
     app.state.db_pool_last_attempt = 0.0
     app.state.rate_limiter = SlidingWindowRateLimiter(max_keys=base_settings.rate_limit_max_keys)
+    app.state.auth_rate_limiter = SlidingWindowRateLimiter(
+        max_keys=base_settings.rate_limit_max_keys,
+    )
 
     app.add_middleware(
         CORSMiddleware,

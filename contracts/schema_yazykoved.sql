@@ -120,6 +120,8 @@ CREATE TABLE users (
     subscription_tier subscription_tier NOT NULL DEFAULT 'free',
     preferred_session_mode user_session_mode NOT NULL DEFAULT 'micro_lesson',
     timezone VARCHAR(64) NOT NULL DEFAULT 'UTC' CHECK (btrim(timezone) <> '' AND char_length(timezone) <= 64),
+    email_verified_at TIMESTAMPTZ,
+    timezone_updated_at TIMESTAMPTZ,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -408,7 +410,8 @@ CREATE TABLE quests (
     reward_gems INTEGER NOT NULL DEFAULT 25 CHECK (reward_gems >= 0),
     is_completed BOOLEAN NOT NULL DEFAULT FALSE,
     reward_claimed BOOLEAN NOT NULL DEFAULT FALSE,
-    expires_at TIMESTAMPTZ NOT NULL
+    expires_at TIMESTAMPTZ NOT NULL,
+    CONSTRAINT uq_quests_user_action_expires UNIQUE (user_id, action_type, expires_at)
 );
 
 CREATE INDEX idx_quests_user_completed

@@ -24,14 +24,16 @@ ALLOWED_INTEREST_CODES: Final[frozenset[str]] = frozenset(
 
 _SQL_INSERT_USER: Final[str] = (
     "INSERT INTO users "
-    "(id, email, password_hash, display_name, native_language, target_language, timezone) "
-    "VALUES ($1, $2, $3, $4, $5, $6, $7) "
+    "(id, email, password_hash, display_name, native_language, target_language, timezone, "
+    "email_verified_at) "
+    "VALUES ($1, $2, $3, $4, $5, $6, $7, $8) "
     "RETURNING id, email, password_hash, display_name, native_language, target_language, "
     "current_level::text AS current_level, elo_rating, calibration_exercises_completed, "
     "hearts, last_heart_regen_at, gems, total_xp, daily_xp_earned, daily_goal_xp, "
     "current_streak, longest_streak, last_activity_date, streak_freezes, "
     "subscription_tier::text AS subscription_tier, "
-    "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at"
+    "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at, "
+    "email_verified_at, timezone_updated_at"
 )
 
 _SQL_GET_USER_BY_ID: Final[str] = (
@@ -40,7 +42,8 @@ _SQL_GET_USER_BY_ID: Final[str] = (
     "hearts, last_heart_regen_at, gems, total_xp, daily_xp_earned, daily_goal_xp, "
     "current_streak, longest_streak, last_activity_date, streak_freezes, "
     "subscription_tier::text AS subscription_tier, "
-    "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at "
+    "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at, "
+    "email_verified_at, timezone_updated_at "
     "FROM users WHERE id = $1"
 )
 
@@ -50,7 +53,8 @@ _SQL_GET_USER_BY_EMAIL: Final[str] = (
     "hearts, last_heart_regen_at, gems, total_xp, daily_xp_earned, daily_goal_xp, "
     "current_streak, longest_streak, last_activity_date, streak_freezes, "
     "subscription_tier::text AS subscription_tier, "
-    "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at "
+    "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at, "
+    "email_verified_at, timezone_updated_at "
     "FROM users WHERE email = $1"
 )
 
@@ -60,7 +64,8 @@ _SQL_LOCK_USER: Final[str] = (
     "hearts, last_heart_regen_at, gems, total_xp, daily_xp_earned, daily_goal_xp, "
     "current_streak, longest_streak, last_activity_date, streak_freezes, "
     "subscription_tier::text AS subscription_tier, "
-    "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at "
+    "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at, "
+    "email_verified_at, timezone_updated_at "
     "FROM users WHERE id = $1 FOR NO KEY UPDATE"
 )
 
@@ -74,7 +79,8 @@ _SQL_UPDATE_ELO: Final[str] = (
     "hearts, last_heart_regen_at, gems, total_xp, daily_xp_earned, daily_goal_xp, "
     "current_streak, longest_streak, last_activity_date, streak_freezes, "
     "subscription_tier::text AS subscription_tier, "
-    "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at"
+    "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at, "
+    "email_verified_at, timezone_updated_at"
 )
 
 _SQL_UPDATE_HEARTS: Final[str] = (
@@ -86,7 +92,8 @@ _SQL_UPDATE_HEARTS: Final[str] = (
     "hearts, last_heart_regen_at, gems, total_xp, daily_xp_earned, daily_goal_xp, "
     "current_streak, longest_streak, last_activity_date, streak_freezes, "
     "subscription_tier::text AS subscription_tier, "
-    "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at"
+    "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at, "
+    "email_verified_at, timezone_updated_at"
 )
 
 _SQL_UPDATE_STREAK: Final[str] = (
@@ -99,20 +106,38 @@ _SQL_UPDATE_STREAK: Final[str] = (
     "hearts, last_heart_regen_at, gems, total_xp, daily_xp_earned, daily_goal_xp, "
     "current_streak, longest_streak, last_activity_date, streak_freezes, "
     "subscription_tier::text AS subscription_tier, "
-    "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at"
+    "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at, "
+    "email_verified_at, timezone_updated_at"
 )
 
 _SQL_UPDATE_PROFILE: Final[str] = (
     "UPDATE users "
     "SET display_name = $2, daily_goal_xp = $3, "
-    "preferred_session_mode = $4::user_session_mode, timezone = $5, updated_at = NOW() "
+    "preferred_session_mode = $4::user_session_mode, timezone = $5, "
+    "timezone_updated_at = COALESCE($6::timestamptz, timezone_updated_at), updated_at = NOW() "
     "WHERE id = $1 "
     "RETURNING id, email, password_hash, display_name, native_language, target_language, "
     "current_level::text AS current_level, elo_rating, calibration_exercises_completed, "
     "hearts, last_heart_regen_at, gems, total_xp, daily_xp_earned, daily_goal_xp, "
     "current_streak, longest_streak, last_activity_date, streak_freezes, "
     "subscription_tier::text AS subscription_tier, "
-    "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at"
+    "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at, "
+    "email_verified_at, timezone_updated_at"
+)
+
+_SQL_RESET_AUTH_AND_VERIFY_EMAIL: Final[str] = (
+    "UPDATE users "
+    "SET password_hash = NULL, "
+    "email_verified_at = COALESCE(email_verified_at, $2), "
+    "updated_at = NOW() "
+    "WHERE id = $1 "
+    "RETURNING id, email, password_hash, display_name, native_language, target_language, "
+    "current_level::text AS current_level, elo_rating, calibration_exercises_completed, "
+    "hearts, last_heart_regen_at, gems, total_xp, daily_xp_earned, daily_goal_xp, "
+    "current_streak, longest_streak, last_activity_date, streak_freezes, "
+    "subscription_tier::text AS subscription_tier, "
+    "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at, "
+    "email_verified_at, timezone_updated_at"
 )
 
 
@@ -142,6 +167,14 @@ class UserRow:
     timezone: str
     created_at: datetime
     updated_at: datetime
+    email_verified_at: datetime | None = None
+    timezone_updated_at: datetime | None = None
+
+
+def _opt_present_datetime(record: asyncpg.Record, field: str) -> datetime | None:
+    if field not in record:
+        return None
+    return opt_datetime(record, field)
 
 
 def _map_user(record: asyncpg.Record) -> UserRow:
@@ -170,6 +203,8 @@ def _map_user(record: asyncpg.Record) -> UserRow:
         timezone=req_str(record, "timezone"),
         created_at=req_datetime(record, "created_at"),
         updated_at=req_datetime(record, "updated_at"),
+        email_verified_at=_opt_present_datetime(record, "email_verified_at"),
+        timezone_updated_at=_opt_present_datetime(record, "timezone_updated_at"),
     )
 
 
@@ -183,6 +218,7 @@ async def create_user(
     target_language: str = "en",
     timezone: str = "UTC",
     user_id: UUID | None = None,
+    email_verified_at: datetime | None = None,
 ) -> UserRow:
     normalized_email = email.strip().lower()
     target_id = user_id if user_id is not None else uuid7()
@@ -196,6 +232,7 @@ async def create_user(
             native_language,
             target_language,
             timezone,
+            email_verified_at,
         )
     except asyncpg.UniqueViolationError as exc:
         raise CatalogException("AUTH_EMAIL_ALREADY_EXISTS") from exc
@@ -267,6 +304,7 @@ async def update_user_profile(
     daily_goal_xp: int,
     preferred_session_mode: str,
     timezone: str,
+    timezone_updated_at: datetime | None = None,
 ) -> UserRow:
     row = await conn.fetchrow(
         _SQL_UPDATE_PROFILE,
@@ -275,10 +313,21 @@ async def update_user_profile(
         daily_goal_xp,
         preferred_session_mode,
         timezone,
+        timezone_updated_at,
     )
     if row is None:
         raise CatalogException("USER_NOT_FOUND")
     return _map_user(row)
+
+
+async def clear_password_and_verify_email(
+    conn: DbConnection,
+    *,
+    user_id: UUID,
+    verified_at: datetime,
+) -> UserRow | None:
+    row = await conn.fetchrow(_SQL_RESET_AUTH_AND_VERIFY_EMAIL, user_id, verified_at)
+    return _map_user(row) if row is not None else None
 
 
 async def update_user_elo_and_calibration(

@@ -83,6 +83,7 @@ def _decode_google_or_firebase_token(
         else None
     )
 
+    is_firebase = False
     if issuer in _GOOGLE_ISSUERS and google_audiences:
         jwk_client = _GOOGLE_JWK_CLIENT
         audiences = list(google_audiences)
@@ -91,6 +92,7 @@ def _decode_google_or_firebase_token(
         jwk_client = _FIREBASE_JWK_CLIENT
         audiences = [firebase_project_id]
         expected_issuers = [firebase_issuer]
+        is_firebase = True
     else:
         raise CatalogException("AUTH_OAUTH_TOKEN_INVALID")
 
@@ -106,7 +108,15 @@ def _decode_google_or_firebase_token(
         )
     except (jwt.PyJWTError, ValueError, OSError) as exc:
         raise CatalogException("AUTH_OAUTH_TOKEN_INVALID") from exc
-    return cast(dict[str, object], decoded_raw)
+    decoded = cast(dict[str, object], decoded_raw)
+    if is_firebase:
+        firebase_claim = decoded.get("firebase")
+        if (
+            not isinstance(firebase_claim, dict)
+            or firebase_claim.get("sign_in_provider") != "google.com"
+        ):
+            raise CatalogException("AUTH_OAUTH_TOKEN_INVALID")
+    return decoded
 
 
 def _validate_vk_request(
@@ -123,7 +133,7 @@ def _validate_vk_request(
     if not code or not verifier or not vk_device_id or not redirect_uri:
         raise CatalogException("AUTH_OAUTH_TOKEN_INVALID")
     allowed_uris = settings.vk_oauth_allowed_redirect_uris
-    if allowed_uris and redirect_uri not in allowed_uris:
+    if not allowed_uris or redirect_uri not in allowed_uris:
         raise CatalogException("AUTH_OAUTH_TOKEN_INVALID")
     return client_id, code, verifier, vk_device_id, redirect_uri
 
@@ -145,7 +155,7 @@ def _extract_vk_identity(user_payload: dict[str, object]) -> VerifiedOAuthIdenti
         provider=AuthProvider.VK,
         subject=subject,
         email=email.lower() if email else None,
-        email_verified=bool(email and user_map.get("verified") is True),
+        email_verified=False,
         display_name=full_name,
     )
 

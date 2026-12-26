@@ -12,6 +12,8 @@ from app.infrastructure.db.pool import DbConnection
 from app.infrastructure.db.transactions import retry_deadlock
 
 _MAX_KEY_FUTURE_SKEW: timedelta = timedelta(minutes=5)
+_MAX_OFFLINE_KEY_FUTURE_SKEW: timedelta = timedelta(minutes=15)
+_DEFAULT_OFFLINE_KEY_MAX_AGE_SECONDS: int = 30 * 86400
 
 
 def _extract_uuidv7_utc(key: UUID) -> datetime:
@@ -19,11 +21,17 @@ def _extract_uuidv7_utc(key: UUID) -> datetime:
     return datetime.fromtimestamp(unix_ms / 1000.0, tz=UTC)
 
 
-def validate_fresh_mutation_key(*, key: UUID, now: datetime, ttl_seconds: int) -> None:
+def _validate_mutation_key_window(
+    *,
+    key: UUID,
+    now: datetime,
+    max_age_seconds: int,
+    max_future_skew: timedelta,
+) -> None:
     if key.version != 7:
         return
     key_ts = _extract_uuidv7_utc(key)
-    if key_ts < now - timedelta(seconds=ttl_seconds) or key_ts > now + _MAX_KEY_FUTURE_SKEW:
+    if key_ts < now - timedelta(seconds=max_age_seconds) or key_ts > now + max_future_skew:
         raise CatalogException(
             "INVALID_IDEMPOTENCY_KEY",
             details=(
@@ -33,6 +41,15 @@ def validate_fresh_mutation_key(*, key: UUID, now: datetime, ttl_seconds: int) -
                 ),
             ),
         )
+
+
+def validate_fresh_mutation_key(*, key: UUID, now: datetime, ttl_seconds: int) -> None:
+    _validate_mutation_key_window(
+        key=key,
+        now=now,
+        max_age_seconds=ttl_seconds,
+        max_future_skew=_MAX_KEY_FUTURE_SKEW,
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -93,15 +110,28 @@ async def purge_expired_receipts(
     conn: DbConnection,
     *,
     now: datetime | None = None,
+    limit: int = 500,
 ) -> int:
     cutoff = now if now is not None else datetime.now(UTC)
-    rows = await conn.fetch(
-        "DELETE FROM backend_internal.mutation_receipts "
+    safe_limit = max(1, limit)
+    status = await conn.execute(
+        "WITH doomed AS ("
+        "SELECT scope, key FROM backend_internal.mutation_receipts "
         "WHERE expires_at IS NOT NULL AND expires_at <= $1 "
-        "RETURNING key",
+        "LIMIT $2"
+        ") "
+        "DELETE FROM backend_internal.mutation_receipts r "
+        "USING doomed d "
+        "WHERE r.scope = d.scope AND r.key = d.key",
         cutoff,
+        safe_limit,
     )
-    return len(rows)
+    if not isinstance(status, str):
+        return 0
+    parts = status.split()
+    if len(parts) >= 2 and parts[0] == "DELETE" and parts[-1].isdigit():
+        return int(parts[-1])
+    return 0
 
 
 def _coerce_bytes(value: object, field: str) -> bytes:
@@ -163,6 +193,7 @@ async def replay_mutation[T](
     user_id: UUID | None = None,
     resolve_user_id: Callable[[T], UUID | None] | None = None,
     ttl_seconds: int = 86400,
+    max_key_age_seconds: int | None = None,
     fail_if_busy: bool = True,
 ) -> ReplayResult[T]:
     digest = payload_digest(payload)
@@ -187,7 +218,23 @@ async def replay_mutation[T](
                 key,
             )
 
-        validate_fresh_mutation_key(key=key, now=now, ttl_seconds=ttl_seconds)
+        if max_key_age_seconds is not None:
+            effective_max_age = max_key_age_seconds
+            future_skew = (
+                _MAX_OFFLINE_KEY_FUTURE_SKEW if user_id is not None else _MAX_KEY_FUTURE_SKEW
+            )
+        elif user_id is not None:
+            effective_max_age = max(ttl_seconds, _DEFAULT_OFFLINE_KEY_MAX_AGE_SECONDS)
+            future_skew = _MAX_OFFLINE_KEY_FUTURE_SKEW
+        else:
+            effective_max_age = ttl_seconds
+            future_skew = _MAX_KEY_FUTURE_SKEW
+        _validate_mutation_key_window(
+            key=key,
+            now=now,
+            max_age_seconds=effective_max_age,
+            max_future_skew=future_skew,
+        )
         result = await execute()
         response_bytes = encode(result)
         effective_user_id = resolve_user_id(result) if resolve_user_id is not None else user_id
@@ -204,4 +251,6 @@ async def replay_mutation[T](
             effective_user_id,
             expires_at,
         )
+        if (key.int & 0x3F) == 0:
+            await purge_expired_receipts(conn, now=now, limit=100)
         return ReplayResult(value=result, replayed=False)

@@ -51,6 +51,7 @@ _SQL_LIST_ACTIVE_QUESTS: Final[str] = (
 _SQL_INSERT_QUEST: Final[str] = (
     "INSERT INTO quests (id, user_id, action_type, target_amount, reward_gems, expires_at) "
     "VALUES ($1, $2, $3::quest_action_type, $4, $5, $6) "
+    "ON CONFLICT (user_id, action_type, expires_at) DO NOTHING "
     "RETURNING id, user_id, action_type::text AS action_type, target_amount, current_amount, "
     "reward_gems, is_completed, reward_claimed, expires_at"
 )
@@ -250,8 +251,16 @@ async def ensure_default_quests(
     existing = await list_quests(conn, user_id=user_id, active_only=True, now=current)
     if existing:
         return existing
+    await conn.fetch(
+        "SELECT pg_advisory_xact_lock(hashtextextended($1, 0))",
+        f"quests:{user_id}",
+    )
+    existing = await list_quests(conn, user_id=user_id, active_only=True, now=current)
+    if existing:
+        return existing
     next_midnight = next_local_midnight_utc(current, timezone)
     created: list[QuestRow] = []
+    saw_conflict = False
     for action_type, target_amount, reward_gems in _DEFAULT_QUEST_SPECS:
         row = await conn.fetchrow(
             _SQL_INSERT_QUEST,
@@ -263,8 +272,11 @@ async def ensure_default_quests(
             next_midnight,
         )
         if row is None:
-            raise RuntimeError("INSERT INTO quests returned no row")
-        created.append(_map_quest(row))
+            saw_conflict = True
+        else:
+            created.append(_map_quest(row))
+    if saw_conflict:
+        return await list_quests(conn, user_id=user_id, active_only=True, now=current)
     return tuple(created)
 
 

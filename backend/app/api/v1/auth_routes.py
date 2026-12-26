@@ -70,6 +70,7 @@ async def login_account_route(
         request,
         key=f"auth_login_email:{str(body.email).strip().lower()}",
         max_requests=settings.rate_limit_login_max,
+        use_auth_limiter=True,
     )
     return await auth_service.login_account(
         pool,
