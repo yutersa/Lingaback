@@ -1,0 +1,5 @@
+English-Russian Compact Dictionary (en_ru_compact.tsv.gz)
+Source: FreeDict+WikDict eng-rus edition 2026.12.07
+Data derived from Wiktionary.org via DBnary and WikDict (Karl Bartel).
+License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
