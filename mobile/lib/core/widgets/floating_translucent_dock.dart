@@ -23,12 +23,11 @@ final class const FloatingTranslucentDock({
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
         child: DecoratedBox(
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             color: AppColors.surfaceDock,
-            borderRadius: const BorderRadius.all(
+            borderRadius: BorderRadius.all(
               Radius.circular(AppRadii.dock),
             ),
-            border: Border.all(color: AppColors.borderDock),
           ),
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 88, maxHeight: 112),

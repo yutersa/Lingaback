@@ -78,9 +78,12 @@ final class const _BottomNavItem({
       onTap: onTap,
       containedInkWell: true,
       highlightShape: BoxShape.rectangle,
+      splashFactory: NoSplash.splashFactory,
+      splashColor: Colors.transparent,
       focusColor: Colors.transparent,
       hoverColor: Colors.transparent,
       highlightColor: Colors.transparent,
+      overlayColor: const WidgetStatePropertyAll(Colors.transparent),
       child: SizedBox(
         height: 62,
         child: Padding(

@@ -277,10 +277,8 @@ final class const SecondaryGhostPillButton({
       enabled: interactive,
       label: label,
       child: Material(
-        color: Colors.transparent,
-        shape: const StadiumBorder(
-          side: BorderSide(color: AppColors.borderGhost),
-        ),
+        color: AppColors.surfaceGhostPill,
+        shape: const StadiumBorder(),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           customBorder: const StadiumBorder(),
@@ -346,10 +344,8 @@ final class const DestructiveOutlineButton({
         width: double.infinity,
         height: 56,
         child: Material(
-          color: AppColors.canvas,
-          shape: const StadiumBorder(
-            side: BorderSide(color: AppColors.borderDestructive),
-          ),
+          color: AppColors.surfaceMattePill,
+          shape: const StadiumBorder(),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             customBorder: const StadiumBorder(),
@@ -485,12 +481,10 @@ final class const DarkUtilityIconButton({
       enabled: enabled,
       label: semanticsLabel,
       child: Material(
-        color: outlined ? Colors.transparent : AppColors.surfaceUtility,
-        shape: CircleBorder(
-          side: outlined
-              ? const BorderSide(color: AppColors.borderUtilityOutline)
-              : BorderSide.none,
-        ),
+        color: outlined
+            ? AppColors.surfaceUtilityDark
+            : AppColors.surfaceUtility,
+        shape: const CircleBorder(),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           customBorder: const CircleBorder(),

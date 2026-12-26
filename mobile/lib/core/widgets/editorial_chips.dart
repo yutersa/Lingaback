@@ -40,13 +40,8 @@ final class const EditorialFilterChip({
           height: 42,
           padding: const EdgeInsets.symmetric(horizontal: 16),
           decoration: ShapeDecoration(
-            color: selected ? cluster.chipFill : AppColors.surfaceSecondary,
-            shape: StadiumBorder(
-              side: BorderSide(
-                color: selected ? cluster.accent : AppColors.borderChip,
-                width: selected ? 1.5 : 1,
-              ),
-            ),
+            color: selected ? cluster.chipFill : AppColors.surfaceMattePill,
+            shape: const StadiumBorder(),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -91,10 +86,8 @@ final class const EditorialActionPresetPill({
       enabled: enabled,
       label: label,
       child: Material(
-        color: AppColors.surfaceSecondary,
-        shape: const StadiumBorder(
-          side: BorderSide(color: AppColors.borderChip),
-        ),
+        color: AppColors.surfaceMattePill,
+        shape: const StadiumBorder(),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           customBorder: const StadiumBorder(),
@@ -172,8 +165,8 @@ final class const EditorialAddChipButton({
       enabled: tapCallback != null,
       label: semanticsLabel,
       child: Material(
-        color: AppColors.surfaceSecondary,
-        shape: const StadiumBorder(side: BorderSide(color: AppColors.borderChip)),
+        color: AppColors.surfaceMattePill,
+        shape: const StadiumBorder(),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           customBorder: const StadiumBorder(),
@@ -221,12 +214,9 @@ final class const MonochromeChoiceCircle({
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: selected ? AppColors.surfaceSelectedMono : AppColors.canvas,
-        border: Border.all(
-          color: selected
-              ? AppColors.surfaceSelectedMono
-              : AppColors.borderMonoCircle,
-        ),
+        color: selected
+            ? AppColors.surfaceSelectedMono
+            : AppColors.surfaceMattePill,
       ),
       alignment: Alignment.center,
       child: isSingleWord

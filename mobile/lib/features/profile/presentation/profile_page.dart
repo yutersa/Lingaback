@@ -99,7 +99,7 @@ final class _ProfilePageState() extends State<ProfilePage> {
                       0,
                       topInset + 84,
                       0,
-                      108 + bottomInset,
+                      124 + bottomInset,
                     ),
                     children: [
                       const Padding(
@@ -512,10 +512,9 @@ final class const _AccountActionsSection({
             enabled: logoutEnabled,
             label: l10n.profileLogoutAction,
             child: Material(
-              color: AppColors.surfaceSecondary,
+              color: AppColors.surfaceMattePill,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(AppRadii.actionRow),
-                side: const BorderSide(color: AppColors.borderHairline),
               ),
               clipBehavior: Clip.antiAlias,
               child: InkWell(

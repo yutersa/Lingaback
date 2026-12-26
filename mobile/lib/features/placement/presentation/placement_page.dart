@@ -957,9 +957,8 @@ final class _PlacementPageState()
                   const SizedBox(height: 10),
                   DecoratedBox(
                     decoration: BoxDecoration(
-                      color: AppColors.surfacePrimary,
+                      color: AppColors.surfaceMattePill,
                       borderRadius: BorderRadius.circular(AppRadii.actionRow),
-                      border: Border.all(color: AppColors.borderHairline),
                     ),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
@@ -1847,9 +1846,6 @@ final class const _TtsEnginePillButton({
     final background = isActive
         ? cluster.chipFill
         : AppColors.surfaceAmbientButton;
-    final side = isActive
-        ? BorderSide(color: cluster.accent, width: 1.5)
-        : BorderSide.none;
 
     return Semantics(
       button: true,
@@ -1860,7 +1856,7 @@ final class const _TtsEnginePillButton({
         height: 50,
         child: Material(
           color: background,
-          shape: StadiumBorder(side: side),
+          shape: const StadiumBorder(),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             customBorder: const StadiumBorder(),
@@ -1909,10 +1905,7 @@ final class const _PlacementSlowSpeedBar({
     final secondaryColor = isActive
         ? cluster.accent
         : (enabled ? AppColors.inkSecondary : AppColors.inkTertiary);
-    final background = isActive ? cluster.chipFill : AppColors.surfacePrimary;
-    final side = isActive
-        ? BorderSide(color: cluster.accent, width: 1.5)
-        : const BorderSide(color: AppColors.borderHairline);
+    final background = isActive ? cluster.chipFill : AppColors.surfaceMattePill;
 
     return Semantics(
       button: true,
@@ -1924,7 +1917,7 @@ final class const _PlacementSlowSpeedBar({
         height: 40,
         child: Material(
           color: background,
-          shape: StadiumBorder(side: side),
+          shape: const StadiumBorder(),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             customBorder: const StadiumBorder(),

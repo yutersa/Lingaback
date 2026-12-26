@@ -35,10 +35,9 @@ final class const StreakPillBadge({
     return SizedBox(
       height: 34,
       child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: AppColors.surfacePrimary,
-          borderRadius: const BorderRadius.all(Radius.circular(AppRadii.pill)),
-          border: Border.all(color: AppColors.borderStreak),
+        decoration: const BoxDecoration(
+          color: AppColors.surfaceMattePill,
+          borderRadius: BorderRadius.all(Radius.circular(AppRadii.pill)),
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),

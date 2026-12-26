@@ -14,7 +14,7 @@ enum SemanticCluster({
     accent: Color(0xFFFF524E),
     ambientGlow: Color(0xFF381418),
     ambientGlowAlt: Color(0xFF3A1A10),
-    chipFill: Color(0x2EFA3852),
+    chipFill: Color(0x3DFA3852),
   ),
   amber(
     gradientTop: Color(0xFFFFE57F),
@@ -22,7 +22,7 @@ enum SemanticCluster({
     accent: Color(0xFFF5B71A),
     ambientGlow: Color(0xFF3A2B0E),
     ambientGlowAlt: Color(0xFF34260A),
-    chipFill: Color(0x2EF5B71A),
+    chipFill: Color(0x3DF5B71A),
   ),
   mint(
     gradientTop: Color(0xFF6FF2A8),
@@ -30,7 +30,7 @@ enum SemanticCluster({
     accent: Color(0xFF49B675),
     ambientGlow: Color(0xFF113022),
     ambientGlowAlt: Color(0xFF0E291C),
-    chipFill: Color(0x2E28B872),
+    chipFill: Color(0x3D28B872),
   ),
   sky(
     gradientTop: Color(0xFF8AB4FF),
@@ -38,7 +38,7 @@ enum SemanticCluster({
     accent: Color(0xFF7B8CFF),
     ambientGlow: Color(0xFF151D3B),
     ambientGlowAlt: Color(0xFF111A36),
-    chipFill: Color(0x2E7B8CFF),
+    chipFill: Color(0x427B8CFF),
   ),
 }
 
@@ -76,6 +76,8 @@ abstract final class const AppColors._() {
 
   static const Color surfacePrimary = Color(0xFF121212);
   static const Color surfaceSecondary = Color(0xFF141414);
+  static const Color surfaceMattePill = Color(0xFF1A1A1D);
+  static const Color surfaceGhostPill = Color(0x1CFFFFFF);
   static const Color surfaceAmbientBase = Color(0xFF0E0A0A);
   static const Color surfaceDock = Color(0xE6161616);
   static const Color surfaceElevated = Color(0xFF1E1E1E);
@@ -89,12 +91,9 @@ abstract final class const AppColors._() {
   static const Color surfaceDisabled = Color(0xFF4A4A4A);
   static const Color surfaceSelectedMono = Color(0xFFE5E5E5);
   static const Color surfaceActiveSegment = Color(0xFF2A2A2A);
-  static const Color surfaceWeeklyPast = Color(0x8A28282C);
-  static const Color surfaceWeeklyFuture = Color(0x6E222226);
-  static const Color borderWeeklySlot = Color(0x22FFFFFF);
-  static const Color borderWeeklyFilledSlot = Color(0x14FFFFFF);
-  static const Color borderWeeklyFutureSlot = Color(0x12FFFFFF);
-  static const Color inkWeeklyPlus = Color(0x8FFFFFFF);
+  static const Color surfaceWeeklyPast = Color(0xBD1A1A1D);
+  static const Color surfaceWeeklyFuture = Color(0xA3151518);
+  static const Color inkWeeklyPlus = Color(0x78FFFFFF);
 
   static const Color scrimBarrier = Color(0x73000000);
   static const Color backlightHalo = Color(0x0FFFFFFF);

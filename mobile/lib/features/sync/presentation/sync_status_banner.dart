@@ -38,10 +38,8 @@ final class const SyncStatusBanner({
                         decoration: ShapeDecoration(
                           color: isOffline
                               ? SemanticCluster.amber.chipFill
-                              : AppColors.surfacePrimary,
-                          shape: const StadiumBorder(
-                            side: BorderSide(color: AppColors.borderStreak),
-                          ),
+                              : AppColors.surfaceMattePill,
+                          shape: const StadiumBorder(),
                         ),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(

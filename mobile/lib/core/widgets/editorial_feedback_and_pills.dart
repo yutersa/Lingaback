@@ -41,13 +41,8 @@ final class const EditorialChoiceRow({
           decoration: BoxDecoration(
             color: selected
                 ? AppColors.surfaceSelectedMono
-                : AppColors.surfaceSecondary,
+                : AppColors.surfaceMattePill,
             borderRadius: BorderRadius.circular(AppRadii.actionRow),
-            border: Border.all(
-              color: selected
-                  ? AppColors.surfaceSelectedMono
-                  : AppColors.borderChip,
-            ),
           ),
           child: Align(
             alignment: Alignment.centerLeft,
@@ -229,7 +224,7 @@ final class const EditorialEyebrowPill({
   @override
   Widget build(BuildContext context) {
     final activeCluster = cluster;
-    final resolvedBorderColor = borderColor ?? AppColors.borderStreak;
+    final explicitBorder = borderColor;
     final displayText = uppercase ? label.toUpperCase() : label;
     final useEyebrowStyle =
         uppercase || displayText == displayText.toUpperCase();
@@ -244,8 +239,10 @@ final class const EditorialEyebrowPill({
       height: 34,
       child: DecoratedBox(
         decoration: ShapeDecoration(
-          color: activeCluster?.chipFill ?? AppColors.surfacePrimary,
-          shape: StadiumBorder(side: BorderSide(color: resolvedBorderColor)),
+          color: activeCluster?.chipFill ?? AppColors.surfaceMattePill,
+          shape: explicitBorder != null
+              ? StadiumBorder(side: BorderSide(color: explicitBorder))
+              : const StadiumBorder(),
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -306,10 +303,9 @@ final class const ResourceStatusPill({
     final content = SizedBox(
       height: 34,
       child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: AppColors.surfacePrimary,
-          borderRadius: const BorderRadius.all(Radius.circular(AppRadii.pill)),
-          border: Border.all(color: AppColors.borderStreak),
+        decoration: const BoxDecoration(
+          color: AppColors.surfaceMattePill,
+          borderRadius: BorderRadius.all(Radius.circular(AppRadii.pill)),
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -375,10 +371,8 @@ final class const EditorialPricePillButton({
       enabled: interactive,
       label: label,
       child: Material(
-        color: enabled ? AppColors.surfaceSecondary : AppColors.surfaceSkip,
-        shape: const StadiumBorder(
-          side: BorderSide(color: AppColors.borderChip),
-        ),
+        color: enabled ? AppColors.surfaceMattePill : AppColors.surfacePrimary,
+        shape: const StadiumBorder(),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           customBorder: const StadiumBorder(),
@@ -591,16 +585,10 @@ final class _EditorialFlashcardState()
                       ? const BoxDecoration()
                       : BoxDecoration(
                           color: highlightAccent.withValues(
-                            alpha: dragProgress * 0.12,
+                            alpha: dragProgress * 0.18,
                           ),
                           borderRadius: BorderRadius.circular(
                             AppRadii.cardLarge,
-                          ),
-                          border: Border.all(
-                            color: highlightAccent.withValues(
-                              alpha: dragProgress * 0.72,
-                            ),
-                            width: 1.5,
                           ),
                         ),
                   child: DecoratedBox(
@@ -796,7 +784,7 @@ final class const _SrsRatingPill({
         opacity: enabled ? 1 : 0.45,
         child: Material(
           color: cluster.chipFill,
-          shape: StadiumBorder(side: BorderSide(color: cluster.accent)),
+          shape: const StadiumBorder(),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             customBorder: const StadiumBorder(),
@@ -859,14 +847,8 @@ final class const FillBlankPromptText({
       margin: const EdgeInsets.symmetric(horizontal: 2),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
       decoration: BoxDecoration(
-        color: hasAnswer ? cluster.chipFill : AppColors.surfaceUtilityDark,
+        color: hasAnswer ? cluster.chipFill : AppColors.surfaceUtility,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: hasAnswer
-              ? cluster.accent
-              : cluster.accent.withValues(alpha: 0.42),
-          width: hasAnswer ? 1.5 : 1.0,
-        ),
       ),
       child: Text(
         hasAnswer ? trimmedAnswer : '\u00A0\u00A0\u00A0',

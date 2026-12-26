@@ -920,9 +920,6 @@ final class _AmbientReactionSilhouettesState()
               decoration: BoxDecoration(
                 color: spec.cluster.chipFill,
                 shape: BoxShape.circle,
-                border: Border.all(
-                  color: spec.cluster.accent.withValues(alpha: 0.28),
-                ),
               ),
               child: Center(
                 child: Icon(
@@ -966,11 +963,7 @@ final class _AmbientReactionSilhouettesState()
           child: DecoratedBox(
             decoration: ShapeDecoration(
               color: AppColors.surfaceElevated.withValues(alpha: 0.85),
-              shape: StadiumBorder(
-                side: BorderSide(
-                  color: SemanticCluster.amber.accent.withValues(alpha: 0.24),
-                ),
-              ),
+              shape: const StadiumBorder(),
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),

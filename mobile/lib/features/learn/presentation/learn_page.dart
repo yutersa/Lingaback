@@ -982,7 +982,6 @@ final class const _GrammarTopicsCard({
               decoration: BoxDecoration(
                 color: AppColors.surfacePrimary,
                 borderRadius: BorderRadius.circular(AppRadii.card),
-                border: Border.all(color: AppColors.borderDivider),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

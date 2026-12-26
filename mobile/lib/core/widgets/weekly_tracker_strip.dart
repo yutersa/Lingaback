@@ -1,3 +1,5 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:yazykoved_mobile/core/theme/app_colors.dart';
 import 'package:yazykoved_mobile/core/theme/app_icons.dart';
@@ -56,25 +58,20 @@ final class const _WeeklyDayColumn({
         : AppColors.inkPrimary;
 
     final Widget slotContent = switch (day.status) {
-      WeeklySlotStatus.pastEmpty || WeeklySlotStatus.todayEmpty => const DecoratedBox(
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: AppColors.surfaceWeeklyPast,
-          border: Border.fromBorderSide(
-            BorderSide(color: AppColors.borderWeeklySlot),
+      WeeklySlotStatus.pastEmpty || WeeklySlotStatus.todayEmpty =>
+        const DecoratedBox(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: AppColors.surfaceWeeklyPast,
+          ),
+          child: Center(
+            child: Icon(AppIcons.plus, size: 14, color: AppColors.inkWeeklyPlus),
           ),
         ),
-        child: Center(
-          child: Icon(AppIcons.plus, size: 14, color: AppColors.inkWeeklyPlus),
-        ),
-      ),
       WeeklySlotStatus.filled => DecoratedBox(
         decoration: const BoxDecoration(
           shape: BoxShape.circle,
           color: AppColors.surfaceWeeklyPast,
-          border: Border.fromBorderSide(
-            BorderSide(color: AppColors.borderWeeklyFilledSlot),
-          ),
         ),
         child: Center(
           child: SemanticGlyph(
@@ -88,9 +85,6 @@ final class const _WeeklyDayColumn({
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: AppColors.surfaceWeeklyFuture,
-          border: Border.fromBorderSide(
-            BorderSide(color: AppColors.borderWeeklyFutureSlot),
-          ),
         ),
       ),
     };
@@ -127,7 +121,15 @@ final class const _WeeklyDayColumn({
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: onTap,
-            child: SizedBox.square(dimension: 42, child: slotContent),
+            child: SizedBox.square(
+              dimension: 42,
+              child: ClipOval(
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
+                  child: slotContent,
+                ),
+              ),
+            ),
           ),
         ),
       ],

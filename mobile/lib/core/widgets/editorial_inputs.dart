@@ -26,16 +26,14 @@ final class const EditorialTextField({
   final SemanticCluster cluster = SemanticCluster.amber,
   super.key,
 }) extends StatelessWidget {
-  OutlineInputBorder _border(Color color, {double width = 1}) =>
-      OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppRadii.actionRow),
-        borderSide: BorderSide(color: color, width: width),
-      );
-
   @override
   Widget build(BuildContext context) {
     final labelText = label;
     final resolvedError = errorText;
+    final fieldBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(AppRadii.actionRow),
+      borderSide: BorderSide.none,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -66,15 +64,15 @@ final class const EditorialTextField({
             hintStyle: AppTypography.subtitle,
             suffixIcon: suffixIcon,
             filled: true,
-            fillColor: AppColors.surfaceSecondary,
+            fillColor: AppColors.surfaceMattePill,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 18,
               vertical: 16,
             ),
-            border: _border(AppColors.borderChip),
-            enabledBorder: _border(AppColors.borderChip),
-            disabledBorder: _border(AppColors.borderHairline),
-            focusedBorder: _border(cluster.accent, width: 1.5),
+            border: fieldBorder,
+            enabledBorder: fieldBorder,
+            disabledBorder: fieldBorder,
+            focusedBorder: fieldBorder,
           ),
         ),
         if (resolvedError != null && resolvedError.isNotEmpty) ...[

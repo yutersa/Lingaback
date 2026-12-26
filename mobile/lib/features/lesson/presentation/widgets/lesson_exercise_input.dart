@@ -637,9 +637,8 @@ final class _LessonExerciseInputState() extends State<LessonExerciseInput> {
                 const SizedBox(height: 10),
                 DecoratedBox(
                   decoration: BoxDecoration(
-                    color: AppColors.surfacePrimary,
+                    color: AppColors.surfaceMattePill,
                     borderRadius: BorderRadius.circular(AppRadii.actionRow),
-                    border: Border.all(color: AppColors.borderHairline),
                   ),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
@@ -1099,9 +1098,6 @@ final class _AudioActionButtonState()
     final background = widget.isActive
         ? widget.cluster.chipFill
         : AppColors.surfaceAmbientButton;
-    final side = widget.isActive
-        ? BorderSide(color: widget.cluster.accent, width: 1.5)
-        : BorderSide.none;
 
     final button = Semantics(
       button: true,
@@ -1113,7 +1109,7 @@ final class _AudioActionButtonState()
         height: widget.height,
         child: Material(
           color: background,
-          shape: StadiumBorder(side: side),
+          shape: const StadiumBorder(),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             customBorder: const StadiumBorder(),
@@ -1178,10 +1174,7 @@ final class const _SlowSpeedBar({
     final secondaryColor = isActive
         ? cluster.accent
         : (enabled ? AppColors.inkSecondary : AppColors.inkTertiary);
-    final background = isActive ? cluster.chipFill : AppColors.surfacePrimary;
-    final side = isActive
-        ? BorderSide(color: cluster.accent, width: 1.5)
-        : const BorderSide(color: AppColors.borderHairline);
+    final background = isActive ? cluster.chipFill : AppColors.surfaceMattePill;
 
     return Semantics(
       button: true,
@@ -1193,7 +1186,7 @@ final class const _SlowSpeedBar({
         height: 40,
         child: Material(
           color: background,
-          shape: StadiumBorder(side: side),
+          shape: const StadiumBorder(),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             customBorder: const StadiumBorder(),
@@ -1313,19 +1306,15 @@ final class const _PairTile({
   Widget build(BuildContext context) {
     final Color bgColor;
     final Color textColor;
-    final Color borderColor;
     if (isMatched) {
       bgColor = SemanticCluster.mint.chipFill;
       textColor = SemanticCluster.mint.accent;
-      borderColor = Colors.transparent;
     } else if (isSelected) {
       bgColor = SemanticCluster.sky.chipFill;
       textColor = SemanticCluster.sky.accent;
-      borderColor = SemanticCluster.sky.accent;
     } else {
-      bgColor = AppColors.surfaceSecondary;
+      bgColor = AppColors.surfaceMattePill;
       textColor = AppColors.inkPrimary;
-      borderColor = AppColors.borderChip;
     }
 
     return Semantics(
@@ -1343,7 +1332,6 @@ final class const _PairTile({
           decoration: BoxDecoration(
             color: bgColor,
             borderRadius: BorderRadius.circular(AppRadii.actionRow),
-            border: Border.all(color: borderColor),
           ),
           child: Center(
             child: Text(

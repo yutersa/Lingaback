@@ -134,12 +134,8 @@ final class _ReadingSessionPageState()
                               height: 34,
                               child: DecoratedBox(
                                 decoration: const ShapeDecoration(
-                                  color: AppColors.surfacePrimary,
-                                  shape: StadiumBorder(
-                                    side: BorderSide(
-                                      color: AppColors.borderStreak,
-                                    ),
-                                  ),
+                                  color: AppColors.surfaceMattePill,
+                                  shape: StadiumBorder(),
                                 ),
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(
@@ -785,11 +781,8 @@ final class const _ReadingOptionTile({
             duration: AppMotion.chipTransition,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
-              color: selected ? cluster.chipFill : AppColors.surfaceSecondary,
+              color: selected ? cluster.chipFill : AppColors.surfaceMattePill,
               borderRadius: BorderRadius.circular(AppRadii.actionRow),
-              border: Border.all(
-                color: selected ? cluster.accent : AppColors.borderChip,
-              ),
             ),
             child: Text(
               label,
