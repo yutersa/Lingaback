@@ -91,6 +91,19 @@ _SQL_INSERT_OFFLINE_LESSON_ITEM: Final[str] = (
     "ON CONFLICT (lesson_id, slot_index) DO NOTHING"
 )
 
+_SQL_GET_READING_SESSION_SYNC_STATE: Final[str] = (
+    "SELECT user_id, passage_id, status "
+    "FROM reading_sessions "
+    "WHERE id = $1"
+)
+
+_SQL_GET_READING_SESSION_SYNC_STATE_LOCK: Final[str] = (
+    "SELECT user_id, passage_id, status "
+    "FROM reading_sessions "
+    "WHERE id = $1 "
+    "FOR UPDATE"
+)
+
 _SQL_INSERT_OFFLINE_READING: Final[str] = (
     "INSERT INTO reading_sessions "
     "(id, user_id, passage_id, status, total_questions, correct_count, accuracy_ratio, "
@@ -100,11 +113,29 @@ _SQL_INSERT_OFFLINE_READING: Final[str] = (
     "RETURNING id"
 )
 
+_SQL_COMPLETE_IN_PROGRESS_OFFLINE_READING: Final[str] = (
+    "UPDATE reading_sessions "
+    "SET status = 'completed', total_questions = $4, correct_count = $5, "
+    "accuracy_ratio = $6, xp_earned = $7, duration_seconds = $8, completed_at = $9 "
+    "WHERE id = $1 AND user_id = $2 AND passage_id = $3 AND status = 'in_progress' "
+    "RETURNING id"
+)
+
 _SQL_INSERT_OFFLINE_READING_ANSWER: Final[str] = (
     "INSERT INTO reading_session_answers "
     "(session_id, question_id, user_answer_json, is_correct) "
     "VALUES ($1, $2, ($3::text)::jsonb, $4) "
     "ON CONFLICT (session_id, question_id) DO NOTHING"
+)
+
+_SQL_UPSERT_OFFLINE_READING_ANSWER: Final[str] = (
+    "INSERT INTO reading_session_answers "
+    "(session_id, question_id, user_answer_json, is_correct) "
+    "VALUES ($1, $2, ($3::text)::jsonb, $4) "
+    "ON CONFLICT (session_id, question_id) DO UPDATE SET "
+    "user_answer_json = EXCLUDED.user_answer_json, "
+    "is_correct = EXCLUDED.is_correct, "
+    "answered_at = NOW()"
 )
 
 _SQL_UPSERT_DEVICE_WATERMARK: Final[str] = (
@@ -410,16 +441,25 @@ async def insert_completed_offline_lesson(
     return True
 
 
-async def reading_session_exists(
+async def get_reading_session_sync_state(
     conn: DbConnection,
     *,
     session_id: UUID,
-) -> bool:
-    exists: object = await conn.fetchval(
-        "SELECT EXISTS (SELECT 1 FROM reading_sessions WHERE id = $1)",
-        session_id,
+    for_update: bool = False,
+) -> tuple[UUID, str, str] | None:
+    query = (
+        _SQL_GET_READING_SESSION_SYNC_STATE_LOCK
+        if for_update
+        else _SQL_GET_READING_SESSION_SYNC_STATE
     )
-    return bool(exists)
+    record = await conn.fetchrow(query, session_id)
+    if record is None:
+        return None
+    return (
+        req_uuid(record, "user_id"),
+        req_str(record, "passage_id"),
+        req_str(record, "status"),
+    )
 
 
 async def insert_completed_offline_reading(
@@ -457,6 +497,47 @@ async def insert_completed_offline_reading(
     if answers:
         await conn.executemany(
             _SQL_INSERT_OFFLINE_READING_ANSWER,
+            [
+                (session_id, question_id, json.dumps(list(user_answers)), is_correct)
+                for question_id, user_answers, is_correct in answers
+            ],
+        )
+    return True
+
+
+async def complete_in_progress_offline_reading(
+    conn: DbConnection,
+    *,
+    session_id: UUID,
+    user_id: UUID,
+    passage_id: str,
+    total_questions: int,
+    correct_count: int,
+    accuracy_ratio: float,
+    xp_earned: int,
+    duration_seconds: int,
+    completed_at: datetime,
+    answers: Sequence[tuple[str, Sequence[str], bool]],
+) -> bool:
+    if total_questions <= 0:
+        return False
+    updated_id: object = await conn.fetchval(
+        _SQL_COMPLETE_IN_PROGRESS_OFFLINE_READING,
+        session_id,
+        user_id,
+        passage_id,
+        total_questions,
+        max(0, correct_count),
+        clamp_float(accuracy_ratio, 0.0, 1.0),
+        max(0, xp_earned),
+        max(0, duration_seconds),
+        completed_at,
+    )
+    if updated_id is None:
+        return False
+    if answers:
+        await conn.executemany(
+            _SQL_UPSERT_OFFLINE_READING_ANSWER,
             [
                 (session_id, question_id, json.dumps(list(user_answers)), is_correct)
                 for question_id, user_answers, is_correct in answers

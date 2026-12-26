@@ -338,13 +338,18 @@ class _FakeOfflineRepoConn:
         passage_records: list[dict[str, object]] | None = None,
         group_records: list[dict[str, object]] | None = None,
         question_records: list[dict[str, object]] | None = None,
+        reading_session_record: dict[str, object] | None = None,
         insert_conflict: bool = False,
+        update_conflict: bool = False,
     ) -> None:
         self.exercise_records = exercise_records or []
         self.passage_records = passage_records or []
         self.group_records = group_records or []
         self.question_records = question_records or []
+        self.reading_session_record = reading_session_record
         self.insert_conflict = insert_conflict
+        self.update_conflict = update_conflict
+        self.fetchrow_calls: list[tuple[str, tuple[object, ...]]] = []
         self.executed: list[tuple[str, tuple[object, ...]]] = []
         self.executemany_calls: list[tuple[str, list[tuple[object, ...]]]] = []
 
@@ -361,10 +366,19 @@ class _FakeOfflineRepoConn:
             return [r for r in self.question_records if str(r["group_id"]) in group_ids]
         return []
 
+    async def fetchrow(self, query: str, *args: object) -> dict[str, object] | None:
+        self.fetchrow_calls.append((query, args))
+        if "FROM reading_sessions" in query:
+            return self.reading_session_record
+        return None
+
     async def fetchval(self, query: str, *args: object) -> object:
         if "INSERT INTO lesson_sessions" in query or "INSERT INTO reading_sessions" in query:
             self.executed.append((query, args))
             return None if self.insert_conflict else args[0]
+        if "UPDATE reading_sessions" in query:
+            self.executed.append((query, args))
+            return None if self.update_conflict else args[0]
         return False
 
     async def execute(self, query: str, *args: object) -> str:
@@ -602,10 +616,13 @@ class _SyncHarness:
         self.exercises: dict[UUID, ExerciseRow] = {}
         self.passages: dict[str, OfflineReadingPassageBundle] = {}
         self.existing_lesson_ids: set[UUID] = set()
-        self.existing_reading_ids: set[UUID] = set()
+        self.reading_sessions: dict[UUID, dict[str, object]] = {}
+        self.reading_sync_state_calls: list[tuple[UUID, bool]] = []
         self.rewarded_passages: set[str] = set()
         self.inserted_lessons: list[dict[str, object]] = []
         self.inserted_readings: list[dict[str, object]] = []
+        self.completed_readings: list[dict[str, object]] = []
+        self.force_complete_reading_fail: bool = False
         self.ledger_entries: list[dict[str, object]] = []
         self.watermarks: list[dict[str, object]] = []
         self.streak_calls: list[dict[str, object]] = []
@@ -690,8 +707,22 @@ class _SyncHarness:
     ) -> None:
         self.mastery_calls.append((tuple(exercise_ids), accuracy_ratio))
 
-    async def _reading_exists(self, _conn: DbConnection, *, session_id: UUID) -> bool:
-        return session_id in self.existing_reading_ids
+    async def _get_reading_sync_state(
+        self,
+        _conn: DbConnection,
+        *,
+        session_id: UUID,
+        for_update: bool = False,
+    ) -> tuple[UUID, str, str] | None:
+        self.reading_sync_state_calls.append((session_id, for_update))
+        existing = self.reading_sessions.get(session_id)
+        if existing is None:
+            return None
+        return (
+            cast(UUID, existing["user_id"]),
+            cast(str, existing["passage_id"]),
+            cast(str, existing["status"]),
+        )
 
     async def _load_passage(
         self,
@@ -718,10 +749,39 @@ class _SyncHarness:
 
     async def _insert_reading(self, _conn: DbConnection, **kwargs: object) -> bool:
         sid = cast(UUID, kwargs["session_id"])
-        if sid in self.existing_reading_ids:
+        if sid in self.reading_sessions:
             return False
-        self.existing_reading_ids.add(sid)
+        record = dict(kwargs)
+        record["status"] = "completed"
+        self.reading_sessions[sid] = record
         self.inserted_readings.append(dict(kwargs))
+        if cast(int, kwargs["xp_earned"]) > 0:
+            self.rewarded_passages.add(cast(str, kwargs["passage_id"]))
+        return True
+
+    async def _complete_reading(self, _conn: DbConnection, **kwargs: object) -> bool:
+        if self.force_complete_reading_fail:
+            return False
+        sid = cast(UUID, kwargs["session_id"])
+        existing = self.reading_sessions.get(sid)
+        if (
+            existing is None
+            or existing["user_id"] != kwargs["user_id"]
+            or existing["passage_id"] != kwargs["passage_id"]
+            or existing["status"] != "in_progress"
+        ):
+            return False
+        existing["status"] = "completed"
+        existing["total_questions"] = kwargs["total_questions"]
+        existing["correct_count"] = kwargs["correct_count"]
+        existing["accuracy_ratio"] = kwargs["accuracy_ratio"]
+        existing["xp_earned"] = kwargs["xp_earned"]
+        existing["duration_seconds"] = kwargs["duration_seconds"]
+        existing["completed_at"] = kwargs["completed_at"]
+        existing["answers"] = list(
+            cast(Sequence[tuple[str, Sequence[str], bool]], kwargs["answers"])
+        )
+        self.completed_readings.append(dict(kwargs))
         if cast(int, kwargs["xp_earned"]) > 0:
             self.rewarded_passages.add(cast(str, kwargs["passage_id"]))
         return True
@@ -810,8 +870,8 @@ class _SyncHarness:
         monkeypatch.setattr(sync_service.lesson_repo, "apply_exercise_mastery", self._apply_mastery)
         monkeypatch.setattr(
             sync_service.offline_pack_repo,
-            "reading_session_exists",
-            self._reading_exists,
+            "get_reading_session_sync_state",
+            self._get_reading_sync_state,
         )
         monkeypatch.setattr(sync_service.reading_repo, "load_passage_bundle", self._load_passage)
         monkeypatch.setattr(
@@ -823,6 +883,11 @@ class _SyncHarness:
             sync_service.offline_pack_repo,
             "insert_completed_offline_reading",
             self._insert_reading,
+        )
+        monkeypatch.setattr(
+            sync_service.offline_pack_repo,
+            "complete_in_progress_offline_reading",
+            self._complete_reading,
         )
         monkeypatch.setattr(sync_service.economy_repo, "append_ledger_entry", self._append_ledger)
         monkeypatch.setattr(
@@ -1576,3 +1641,357 @@ async def test_crdt_sync_caps_verified_xp_dedups_repeated_exercise_and_handles_w
     )
     assert cap_resp.merged_xp_delta == 2000
     assert harness.ledger_entries[-1]["xp_delta"] == 2000
+
+
+@pytest.mark.asyncio
+async def test_offline_pack_repo_reading_sync_state_and_in_progress_completion() -> None:
+    uid = uuid7()
+    sid = uuid7()
+    now = datetime.now(UTC)
+
+    missing_conn = _FakeOfflineRepoConn(reading_session_record=None)
+    assert (
+        await offline_pack_repo.get_reading_session_sync_state(
+            cast(DbConnection, missing_conn),
+            session_id=sid,
+        )
+        is None
+    )
+    assert len(missing_conn.fetchrow_calls) == 1
+    assert "FOR UPDATE" not in missing_conn.fetchrow_calls[0][0]
+
+    locked_conn = _FakeOfflineRepoConn(
+        reading_session_record={
+            "user_id": uid,
+            "passage_id": "ielts-01-p1",
+            "status": "in_progress",
+        }
+    )
+    state = await offline_pack_repo.get_reading_session_sync_state(
+        cast(DbConnection, locked_conn),
+        session_id=sid,
+        for_update=True,
+    )
+    assert state == (uid, "ielts-01-p1", "in_progress")
+    assert len(locked_conn.fetchrow_calls) == 1
+    assert "FOR UPDATE" in locked_conn.fetchrow_calls[0][0]
+
+    ok = await offline_pack_repo.complete_in_progress_offline_reading(
+        cast(DbConnection, locked_conn),
+        session_id=sid,
+        user_id=uid,
+        passage_id="ielts-01-p1",
+        total_questions=2,
+        correct_count=2,
+        accuracy_ratio=1.2,
+        xp_earned=44,
+        duration_seconds=120,
+        completed_at=now,
+        answers=[("ielts-01-p1-q1", ["TRUE"], True)],
+    )
+    assert ok is True
+    assert len(locked_conn.executed) == 1
+    update_sql, update_args = locked_conn.executed[0]
+    assert "status = 'in_progress'" in update_sql
+    assert update_args == (sid, uid, "ielts-01-p1", 2, 2, 1.0, 44, 120, now)
+    assert len(locked_conn.executemany_calls) == 1
+    upsert_sql, upsert_rows = locked_conn.executemany_calls[0]
+    assert "ON CONFLICT (session_id, question_id) DO UPDATE" in upsert_sql
+    assert upsert_rows == [(sid, "ielts-01-p1-q1", '["TRUE"]', True)]
+
+    conflict_conn = _FakeOfflineRepoConn(update_conflict=True)
+    assert (
+        await offline_pack_repo.complete_in_progress_offline_reading(
+            cast(DbConnection, conflict_conn),
+            session_id=sid,
+            user_id=uid,
+            passage_id="ielts-01-p1",
+            total_questions=2,
+            correct_count=2,
+            accuracy_ratio=1.0,
+            xp_earned=44,
+            duration_seconds=120,
+            completed_at=now,
+            answers=[("ielts-01-p1-q1", ["TRUE"], True)],
+        )
+        is False
+    )
+    assert conflict_conn.executemany_calls == []
+
+    zero_q_conn = _FakeOfflineRepoConn()
+    assert (
+        await offline_pack_repo.complete_in_progress_offline_reading(
+            cast(DbConnection, zero_q_conn),
+            session_id=sid,
+            user_id=uid,
+            passage_id="ielts-01-p1",
+            total_questions=0,
+            correct_count=0,
+            accuracy_ratio=0.0,
+            xp_earned=0,
+            duration_seconds=10,
+            completed_at=now,
+            answers=[],
+        )
+        is False
+    )
+    assert zero_q_conn.executed == []
+
+
+@pytest.mark.asyncio
+async def test_crdt_sync_completes_online_started_in_progress_reading_session(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    now = datetime.now(UTC)
+    uid = uuid7()
+    harness = _SyncHarness(_make_user(uid, now, total_xp=0))
+    harness.passages["ielts-01-p1"] = _make_reading_bundle("ielts-01-p1")
+    online_session_id = uuid7()
+    harness.reading_sessions[online_session_id] = {
+        "user_id": uid,
+        "passage_id": "ielts-01-p1",
+        "status": "in_progress",
+        "total_questions": 2,
+        "correct_count": 0,
+        "accuracy_ratio": 0.0,
+        "xp_earned": 0,
+        "duration_seconds": 0,
+        "completed_at": None,
+        "answers": [("ielts-01-p1-q1", ["FALSE"], False)],
+    }
+    harness.install(monkeypatch)
+    settings = Settings(jwt_secret_key=SecretStr("sync-online-reading-secret-32-bytes"))
+    principal = Principal(user_id=uid, session_id=uuid7())
+
+    resp = await sync_service.sync_offline_crdt(
+        cast(DbConnection, object()),
+        settings=settings,
+        principal=principal,
+        request_body=CrdtSyncRequest(
+            device_id="offline-reader-online-start",
+            vocab_updates=[],
+            offline_reading_submissions=[
+                OfflineReadingSubmission(
+                    session_id=online_session_id,
+                    passage_id="ielts-01-p1",
+                    duration_seconds=165,
+                    answers=[
+                        ReadingAnswerInput(question_id="ielts-01-p1-q1", answer="true"),
+                        ReadingAnswerInput(question_id="ielts-01-p1-q2", answers=["c", "a"]),
+                    ],
+                )
+            ],
+        ),
+        mutation_key=uuid7(),
+    )
+
+    expected_xp = 2 * 12 + 20
+    assert resp.merged_xp_delta == expected_xp
+    assert resp.merged_gems_delta == 0
+    assert resp.balance.total_xp == expected_xp
+    assert harness.reading_sync_state_calls == [(online_session_id, True)]
+    assert harness.inserted_readings == []
+    assert len(harness.completed_readings) == 1
+    stored = harness.reading_sessions[online_session_id]
+    assert stored["status"] == "completed"
+    assert stored["total_questions"] == 2
+    assert stored["correct_count"] == 2
+    assert stored["accuracy_ratio"] == 1.0
+    assert stored["xp_earned"] == expected_xp
+    assert stored["duration_seconds"] == 165
+    assert stored["completed_at"] is not None
+    assert stored["answers"] == [
+        ("ielts-01-p1-q1", ["true"], True),
+        ("ielts-01-p1-q2", ["c", "a"], True),
+    ]
+    assert len(harness.ledger_entries) == 1
+    assert harness.ledger_entries[0]["xp_delta"] == expected_xp
+    assert harness.quest_calls[-1][DomainQuestActionType.complete_lessons] == 1
+    assert harness.quest_calls[-1][DomainQuestActionType.perfect_answers] == 2
+
+    second_in_progress_id = uuid7()
+    harness.reading_sessions[second_in_progress_id] = {
+        "user_id": uid,
+        "passage_id": "ielts-01-p1",
+        "status": "in_progress",
+        "total_questions": 2,
+        "correct_count": 0,
+        "accuracy_ratio": 0.0,
+        "xp_earned": 0,
+        "duration_seconds": 0,
+        "completed_at": None,
+        "answers": [],
+    }
+    refarm_resp = await sync_service.sync_offline_crdt(
+        cast(DbConnection, object()),
+        settings=settings,
+        principal=principal,
+        request_body=CrdtSyncRequest(
+            device_id="offline-reader-online-start",
+            vocab_updates=[],
+            offline_reading_submissions=[
+                OfflineReadingSubmission(
+                    session_id=second_in_progress_id,
+                    passage_id="ielts-01-p1",
+                    duration_seconds=95,
+                    answers=[
+                        ReadingAnswerInput(question_id="ielts-01-p1-q1", answer="true"),
+                        ReadingAnswerInput(question_id="ielts-01-p1-q2", answers=["a", "c"]),
+                    ],
+                )
+            ],
+        ),
+        mutation_key=uuid7(),
+    )
+
+    assert refarm_resp.merged_xp_delta == 0
+    assert refarm_resp.balance.total_xp == expected_xp
+    assert len(harness.completed_readings) == 2
+    assert harness.reading_sessions[second_in_progress_id]["status"] == "completed"
+    assert harness.reading_sessions[second_in_progress_id]["xp_earned"] == 0
+    assert harness.reading_sessions[second_in_progress_id]["answers"] == [
+        ("ielts-01-p1-q1", ["true"], True),
+        ("ielts-01-p1-q2", ["a", "c"], True),
+    ]
+    assert len(harness.ledger_entries) == 1
+
+
+@pytest.mark.asyncio
+async def test_crdt_sync_skips_completed_foreign_and_mismatched_reading_sessions(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    now = datetime.now(UTC)
+    uid = uuid7()
+    foreign_uid = uuid7()
+    harness = _SyncHarness(_make_user(uid, now, total_xp=0))
+    harness.passages["ielts-01-p1"] = _make_reading_bundle("ielts-01-p1")
+
+    completed_sid = uuid7()
+    completed_snapshot = {
+        "user_id": uid,
+        "passage_id": "ielts-01-p1",
+        "status": "completed",
+        "total_questions": 2,
+        "correct_count": 1,
+        "accuracy_ratio": 0.5,
+        "xp_earned": 12,
+        "duration_seconds": 80,
+        "completed_at": now - timedelta(minutes=10),
+        "answers": [("ielts-01-p1-q1", ["TRUE"], True)],
+    }
+    foreign_sid = uuid7()
+    foreign_snapshot = {
+        "user_id": foreign_uid,
+        "passage_id": "ielts-01-p1",
+        "status": "in_progress",
+        "total_questions": 2,
+        "correct_count": 0,
+        "accuracy_ratio": 0.0,
+        "xp_earned": 0,
+        "duration_seconds": 0,
+        "completed_at": None,
+        "answers": [],
+    }
+    mismatched_sid = uuid7()
+    mismatched_snapshot = {
+        "user_id": uid,
+        "passage_id": "ielts-99-other",
+        "status": "in_progress",
+        "total_questions": 2,
+        "correct_count": 0,
+        "accuracy_ratio": 0.0,
+        "xp_earned": 0,
+        "duration_seconds": 0,
+        "completed_at": None,
+        "answers": [],
+    }
+    harness.reading_sessions[completed_sid] = dict(completed_snapshot)
+    harness.reading_sessions[foreign_sid] = dict(foreign_snapshot)
+    harness.reading_sessions[mismatched_sid] = dict(mismatched_snapshot)
+    harness.install(monkeypatch)
+    settings = Settings(jwt_secret_key=SecretStr("sync-guard-reading-secret-32-bytes"))
+    principal = Principal(user_id=uid, session_id=uuid7())
+
+    perfect_answers = [
+        ReadingAnswerInput(question_id="ielts-01-p1-q1", answer="TRUE"),
+        ReadingAnswerInput(question_id="ielts-01-p1-q2", answers=["A", "C"]),
+    ]
+    resp = await sync_service.sync_offline_crdt(
+        cast(DbConnection, object()),
+        settings=settings,
+        principal=principal,
+        request_body=CrdtSyncRequest(
+            device_id="offline-guard-01",
+            vocab_updates=[],
+            offline_reading_submissions=[
+                OfflineReadingSubmission(
+                    session_id=completed_sid,
+                    passage_id="ielts-01-p1",
+                    duration_seconds=120,
+                    answers=perfect_answers,
+                ),
+                OfflineReadingSubmission(
+                    session_id=foreign_sid,
+                    passage_id="ielts-01-p1",
+                    duration_seconds=120,
+                    answers=perfect_answers,
+                ),
+                OfflineReadingSubmission(
+                    session_id=mismatched_sid,
+                    passage_id="ielts-01-p1",
+                    duration_seconds=120,
+                    answers=perfect_answers,
+                ),
+            ],
+        ),
+        mutation_key=uuid7(),
+    )
+
+    assert resp.merged_xp_delta == 0
+    assert resp.merged_gems_delta == 0
+    assert resp.balance.total_xp == 0
+    assert harness.inserted_readings == []
+    assert harness.completed_readings == []
+    assert harness.ledger_entries == []
+    assert harness.streak_calls == []
+    assert harness.quest_calls == []
+    assert harness.league_calls == []
+    assert harness.reading_sessions[completed_sid] == completed_snapshot
+    assert harness.reading_sessions[foreign_sid] == foreign_snapshot
+    assert harness.reading_sessions[mismatched_sid] == mismatched_snapshot
+
+    raced_sid = uuid7()
+    harness.reading_sessions[raced_sid] = {
+        "user_id": uid,
+        "passage_id": "ielts-01-p1",
+        "status": "in_progress",
+        "total_questions": 2,
+        "correct_count": 0,
+        "accuracy_ratio": 0.0,
+        "xp_earned": 0,
+        "duration_seconds": 0,
+        "completed_at": None,
+        "answers": [],
+    }
+    harness.force_complete_reading_fail = True
+    raced_resp = await sync_service.sync_offline_crdt(
+        cast(DbConnection, object()),
+        settings=settings,
+        principal=principal,
+        request_body=CrdtSyncRequest(
+            device_id="offline-guard-01",
+            vocab_updates=[],
+            offline_reading_submissions=[
+                OfflineReadingSubmission(
+                    session_id=raced_sid,
+                    passage_id="ielts-01-p1",
+                    duration_seconds=120,
+                    answers=perfect_answers,
+                )
+            ],
+        ),
+        mutation_key=uuid7(),
+    )
+    assert raced_resp.merged_xp_delta == 0
+    assert harness.ledger_entries == []
+    assert "ielts-01-p1" not in harness.rewarded_passages

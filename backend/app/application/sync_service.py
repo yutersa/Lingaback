@@ -641,6 +641,74 @@ async def _reconcile_offline_lessons(
     )
 
 
+async def _resolve_reading_sync_action(
+    conn: DbConnection,
+    *,
+    user_id: UUID,
+    submission: OfflineReadingSubmission,
+) -> Literal["insert", "complete", "skip"]:
+    existing_state = await offline_pack_repo.get_reading_session_sync_state(
+        conn,
+        session_id=submission.session_id,
+        for_update=True,
+    )
+    if existing_state is None:
+        return "insert"
+    owner_id, existing_passage_id, existing_status = existing_state
+    if (
+        owner_id == user_id
+        and existing_passage_id == submission.passage_id
+        and existing_status == "in_progress"
+    ):
+        return "complete"
+    return "skip"
+
+
+async def _persist_offline_reading(
+    conn: DbConnection,
+    *,
+    action: Literal["insert", "complete"],
+    submission: OfflineReadingSubmission,
+    user_id: UUID,
+    passage_id: str,
+    total_questions: int,
+    correct_count: int,
+    accuracy_ratio: float,
+    xp_earned: int,
+    now: datetime,
+    answers: Sequence[tuple[str, Sequence[str], bool]],
+) -> bool:
+    if action == "complete":
+        return await offline_pack_repo.complete_in_progress_offline_reading(
+            conn,
+            session_id=submission.session_id,
+            user_id=user_id,
+            passage_id=passage_id,
+            total_questions=total_questions,
+            correct_count=correct_count,
+            accuracy_ratio=accuracy_ratio,
+            xp_earned=xp_earned,
+            duration_seconds=submission.duration_seconds,
+            completed_at=now,
+            answers=answers,
+        )
+    started_at = now - timedelta(seconds=submission.duration_seconds)
+    return await offline_pack_repo.insert_completed_offline_reading(
+        conn,
+        session_id=submission.session_id,
+        user_id=user_id,
+        passage_id=passage_id,
+        total_questions=total_questions,
+        correct_count=correct_count,
+        accuracy_ratio=accuracy_ratio,
+        xp_earned=xp_earned,
+        duration_seconds=submission.duration_seconds,
+        started_at=started_at,
+        completed_at=now,
+        answers=answers,
+    )
+
+
 async def _reconcile_single_offline_reading(
     conn: DbConnection,
     *,
@@ -649,7 +717,12 @@ async def _reconcile_single_offline_reading(
     rewarded_passages: set[str],
     now: datetime,
 ) -> _OfflineSyncTotals:
-    if await offline_pack_repo.reading_session_exists(conn, session_id=submission.session_id):
+    action = await _resolve_reading_sync_action(
+        conn,
+        user_id=user.id,
+        submission=submission,
+    )
+    if action == "skip":
         return _OfflineSyncTotals()
     bundle = await reading_repo.load_passage_bundle(conn, submission.passage_id)
     if bundle is None:
@@ -692,22 +765,20 @@ async def _reconcile_single_offline_reading(
     xp_earned = (
         (correct_count * 12 + (20 if accuracy_ratio >= 0.8 else 0)) if should_reward else 0
     )
-    started_at = now - timedelta(seconds=submission.duration_seconds)
-    inserted = await offline_pack_repo.insert_completed_offline_reading(
+    persisted = await _persist_offline_reading(
         conn,
-        session_id=submission.session_id,
+        action=action,
+        submission=submission,
         user_id=user.id,
         passage_id=passage.id,
         total_questions=len(ordered_questions),
         correct_count=correct_count,
         accuracy_ratio=accuracy_ratio,
         xp_earned=xp_earned,
-        duration_seconds=submission.duration_seconds,
-        started_at=started_at,
-        completed_at=now,
+        now=now,
         answers=graded_rows,
     )
-    if not inserted:
+    if not persisted:
         return _OfflineSyncTotals()
     if should_reward:
         rewarded_passages.add(passage.id)
