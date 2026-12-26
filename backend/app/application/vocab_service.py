@@ -4,18 +4,22 @@ from uuid import UUID
 
 from app.application import (
     build_vocab_response,
+    economy_service,
     encode_model,
     model_decoder,
     vocab_row_to_domain,
 )
 from app.application.context import Principal
 from app.config import Settings
+from app.domain.models import QuestActionType as DomainQuestActionType
 from app.domain.rounding import clamp_float, clamp_int, delta_ms_trunc
 from app.domain.srs import LeechDetector, Sm2FsrsHybridEngine, SrsEngineMode
+from app.domain.time_utils import resolve_user_local_date
 from app.errors import CatalogException
 from app.infrastructure.db.idempotency import replay_mutation
 from app.infrastructure.db.pool import DbConnection
-from app.infrastructure.db.repositories import vocab_repo
+from app.infrastructure.db.repositories import economy_repo, user_repo, vocab_repo
+from app.infrastructure.db.repositories.user_repo import UserRow
 from app.schemas.common import SrsAlgorithmMode
 from app.schemas.vocab import (
     CreateVocabItemRequest,
@@ -26,6 +30,11 @@ from app.schemas.vocab import (
 )
 
 _RATING_TO_SM2_Q: Final[dict[int, int]] = {1: 1, 2: 3, 3: 4, 4: 5}
+_VOCAB_REVIEW_XP: Final[int] = 5
+_VOCAB_DAILY_XP_CAP_REVIEWS: Final[int] = 6
+_VOCAB_HEART_RECOVERY_STEP: Final[int] = 3
+_VOCAB_MAX_HEARTS_PER_DAY: Final[int] = 2
+_MAX_USER_HEARTS: Final[int] = 5
 
 
 def _compute_retrievability(
@@ -76,6 +85,7 @@ async def create_vocab_item(
             user_id=principal.user_id,
             word=request_body.word.strip(),
             translation=request_body.translation.strip(),
+            context_sentence=request_body.context_sentence,
         )
         return build_vocab_response(created)
 
@@ -94,6 +104,80 @@ async def create_vocab_item(
     return replay.value
 
 
+async def _apply_vocab_practice_rewards(
+    conn: DbConnection,
+    *,
+    user: UserRow,
+    vocab_id: UUID,
+    rating: int,
+    mutation_key: UUID,
+    now: datetime,
+) -> tuple[int, bool, int, int]:
+    local_today = resolve_user_local_date(now, user.timezone)
+    if user.vocab_practice_date != local_today:
+        reviews_today = 0
+        hearts_earned_today = 0
+    else:
+        reviews_today = user.vocab_reviews_today
+        hearts_earned_today = user.vocab_hearts_earned_today
+
+    xp_awarded = 0
+    heart_restored = False
+    next_hearts = user.hearts
+    next_last_heart_regen_at = user.last_heart_regen_at
+
+    if rating >= 2:
+        reviews_today += 1
+        if reviews_today <= _VOCAB_DAILY_XP_CAP_REVIEWS:
+            xp_awarded = _VOCAB_REVIEW_XP
+            await economy_repo.append_ledger_entry(
+                conn,
+                user_id=user.id,
+                idempotency_key=mutation_key,
+                operation_type="lesson_reward",
+                xp_delta=xp_awarded,
+                reference_entity_type="vocab_review",
+                reference_entity_id=vocab_id,
+            )
+            await economy_service.record_daily_activity_and_streak(
+                conn,
+                user=user,
+                xp_earned=xp_awarded,
+                mutation_key=mutation_key,
+                reference_entity_type="vocab_review",
+                reference_entity_id=vocab_id,
+                now=now,
+            )
+            await economy_service.advance_quests_progress(
+                conn,
+                user_id=user.id,
+                action_increments={DomainQuestActionType.earn_xp: xp_awarded},
+                now=now,
+                timezone=user.timezone,
+            )
+        if (
+            reviews_today % _VOCAB_HEART_RECOVERY_STEP == 0
+            and next_hearts < _MAX_USER_HEARTS
+            and hearts_earned_today < _VOCAB_MAX_HEARTS_PER_DAY
+        ):
+            next_hearts += 1
+            hearts_earned_today += 1
+            heart_restored = True
+            if next_hearts >= _MAX_USER_HEARTS:
+                next_last_heart_regen_at = None
+
+    await user_repo.update_user_vocab_practice_and_hearts(
+        conn,
+        user_id=user.id,
+        vocab_practice_date=local_today,
+        vocab_reviews_today=reviews_today,
+        vocab_hearts_earned_today=hearts_earned_today,
+        hearts=next_hearts,
+        last_heart_regen_at=next_last_heart_regen_at,
+    )
+    return xp_awarded, heart_restored, next_hearts, reviews_today
+
+
 async def review_vocab_item(
     conn: DbConnection,
     *,
@@ -105,6 +189,13 @@ async def review_vocab_item(
 ) -> VocabReviewResponse:
     async def _execute() -> VocabReviewResponse:
         now = datetime.now(UTC)
+        user = await user_repo.find_user(
+            conn,
+            user_id=principal.user_id,
+            for_update=True,
+        )
+        if user is None:
+            raise CatalogException("USER_NOT_FOUND")
         row = await vocab_repo.get_vocab_item(
             conn,
             user_id=principal.user_id,
@@ -163,11 +254,26 @@ async def review_vocab_item(
         )
         if saved is None:
             raise CatalogException("VOCAB_NOT_FOUND")
+        xp_awarded, heart_restored, next_hearts, reviews_today = (
+            await _apply_vocab_practice_rewards(
+                conn,
+                user=user,
+                vocab_id=vocab_id,
+                rating=request_body.rating,
+                mutation_key=mutation_key,
+                now=now,
+            )
+        )
         return VocabReviewResponse(
             item=build_vocab_response(saved),
             algorithm=request_body.algorithm,
             retrievability=retrievability,
             scheduled_interval_days=saved.interval_days,
+            xp_awarded=xp_awarded,
+            heart_restored=heart_restored,
+            hearts=next_hearts,
+            practice_reviews_today=reviews_today,
+            practice_heart_target=_VOCAB_HEART_RECOVERY_STEP,
         )
 
     payload: dict[str, object] = {

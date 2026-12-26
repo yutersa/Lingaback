@@ -11,11 +11,20 @@ class CreateVocabItemRequest(BaseModel):
 
     word: str = Field(min_length=1, max_length=120)
     translation: str = Field(min_length=1, max_length=200)
+    context_sentence: str | None = Field(default=None, max_length=500)
 
     @field_validator("word", "translation", mode="before")
     @classmethod
     def _strip_fields(cls, value: object) -> object:
         return value.strip() if isinstance(value, str) else value
+
+    @field_validator("context_sentence", mode="before")
+    @classmethod
+    def _normalize_context_sentence(cls, value: object) -> object:
+        if not isinstance(value, str):
+            return value
+        stripped = value.strip()
+        return stripped if stripped else None
 
 
 class VocabItemResponse(BaseModel):
@@ -25,6 +34,7 @@ class VocabItemResponse(BaseModel):
     user_id: UUID
     word: str
     translation: str
+    context_sentence: str | None = None
     stability: float
     difficulty_fsrs: float
     easiness_factor: float
@@ -60,3 +70,8 @@ class VocabReviewResponse(BaseModel):
     algorithm: SrsAlgorithmMode
     retrievability: float = Field(ge=0.0, le=1.0)
     scheduled_interval_days: int = Field(ge=0)
+    xp_awarded: int = Field(default=0, ge=0)
+    heart_restored: bool = False
+    hearts: int | None = Field(default=None, ge=0, le=5)
+    practice_reviews_today: int = Field(default=0, ge=0)
+    practice_heart_target: int = Field(default=3, ge=1)

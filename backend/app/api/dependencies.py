@@ -1,5 +1,6 @@
 import asyncio
 import contextlib
+import hmac
 import ipaddress
 import time
 from collections.abc import AsyncIterator
@@ -7,7 +8,7 @@ from typing import Annotated, Final, cast
 from uuid import UUID
 
 import jwt
-from fastapi import Depends, Header, Request
+from fastapi import Depends, Header, HTTPException, Request, status
 
 from app.api.rate_limit import SlidingWindowRateLimiter
 from app.application.context import AccessSession, ClientContext, Principal, signing_key
@@ -22,6 +23,7 @@ from app.application.runtime import (
 )
 from app.config import Settings, load_settings
 from app.errors import CatalogException, ErrorDetailItem
+from app.infrastructure.push import FcmClient
 
 _POOL_RECOVERY_COOLDOWN_SECONDS: Final[float] = 5.0
 
@@ -323,3 +325,32 @@ async def limit_heavy_user_requests(
         key=f"heavy:{principal.user_id}:{route_key}",
         max_requests=settings.rate_limit_heavy_max,
     )
+
+
+def get_fcm_client(request: Request) -> FcmClient:
+    client: object = getattr(request.app.state, "fcm_client", None)
+    if isinstance(client, FcmClient):
+        return client
+    created = FcmClient(get_settings(request))
+    request.app.state.fcm_client = created
+    return created
+
+
+FcmClientDep = Annotated[FcmClient, Depends(get_fcm_client)]
+
+
+def require_internal_cron_secret(
+    settings: AppSettings,
+    cron_secret: Annotated[str | None, Header(alias="X-Internal-Cron-Secret")] = None,
+) -> None:
+    configured = settings.internal_cron_secret.get_secret_value().strip()
+    provided = cron_secret.strip() if cron_secret is not None else ""
+    if (
+        not configured
+        or not provided
+        or not hmac.compare_digest(configured.encode("utf-8"), provided.encode("utf-8"))
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Forbidden",
+        )

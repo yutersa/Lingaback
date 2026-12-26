@@ -508,6 +508,8 @@ paths:
           $ref: '#/components/responses/BadRequestError'
         '401':
           $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
         '409':
           $ref: '#/components/responses/ConflictError'
         '422':
@@ -847,6 +849,42 @@ paths:
         '404':
           $ref: '#/components/responses/NotFoundError'
 
+  /api/v1/sync/offline-pack:
+    get:
+      tags: [Sync]
+      operationId: getOfflineSyncPack
+      summary: Download a personalized pack of exercises and reading passages for offline practice
+      parameters:
+        - name: exercise_limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 60
+            default: 40
+        - name: reading_limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 10
+            default: 5
+      responses:
+        '200':
+          description: Offline practice pack ready for local caching
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfflineSyncPackResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntityError'
+        '429':
+          $ref: '#/components/responses/TooManyRequestsError'
+
   /api/v1/sync/crdt:
     post:
       tags: [Sync]
@@ -1056,6 +1094,30 @@ paths:
         '401':
           $ref: '#/components/responses/UnauthorizedError'
 
+  /api/v1/notifications/dispatch:
+    post:
+      tags: [Notifications]
+      operationId: dispatchScheduledNotifications
+      summary: Dispatch timezone-aware streak-risk and due-vocabulary push notifications
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKeyHeader'
+        - name: X-Internal-Cron-Secret
+          in: header
+          required: true
+          description: Shared internal secret authorizing scheduled push dispatch
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Scheduled push notification evaluation completed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PushDispatchResponse'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
 components:
   securitySchemes:
     BearerAuth:
@@ -1119,6 +1181,12 @@ components:
             $ref: '#/components/schemas/ErrorResponse'
     UnauthorizedError:
       description: Missing, invalid, or expired authentication credentials
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    ForbiddenError:
+      description: Request lacks authorization for this internal operation
       content:
         application/json:
           schema:
@@ -1640,6 +1708,27 @@ components:
           type: string
           format: date-time
 
+    PushDispatchResponse:
+      type: object
+      required:
+        - evaluated_users
+        - streak_pushes_sent
+        - srs_pushes_sent
+        - invalid_tokens_removed
+      properties:
+        evaluated_users:
+          type: integer
+          minimum: 0
+        streak_pushes_sent:
+          type: integer
+          minimum: 0
+        srs_pushes_sent:
+          type: integer
+          minimum: 0
+        invalid_tokens_removed:
+          type: integer
+          minimum: 0
+
     CreateVocabItemRequest:
       type: object
       required: [word, translation]
@@ -1652,6 +1741,9 @@ components:
           type: string
           minLength: 1
           maxLength: 200
+        context_sentence:
+          type: [string, 'null']
+          maxLength: 500
 
     VocabItemResponse:
       type: object
@@ -1682,6 +1774,8 @@ components:
           type: string
         translation:
           type: string
+        context_sentence:
+          type: [string, 'null']
         stability:
           type: number
           format: double
@@ -1761,6 +1855,25 @@ components:
         scheduled_interval_days:
           type: integer
           minimum: 0
+        xp_awarded:
+          type: integer
+          minimum: 0
+          default: 0
+        heart_restored:
+          type: boolean
+          default: false
+        hearts:
+          type: [integer, 'null']
+          minimum: 0
+          maximum: 5
+        practice_reviews_today:
+          type: integer
+          minimum: 0
+          default: 0
+        practice_heart_target:
+          type: integer
+          minimum: 1
+          default: 3
 
     MatchingPayload:
       type: object
@@ -1996,6 +2109,9 @@ components:
           type: [string, 'null']
           maxLength: 64
         focus_interest:
+          type: [string, 'null']
+          maxLength: 64
+        grammar_topic_code:
           type: [string, 'null']
           maxLength: 64
 
@@ -2732,6 +2848,166 @@ components:
           items:
             $ref: '#/components/schemas/LeagueParticipantItem'
 
+    OfflineExercisePackItem:
+      type: object
+      required:
+        - id
+        - exercise_type
+        - topic
+        - question
+        - distractors
+        - options
+        - explanation_available
+        - selection_mode
+        - difficulty_elo
+        - cefr_level
+        - correct_answer
+        - acceptable_answers
+      properties:
+        id:
+          type: string
+          format: uuid
+        exercise_type:
+          $ref: '#/components/schemas/ExerciseType'
+        topic:
+          type: string
+        question:
+          type: string
+        distractors:
+          type: array
+          items:
+            type: string
+        options:
+          type: array
+          items:
+            type: string
+        matching:
+          anyOf:
+            - $ref: '#/components/schemas/MatchingPayload'
+            - type: 'null'
+        audio_text:
+          type: [string, 'null']
+        expected_text:
+          type: [string, 'null']
+        explanation_available:
+          type: boolean
+        explanation:
+          type: [string, 'null']
+        selection_mode:
+          type: string
+          enum: [single, multiple]
+        required_morpheme_suffix:
+          type: [string, 'null']
+        difficulty_elo:
+          type: integer
+          minimum: 100
+          maximum: 3000
+        cefr_level:
+          $ref: '#/components/schemas/CefrLevel'
+        correct_answer:
+          type: string
+        acceptable_answers:
+          type: array
+          items:
+            type: string
+
+    OfflineReadingPackItem:
+      type: object
+      required: [passage, answer_keys, explanations]
+      properties:
+        passage:
+          $ref: '#/components/schemas/ReadingPassageDetail'
+        answer_keys:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+        explanations:
+          type: object
+          additionalProperties:
+            type: [string, 'null']
+
+    OfflineSyncPackResponse:
+      type: object
+      required: [exercises, reading_passages, generated_at]
+      properties:
+        exercises:
+          type: array
+          items:
+            $ref: '#/components/schemas/OfflineExercisePackItem'
+        reading_passages:
+          type: array
+          items:
+            $ref: '#/components/schemas/OfflineReadingPackItem'
+        generated_at:
+          type: string
+          format: date-time
+
+    OfflineLessonAnswerItem:
+      type: object
+      required: [exercise_id, user_answer, response_time_seconds]
+      properties:
+        exercise_id:
+          type: string
+          format: uuid
+        user_answer:
+          type: string
+          maxLength: 500
+        response_time_seconds:
+          type: number
+          format: double
+          minimum: 0.0
+          maximum: 600.0
+        is_pronunciation:
+          type: boolean
+          default: false
+        accuracy_score:
+          type: [integer, 'null']
+          minimum: 0
+          maximum: 100
+
+    OfflineLessonSubmission:
+      type: object
+      required: [lesson_id, started_at, completed_at, answers]
+      properties:
+        lesson_id:
+          type: string
+          format: uuid
+        started_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time
+        answers:
+          type: array
+          minItems: 1
+          maxItems: 7
+          items:
+            $ref: '#/components/schemas/OfflineLessonAnswerItem'
+
+    OfflineReadingSubmission:
+      type: object
+      required: [session_id, passage_id, duration_seconds, answers]
+      properties:
+        session_id:
+          type: string
+          format: uuid
+        passage_id:
+          type: string
+          minLength: 1
+          maxLength: 64
+        duration_seconds:
+          type: integer
+          minimum: 0
+          maximum: 7200
+        answers:
+          type: array
+          maxItems: 40
+          items:
+            $ref: '#/components/schemas/ReadingAnswerInput'
+
     CrdtVocabUpdateItem:
       type: object
       required:
@@ -2756,6 +3032,9 @@ components:
           type: string
           minLength: 1
           maxLength: 200
+        context_sentence:
+          type: [string, 'null']
+          maxLength: 500
         stability:
           type: number
           format: double
@@ -2824,6 +3103,16 @@ components:
           maxItems: 500
           items:
             $ref: '#/components/schemas/CrdtVocabUpdateItem'
+        offline_lesson_submissions:
+          type: array
+          maxItems: 20
+          items:
+            $ref: '#/components/schemas/OfflineLessonSubmission'
+        offline_reading_submissions:
+          type: array
+          maxItems: 10
+          items:
+            $ref: '#/components/schemas/OfflineReadingSubmission'
 
     CrdtSyncResponse:
       type: object

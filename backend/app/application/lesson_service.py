@@ -1,6 +1,6 @@
 import hashlib
 import json
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime
 from typing import Final, cast
 from uuid import UUID
@@ -282,6 +282,78 @@ async def _resolve_effective_focus_interest(
     return preset.interest_codes[0] if preset.interest_codes else None
 
 
+def _select_lesson_exercises(
+    *,
+    user: UserRow,
+    interests: Sequence[str],
+    eligible_rows: Sequence[ExerciseRow],
+    targeted_rows: Sequence[ExerciseRow],
+    due_vocab_rows: Sequence[vocab_repo.VocabRow],
+    corridor_margin: int,
+    focus_interest: str | None,
+    seed: int,
+    recent_recency: Mapping[UUID, int],
+) -> list[ExerciseRow]:
+    lesson_size = FlowChannelLessonBuilder.k_lesson_exercise_count
+    builder = FlowChannelLessonBuilder()
+    domain_user = user_row_to_domain(user, interests)
+    due_vocab = [vocab_row_to_domain(row) for row in due_vocab_rows]
+    recent_ages = {str(ex_id): age for ex_id, age in recent_recency.items()}
+    by_id: dict[str, ExerciseRow] = {str(row.id): row for row in eligible_rows}
+    by_id.update({str(row.id): row for row in targeted_rows})
+
+    if targeted_rows:
+        if len(targeted_rows) >= lesson_size:
+            picked = builder.build_lesson(
+                user=domain_user,
+                candidate_pool=[exercise_row_to_domain(row) for row in targeted_rows],
+                due_vocab=due_vocab,
+                corridor_margin=corridor_margin,
+                focus_interest=focus_interest,
+                seed=seed,
+                recent_exercise_ages=recent_ages,
+            )
+            return [by_id[ex.id] for ex in picked]
+
+        ordered_targeted = sorted(
+            targeted_rows,
+            key=lambda row: (
+                1 if row.id in recent_recency else 0,
+                -recent_recency.get(row.id, 999),
+                abs(row.difficulty_elo - user.elo_rating),
+                row.id,
+            ),
+        )
+        targeted_ids = {row.id for row in ordered_targeted}
+        needed = lesson_size - len(ordered_targeted)
+        remaining_pool = [
+            exercise_row_to_domain(row)
+            for row in eligible_rows
+            if row.id not in targeted_ids
+        ]
+        topup = builder.build_lesson(
+            user=domain_user,
+            candidate_pool=remaining_pool,
+            due_vocab=due_vocab,
+            corridor_margin=corridor_margin,
+            focus_interest=focus_interest,
+            seed=seed,
+            recent_exercise_ages=recent_ages,
+        )
+        return [*ordered_targeted, *[by_id[ex.id] for ex in topup[:needed]]]
+
+    selected = builder.build_lesson(
+        user=domain_user,
+        candidate_pool=[exercise_row_to_domain(row) for row in eligible_rows],
+        due_vocab=due_vocab,
+        corridor_margin=corridor_margin,
+        focus_interest=focus_interest,
+        seed=seed,
+        recent_exercise_ages=recent_ages,
+    )
+    return [by_id[ex.id] for ex in selected]
+
+
 async def generate_lesson(
     conn: DbConnection,
     *,
@@ -301,10 +373,26 @@ async def generate_lesson(
         if user.subscription_tier != "premium" and user.hearts <= 0:
             raise CatalogException("LESSON_HEARTS_EXHAUSTED")
 
+        targeted_rows: list[ExerciseRow] = []
+        if body.grammar_topic_code is not None:
+            grammar_node = await lesson_repo.find_knowledge_node_by_code(
+                conn,
+                body.grammar_topic_code,
+            )
+            if grammar_node is None:
+                raise CatalogException("GRAMMAR_TOPIC_NOT_FOUND")
+            targeted_rows = list(
+                await lesson_repo.list_playable_exercises_for_grammar_node(
+                    conn,
+                    grammar_node.id,
+                )
+            )
+
         effective_focus = await _resolve_effective_focus_interest(conn, body)
         interests = await user_repo.get_user_interests(conn, user.id)
         eligible_rows = list(await lesson_repo.list_playable_exercises(conn))
-        if len(eligible_rows) < FlowChannelLessonBuilder.k_lesson_exercise_count:
+        total_available = len({row.id for row in eligible_rows} | {row.id for row in targeted_rows})
+        if total_available < FlowChannelLessonBuilder.k_lesson_exercise_count:
             raise CatalogException("LESSON_INSUFFICIENT_EXERCISES")
 
         due_rows, _ = await vocab_repo.list_vocab_items(
@@ -318,21 +406,20 @@ async def generate_lesson(
             conn,
             user_id=user.id,
         )
-        domain_exercises = [exercise_row_to_domain(row) for row in eligible_rows]
-        selected = FlowChannelLessonBuilder().build_lesson(
-            user=user_row_to_domain(user, interests),
-            candidate_pool=domain_exercises,
-            due_vocab=[vocab_row_to_domain(row) for row in due_rows],
+        selected_rows = _select_lesson_exercises(
+            user=user,
+            interests=interests,
+            eligible_rows=eligible_rows,
+            targeted_rows=targeted_rows,
+            due_vocab_rows=due_rows,
             corridor_margin=body.corridor_margin,
             focus_interest=effective_focus,
             seed=int(mutation_key.int & 0xFFFFFFFFFFFFFFFF),
-            recent_exercise_ages={str(ex_id): age for ex_id, age in recent_recency.items()},
+            recent_recency=recent_recency,
         )
-        if len(selected) < FlowChannelLessonBuilder.k_lesson_exercise_count:
+        if len(selected_rows) < FlowChannelLessonBuilder.k_lesson_exercise_count:
             raise CatalogException("LESSON_INSUFFICIENT_EXERCISES")
 
-        by_id = {str(row.id): row for row in eligible_rows}
-        selected_rows = [by_id[ex.id] for ex in selected]
         initial_hearts = 5 if user.subscription_tier == "premium" else user.hearts
         session = await lesson_repo.create_lesson_session(
             conn,

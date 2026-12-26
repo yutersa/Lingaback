@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.schemas.common import CefrLevel, ExerciseSummary, LessonState
 
@@ -39,6 +39,15 @@ class GenerateLessonRequest(BaseModel):
     corridor_margin: int = Field(default=100, ge=20, le=500)
     preset_id: str | None = Field(default=None, max_length=64)
     focus_interest: str | None = Field(default=None, max_length=64)
+    grammar_topic_code: str | None = Field(default=None, max_length=64)
+
+    @field_validator("grammar_topic_code", mode="before")
+    @classmethod
+    def _normalize_grammar_topic_code(cls, value: object) -> object:
+        if not isinstance(value, str):
+            return value
+        stripped = value.strip()
+        return stripped if stripped else None
 
 
 class LessonSessionResponse(BaseModel):

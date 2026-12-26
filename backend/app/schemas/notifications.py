@@ -32,3 +32,12 @@ class PushDeviceResponse(BaseModel):
     locale: str
     notifications_enabled: bool
     updated_at: datetime
+
+
+class PushDispatchResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    evaluated_users: int = Field(ge=0)
+    streak_pushes_sent: int = Field(ge=0)
+    srs_pushes_sent: int = Field(ge=0)
+    invalid_tokens_removed: int = Field(ge=0)

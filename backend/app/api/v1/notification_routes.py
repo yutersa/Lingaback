@@ -1,10 +1,21 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Path, Response, status
+from fastapi import APIRouter, Depends, Header, Path, Response, status
 
-from app.api.dependencies import AppSettings, AuthUser, Db, MutationKey
+from app.api.dependencies import (
+    AppSettings,
+    AuthUser,
+    Db,
+    FcmClientDep,
+    MutationKey,
+    require_internal_cron_secret,
+)
 from app.application import notification_service
-from app.schemas.notifications import PushDeviceResponse, RegisterPushDeviceRequest
+from app.schemas.notifications import (
+    PushDeviceResponse,
+    PushDispatchResponse,
+    RegisterPushDeviceRequest,
+)
 
 router = APIRouter(prefix="/api/v1/notifications", tags=["Notifications"])
 
@@ -52,3 +63,24 @@ async def unregister_push_device_route(
         mutation_key=mutation_key,
     )
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.post(
+    "/dispatch",
+    status_code=status.HTTP_200_OK,
+    operation_id="dispatchScheduledNotifications",
+    response_model=PushDispatchResponse,
+    dependencies=[Depends(require_internal_cron_secret)],
+)
+async def dispatch_scheduled_notifications_route(
+    conn: Db,
+    settings: AppSettings,
+    fcm_client: FcmClientDep,
+    idempotency_key: Annotated[str | None, Header(alias="Idempotency-Key")] = None,
+) -> PushDispatchResponse:
+    del idempotency_key
+    return await notification_service.dispatch_scheduled_notifications(
+        conn,
+        settings=settings,
+        client=fcm_client,
+    )

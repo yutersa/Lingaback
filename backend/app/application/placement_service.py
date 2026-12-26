@@ -169,6 +169,33 @@ def _reconstruct_placement_state(
 
 
 _PLACEMENT_RETAKE_COOLDOWN: Final[timedelta] = timedelta(hours=24)
+_SEED_MASTERY_ONE_BELOW: Final[float] = 0.70
+_SEED_MASTERY_TWO_PLUS_BELOW: Final[float] = 0.85
+
+
+async def _seed_grammar_mastery_for_cefr(
+    conn: DbConnection,
+    *,
+    user_id: UUID,
+    cefr_level: DomainCefrLevel,
+) -> None:
+    if cefr_level.difficulty_tier <= 0:
+        return
+    nodes = await lesson_repo.list_knowledge_nodes(conn)
+    mastery_by_node_id: dict[UUID, float] = {}
+    for node in nodes:
+        node_level = DomainCefrLevel(node.cefr_level.lower())
+        gap = cefr_level.difficulty_tier - node_level.difficulty_tier
+        if gap == 1:
+            mastery_by_node_id[node.id] = _SEED_MASTERY_ONE_BELOW
+        elif gap >= 2:
+            mastery_by_node_id[node.id] = _SEED_MASTERY_TWO_PLUS_BELOW
+    if mastery_by_node_id:
+        await lesson_repo.seed_user_knowledge_mastery_floor(
+            conn,
+            user_id=user_id,
+            mastery_by_node_id=mastery_by_node_id,
+        )
 
 
 async def start_placement_test(
@@ -393,6 +420,11 @@ async def submit_placement_answer(
                 elo_rating=updated_user.elo_rating,
                 current_level=updated_user.current_level.label,
                 calibration_exercises_completed=updated_user.calibration_exercises_completed,
+            )
+            await _seed_grammar_mastery_for_cefr(
+                conn,
+                user_id=user.id,
+                cefr_level=updated_user.current_level,
             )
 
         return _build_placement_response(

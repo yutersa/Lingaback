@@ -4,7 +4,7 @@ import logging
 from collections.abc import AsyncGenerator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
-from typing import Final, Literal
+from typing import Final, Literal, cast
 
 from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
@@ -22,13 +22,19 @@ from app.api.errors import (
 )
 from app.api.rate_limit import SlidingWindowRateLimiter
 from app.api.v1.router import register_v1_routes
+from app.application import notification_service
 from app.application.runtime import (
+    AppDbPool,
+    acquire_database_connection,
     close_database_pool,
+    is_database_pool,
     open_database_pool,
     ping_database,
+    release_database_connection,
 )
 from app.config import Settings, load_settings
-from app.errors import CatalogException, ErrorDetailItem, load_catalog
+from app.errors import CatalogException, ErrorDetailItem, ErrorResponse, load_catalog
+from app.infrastructure.push import FcmClient
 
 _LOGGER = logging.getLogger("yazykoved.api")
 _READINESS_TIMEOUT_SECONDS: Final[float] = 5.0
@@ -69,6 +75,20 @@ async def _validation_exception_handler(request: Request, exc: Exception) -> JSO
 
 async def _http_exception_handler(request: Request, exc: Exception) -> JSONResponse:
     if isinstance(exc, StarletteHTTPException):
+        if exc.status_code == 403:
+            trace_id = request_trace_id(request)
+            body = ErrorResponse(
+                error_code="FORBIDDEN",
+                message="Forbidden",
+                details=[],
+                trace_id=trace_id,
+                timestamp=datetime.now(UTC),
+            )
+            return JSONResponse(
+                status_code=403,
+                content=body.model_dump(mode="json"),
+                headers={REQUEST_ID_HEADER: trace_id},
+            )
         if exc.status_code == 404:
             return error_response(request, "ROUTE_NOT_FOUND")
         if exc.status_code == 405:
@@ -81,6 +101,34 @@ async def _unhandled_exception_handler(request: Request, exc: Exception) -> JSON
     return error_response(request, "INTERNAL_SERVER_ERROR")
 
 
+async def _push_scheduler_loop(app: FastAPI, *, interval_seconds: int) -> None:
+    while True:
+        await asyncio.sleep(interval_seconds)
+        pool_obj: object = getattr(app.state, "db_pool", None)
+        if not is_database_pool(pool_obj):
+            continue
+        pool = cast("AppDbPool", pool_obj)
+        settings = cast("Settings", app.state.settings)
+        fcm_client = cast("FcmClient", app.state.fcm_client)
+        try:
+            conn = await acquire_database_connection(
+                pool,
+                timeout_seconds=settings.db_acquire_timeout_seconds,
+            )
+            try:
+                await notification_service.dispatch_scheduled_notifications(
+                    conn,
+                    settings=settings,
+                    client=fcm_client,
+                )
+            finally:
+                await release_database_connection(pool, conn)
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            _LOGGER.exception("Scheduled push notification dispatch failed")
+
+
 def _build_lifespan(
     override_settings: Settings | None,
 ) -> Callable[[FastAPI], contextlib.AbstractAsyncContextManager[None]]:
@@ -91,6 +139,7 @@ def _build_lifespan(
         logging.basicConfig(level=getattr(logging, active_settings.log_level, logging.INFO))
         app.state.settings = active_settings
         app.state.error_catalog = load_catalog(active_settings.error_catalog_path)
+        app.state.fcm_client = FcmClient(active_settings)
         app.state.rate_limiter = SlidingWindowRateLimiter(
             max_keys=active_settings.rate_limit_max_keys,
         )
@@ -108,9 +157,22 @@ def _build_lifespan(
                 _LOGGER.warning("Database pool unavailable during startup; continuing degraded")
                 app.state.db_pool = None
 
+        scheduler_task: asyncio.Task[None] | None = None
+        if active_settings.push_scheduler_interval_seconds > 0:
+            scheduler_task = asyncio.create_task(
+                _push_scheduler_loop(
+                    app,
+                    interval_seconds=active_settings.push_scheduler_interval_seconds,
+                )
+            )
+
         try:
             yield
         finally:
+            if scheduler_task is not None:
+                scheduler_task.cancel()
+                with contextlib.suppress(asyncio.CancelledError):
+                    await scheduler_task
             active_pool: object = getattr(app.state, "db_pool", None)
             await close_database_pool(active_pool)
             app.state.db_pool = None
@@ -160,6 +222,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         openapi_url=None if is_prod else "/openapi.json",
     )
     app.state.settings = base_settings
+    app.state.fcm_client = FcmClient(base_settings)
     app.state.db_pool = None
     app.state.db_pool_lock = asyncio.Lock()
     app.state.db_pool_last_attempt = 0.0

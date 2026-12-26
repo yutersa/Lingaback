@@ -122,6 +122,11 @@ CREATE TABLE users (
     timezone VARCHAR(64) NOT NULL DEFAULT 'UTC' CHECK (btrim(timezone) <> '' AND char_length(timezone) <= 64),
     email_verified_at TIMESTAMPTZ,
     timezone_updated_at TIMESTAMPTZ,
+    last_streak_push_date DATE,
+    last_srs_push_date DATE,
+    vocab_practice_date DATE,
+    vocab_reviews_today SMALLINT NOT NULL DEFAULT 0 CHECK (vocab_reviews_today >= 0),
+    vocab_hearts_earned_today SMALLINT NOT NULL DEFAULT 0 CHECK (vocab_hearts_earned_today >= 0),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -188,6 +193,7 @@ CREATE TABLE vocab_items (
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     word VARCHAR(120) NOT NULL CHECK (btrim(word) <> ''),
     translation VARCHAR(200) NOT NULL CHECK (btrim(translation) <> ''),
+    context_sentence TEXT CHECK (context_sentence IS NULL OR char_length(context_sentence) <= 500),
     stability DOUBLE PRECISION NOT NULL DEFAULT 0.4 CHECK (stability > 0.0 AND stability <= 36500.0),
     difficulty_fsrs DOUBLE PRECISION NOT NULL DEFAULT 5.0 CHECK (difficulty_fsrs BETWEEN 1.0 AND 10.0),
     easiness_factor DOUBLE PRECISION NOT NULL DEFAULT 2.5 CHECK (easiness_factor >= 1.3 AND easiness_factor <= 10.0),

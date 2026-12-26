@@ -30,6 +30,18 @@ _SQL_LIST_PLAYABLE_EXERCISES: Final[str] = (
     "ORDER BY difficulty_elo ASC, id ASC"
 )
 
+_SQL_LIST_PLAYABLE_EXERCISES_FOR_NODE: Final[str] = (
+    "SELECT e.id, e.exercise_type::text AS exercise_type, e.topic, e.question, "
+    "e.correct_answer, e.acceptable_answers, e.distractors, e.options, e.matching_pairs, "
+    "e.audio_text, e.explanation, e.selection_mode, e.interest_codes, e.subtopics, "
+    "e.requires_passage, e.requires_media, e.source_ref, e.required_morpheme_suffix, "
+    "e.difficulty_elo, e.cefr_level::text AS cefr_level "
+    "FROM exercises e "
+    "JOIN exercise_knowledge_nodes ekn ON ekn.exercise_id = e.id "
+    "WHERE ekn.node_id = $1 AND NOT e.requires_passage AND NOT e.requires_media "
+    "ORDER BY e.difficulty_elo ASC, e.id ASC"
+)
+
 _SQL_INSERT_PLACEMENT: Final[str] = (
     "INSERT INTO placement_sessions "
     "(id, user_id, total_questions, current_estimated_elo, current_target_difficulty) "
@@ -274,6 +286,49 @@ async def list_playable_exercises(conn: DbConnection) -> tuple[ExerciseRow, ...]
     return tuple(_map_exercise(row) for row in rows)
 
 
+async def find_knowledge_node_by_code(
+    conn: DbConnection,
+    code: str,
+) -> KnowledgeNodeRow | None:
+    row = await conn.fetchrow(
+        "SELECT id, code, title, cefr_level::text AS cefr_level "
+        "FROM knowledge_nodes WHERE code = $1",
+        code,
+    )
+    return _map_knowledge_node(row) if row is not None else None
+
+
+async def list_playable_exercises_for_grammar_node(
+    conn: DbConnection,
+    node_id: UUID,
+) -> tuple[ExerciseRow, ...]:
+    rows = await conn.fetch(_SQL_LIST_PLAYABLE_EXERCISES_FOR_NODE, node_id)
+    return tuple(_map_exercise(row) for row in rows)
+
+
+def _record_min_recency(recency: dict[UUID, int], exercise_id: UUID, age: int) -> None:
+    prev = recency.get(exercise_id)
+    if prev is None or age < prev:
+        recency[exercise_id] = age
+
+
+def _merge_placement_recency(
+    recency: dict[UUID, int],
+    placement_rows: Sequence[asyncpg.Record],
+) -> None:
+    for age, p_row in enumerate(placement_rows):
+        history = req_json_object_tuple(p_row, "answers_history")
+        for entry in history:
+            raw_id = entry.get("exercise_id")
+            if not isinstance(raw_id, str):
+                continue
+            try:
+                eid = UUID(raw_id)
+            except ValueError:
+                continue
+            _record_min_recency(recency, eid, age)
+
+
 async def get_recent_user_exercise_recency(
     conn: DbConnection,
     *,
@@ -312,10 +367,7 @@ async def get_recent_user_exercise_recency(
         for item_row in item_rows:
             lid = req_uuid(item_row, "lesson_id")
             eid = req_uuid(item_row, "exercise_id")
-            age = lesson_rank.get(lid, limit_lessons)
-            prev = recency.get(eid)
-            if prev is None or age < prev:
-                recency[eid] = age
+            _record_min_recency(recency, eid, lesson_rank.get(lid, limit_lessons))
 
     if before is None:
         placement_rows = await conn.fetch(
@@ -334,19 +386,7 @@ async def get_recent_user_exercise_recency(
             limit_placements,
             before,
         )
-    for age, p_row in enumerate(placement_rows):
-        history = req_json_object_tuple(p_row, "answers_history")
-        for entry in history:
-            raw_id = entry.get("exercise_id")
-            if not isinstance(raw_id, str):
-                continue
-            try:
-                eid = UUID(raw_id)
-            except ValueError:
-                continue
-            prev = recency.get(eid)
-            if prev is None or age < prev:
-                recency[eid] = age
+    _merge_placement_recency(recency, placement_rows)
 
     return recency
 
@@ -369,7 +409,7 @@ async def has_recent_completed_placement(
     return bool(exists)
 
 
-async def _list_knowledge_nodes(conn: DbConnection) -> tuple[KnowledgeNodeRow, ...]:
+async def list_knowledge_nodes(conn: DbConnection) -> tuple[KnowledgeNodeRow, ...]:
     rows = await conn.fetch(
         "SELECT id, code, title, cefr_level::text AS cefr_level "
         "FROM knowledge_nodes ORDER BY id ASC"
@@ -408,10 +448,28 @@ async def load_grammar_graph_rows(
     conn: DbConnection,
     user_id: UUID,
 ) -> tuple[tuple[KnowledgeNodeRow, ...], tuple[KnowledgePrerequisiteRow, ...], dict[UUID, float]]:
-    nodes = await _list_knowledge_nodes(conn)
+    nodes = await list_knowledge_nodes(conn)
     prereqs = await _list_knowledge_prerequisites(conn)
     mastery_by_id = await _get_user_knowledge_mastery(conn, user_id)
     return nodes, prereqs, mastery_by_id
+
+
+async def seed_user_knowledge_mastery_floor(
+    conn: DbConnection,
+    *,
+    user_id: UUID,
+    mastery_by_node_id: Mapping[UUID, float],
+) -> None:
+    if not mastery_by_node_id:
+        return
+    await conn.executemany(
+        "INSERT INTO user_knowledge_mastery (user_id, node_id, mastery, updated_at) "
+        "VALUES ($1, $2, $3, NOW()) "
+        "ON CONFLICT (user_id, node_id) DO UPDATE "
+        "SET mastery = GREATEST(user_knowledge_mastery.mastery, EXCLUDED.mastery), "
+        "updated_at = NOW()",
+        [(user_id, node_id, mastery) for node_id, mastery in mastery_by_node_id.items()],
+    )
 
 
 async def _upsert_user_knowledge_mastery(

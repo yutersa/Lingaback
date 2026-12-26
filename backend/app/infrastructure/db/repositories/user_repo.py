@@ -33,7 +33,8 @@ _SQL_INSERT_USER: Final[str] = (
     "current_streak, longest_streak, last_activity_date, streak_freezes, "
     "subscription_tier::text AS subscription_tier, "
     "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at, "
-    "email_verified_at, timezone_updated_at"
+    "email_verified_at, timezone_updated_at, last_streak_push_date, last_srs_push_date, "
+    "vocab_practice_date, vocab_reviews_today, vocab_hearts_earned_today"
 )
 
 _SQL_GET_USER_BY_ID: Final[str] = (
@@ -43,7 +44,8 @@ _SQL_GET_USER_BY_ID: Final[str] = (
     "current_streak, longest_streak, last_activity_date, streak_freezes, "
     "subscription_tier::text AS subscription_tier, "
     "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at, "
-    "email_verified_at, timezone_updated_at "
+    "email_verified_at, timezone_updated_at, last_streak_push_date, last_srs_push_date, "
+    "vocab_practice_date, vocab_reviews_today, vocab_hearts_earned_today "
     "FROM users WHERE id = $1"
 )
 
@@ -54,7 +56,8 @@ _SQL_GET_USER_BY_EMAIL: Final[str] = (
     "current_streak, longest_streak, last_activity_date, streak_freezes, "
     "subscription_tier::text AS subscription_tier, "
     "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at, "
-    "email_verified_at, timezone_updated_at "
+    "email_verified_at, timezone_updated_at, last_streak_push_date, last_srs_push_date, "
+    "vocab_practice_date, vocab_reviews_today, vocab_hearts_earned_today "
     "FROM users WHERE email = $1"
 )
 
@@ -65,7 +68,8 @@ _SQL_LOCK_USER: Final[str] = (
     "current_streak, longest_streak, last_activity_date, streak_freezes, "
     "subscription_tier::text AS subscription_tier, "
     "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at, "
-    "email_verified_at, timezone_updated_at "
+    "email_verified_at, timezone_updated_at, last_streak_push_date, last_srs_push_date, "
+    "vocab_practice_date, vocab_reviews_today, vocab_hearts_earned_today "
     "FROM users WHERE id = $1 FOR NO KEY UPDATE"
 )
 
@@ -80,7 +84,8 @@ _SQL_UPDATE_ELO: Final[str] = (
     "current_streak, longest_streak, last_activity_date, streak_freezes, "
     "subscription_tier::text AS subscription_tier, "
     "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at, "
-    "email_verified_at, timezone_updated_at"
+    "email_verified_at, timezone_updated_at, last_streak_push_date, last_srs_push_date, "
+    "vocab_practice_date, vocab_reviews_today, vocab_hearts_earned_today"
 )
 
 _SQL_UPDATE_HEARTS: Final[str] = (
@@ -93,7 +98,8 @@ _SQL_UPDATE_HEARTS: Final[str] = (
     "current_streak, longest_streak, last_activity_date, streak_freezes, "
     "subscription_tier::text AS subscription_tier, "
     "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at, "
-    "email_verified_at, timezone_updated_at"
+    "email_verified_at, timezone_updated_at, last_streak_push_date, last_srs_push_date, "
+    "vocab_practice_date, vocab_reviews_today, vocab_hearts_earned_today"
 )
 
 _SQL_UPDATE_STREAK: Final[str] = (
@@ -107,7 +113,24 @@ _SQL_UPDATE_STREAK: Final[str] = (
     "current_streak, longest_streak, last_activity_date, streak_freezes, "
     "subscription_tier::text AS subscription_tier, "
     "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at, "
-    "email_verified_at, timezone_updated_at"
+    "email_verified_at, timezone_updated_at, last_streak_push_date, last_srs_push_date, "
+    "vocab_practice_date, vocab_reviews_today, vocab_hearts_earned_today"
+)
+
+_SQL_UPDATE_VOCAB_PRACTICE: Final[str] = (
+    "UPDATE users "
+    "SET vocab_practice_date = $2, vocab_reviews_today = $3, "
+    "vocab_hearts_earned_today = $4, hearts = $5, last_heart_regen_at = $6, "
+    "updated_at = NOW() "
+    "WHERE id = $1 "
+    "RETURNING id, email, password_hash, display_name, native_language, target_language, "
+    "current_level::text AS current_level, elo_rating, calibration_exercises_completed, "
+    "hearts, last_heart_regen_at, gems, total_xp, daily_xp_earned, daily_goal_xp, "
+    "current_streak, longest_streak, last_activity_date, streak_freezes, "
+    "subscription_tier::text AS subscription_tier, "
+    "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at, "
+    "email_verified_at, timezone_updated_at, last_streak_push_date, last_srs_push_date, "
+    "vocab_practice_date, vocab_reviews_today, vocab_hearts_earned_today"
 )
 
 _SQL_UPDATE_PROFILE: Final[str] = (
@@ -122,7 +145,8 @@ _SQL_UPDATE_PROFILE: Final[str] = (
     "current_streak, longest_streak, last_activity_date, streak_freezes, "
     "subscription_tier::text AS subscription_tier, "
     "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at, "
-    "email_verified_at, timezone_updated_at"
+    "email_verified_at, timezone_updated_at, last_streak_push_date, last_srs_push_date, "
+    "vocab_practice_date, vocab_reviews_today, vocab_hearts_earned_today"
 )
 
 _SQL_RESET_AUTH_AND_VERIFY_EMAIL: Final[str] = (
@@ -137,7 +161,8 @@ _SQL_RESET_AUTH_AND_VERIFY_EMAIL: Final[str] = (
     "current_streak, longest_streak, last_activity_date, streak_freezes, "
     "subscription_tier::text AS subscription_tier, "
     "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at, "
-    "email_verified_at, timezone_updated_at"
+    "email_verified_at, timezone_updated_at, last_streak_push_date, last_srs_push_date, "
+    "vocab_practice_date, vocab_reviews_today, vocab_hearts_earned_today"
 )
 
 
@@ -169,12 +194,29 @@ class UserRow:
     updated_at: datetime
     email_verified_at: datetime | None = None
     timezone_updated_at: datetime | None = None
+    last_streak_push_date: date | None = None
+    last_srs_push_date: date | None = None
+    vocab_practice_date: date | None = None
+    vocab_reviews_today: int = 0
+    vocab_hearts_earned_today: int = 0
 
 
 def _opt_present_datetime(record: asyncpg.Record, field: str) -> datetime | None:
     if field not in record:
         return None
     return opt_datetime(record, field)
+
+
+def _opt_present_date(record: asyncpg.Record, field: str) -> date | None:
+    if field not in record:
+        return None
+    return opt_date(record, field)
+
+
+def _opt_present_int(record: asyncpg.Record, field: str, default: int = 0) -> int:
+    if field not in record:
+        return default
+    return req_int(record, field)
 
 
 def _map_user(record: asyncpg.Record) -> UserRow:
@@ -205,6 +247,11 @@ def _map_user(record: asyncpg.Record) -> UserRow:
         updated_at=req_datetime(record, "updated_at"),
         email_verified_at=_opt_present_datetime(record, "email_verified_at"),
         timezone_updated_at=_opt_present_datetime(record, "timezone_updated_at"),
+        last_streak_push_date=_opt_present_date(record, "last_streak_push_date"),
+        last_srs_push_date=_opt_present_date(record, "last_srs_push_date"),
+        vocab_practice_date=_opt_present_date(record, "vocab_practice_date"),
+        vocab_reviews_today=_opt_present_int(record, "vocab_reviews_today", 0),
+        vocab_hearts_earned_today=_opt_present_int(record, "vocab_hearts_earned_today", 0),
     )
 
 
@@ -379,6 +426,30 @@ async def update_user_streak_and_activity(
         current_streak,
         longest_streak,
         last_activity_date,
+    )
+    if row is None:
+        raise CatalogException("USER_NOT_FOUND")
+    return _map_user(row)
+
+
+async def update_user_vocab_practice_and_hearts(
+    conn: DbConnection,
+    *,
+    user_id: UUID,
+    vocab_practice_date: date,
+    vocab_reviews_today: int,
+    vocab_hearts_earned_today: int,
+    hearts: int,
+    last_heart_regen_at: datetime | None,
+) -> UserRow:
+    row = await conn.fetchrow(
+        _SQL_UPDATE_VOCAB_PRACTICE,
+        user_id,
+        vocab_practice_date,
+        vocab_reviews_today,
+        vocab_hearts_earned_today,
+        hearts,
+        last_heart_regen_at,
     )
     if row is None:
         raise CatalogException("USER_NOT_FOUND")

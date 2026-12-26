@@ -10,6 +10,7 @@ from app.errors import CatalogException
 from app.infrastructure.db.pool import DbConnection
 from app.infrastructure.db.repositories.row_codec import (
     opt_datetime,
+    opt_str,
     req_bool,
     req_datetime,
     req_float,
@@ -19,47 +20,47 @@ from app.infrastructure.db.repositories.row_codec import (
 )
 
 _SQL_LIST_ALL: Final[str] = (
-    "SELECT id, user_id, word, translation, stability, difficulty_fsrs, easiness_factor, "
-    "interval_days, repetition, lapse_count, consecutive_failures, is_leech, "
+    "SELECT id, user_id, word, translation, context_sentence, stability, difficulty_fsrs, "
+    "easiness_factor, interval_days, repetition, lapse_count, consecutive_failures, is_leech, "
     "last_reviewed_at, next_review_at, updated_at "
     "FROM vocab_items WHERE user_id = $1 "
     "ORDER BY next_review_at ASC, id ASC LIMIT $2 OFFSET $3"
 )
 
 _SQL_LIST_DUE: Final[str] = (
-    "SELECT id, user_id, word, translation, stability, difficulty_fsrs, easiness_factor, "
-    "interval_days, repetition, lapse_count, consecutive_failures, is_leech, "
+    "SELECT id, user_id, word, translation, context_sentence, stability, difficulty_fsrs, "
+    "easiness_factor, interval_days, repetition, lapse_count, consecutive_failures, is_leech, "
     "last_reviewed_at, next_review_at, updated_at "
     "FROM vocab_items WHERE user_id = $1 AND next_review_at <= $2 "
     "ORDER BY next_review_at ASC, id ASC LIMIT $3 OFFSET $4"
 )
 
 _SQL_GET_ITEM: Final[str] = (
-    "SELECT id, user_id, word, translation, stability, difficulty_fsrs, easiness_factor, "
-    "interval_days, repetition, lapse_count, consecutive_failures, is_leech, "
+    "SELECT id, user_id, word, translation, context_sentence, stability, difficulty_fsrs, "
+    "easiness_factor, interval_days, repetition, lapse_count, consecutive_failures, is_leech, "
     "last_reviewed_at, next_review_at, updated_at "
     "FROM vocab_items WHERE user_id = $1 AND id = $2"
 )
 
 _SQL_GET_ITEM_LOCK: Final[str] = (
-    "SELECT id, user_id, word, translation, stability, difficulty_fsrs, easiness_factor, "
-    "interval_days, repetition, lapse_count, consecutive_failures, is_leech, "
+    "SELECT id, user_id, word, translation, context_sentence, stability, difficulty_fsrs, "
+    "easiness_factor, interval_days, repetition, lapse_count, consecutive_failures, is_leech, "
     "last_reviewed_at, next_review_at, updated_at "
     "FROM vocab_items WHERE user_id = $1 AND id = $2 FOR UPDATE"
 )
 
 _SQL_GET_BY_LOWER_WORDS: Final[str] = (
-    "SELECT id, user_id, word, translation, stability, difficulty_fsrs, easiness_factor, "
-    "interval_days, repetition, lapse_count, consecutive_failures, is_leech, "
+    "SELECT id, user_id, word, translation, context_sentence, stability, difficulty_fsrs, "
+    "easiness_factor, interval_days, repetition, lapse_count, consecutive_failures, is_leech, "
     "last_reviewed_at, next_review_at, updated_at "
     "FROM vocab_items WHERE user_id = $1 AND LOWER(word) = ANY($2::varchar[])"
 )
 
 _SQL_INSERT_ITEM: Final[str] = (
-    "INSERT INTO vocab_items (id, user_id, word, translation) "
-    "VALUES ($1, $2, $3, $4) "
-    "RETURNING id, user_id, word, translation, stability, difficulty_fsrs, easiness_factor, "
-    "interval_days, repetition, lapse_count, consecutive_failures, is_leech, "
+    "INSERT INTO vocab_items (id, user_id, word, translation, context_sentence) "
+    "VALUES ($1, $2, $3, $4, $5) "
+    "RETURNING id, user_id, word, translation, context_sentence, stability, difficulty_fsrs, "
+    "easiness_factor, interval_days, repetition, lapse_count, consecutive_failures, is_leech, "
     "last_reviewed_at, next_review_at, updated_at"
 )
 
@@ -70,19 +71,21 @@ _SQL_UPDATE_REVIEW: Final[str] = (
     "consecutive_failures = $9, is_leech = $10, last_reviewed_at = $11, "
     "next_review_at = $12, updated_at = $13 "
     "WHERE user_id = $1 AND id = $2 "
-    "RETURNING id, user_id, word, translation, stability, difficulty_fsrs, easiness_factor, "
-    "interval_days, repetition, lapse_count, consecutive_failures, is_leech, "
+    "RETURNING id, user_id, word, translation, context_sentence, stability, difficulty_fsrs, "
+    "easiness_factor, interval_days, repetition, lapse_count, consecutive_failures, is_leech, "
     "last_reviewed_at, next_review_at, updated_at"
 )
 
 _SQL_UPSERT_CRDT_BODY: Final[str] = (
     "INSERT INTO vocab_items "
-    "(id, user_id, word, translation, stability, difficulty_fsrs, easiness_factor, "
-    "interval_days, repetition, lapse_count, consecutive_failures, is_leech, "
-    "last_reviewed_at, next_review_at, updated_at) "
-    "VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15) "
+    "(id, user_id, word, translation, context_sentence, stability, difficulty_fsrs, "
+    "easiness_factor, interval_days, repetition, lapse_count, consecutive_failures, "
+    "is_leech, last_reviewed_at, next_review_at, updated_at) "
+    "VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16) "
     "ON CONFLICT (user_id, LOWER(word)) DO UPDATE SET "
     "translation = EXCLUDED.translation, "
+    "context_sentence = COALESCE("
+    "NULLIF(EXCLUDED.context_sentence, ''), vocab_items.context_sentence), "
     "stability = EXCLUDED.stability, "
     "difficulty_fsrs = EXCLUDED.difficulty_fsrs, "
     "easiness_factor = EXCLUDED.easiness_factor, "
@@ -113,6 +116,7 @@ class VocabCrdtUpsertParams:
     last_reviewed_at: datetime | None
     next_review_at: datetime
     updated_at: datetime
+    context_sentence: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -132,6 +136,16 @@ class VocabRow:
     last_reviewed_at: datetime | None
     next_review_at: datetime
     updated_at: datetime
+    context_sentence: str | None = None
+
+
+VocabItemRow = VocabRow
+
+
+def _opt_present_str(record: asyncpg.Record, field: str) -> str | None:
+    if field not in record:
+        return None
+    return opt_str(record, field)
 
 
 def _map_vocab(record: asyncpg.Record) -> VocabRow:
@@ -140,6 +154,7 @@ def _map_vocab(record: asyncpg.Record) -> VocabRow:
         user_id=req_uuid(record, "user_id"),
         word=req_str(record, "word"),
         translation=req_str(record, "translation"),
+        context_sentence=_opt_present_str(record, "context_sentence"),
         stability=req_float(record, "stability"),
         difficulty_fsrs=req_float(record, "difficulty_fsrs"),
         easiness_factor=req_float(record, "easiness_factor"),
@@ -226,6 +241,7 @@ async def upsert_vocab_crdt_batch(
                 user_id,
                 item.word,
                 item.translation,
+                item.context_sentence,
                 item.stability,
                 item.difficulty_fsrs,
                 item.easiness_factor,
@@ -249,11 +265,19 @@ async def create_vocab_item(
     user_id: UUID,
     word: str,
     translation: str,
+    context_sentence: str | None = None,
     vocab_id: UUID | None = None,
 ) -> VocabRow:
     target_id = vocab_id if vocab_id is not None else uuid7()
     try:
-        row = await conn.fetchrow(_SQL_INSERT_ITEM, target_id, user_id, word, translation)
+        row = await conn.fetchrow(
+            _SQL_INSERT_ITEM,
+            target_id,
+            user_id,
+            word,
+            translation,
+            context_sentence,
+        )
     except asyncpg.UniqueViolationError as exc:
         raise CatalogException("VOCAB_ALREADY_EXISTS") from exc
     if row is None:
