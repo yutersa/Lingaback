@@ -2644,6 +2644,84 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Без сети · доступно {exercises} заданий и {passages} текстов'**
   String syncOfflinePackAvailable(int exercises, int passages);
+
+  /// No description provided for @vocabSuggestionsTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Варианты перевода'**
+  String get vocabSuggestionsTitle;
+
+  /// No description provided for @vocabSuggestionsSearching.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подбираем значения…'**
+  String get vocabSuggestionsSearching;
+
+  /// No description provided for @vocabSuggestionsMoreOnline.
+  ///
+  /// In ru, this message translates to:
+  /// **'Найти ещё онлайн'**
+  String get vocabSuggestionsMoreOnline;
+
+  /// No description provided for @vocabSuggestionsEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не нашли готовых вариантов — введите свой перевод'**
+  String get vocabSuggestionsEmpty;
+
+  /// No description provided for @vocabSuggestionsLemmaHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Базовая форма: {lemma}'**
+  String vocabSuggestionsLemmaHint(String lemma);
+
+  /// No description provided for @vocabPosNoun.
+  ///
+  /// In ru, this message translates to:
+  /// **'сущ.'**
+  String get vocabPosNoun;
+
+  /// No description provided for @vocabPosVerb.
+  ///
+  /// In ru, this message translates to:
+  /// **'гл.'**
+  String get vocabPosVerb;
+
+  /// No description provided for @vocabPosAdj.
+  ///
+  /// In ru, this message translates to:
+  /// **'прил.'**
+  String get vocabPosAdj;
+
+  /// No description provided for @vocabPosAdv.
+  ///
+  /// In ru, this message translates to:
+  /// **'нареч.'**
+  String get vocabPosAdv;
+
+  /// No description provided for @vocabPosPrep.
+  ///
+  /// In ru, this message translates to:
+  /// **'предл.'**
+  String get vocabPosPrep;
+
+  /// No description provided for @vocabPosConj.
+  ///
+  /// In ru, this message translates to:
+  /// **'союз'**
+  String get vocabPosConj;
+
+  /// No description provided for @vocabPosPron.
+  ///
+  /// In ru, this message translates to:
+  /// **'мест.'**
+  String get vocabPosPron;
+
+  /// No description provided for @vocabPosPhrase.
+  ///
+  /// In ru, this message translates to:
+  /// **'фраза'**
+  String get vocabPosPhrase;
 }
 
 class _AppLocalizationsDelegate

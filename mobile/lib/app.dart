@@ -24,6 +24,7 @@ import 'package:yazykoved_mobile/features/profile/domain/profile_repository.dart
 import 'package:yazykoved_mobile/features/reading/domain/reading_repository.dart';
 import 'package:yazykoved_mobile/features/sync/domain/sync_repository.dart';
 import 'package:yazykoved_mobile/features/sync/presentation/sync_cubit.dart';
+import 'package:yazykoved_mobile/features/vocab/domain/vocab_lookup_repository.dart';
 import 'package:yazykoved_mobile/features/vocab/domain/vocab_repository.dart';
 import 'package:yazykoved_mobile/l10n/generated/app_localizations.dart';
 
@@ -130,6 +131,9 @@ final class _YazykovedAppState() extends State<YazykovedApp> {
         ),
         RepositoryProvider<VocabRepository>.value(
           value: dependencies.vocabRepository,
+        ),
+        RepositoryProvider<VocabLookupRepository>.value(
+          value: dependencies.vocabLookupRepository,
         ),
         RepositoryProvider<LeagueRepository>.value(
           value: dependencies.leagueRepository,

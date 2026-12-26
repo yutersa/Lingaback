@@ -11,12 +11,16 @@ import 'package:yazykoved_mobile/core/speech/speech_synthesizer.dart';
 import 'package:yazykoved_mobile/core/theme/design_system.dart';
 import 'package:yazykoved_mobile/core/utils/ru_formatters.dart';
 import 'package:yazykoved_mobile/features/sync/presentation/sync_status_banner.dart';
+import 'package:yazykoved_mobile/features/vocab/domain/vocab_lookup_models.dart';
+import 'package:yazykoved_mobile/features/vocab/domain/vocab_lookup_repository.dart';
 import 'package:yazykoved_mobile/features/vocab/domain/vocab_models.dart';
 import 'package:yazykoved_mobile/features/vocab/presentation/vocab_cubit.dart';
 import 'package:yazykoved_mobile/features/vocab/presentation/vocab_state.dart';
+import 'package:yazykoved_mobile/features/vocab/presentation/widgets/vocab_translation_suggestions.dart';
 
 final class const VocabPage({
   final SpeechSynthesizer? speechSynthesizer,
+  final VocabLookupRepository? vocabLookupRepository,
   super.key,
 }) extends StatefulWidget {
   @override
@@ -51,8 +55,20 @@ final class _VocabPageState() extends State<VocabPage> {
     });
   }
 
+  VocabLookupRepository? _resolveLookupRepository(BuildContext context) {
+    if (widget.vocabLookupRepository case final repo?) {
+      return repo;
+    }
+    try {
+      return context.read<VocabLookupRepository>();
+    } on Object {
+      return null;
+    }
+  }
+
   Future<void> _openAddWordSheet(BuildContext context) async {
     final cubit = context.read<VocabCubit>()..clearDraftErrors();
+    final lookupRepository = _resolveLookupRepository(context);
     final added = await showModalBottomSheet<bool>(
       context: context,
       useRootNavigator: true,
@@ -66,7 +82,7 @@ final class _VocabPageState() extends State<VocabPage> {
       ),
       builder: (_) => BlocProvider<VocabCubit>.value(
         value: cubit,
-        child: const _AddWordSheet(),
+        child: _AddWordSheet(lookupRepository: lookupRepository),
       ),
     );
     if (added == true && context.mounted) {
@@ -556,7 +572,8 @@ final class const _VocabErrorView({
   );
 }
 
-final class const _AddWordSheet() extends StatefulWidget {
+final class const _AddWordSheet({final VocabLookupRepository? lookupRepository})
+    extends StatefulWidget {
   @override
   State<_AddWordSheet> createState() => _AddWordSheetState();
 }
@@ -566,20 +583,41 @@ final class _AddWordSheetState() extends State<_AddWordSheet> {
   final TextEditingController _translationController = TextEditingController();
   final TextEditingController _contextController = TextEditingController();
   bool _canSubmit = false;
+  Timer? _lookupDebounce;
+  int _lookupGeneration = 0;
+  VocabLookupResult? _lookupResult;
+  bool _isLookingUp = false;
+  bool _onlineSearchAttempted = false;
 
   @override
   void dispose() {
+    _lookupDebounce?.cancel();
     _wordController.dispose();
     _translationController.dispose();
     _contextController.dispose();
     super.dispose();
   }
 
+  VocabLookupRepository? _resolveLookupRepository() {
+    if (widget.lookupRepository case final repo?) {
+      return repo;
+    }
+    try {
+      return context.read<VocabLookupRepository>();
+    } on Object {
+      return null;
+    }
+  }
+
   bool get _hasRequiredFields =>
       _wordController.text.trim().isNotEmpty &&
       _translationController.text.trim().isNotEmpty;
 
-  void _handleFieldChanged(BuildContext context, VocabLoaded? loaded) {
+  void _handleFieldChanged(
+    BuildContext context,
+    VocabLoaded? loaded, {
+    bool forceRebuild = false,
+  }) {
     if (loaded != null &&
         (loaded.wordError != null ||
             loaded.translationError != null ||
@@ -587,11 +625,81 @@ final class _AddWordSheetState() extends State<_AddWordSheet> {
       context.read<VocabCubit>().clearDraftErrors();
     }
     final nextCanSubmit = _hasRequiredFields;
-    if (nextCanSubmit != _canSubmit) {
+    if (nextCanSubmit != _canSubmit || forceRebuild) {
       setState(() {
         _canSubmit = nextCanSubmit;
       });
     }
+  }
+
+  void _scheduleLookup(String rawWord) {
+    _lookupDebounce?.cancel();
+    final trimmed = rawWord.trim();
+    if (trimmed.isEmpty) {
+      _lookupGeneration++;
+      if (_lookupResult != null || _isLookingUp || _onlineSearchAttempted) {
+        setState(() {
+          _lookupResult = null;
+          _isLookingUp = false;
+          _onlineSearchAttempted = false;
+        });
+      }
+      return;
+    }
+    if (_resolveLookupRepository() == null) {
+      return;
+    }
+    _lookupDebounce = Timer(
+      const Duration(milliseconds: 250),
+      () => unawaited(_runLookup(trimmed)),
+    );
+  }
+
+  Future<void> _runLookup(String query, {bool includeOnline = false}) async {
+    final repo = _resolveLookupRepository();
+    if (repo == null) {
+      return;
+    }
+    final generation = ++_lookupGeneration;
+    if (mounted) {
+      setState(() {
+        _isLookingUp = true;
+        if (!includeOnline) {
+          _onlineSearchAttempted = false;
+        }
+      });
+    }
+    final result = await repo.lookup(
+      query: query,
+      contextSentence: _contextController.text.trim(),
+      includeOnline: includeOnline,
+    );
+    if (!mounted || generation != _lookupGeneration) {
+      return;
+    }
+    setState(() {
+      _isLookingUp = false;
+      _lookupResult = result;
+      if (includeOnline) {
+        _onlineSearchAttempted = true;
+      }
+    });
+  }
+
+  void _handleToggleSuggestion(
+    BuildContext context,
+    String translation,
+    VocabLoaded? loaded,
+  ) {
+    final nextText = VocabTranslationSuggestions.toggleTranslationSelection(
+      _translationController.text,
+      translation,
+    );
+    _translationController.value = TextEditingValue(
+      text: nextText,
+      selection: TextSelection.collapsed(offset: nextText.length),
+    );
+    _handleFieldChanged(context, loaded, forceRebuild: true);
   }
 
   Future<void> _submit(BuildContext context) async {
@@ -657,8 +765,30 @@ final class _AddWordSheetState() extends State<_AddWordSheet> {
                     errorText: wordError,
                     enabled: !isSubmitting,
                     textInputAction: TextInputAction.next,
-                    onChanged: (_) => _handleFieldChanged(context, loaded),
+                    onChanged: (value) {
+                      _handleFieldChanged(context, loaded);
+                      _scheduleLookup(value);
+                    },
                   ),
+                  if (_isLookingUp || _lookupResult != null) ...[
+                    const SizedBox(height: 12),
+                    VocabTranslationSuggestions(
+                      result: _lookupResult,
+                      isLoading: _isLookingUp,
+                      currentTranslationText: _translationController.text,
+                      onToggleTranslation: (value) =>
+                          _handleToggleSuggestion(context, value, loaded),
+                      canSearchMoreOnline:
+                          !_onlineSearchAttempted &&
+                          _lookupResult?.source == VocabLookupSource.offline,
+                      onSearchMoreOnline: () => unawaited(
+                        _runLookup(
+                          _wordController.text.trim(),
+                          includeOnline: true,
+                        ),
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 16),
                   EditorialTextField(
                     controller: _translationController,
@@ -667,7 +797,11 @@ final class _AddWordSheetState() extends State<_AddWordSheet> {
                     errorText: translationError,
                     enabled: !isSubmitting,
                     textInputAction: TextInputAction.next,
-                    onChanged: (_) => _handleFieldChanged(context, loaded),
+                    onChanged: (_) => _handleFieldChanged(
+                      context,
+                      loaded,
+                      forceRebuild: _lookupResult != null,
+                    ),
                   ),
                   const SizedBox(height: 16),
                   EditorialTextField(

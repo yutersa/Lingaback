@@ -19,12 +19,16 @@ import 'package:yazykoved_mobile/features/reading/domain/reading_models.dart';
 import 'package:yazykoved_mobile/features/reading/domain/reading_text_utils.dart';
 import 'package:yazykoved_mobile/features/reading/presentation/reading_session_cubit.dart';
 import 'package:yazykoved_mobile/features/reading/presentation/reading_session_state.dart';
+import 'package:yazykoved_mobile/features/vocab/domain/vocab_lookup_models.dart';
+import 'package:yazykoved_mobile/features/vocab/domain/vocab_lookup_repository.dart';
 import 'package:yazykoved_mobile/features/vocab/domain/vocab_repository.dart';
+import 'package:yazykoved_mobile/features/vocab/presentation/widgets/vocab_translation_suggestions.dart';
 
 final class const ReadingSessionPage({
   required final String passageId,
   final SpeechSynthesizer? speechSynthesizer,
   final VocabRepository? vocabRepository,
+  final VocabLookupRepository? vocabLookupRepository,
   final UuidV7? uuidV7,
   super.key,
 }) extends StatefulWidget {
@@ -69,6 +73,17 @@ final class _ReadingSessionPageState()
     }
     try {
       return context.read<VocabRepository>();
+    } on Object {
+      return null;
+    }
+  }
+
+  VocabLookupRepository? _resolveVocabLookupRepository() {
+    if (widget.vocabLookupRepository case final repo?) {
+      return repo;
+    }
+    try {
+      return context.read<VocabLookupRepository>();
     } on Object {
       return null;
     }
@@ -154,6 +169,7 @@ final class _ReadingSessionPageState()
     }
     AppHaptics.selection();
     final synth = _resolveSpeechSynthesizer();
+    final lookupRepo = _resolveVocabLookupRepository();
     final uuidV7 = _resolveUuidV7();
     final savedWord = await showModalBottomSheet<String>(
       context: context,
@@ -171,6 +187,7 @@ final class _ReadingSessionPageState()
         initialContextSentence: contextSentence,
         speechSynthesizer: synth,
         vocabRepository: vocabRepo,
+        vocabLookupRepository: lookupRepo,
         uuidV7: uuidV7,
       ),
     );
@@ -876,6 +893,7 @@ final class const _TapToSaveWordSheet({
   required final VocabRepository vocabRepository,
   required final UuidV7 uuidV7,
   final SpeechSynthesizer? speechSynthesizer,
+  final VocabLookupRepository? vocabLookupRepository,
 }) extends StatefulWidget {
   @override
   State<_TapToSaveWordSheet> createState() => _TapToSaveWordSheetState();
@@ -899,13 +917,113 @@ final class _TapToSaveWordSheetState() extends State<_TapToSaveWordSheet> {
   String? _draftWord;
   String? _draftTranslation;
   String? _draftContext;
+  Timer? _lookupDebounce;
+  int _lookupGeneration = 0;
+  VocabLookupResult? _lookupResult;
+  bool _isLookingUp = false;
+  bool _onlineSearchAttempted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final initialWord = widget.initialWord.trim();
+    if (initialWord.isNotEmpty && widget.vocabLookupRepository != null) {
+      _isLookingUp = true;
+      unawaited(_runLookup(initialWord, notifyBeforeAwait: false));
+    }
+  }
 
   @override
   void dispose() {
+    _lookupDebounce?.cancel();
     _wordController.dispose();
     _contextController.dispose();
     _translationController.dispose();
     super.dispose();
+  }
+
+  VocabLookupRepository? _resolveLookupRepository() {
+    if (widget.vocabLookupRepository case final repo?) {
+      return repo;
+    }
+    try {
+      return context.read<VocabLookupRepository>();
+    } on Object {
+      return null;
+    }
+  }
+
+  void _scheduleLookup(String rawWord) {
+    _lookupDebounce?.cancel();
+    final trimmed = rawWord.trim();
+    if (trimmed.isEmpty) {
+      _lookupGeneration++;
+      if (_lookupResult != null || _isLookingUp || _onlineSearchAttempted) {
+        setState(() {
+          _lookupResult = null;
+          _isLookingUp = false;
+          _onlineSearchAttempted = false;
+        });
+      }
+      return;
+    }
+    if (_resolveLookupRepository() == null) {
+      return;
+    }
+    _lookupDebounce = Timer(
+      const Duration(milliseconds: 250),
+      () => unawaited(_runLookup(trimmed)),
+    );
+  }
+
+  Future<void> _runLookup(
+    String query, {
+    bool includeOnline = false,
+    bool notifyBeforeAwait = true,
+  }) async {
+    final repo = _resolveLookupRepository();
+    if (repo == null) {
+      return;
+    }
+    final generation = ++_lookupGeneration;
+    if (notifyBeforeAwait && mounted) {
+      setState(() {
+        _isLookingUp = true;
+        if (!includeOnline) {
+          _onlineSearchAttempted = false;
+        }
+      });
+    }
+    final result = await repo.lookup(
+      query: query,
+      contextSentence: _contextController.text.trim(),
+      includeOnline: includeOnline,
+    );
+    if (!mounted || generation != _lookupGeneration) {
+      return;
+    }
+    setState(() {
+      _isLookingUp = false;
+      _lookupResult = result;
+      if (includeOnline) {
+        _onlineSearchAttempted = true;
+      }
+    });
+  }
+
+  void _handleToggleSuggestion(String translation) {
+    final nextText = VocabTranslationSuggestions.toggleTranslationSelection(
+      _translationController.text,
+      translation,
+    );
+    _translationController.value = TextEditingValue(
+      text: nextText,
+      selection: TextSelection.collapsed(offset: nextText.length),
+    );
+    setState(() {
+      _translationError = null;
+      _formError = null;
+    });
   }
 
   bool get _hasRequiredFields =>
@@ -1068,10 +1186,13 @@ final class _TapToSaveWordSheetState() extends State<_TapToSaveWordSheet> {
                       errorText: _wordError,
                       enabled: !_isSaving,
                       textInputAction: TextInputAction.next,
-                      onChanged: (_) => setState(() {
-                        _wordError = null;
-                        _formError = null;
-                      }),
+                      onChanged: (value) {
+                        setState(() {
+                          _wordError = null;
+                          _formError = null;
+                        });
+                        _scheduleLookup(value);
+                      },
                     ),
                   ),
                   if (synth != null) ...[
@@ -1091,6 +1212,24 @@ final class _TapToSaveWordSheetState() extends State<_TapToSaveWordSheet> {
                   ],
                 ],
               ),
+              if (_isLookingUp || _lookupResult != null) ...[
+                const SizedBox(height: 12),
+                VocabTranslationSuggestions(
+                  result: _lookupResult,
+                  isLoading: _isLookingUp,
+                  currentTranslationText: _translationController.text,
+                  onToggleTranslation: _handleToggleSuggestion,
+                  canSearchMoreOnline:
+                      !_onlineSearchAttempted &&
+                      _lookupResult?.source == VocabLookupSource.offline,
+                  onSearchMoreOnline: () => unawaited(
+                    _runLookup(
+                      _wordController.text.trim(),
+                      includeOnline: true,
+                    ),
+                  ),
+                ),
+              ],
               const SizedBox(height: 14),
               EditorialTextField(
                 controller: _contextController,

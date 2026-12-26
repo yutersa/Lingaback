@@ -54,6 +54,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/errors/error_catalog.json
+    - assets/dictionary/en_ru_compact.tsv.gz
   fonts:
     - family: SourceSerif4
       fonts:

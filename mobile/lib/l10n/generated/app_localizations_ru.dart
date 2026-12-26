@@ -1552,4 +1552,46 @@ class AppLocalizationsRu extends AppLocalizations {
   String syncOfflinePackAvailable(int exercises, int passages) {
     return 'Без сети · доступно $exercises заданий и $passages текстов';
   }
+
+  @override
+  String get vocabSuggestionsTitle => 'Варианты перевода';
+
+  @override
+  String get vocabSuggestionsSearching => 'Подбираем значения…';
+
+  @override
+  String get vocabSuggestionsMoreOnline => 'Найти ещё онлайн';
+
+  @override
+  String get vocabSuggestionsEmpty =>
+      'Не нашли готовых вариантов — введите свой перевод';
+
+  @override
+  String vocabSuggestionsLemmaHint(String lemma) {
+    return 'Базовая форма: $lemma';
+  }
+
+  @override
+  String get vocabPosNoun => 'сущ.';
+
+  @override
+  String get vocabPosVerb => 'гл.';
+
+  @override
+  String get vocabPosAdj => 'прил.';
+
+  @override
+  String get vocabPosAdv => 'нареч.';
+
+  @override
+  String get vocabPosPrep => 'предл.';
+
+  @override
+  String get vocabPosConj => 'союз';
+
+  @override
+  String get vocabPosPron => 'мест.';
+
+  @override
+  String get vocabPosPhrase => 'фраза';
 }

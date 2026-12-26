@@ -914,5 +914,25 @@
         "type": "int"
       }
     }
-  }
+  },
+  "vocabSuggestionsTitle": "Варианты перевода",
+  "vocabSuggestionsSearching": "Подбираем значения…",
+  "vocabSuggestionsMoreOnline": "Найти ещё онлайн",
+  "vocabSuggestionsEmpty": "Не нашли готовых вариантов — введите свой перевод",
+  "vocabSuggestionsLemmaHint": "Базовая форма: {lemma}",
+  "@vocabSuggestionsLemmaHint": {
+    "placeholders": {
+      "lemma": {
+        "type": "String"
+      }
+    }
+  },
+  "vocabPosNoun": "сущ.",
+  "vocabPosVerb": "гл.",
+  "vocabPosAdj": "прил.",
+  "vocabPosAdv": "нареч.",
+  "vocabPosPrep": "предл.",
+  "vocabPosConj": "союз",
+  "vocabPosPron": "мест.",
+  "vocabPosPhrase": "фраза"
 }

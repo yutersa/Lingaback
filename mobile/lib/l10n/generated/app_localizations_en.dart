@@ -1532,4 +1532,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String syncOfflinePackAvailable(int exercises, int passages) {
     return 'Offline · $exercises exercises and $passages passages ready';
   }
+
+  @override
+  String get vocabSuggestionsTitle => 'Translation suggestions';
+
+  @override
+  String get vocabSuggestionsSearching => 'Looking up meanings…';
+
+  @override
+  String get vocabSuggestionsMoreOnline => 'Find more online';
+
+  @override
+  String get vocabSuggestionsEmpty =>
+      'No suggestions found — enter your own translation';
+
+  @override
+  String vocabSuggestionsLemmaHint(String lemma) {
+    return 'Base form: $lemma';
+  }
+
+  @override
+  String get vocabPosNoun => 'n.';
+
+  @override
+  String get vocabPosVerb => 'v.';
+
+  @override
+  String get vocabPosAdj => 'adj.';
+
+  @override
+  String get vocabPosAdv => 'adv.';
+
+  @override
+  String get vocabPosPrep => 'prep.';
+
+  @override
+  String get vocabPosConj => 'conj.';
+
+  @override
+  String get vocabPosPron => 'pron.';
+
+  @override
+  String get vocabPosPhrase => 'phr.';
 }

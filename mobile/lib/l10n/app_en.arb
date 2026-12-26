@@ -540,5 +540,25 @@
         "type": "int"
       }
     }
-  }
+  },
+  "vocabSuggestionsTitle": "Translation suggestions",
+  "vocabSuggestionsSearching": "Looking up meanings…",
+  "vocabSuggestionsMoreOnline": "Find more online",
+  "vocabSuggestionsEmpty": "No suggestions found — enter your own translation",
+  "vocabSuggestionsLemmaHint": "Base form: {lemma}",
+  "@vocabSuggestionsLemmaHint": {
+    "placeholders": {
+      "lemma": {
+        "type": "String"
+      }
+    }
+  },
+  "vocabPosNoun": "n.",
+  "vocabPosVerb": "v.",
+  "vocabPosAdj": "adj.",
+  "vocabPosAdv": "adv.",
+  "vocabPosPrep": "prep.",
+  "vocabPosConj": "conj.",
+  "vocabPosPron": "pron.",
+  "vocabPosPhrase": "phr."
 }

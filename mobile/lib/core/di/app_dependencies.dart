@@ -6,6 +6,7 @@ import 'package:yazykoved_mobile/core/database/app_database.dart';
 import 'package:yazykoved_mobile/core/database/local_wipe_service.dart';
 import 'package:yazykoved_mobile/core/database/outbox_dispatcher.dart';
 import 'package:yazykoved_mobile/core/database/outbox_transport.dart';
+import 'package:yazykoved_mobile/core/dictionary/offline_dictionary_service.dart';
 import 'package:yazykoved_mobile/core/error/error_banner_presenter.dart';
 import 'package:yazykoved_mobile/core/error/error_catalog_registry.dart';
 import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
@@ -53,9 +54,11 @@ import 'package:yazykoved_mobile/features/sync/data/sync_local_data_source.dart'
 import 'package:yazykoved_mobile/features/sync/data/sync_remote_data_source.dart';
 import 'package:yazykoved_mobile/features/sync/data/sync_repository_impl.dart';
 import 'package:yazykoved_mobile/features/sync/domain/sync_repository.dart';
+import 'package:yazykoved_mobile/features/vocab/data/hybrid_vocab_lookup_repository.dart';
 import 'package:yazykoved_mobile/features/vocab/data/vocab_local_data_source.dart';
 import 'package:yazykoved_mobile/features/vocab/data/vocab_remote_data_source.dart';
 import 'package:yazykoved_mobile/features/vocab/data/vocab_repository_impl.dart';
+import 'package:yazykoved_mobile/features/vocab/domain/vocab_lookup_repository.dart';
 import 'package:yazykoved_mobile/features/vocab/domain/vocab_repository.dart';
 
 final class _RouterAuthSessionCoordinator(final AuthSessionNotifier _notifier)
@@ -95,6 +98,7 @@ final class AppDependencies._({
   required final LessonRepository lessonRepository,
   required final SyncRepository syncRepository,
   required final VocabRepository vocabRepository,
+  required final VocabLookupRepository vocabLookupRepository,
   required final LeagueRepository leagueRepository,
   required final ProfileRepository profileRepository,
   required final ReadingRepository readingRepository,
@@ -122,6 +126,7 @@ final class AppDependencies._({
     LessonRepository? lessonRepository,
     SyncRepository? syncRepository,
     VocabRepository? vocabRepository,
+    VocabLookupRepository? vocabLookupRepository,
     LeagueRepository? leagueRepository,
     ProfileRepository? profileRepository,
     ReadingRepository? readingRepository,
@@ -334,14 +339,23 @@ final class AppDependencies._({
           tokenStore: resolvedTokenStore,
           uuidV7: uuidV7,
         );
+    final vocabRemoteDataSource = VocabRemoteDataSource(resolvedApiClient);
     final resolvedVocabRepository =
         vocabRepository ??
         VocabRepositoryImpl(
-          VocabRemoteDataSource(resolvedApiClient),
+          vocabRemoteDataSource,
           VocabLocalDataSource(resolvedDatabase),
           outboxDispatcher: outboxDispatcher,
           tokenStore: resolvedTokenStore,
           uuidV7: uuidV7,
+        );
+    final resolvedVocabLookupRepository =
+        vocabLookupRepository ??
+        HybridVocabLookupRepository(
+          offlineDictionary: OfflineDictionaryService(),
+          remoteDataSource: isProductionDefaults || apiClient != null
+              ? vocabRemoteDataSource
+              : null,
         );
     final resolvedLeagueRepository =
         leagueRepository ??
@@ -415,6 +429,7 @@ final class AppDependencies._({
       lessonRepository: resolvedLessonRepository,
       syncRepository: resolvedSyncRepository,
       vocabRepository: resolvedVocabRepository,
+      vocabLookupRepository: resolvedVocabLookupRepository,
       leagueRepository: resolvedLeagueRepository,
       profileRepository: resolvedProfileRepository,
       readingRepository: resolvedReadingRepository,
