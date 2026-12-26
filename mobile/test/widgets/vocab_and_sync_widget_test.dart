@@ -135,6 +135,7 @@ final class _FakeVocabRepository(final List<VocabItemDomainModel> items)
   Future<Result<VocabCreateOutcome, AppFailure>> addWord({
     required String word,
     required String translation,
+    String? contextSentence,
     required String idempotencyKey,
   }) async {
     if (returnDuplicateOnAdd) {
@@ -147,11 +148,15 @@ final class _FakeVocabRepository(final List<VocabItemDomainModel> items)
         ),
       );
     }
+    final trimmedContext = contextSentence?.trim();
     final created = VocabItemDomainModel(
       id: 'new-1',
       userId: 'user-1',
       word: word,
       translation: translation,
+      contextSentence: trimmedContext != null && trimmedContext.isNotEmpty
+          ? trimmedContext
+          : null,
       repetition: 0,
       interval: 0,
       easinessFactor: 2.5,

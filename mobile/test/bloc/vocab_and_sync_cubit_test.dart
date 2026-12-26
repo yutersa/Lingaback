@@ -66,6 +66,7 @@ final class _RecordingVocabRepository() implements VocabRepository {
   Future<Result<VocabCreateOutcome, AppFailure>> addWord({
     required String word,
     required String translation,
+    String? contextSentence,
     required String idempotencyKey,
   }) async {
     addKeys.add(idempotencyKey);

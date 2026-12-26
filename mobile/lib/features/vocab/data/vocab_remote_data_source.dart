@@ -54,28 +54,37 @@ final class VocabRemoteDataSource(final ApiClient _apiClient) {
   Future<Result<VocabItemDomainModel, AppFailure>> createVocab({
     required String word,
     required String translation,
+    String? contextSentence,
     required String idempotencyKey,
-  }) => _apiClient.post<VocabItemDomainModel>(
-    '/api/v1/vocab',
-    data: <String, Object?>{'word': word, 'translation': translation},
-    extra: <String, Object?>{
-      IdempotencyKeyInterceptor.extraKey: idempotencyKey,
-    },
-    decoder: (data) {
-      final map = _asJsonMap(data);
-      if (map == null) {
-        return Err(AppFailure.validation());
-      }
-      return vocabItemFromJson(map);
-    },
-  );
+  }) {
+    final trimmedContext = contextSentence?.trim();
+    return _apiClient.post<VocabItemDomainModel>(
+      '/api/v1/vocab',
+      data: <String, Object?>{
+        'word': word,
+        'translation': translation,
+        if (trimmedContext != null && trimmedContext.isNotEmpty)
+          'context_sentence': trimmedContext,
+      },
+      extra: <String, Object?>{
+        IdempotencyKeyInterceptor.extraKey: idempotencyKey,
+      },
+      decoder: (data) {
+        final map = _asJsonMap(data);
+        if (map == null) {
+          return Err(AppFailure.validation());
+        }
+        return vocabItemFromJson(map);
+      },
+    );
+  }
 
-  Future<Result<VocabReviewResponseDto, AppFailure>> reviewVocab({
+  Future<Result<VocabReviewWireResponse, AppFailure>> reviewVocab({
     required String vocabId,
     required int rating,
     required SrsEngineMode algorithm,
     required String idempotencyKey,
-  }) => _apiClient.post<VocabReviewResponseDto>(
+  }) => _apiClient.post<VocabReviewWireResponse>(
     '/api/v1/vocab/$vocabId/review',
     data: <String, Object?>{
       'rating': rating,
@@ -90,7 +99,7 @@ final class VocabRemoteDataSource(final ApiClient _apiClient) {
       if (map == null) {
         return Err(AppFailure.validation());
       }
-      return VocabReviewResponseDto.fromJson(map);
+      return vocabReviewResponseFromJson(map);
     },
   );
 

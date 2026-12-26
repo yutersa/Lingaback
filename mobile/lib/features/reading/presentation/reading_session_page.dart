@@ -1,20 +1,31 @@
 import 'dart:async';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lingua_math_core/lingua_math_core.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:yazykoved_mobile/core/error/client_action.dart';
 import 'package:yazykoved_mobile/core/error/error_banner_presenter.dart';
+import 'package:yazykoved_mobile/core/error/result.dart';
+import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/l10n/l10n_extension.dart';
 import 'package:yazykoved_mobile/core/router/app_routes.dart';
+import 'package:yazykoved_mobile/core/speech/speech_synthesizer.dart';
 import 'package:yazykoved_mobile/core/theme/design_system.dart';
 import 'package:yazykoved_mobile/core/utils/ru_formatters.dart';
+import 'package:yazykoved_mobile/core/utils/uuid_v7.dart';
 import 'package:yazykoved_mobile/features/reading/domain/reading_models.dart';
+import 'package:yazykoved_mobile/features/reading/domain/reading_text_utils.dart';
 import 'package:yazykoved_mobile/features/reading/presentation/reading_session_cubit.dart';
 import 'package:yazykoved_mobile/features/reading/presentation/reading_session_state.dart';
+import 'package:yazykoved_mobile/features/vocab/domain/vocab_repository.dart';
 
 final class const ReadingSessionPage({
   required final String passageId,
+  final SpeechSynthesizer? speechSynthesizer,
+  final VocabRepository? vocabRepository,
+  final UuidV7? uuidV7,
   super.key,
 }) extends StatefulWidget {
   @override
@@ -25,6 +36,11 @@ final class _ReadingSessionPageState()
     extends State<ReadingSessionPage>
     with WidgetsBindingObserver {
   final Map<String, TextEditingController> _controllers = {};
+  SpeechSynthesizer? _activeSpeechSynthesizer;
+  String? _playingParagraphId;
+  int _audioGeneration = 0;
+  String? _savedWordNotice;
+  Timer? _savedNoticeTimer;
   int _compactTabIndex = 0;
   String? _highlightedLocation;
   int _highlightPulseNonce = 0;
@@ -36,6 +52,133 @@ final class _ReadingSessionPageState()
     WidgetsBinding.instance.addObserver(this);
   }
 
+  SpeechSynthesizer? _resolveSpeechSynthesizer() {
+    if (widget.speechSynthesizer case final synth?) {
+      return synth;
+    }
+    try {
+      return context.read<SpeechSynthesizer>();
+    } on Object {
+      return null;
+    }
+  }
+
+  VocabRepository? _resolveVocabRepository() {
+    if (widget.vocabRepository case final repo?) {
+      return repo;
+    }
+    try {
+      return context.read<VocabRepository>();
+    } on Object {
+      return null;
+    }
+  }
+
+  UuidV7 _resolveUuidV7() {
+    if (widget.uuidV7 case final generator?) {
+      return generator;
+    }
+    try {
+      return context.read<UuidV7>();
+    } on Object {
+      return UuidV7();
+    }
+  }
+
+  void _stopParagraphAudio({bool updateState = true}) {
+    _audioGeneration++;
+    final synth = _activeSpeechSynthesizer ?? widget.speechSynthesizer;
+    if (synth != null) {
+      unawaited(synth.stop());
+    }
+    if (updateState && _playingParagraphId != null && mounted) {
+      setState(() {
+        _playingParagraphId = null;
+      });
+    } else {
+      _playingParagraphId = null;
+    }
+  }
+
+  Future<void> _toggleParagraphAudio(ReadingParagraph paragraph) async {
+    final synth = _resolveSpeechSynthesizer();
+    if (synth == null) {
+      return;
+    }
+    _activeSpeechSynthesizer = synth;
+    if (_playingParagraphId == paragraph.id) {
+      _stopParagraphAudio();
+      return;
+    }
+    final generation = ++_audioGeneration;
+    setState(() {
+      _playingParagraphId = paragraph.id;
+    });
+    await synth.stop();
+    if (!mounted || generation != _audioGeneration) {
+      return;
+    }
+    try {
+      await synth.speak(paragraph.text);
+    } on Object {
+      await Future<void>.value();
+    }
+    if (mounted &&
+        generation == _audioGeneration &&
+        _playingParagraphId == paragraph.id) {
+      setState(() {
+        _playingParagraphId = null;
+      });
+    }
+  }
+
+  void _showSavedWordNotice(String word) {
+    _savedNoticeTimer?.cancel();
+    setState(() {
+      _savedWordNotice = context.l10n.readingWordSavedNotice(word);
+    });
+    _savedNoticeTimer = Timer(const Duration(seconds: 4), () {
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _savedWordNotice = null;
+      });
+    });
+  }
+
+  Future<void> _handleTapWord(String word, String contextSentence) async {
+    final vocabRepo = _resolveVocabRepository();
+    if (vocabRepo == null) {
+      return;
+    }
+    AppHaptics.selection();
+    final synth = _resolveSpeechSynthesizer();
+    final uuidV7 = _resolveUuidV7();
+    final savedWord = await showModalBottomSheet<String>(
+      context: context,
+      useRootNavigator: true,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surfaceElevated,
+      barrierColor: AppColors.scrimBarrier,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadii.modal),
+        ),
+      ),
+      builder: (_) => _TapToSaveWordSheet(
+        initialWord: word,
+        initialContextSentence: contextSentence,
+        speechSynthesizer: synth,
+        vocabRepository: vocabRepo,
+        uuidV7: uuidV7,
+      ),
+    );
+    if (savedWord != null && savedWord.isNotEmpty && mounted) {
+      _showSavedWordNotice(savedWord);
+    }
+  }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final cubit = context.read<ReadingSessionCubit>();
@@ -44,6 +187,7 @@ final class _ReadingSessionPageState()
       case AppLifecycleState.paused:
       case AppLifecycleState.hidden:
       case AppLifecycleState.detached:
+        _stopParagraphAudio();
         unawaited(cubit.pauseSession());
       case AppLifecycleState.resumed:
         cubit.resumeSession();
@@ -52,6 +196,8 @@ final class _ReadingSessionPageState()
 
   @override
   void dispose() {
+    _savedNoticeTimer?.cancel();
+    _stopParagraphAudio(updateState: false);
     WidgetsBinding.instance.removeObserver(this);
     for (final controller in _controllers.values) {
       controller.dispose();
@@ -64,6 +210,7 @@ final class _ReadingSessionPageState()
       return;
     }
     _isExiting = true;
+    _stopParagraphAudio();
     await context.read<ReadingSessionCubit>().pauseSession();
     if (!mounted) {
       return;
@@ -176,6 +323,57 @@ final class _ReadingSessionPageState()
                       ),
                     ),
                   ),
+                  if (_savedWordNotice case final notice?)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 4, 20, 6),
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: SemanticCluster.mint.chipFill,
+                          borderRadius: BorderRadius.circular(
+                            AppRadii.actionRow,
+                          ),
+                          border: Border.all(
+                            color: SemanticCluster.mint.accent.withValues(
+                              alpha: 0.45,
+                            ),
+                          ),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+                          child: Row(
+                            children: [
+                              Icon(
+                                AppIcons.checkCircle,
+                                size: 18,
+                                color: SemanticCluster.mint.accent,
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Text(
+                                  notice,
+                                  style: AppTypography.meta.copyWith(
+                                    color: AppColors.inkPrimary,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                              DarkUtilityIconButton(
+                                icon: AppIcons.x,
+                                size: 32,
+                                tooltip: l10n.actionClose,
+                                semanticsLabel: l10n.actionClose,
+                                onPressed: () {
+                                  _savedNoticeTimer?.cancel();
+                                  setState(() {
+                                    _savedWordNotice = null;
+                                  });
+                                },
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
                   Expanded(
                     child: AnimatedSwitcher(
                       duration: MediaQuery.disableAnimationsOf(context)
@@ -296,10 +494,19 @@ final class _ReadingSessionPageState()
     required Widget questionsChild,
   }) => LayoutBuilder(
     builder: (context, constraints) {
+      final hasSpeech = _resolveSpeechSynthesizer() != null;
+      final hasVocab = _resolveVocabRepository() != null;
       final passagePane = _PassagePane(
         passage: passage,
         highlightedLocation: _highlightedLocation,
         highlightPulseNonce: _highlightPulseNonce,
+        playingParagraphId: _playingParagraphId,
+        onToggleParagraphAudio: hasSpeech
+            ? (paragraph) => unawaited(_toggleParagraphAudio(paragraph))
+            : null,
+        onTapWord: hasVocab
+            ? (word, sentence) => unawaited(_handleTapWord(word, sentence))
+            : null,
       );
       if (constraints.maxWidth >= 840) {
         return Row(
@@ -347,6 +554,9 @@ final class const _PassagePane({
   required final ReadingPassage passage,
   required final int highlightPulseNonce,
   final String? highlightedLocation,
+  final String? playingParagraphId,
+  final ValueChanged<ReadingParagraph>? onToggleParagraphAudio,
+  final void Function(String word, String contextSentence)? onTapWord,
 }) extends StatefulWidget {
   @override
   State<_PassagePane> createState() => _PassagePaneState();
@@ -441,6 +651,7 @@ final class _PassagePaneState() extends State<_PassagePane> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final passage = widget.passage;
     return Stack(
       children: [
@@ -453,10 +664,31 @@ final class _PassagePaneState() extends State<_PassagePane> {
               const SizedBox(height: 8),
               Text(passage.subtitle, style: AppTypography.subtitle),
             ],
-            const SizedBox(height: 24),
+            const SizedBox(height: 14),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.only(top: 1),
+                  child: Icon(
+                    AppIcons.bookmarkSimple,
+                    size: 14,
+                    color: AppColors.inkSecondary,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    l10n.readingTapWordHint,
+                    style: AppTypography.meta,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
             for (var i = 0; i < passage.paragraphs.length; i++) ...[
               if (i > 0) const SizedBox(height: 16),
-              _buildParagraph(passage.paragraphs[i]),
+              _buildParagraph(context, passage.paragraphs[i]),
             ],
           ],
         ),
@@ -476,12 +708,38 @@ final class _PassagePaneState() extends State<_PassagePane> {
     );
   }
 
-  Widget _buildParagraph(ReadingParagraph paragraph) {
+  Widget _buildParagraph(BuildContext context, ReadingParagraph paragraph) {
+    final l10n = context.l10n;
     final highlighted = _isParagraphHighlighted(paragraph);
-    final content = Text(
-      paragraph.text,
-      style: AppTypography.body.copyWith(height: 1.55),
+    final isPlaying = widget.playingParagraphId == paragraph.id;
+    final toggleAudio = widget.onToggleParagraphAudio;
+    final bodyStyle = AppTypography.body.copyWith(height: 1.55);
+    final textWidget = _InteractiveParagraphText(
+      text: paragraph.text,
+      style: bodyStyle,
+      onTapWord: widget.onTapWord,
     );
+    final content = toggleAudio == null
+        ? textWidget
+        : Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: textWidget),
+              const SizedBox(width: 10),
+              DarkUtilityIconButton(
+                icon: isPlaying ? AppIcons.stop : AppIcons.speakerHigh,
+                size: 36,
+                outlined: !isPlaying,
+                tooltip: isPlaying
+                    ? l10n.readingStopAudio
+                    : l10n.readingPlayParagraph,
+                semanticsLabel: isPlaying
+                    ? l10n.readingStopAudio
+                    : l10n.readingPlayParagraph,
+                onPressed: () => toggleAudio(paragraph),
+              ),
+            ],
+          );
 
     return KeyedSubtree(
       key: _keyFor(paragraph.id),
@@ -518,6 +776,365 @@ final class _PassagePaneState() extends State<_PassagePane> {
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: content,
             ),
+    );
+  }
+}
+
+final class const _InteractiveParagraphText({
+  required final String text,
+  required final TextStyle style,
+  final void Function(String word, String contextSentence)? onTapWord,
+}) extends StatefulWidget {
+  @override
+  State<_InteractiveParagraphText> createState() =>
+      _InteractiveParagraphTextState();
+}
+
+final class _InteractiveParagraphTextState()
+    extends State<_InteractiveParagraphText> {
+  List<ReadingTextToken> _tokens = const <ReadingTextToken>[];
+  final List<TapGestureRecognizer> _recognizers = <TapGestureRecognizer>[];
+
+  @override
+  void initState() {
+    super.initState();
+    _rebuildTokens();
+  }
+
+  @override
+  void didUpdateWidget(covariant _InteractiveParagraphText oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.text != widget.text ||
+        oldWidget.onTapWord != widget.onTapWord) {
+      _rebuildTokens();
+    }
+  }
+
+  void _disposeRecognizers() {
+    for (final recognizer in _recognizers) {
+      recognizer.dispose();
+    }
+    _recognizers.clear();
+  }
+
+  void _rebuildTokens() {
+    _disposeRecognizers();
+    _tokens = tokenizeReadingParagraph(widget.text);
+    final callback = widget.onTapWord;
+    if (callback == null) {
+      return;
+    }
+    for (final token in _tokens) {
+      if (!token.isWord) {
+        continue;
+      }
+      final recognizer = TapGestureRecognizer()
+        ..onTap = () {
+          final sentence = extractContextSentence(
+            widget.text,
+            token.start,
+            token.end,
+          );
+          callback(token.text, sentence);
+        };
+      _recognizers.add(recognizer);
+    }
+  }
+
+  @override
+  void dispose() {
+    _disposeRecognizers();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.onTapWord == null) {
+      return Text(widget.text, style: widget.style);
+    }
+    var recognizerIndex = 0;
+    final spans = <InlineSpan>[];
+    for (final token in _tokens) {
+      if (token.isWord && recognizerIndex < _recognizers.length) {
+        spans.add(
+          TextSpan(
+            text: token.text,
+            recognizer: _recognizers[recognizerIndex++],
+          ),
+        );
+      } else {
+        spans.add(TextSpan(text: token.text));
+      }
+    }
+    return Text.rich(TextSpan(style: widget.style, children: spans));
+  }
+}
+
+final class const _TapToSaveWordSheet({
+  required final String initialWord,
+  required final String initialContextSentence,
+  required final VocabRepository vocabRepository,
+  required final UuidV7 uuidV7,
+  final SpeechSynthesizer? speechSynthesizer,
+}) extends StatefulWidget {
+  @override
+  State<_TapToSaveWordSheet> createState() => _TapToSaveWordSheetState();
+}
+
+final class _TapToSaveWordSheetState() extends State<_TapToSaveWordSheet> {
+  late final TextEditingController _wordController = TextEditingController(
+    text: widget.initialWord,
+  );
+  late final TextEditingController _contextController = TextEditingController(
+    text: widget.initialContextSentence.length > 500
+        ? widget.initialContextSentence.substring(0, 500)
+        : widget.initialContextSentence,
+  );
+  final TextEditingController _translationController = TextEditingController();
+  bool _isSaving = false;
+  String? _wordError;
+  String? _translationError;
+  String? _formError;
+  String? _draftKey;
+  String? _draftWord;
+  String? _draftTranslation;
+  String? _draftContext;
+
+  @override
+  void dispose() {
+    _wordController.dispose();
+    _contextController.dispose();
+    _translationController.dispose();
+    super.dispose();
+  }
+
+  bool get _hasRequiredFields =>
+      _wordController.text.trim().isNotEmpty &&
+      _translationController.text.trim().isNotEmpty;
+
+  void _speakWord() {
+    final synth = widget.speechSynthesizer;
+    final text = _wordController.text.trim();
+    if (synth == null || text.isEmpty) {
+      return;
+    }
+    unawaited(synth.speak(text));
+  }
+
+  Future<void> _submit() async {
+    if (_isSaving) {
+      return;
+    }
+    final l10n = context.l10n;
+    final trimmedWord = _wordController.text.trim();
+    final trimmedTranslation = _translationController.text.trim();
+    final rawContext = _contextController.text.trim();
+    final normalizedContext = rawContext.isNotEmpty
+        ? (rawContext.length > 500 ? rawContext.substring(0, 500) : rawContext)
+        : null;
+
+    String? wordError;
+    if (trimmedWord.isEmpty) {
+      wordError = l10n.vocabValidationWordEmpty;
+    } else if (trimmedWord.length > 120) {
+      wordError = l10n.vocabValidationWordTooLong;
+    }
+
+    String? translationError;
+    if (trimmedTranslation.isEmpty) {
+      translationError = l10n.vocabValidationTranslationEmpty;
+    } else if (trimmedTranslation.length > 200) {
+      translationError = l10n.vocabValidationTranslationTooLong;
+    }
+
+    if (wordError != null || translationError != null) {
+      setState(() {
+        _wordError = wordError;
+        _translationError = translationError;
+        _formError = null;
+      });
+      return;
+    }
+
+    if (_draftKey == null ||
+        _draftWord != trimmedWord ||
+        _draftTranslation != trimmedTranslation ||
+        _draftContext != normalizedContext) {
+      _draftKey = widget.uuidV7.generate();
+      _draftWord = trimmedWord;
+      _draftTranslation = trimmedTranslation;
+      _draftContext = normalizedContext;
+    }
+
+    setState(() {
+      _isSaving = true;
+      _wordError = null;
+      _translationError = null;
+      _formError = null;
+    });
+
+    final result = await widget.vocabRepository.addWord(
+      word: trimmedWord,
+      translation: trimmedTranslation,
+      contextSentence: normalizedContext,
+      idempotencyKey: _draftKey ?? widget.uuidV7.generate(),
+    );
+    if (!mounted) {
+      return;
+    }
+
+    switch (result) {
+      case Ok(:final value):
+        Navigator.of(context).pop(value.item.word);
+      case Err(:final failure):
+        if (failure.clientAction == ClientAction.showInline) {
+          String? inlineWordError;
+          String? inlineTranslationError;
+          String? inlineFormError;
+          for (final detail in failure.details) {
+            if (detail.field == 'word') {
+              inlineWordError = detail.issue;
+            } else if (detail.field == 'translation') {
+              inlineTranslationError = detail.issue;
+            } else {
+              inlineFormError = detail.issue;
+            }
+          }
+          if (inlineWordError == null &&
+              inlineTranslationError == null &&
+              inlineFormError == null) {
+            if (failure.errorCode == 'VOCAB_ALREADY_EXISTS') {
+              inlineWordError = failure.uiMessageRu;
+            } else {
+              inlineFormError = failure.uiMessageRu;
+            }
+          }
+          setState(() {
+            _isSaving = false;
+            _wordError = inlineWordError;
+            _translationError = inlineTranslationError;
+            _formError = inlineFormError;
+          });
+          return;
+        }
+        setState(() {
+          _isSaving = false;
+          _formError = failure.uiMessageRu;
+        });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+    final synth = widget.speechSynthesizer;
+
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + bottomInset),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.readingSaveWordTitle,
+                      style: AppTypography.h2,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  DarkUtilityIconButton(
+                    icon: AppIcons.x,
+                    size: 42,
+                    tooltip: l10n.actionClose,
+                    semanticsLabel: l10n.actionClose,
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 18),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: EditorialTextField(
+                      controller: _wordController,
+                      label: l10n.vocabWordLabel,
+                      hintText: l10n.vocabWordHint,
+                      errorText: _wordError,
+                      enabled: !_isSaving,
+                      textInputAction: TextInputAction.next,
+                      onChanged: (_) => setState(() {
+                        _wordError = null;
+                        _formError = null;
+                      }),
+                    ),
+                  ),
+                  if (synth != null) ...[
+                    const SizedBox(width: 10),
+                    Padding(
+                      padding: EdgeInsets.only(
+                        bottom: _wordError != null ? 24 : 4,
+                      ),
+                      child: DarkUtilityIconButton(
+                        icon: AppIcons.speakerHigh,
+                        size: 46,
+                        tooltip: l10n.vocabSpeakTooltip,
+                        semanticsLabel: l10n.vocabSpeakTooltip,
+                        onPressed: _speakWord,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+              const SizedBox(height: 14),
+              EditorialTextField(
+                controller: _contextController,
+                label: l10n.vocabContextLabel,
+                hintText: l10n.vocabContextPlaceholder,
+                enabled: !_isSaving,
+                maxLines: 3,
+                textInputAction: TextInputAction.next,
+              ),
+              const SizedBox(height: 14),
+              EditorialTextField(
+                controller: _translationController,
+                label: l10n.vocabTranslationLabel,
+                hintText: l10n.vocabTranslationHint,
+                errorText: _translationError,
+                enabled: !_isSaving,
+                textInputAction: TextInputAction.done,
+                onChanged: (_) => setState(() {
+                  _translationError = null;
+                  _formError = null;
+                }),
+                onSubmitted: (_) {
+                  if (!_isSaving && _hasRequiredFields) {
+                    unawaited(_submit());
+                  }
+                },
+              ),
+              if (_formError case final errorText?) ...[
+                const SizedBox(height: 12),
+                EditorialFormErrorNotice(message: errorText),
+              ],
+              const SizedBox(height: 22),
+              PrimaryPillButton(
+                label: l10n.readingSaveWordTitle,
+                isLoading: _isSaving,
+                margin: EdgeInsets.zero,
+                onPressed: _isSaving || !_hasRequiredFields
+                    ? null
+                    : () => unawaited(_submit()),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -867,6 +1484,46 @@ final class const _CompletedReviewPane({
                       ),
                       textAlign: TextAlign.center,
                     ),
+                    if (session.isOffline) ...[
+                      const SizedBox(height: 14),
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: SemanticCluster.amber.chipFill,
+                          borderRadius: BorderRadius.circular(
+                            AppRadii.actionRow,
+                          ),
+                          border: Border.all(
+                            color: SemanticCluster.amber.accent.withValues(
+                              alpha: 0.45,
+                            ),
+                          ),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 10,
+                          ),
+                          child: Row(
+                            children: [
+                              Icon(
+                                AppIcons.wifiSlash,
+                                size: 16,
+                                color: SemanticCluster.amber.accent,
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Text(
+                                  l10n.readingOfflineSubmittedNotice,
+                                  style: AppTypography.meta.copyWith(
+                                    color: AppColors.inkPrimary,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),

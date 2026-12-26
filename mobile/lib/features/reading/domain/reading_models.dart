@@ -43,6 +43,11 @@ final class const ReadingLocalDraft({
   }
 }
 
+abstract final class const ReadingSessionStatus._() {
+  static const String inProgress = 'in_progress';
+  static const String completed = 'completed';
+}
+
 final class const ReadingPassageSummary({
   required final String id,
   required final String title,
@@ -55,6 +60,7 @@ final class const ReadingPassageSummary({
   required final int difficultyElo,
   required final int questionCount,
   required final bool hasUnavailableMedia,
+  final bool isOfflineAvailable = false,
   final ReadingPassageLocalStatus localStatus =
       ReadingPassageLocalStatus.notStarted,
   final double? localLastAccuracyRatio,
@@ -67,6 +73,7 @@ final class const ReadingPassageSummary({
     bool clearLastAccuracyRatio = false,
     int? localElapsedSeconds,
     int? localAnsweredCount,
+    bool? isOfflineAvailable,
   }) => ReadingPassageSummary(
     id: id,
     title: title,
@@ -79,6 +86,7 @@ final class const ReadingPassageSummary({
     difficultyElo: difficultyElo,
     questionCount: questionCount,
     hasUnavailableMedia: hasUnavailableMedia,
+    isOfflineAvailable: isOfflineAvailable ?? this.isOfflineAvailable,
     localStatus: localStatus ?? this.localStatus,
     localLastAccuracyRatio: clearLastAccuracyRatio
         ? null
@@ -203,8 +211,9 @@ final class const ReadingSessionSnapshot({
   required final List<ReadingAnswerEvaluation> evaluations,
   required final DateTime startedAtUtc,
   final DateTime? completedAtUtc,
+  final bool isOffline = false,
 }) {
-  bool get isCompleted => status == 'completed';
+  bool get isCompleted => status == ReadingSessionStatus.completed;
 
   static Result<ReadingSessionSnapshot, AppFailure> fromJson(
     Map<String, Object?> json,

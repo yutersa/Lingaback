@@ -75,6 +75,7 @@ final class VocabLocalDataSource(
         user_id,
         word,
         translation,
+        context_sentence,
         stability,
         difficulty_fsrs,
         easiness_factor,
@@ -104,6 +105,7 @@ final class VocabLocalDataSource(
         user_id,
         word,
         translation,
+        context_sentence,
         stability,
         difficulty_fsrs,
         easiness_factor,
@@ -122,6 +124,56 @@ final class VocabLocalDataSource(
         )
         .get();
     return [for (final row in rows) _mapRow(row)];
+  }
+
+  Future<void> applyReviewRewards({
+    required String userId,
+    required int xpAwarded,
+    int? hearts,
+  }) async {
+    if (xpAwarded <= 0 && hearts == null) {
+      return;
+    }
+    final nowMs = _nowMsProvider();
+    await _db.transaction(() async {
+      if (xpAwarded > 0 && hearts != null) {
+        await _db.customStatement(
+          '''
+          UPDATE local_user_profile
+          SET
+            total_xp = total_xp + ?,
+            daily_xp_earned = daily_xp_earned + ?,
+            hearts = ?,
+            updated_at_ms = ?
+          WHERE user_id = ?;
+          ''',
+          [xpAwarded, xpAwarded, hearts.clamp(0, 5), nowMs, userId],
+        );
+      } else if (xpAwarded > 0) {
+        await _db.customStatement(
+          '''
+          UPDATE local_user_profile
+          SET
+            total_xp = total_xp + ?,
+            daily_xp_earned = daily_xp_earned + ?,
+            updated_at_ms = ?
+          WHERE user_id = ?;
+          ''',
+          [xpAwarded, xpAwarded, nowMs, userId],
+        );
+      } else if (hearts != null) {
+        await _db.customStatement(
+          '''
+          UPDATE local_user_profile
+          SET
+            hearts = ?,
+            updated_at_ms = ?
+          WHERE user_id = ?;
+          ''',
+          [hearts.clamp(0, 5), nowMs, userId],
+        );
+      }
+    });
   }
 
   Future<void> upsertItem(
@@ -170,13 +222,22 @@ final class VocabLocalDataSource(
       for (final item in alignedPending) item.id: item,
     };
 
+    final normalizedMerged = <VocabItemDomainModel>[
+      for (final item in merged)
+        if (item.contextSentence == null &&
+            pendingById[item.id]?.contextSentence != null)
+          item.copyWith(contextSentence: pendingById[item.id]?.contextSentence)
+        else
+          item,
+    ];
+
     await _db.transaction(() async {
       await _db.customStatement(
         'DELETE FROM local_vocab_items WHERE user_id = ?;',
         [userId],
       );
 
-      for (final item in merged) {
+      for (final item in normalizedMerged) {
         final localPending = pendingById[item.id];
         final isStillPending =
             pendingIds.contains(item.id) &&
@@ -191,7 +252,7 @@ final class VocabLocalDataSource(
       }
     });
 
-    final sorted = List<VocabItemDomainModel>.of(merged)
+    final sorted = List<VocabItemDomainModel>.of(normalizedMerged)
       ..sort((a, b) {
         final aNext = a.nextReviewDateUtc;
         final bNext = b.nextReviewDateUtc;
@@ -225,6 +286,10 @@ final class VocabLocalDataSource(
                 DateTime.fromMillisecondsSinceEpoch(updatedAtMs, isUtc: true))
             .toUtc()
             .millisecondsSinceEpoch;
+    final trimmedContext = item.contextSentence?.trim();
+    final contextSentence = trimmedContext != null && trimmedContext.isNotEmpty
+        ? trimmedContext
+        : null;
 
     await _db.customStatement(
       '''
@@ -233,6 +298,7 @@ final class VocabLocalDataSource(
         user_id,
         word,
         translation,
+        context_sentence,
         stability,
         difficulty_fsrs,
         easiness_factor,
@@ -245,10 +311,11 @@ final class VocabLocalDataSource(
         next_review_at_ms,
         updated_at_ms,
         sync_status
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(id) DO UPDATE SET
         word = excluded.word,
         translation = excluded.translation,
+        context_sentence = COALESCE(excluded.context_sentence, local_vocab_items.context_sentence),
         stability = excluded.stability,
         difficulty_fsrs = excluded.difficulty_fsrs,
         easiness_factor = excluded.easiness_factor,
@@ -267,6 +334,7 @@ final class VocabLocalDataSource(
         item.userId,
         item.word,
         item.translation,
+        contextSentence,
         safeStability,
         safeDifficulty,
         safeEf,
@@ -289,12 +357,16 @@ final class VocabLocalDataSource(
     final ef = row.read<double>('easiness_factor');
     final lastReviewedMs = row.readNullable<int>('last_reviewed_at_ms');
     final nextReviewMs = row.read<int>('next_review_at_ms');
+    final rawContext = row.readNullable<String>('context_sentence')?.trim();
 
     return VocabItemDomainModel(
       id: row.read<String>('id'),
       userId: row.read<String>('user_id'),
       word: row.read<String>('word'),
       translation: row.read<String>('translation'),
+      contextSentence: rawContext != null && rawContext.isNotEmpty
+          ? rawContext
+          : null,
       repetition: math.max(0, row.read<int>('repetition')),
       interval: math.max(0, row.read<int>('interval_days')),
       easinessFactor: ef.isFinite ? math.max(1.3, ef) : 2.5,

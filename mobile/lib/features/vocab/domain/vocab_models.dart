@@ -91,6 +91,11 @@ final class const VocabCreateOutcome({
 final class const VocabReviewOutcome({
   required final VocabItemDomainModel item,
   required final bool stagedOffline,
+  final int xpAwarded = 0,
+  final bool heartRestored = false,
+  final int? hearts,
+  final int practiceReviewsToday = 0,
+  final int practiceHeartTarget = 3,
 });
 
 final class const VocabReviewResponseDto({
@@ -98,43 +103,30 @@ final class const VocabReviewResponseDto({
   required final SrsEngineMode algorithm,
   required final double retrievability,
   required final int scheduledIntervalDays,
+  final int xpAwarded = 0,
+  final bool heartRestored = false,
+  final int? hearts,
+  final int practiceReviewsToday = 0,
+  final int practiceHeartTarget = 3,
 }) {
   static Result<VocabReviewResponseDto, AppFailure> fromJson(
     Map<String, Object?> json,
-  ) {
-    if (json case {
-      'item': final Map<Object?, Object?> rawItem,
-      'algorithm': final String rawAlgorithm,
-      'retrievability': final num rawRetrievability,
-      'scheduled_interval_days': final int scheduledIntervalDays,
-    }) {
-      final algorithm = srsModeFromWire(rawAlgorithm);
-      final retrievability = rawRetrievability.toDouble();
-      if (algorithm == null || !retrievability.isFinite) {
-        return Err(AppFailure.validation());
-      }
-      final itemMap = <String, Object?>{
-        for (final entry in rawItem.entries)
-          if (entry.key case final String k) k: entry.value,
-      };
-      switch (vocabItemFromJson(itemMap)) {
-        case Ok(:final value):
-          return Ok(
-            VocabReviewResponseDto(
-              item: value,
-              algorithm: algorithm,
-              retrievability: retrievability.clamp(0.0, 1.0),
-              scheduledIntervalDays: scheduledIntervalDays < 0
-                  ? 0
-                  : scheduledIntervalDays,
-            ),
-          );
-        case Err(:final failure):
-          return Err(failure);
-      }
-    }
-    return Err(AppFailure.validation());
-  }
+  ) => switch (vocabReviewResponseFromJson(json)) {
+    Ok(:final value) => Ok(
+      VocabReviewResponseDto(
+        item: value.item,
+        algorithm: value.algorithm,
+        retrievability: value.retrievability,
+        scheduledIntervalDays: value.scheduledIntervalDays,
+        xpAwarded: value.xpAwarded,
+        heartRestored: value.heartRestored,
+        hearts: value.hearts,
+        practiceReviewsToday: value.practiceReviewsToday,
+        practiceHeartTarget: value.practiceHeartTarget,
+      ),
+    ),
+    Err(:final failure) => Err(failure),
+  };
 }
 
 Result<VocabListSnapshot, AppFailure> vocabListFromJson(

@@ -100,10 +100,23 @@ final class _VocabReviewPageState() extends State<VocabReviewPage> {
           current is VocabReviewActive && previous is! VocabReviewActive;
       final enteredCompleted =
           current is VocabReviewCompleted && previous is! VocabReviewCompleted;
-      return currTick > prevTick || enteredActive || enteredCompleted;
+      final restoredHeart =
+          (current is VocabReviewActive &&
+              current.heartRestoredInSession &&
+              !(previous is VocabReviewActive &&
+                  previous.heartRestoredInSession)) ||
+          (current is VocabReviewCompleted &&
+              current.heartRestoredInSession &&
+              !(previous is VocabReviewActive &&
+                  previous.heartRestoredInSession));
+      return currTick > prevTick ||
+          enteredActive ||
+          enteredCompleted ||
+          restoredHeart;
     },
     listener: (context, state) {
-      if (state is VocabReviewCompleted) {
+      if (state is VocabReviewCompleted ||
+          (state is VocabReviewActive && state.heartRestoredInSession)) {
         AppHaptics.celebration();
       }
       _scheduleAutoGuideIfNeeded(state);
@@ -165,7 +178,7 @@ final class _VocabReviewPageState() extends State<VocabReviewPage> {
                   ),
                   final VocabReviewCompleted completed => _ReviewCompletedView(
                     key: const ValueKey<String>('completed'),
-                    reviewedCount: completed.reviewedCount,
+                    completed: completed,
                     onFinish: () => context.pop(),
                   ),
                 },
@@ -246,6 +259,21 @@ final class _ReviewActiveViewState() extends State<_ReviewActiveView> {
     final canSwipe = state.isTranslationRevealed && !state.isSubmitting;
     final disableAnimations = MediaQuery.disableAnimationsOf(context);
     final synth = widget.speechSynthesizer;
+    final cardKey = ValueKey<String>('${state.currentIndex}_${item.id}');
+    final heartsCount = state.latestHearts;
+    final showHeartProgress =
+        !state.heartRestoredInSession &&
+        state.practiceReviewsToday > 0 &&
+        state.practiceReviewsToday < state.practiceHeartTarget &&
+        (heartsCount == null || heartsCount < 5);
+    final showRewardPills = state.sessionXpEarned > 0 || showHeartProgress;
+    final int? suggestedIndex = switch (state.suggestedRating) {
+      VocabReviewRating.again => 0,
+      VocabReviewRating.hard => 1,
+      VocabReviewRating.good => 2,
+      VocabReviewRating.easy => 3,
+      null => null,
+    };
 
     return Padding(
       padding: const EdgeInsets.only(top: 12, bottom: 20),
@@ -307,6 +335,47 @@ final class _ReviewActiveViewState() extends State<_ReviewActiveView> {
                 ),
                 const SizedBox(height: 12),
                 const SyncStatusBanner(),
+                if (state.heartRestoredInSession) ...[
+                  _VocabRewardBanner(
+                    icon: AppIcons.heartFill,
+                    cluster: SemanticCluster.mint,
+                    message: l10n.vocabReviewHeartRestored,
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                if (showRewardPills) ...[
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    alignment: WrapAlignment.center,
+                    children: [
+                      if (state.sessionXpEarned > 0)
+                        ResourceStatusPill(
+                          icon: AppIcons.lightningFill,
+                          text: l10n.vocabReviewXpEarned(state.sessionXpEarned),
+                          accentColor: SemanticCluster.amber.accent,
+                        ),
+                      if (showHeartProgress)
+                        ResourceStatusPill(
+                          icon: AppIcons.heart,
+                          text: l10n.vocabReviewHeartProgress(
+                            state.practiceReviewsToday,
+                            state.practiceHeartTarget,
+                          ),
+                          accentColor: SemanticCluster.coral.accent,
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                if (state.showRequeuedNotice) ...[
+                  _VocabRewardBanner(
+                    icon: AppIcons.arrowCounterClockwise,
+                    cluster: SemanticCluster.amber,
+                    message: l10n.vocabReviewRequeuedNotice,
+                  ),
+                  const SizedBox(height: 10),
+                ],
               ],
             ),
           ),
@@ -320,7 +389,7 @@ final class _ReviewActiveViewState() extends State<_ReviewActiveView> {
                 switchInCurve: Curves.easeOutCubic,
                 switchOutCurve: Curves.easeInCubic,
                 transitionBuilder: (child, animation) {
-                  final isIncoming = child.key == ValueKey<String>(item.id);
+                  final isIncoming = child.key == cardKey;
                   final beginOffset = isIncoming
                       ? const Offset(0.18, 0)
                       : _lastExitDirection > 0
@@ -338,7 +407,7 @@ final class _ReviewActiveViewState() extends State<_ReviewActiveView> {
                   );
                 },
                 child: SizedBox.expand(
-                  key: ValueKey<String>(item.id),
+                  key: cardKey,
                   child: EditorialFlashcard(
                     word: item.word,
                     revealLabel: l10n.vocabReviewShowTranslation,
@@ -391,6 +460,8 @@ final class _ReviewActiveViewState() extends State<_ReviewActiveView> {
                           hardLabel: l10n.vocabReviewRateHard,
                           goodLabel: l10n.vocabReviewRateGood,
                           easyLabel: l10n.vocabReviewRateEasy,
+                          highlightedIndex: suggestedIndex,
+                          suggestedBadgeLabel: l10n.vocabReviewSuggestedBadge,
                           onAgain: state.isSubmitting
                               ? null
                               : () => _rate(VocabReviewRating.again, -1),
@@ -415,19 +486,59 @@ final class _ReviewActiveViewState() extends State<_ReviewActiveView> {
   }
 }
 
+final class const _VocabRewardBanner({
+  required final IconData icon,
+  required final SemanticCluster cluster,
+  required final String message,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: cluster.chipFill,
+      borderRadius: BorderRadius.circular(AppRadii.actionRow),
+      border: Border.all(color: cluster.accent.withValues(alpha: 0.4)),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      child: Row(
+        children: [
+          Icon(icon, size: 16, color: cluster.accent),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              message,
+              style: AppTypography.meta.copyWith(
+                color: AppColors.inkPrimary,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
 final class const _ReviewCompletedView({
-  required final int reviewedCount,
+  required final VocabReviewCompleted completed,
   required final VoidCallback onFinish,
   super.key,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final heartsCount = completed.latestHearts;
+    final showHeartProgress =
+        !completed.heartRestoredInSession &&
+        completed.practiceReviewsToday > 0 &&
+        completed.practiceReviewsToday < completed.practiceHeartTarget &&
+        (heartsCount == null || heartsCount < 5);
+
     return EditorialSlideEntrance(
       beginOffset: const Offset(0.18, 0),
       child: Center(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -451,10 +562,45 @@ final class const _ReviewCompletedView({
               ),
               const SizedBox(height: 10),
               Text(
-                l10n.vocabReviewCompletedSummary(reviewedCount),
+                l10n.vocabReviewCompletedSummary(completed.reviewedCount),
                 textAlign: TextAlign.center,
                 style: AppTypography.tabular(AppTypography.subtitle),
               ),
+              if (completed.sessionXpEarned > 0 || showHeartProgress) ...[
+                const SizedBox(height: 16),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    if (completed.sessionXpEarned > 0)
+                      ResourceStatusPill(
+                        icon: AppIcons.lightningFill,
+                        text: l10n.vocabReviewXpEarned(
+                          completed.sessionXpEarned,
+                        ),
+                        accentColor: SemanticCluster.amber.accent,
+                      ),
+                    if (showHeartProgress)
+                      ResourceStatusPill(
+                        icon: AppIcons.heart,
+                        text: l10n.vocabReviewHeartProgress(
+                          completed.practiceReviewsToday,
+                          completed.practiceHeartTarget,
+                        ),
+                        accentColor: SemanticCluster.coral.accent,
+                      ),
+                  ],
+                ),
+              ],
+              if (completed.heartRestoredInSession) ...[
+                const SizedBox(height: 16),
+                _VocabRewardBanner(
+                  icon: AppIcons.heartFill,
+                  cluster: SemanticCluster.mint,
+                  message: l10n.vocabReviewHeartRestored,
+                ),
+              ],
               const SizedBox(height: 32),
               PrimaryPillButton(
                 label: l10n.vocabReviewBackToVocab,

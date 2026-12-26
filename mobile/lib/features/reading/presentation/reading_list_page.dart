@@ -310,6 +310,14 @@ final class const _ReadingPassageCard({
                         label: interestLabel,
                         uppercase: true,
                       ),
+                      if (passage.isOfflineAvailable)
+                        EditorialEyebrowPill(
+                          label: l10n.readingOfflineBadge,
+                          cluster: SemanticCluster.mint,
+                          borderColor: SemanticCluster.mint.accent.withValues(
+                            alpha: 0.45,
+                          ),
+                        ),
                       if (passage.localStatus ==
                           ReadingPassageLocalStatus.inProgress)
                         EditorialEyebrowPill(

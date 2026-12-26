@@ -262,6 +262,7 @@ final class _FakeVocabRepository() implements VocabRepository {
   Future<Result<VocabCreateOutcome, AppFailure>> addWord({
     required String word,
     required String translation,
+    String? contextSentence,
     required String idempotencyKey,
   }) async => Err(AppFailure.unexpected());
 

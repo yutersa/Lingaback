@@ -373,6 +373,18 @@ final class const _VocabItemCard({
                               item.translation,
                               style: AppTypography.subtitle,
                             ),
+                            if (hasSentence && !isExpanded) ...[
+                              const SizedBox(height: 6),
+                              Text(
+                                rawSentence,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppTypography.meta.copyWith(
+                                  fontStyle: FontStyle.italic,
+                                  color: AppColors.inkSecondary,
+                                ),
+                              ),
+                            ],
                           ],
                         ),
                       ),
@@ -552,12 +564,14 @@ final class const _AddWordSheet() extends StatefulWidget {
 final class _AddWordSheetState() extends State<_AddWordSheet> {
   final TextEditingController _wordController = TextEditingController();
   final TextEditingController _translationController = TextEditingController();
+  final TextEditingController _contextController = TextEditingController();
   bool _canSubmit = false;
 
   @override
   void dispose() {
     _wordController.dispose();
     _translationController.dispose();
+    _contextController.dispose();
     super.dispose();
   }
 
@@ -586,6 +600,7 @@ final class _AddWordSheetState() extends State<_AddWordSheet> {
     final saved = await cubit.addWord(
       word: _wordController.text,
       translation: _translationController.text,
+      contextSentence: _contextController.text,
       emptyWordMessage: l10n.vocabValidationWordEmpty,
       wordTooLongMessage: l10n.vocabValidationWordTooLong,
       emptyTranslationMessage: l10n.vocabValidationTranslationEmpty,
@@ -651,6 +666,16 @@ final class _AddWordSheetState() extends State<_AddWordSheet> {
                     hintText: l10n.vocabTranslationHint,
                     errorText: translationError,
                     enabled: !isSubmitting,
+                    textInputAction: TextInputAction.next,
+                    onChanged: (_) => _handleFieldChanged(context, loaded),
+                  ),
+                  const SizedBox(height: 16),
+                  EditorialTextField(
+                    controller: _contextController,
+                    label: l10n.vocabContextLabel,
+                    hintText: l10n.vocabContextPlaceholder,
+                    enabled: !isSubmitting,
+                    maxLines: 2,
                     textInputAction: TextInputAction.done,
                     onChanged: (_) => _handleFieldChanged(context, loaded),
                     onSubmitted: (_) {

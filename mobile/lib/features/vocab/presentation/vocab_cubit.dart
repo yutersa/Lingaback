@@ -19,6 +19,7 @@ final class VocabCubit(
   String? _draftKey;
   String? _draftWord;
   String? _draftTranslation;
+  String? _draftContext;
   int _loadEpoch = 0;
 
   static DateTime _defaultNowUtc() => DateTime.timestamp();
@@ -98,6 +99,7 @@ final class VocabCubit(
   Future<bool> addWord({
     required String word,
     required String translation,
+    String? contextSentence,
     required String emptyWordMessage,
     required String wordTooLongMessage,
     required String emptyTranslationMessage,
@@ -110,6 +112,10 @@ final class VocabCubit(
 
     final trimmedWord = word.trim();
     final trimmedTranslation = translation.trim();
+    final rawContext = contextSentence?.trim();
+    final normalizedContext = rawContext != null && rawContext.isNotEmpty
+        ? (rawContext.length > 500 ? rawContext.substring(0, 500) : rawContext)
+        : null;
 
     String? wordError;
     if (trimmedWord.isEmpty) {
@@ -140,10 +146,12 @@ final class VocabCubit(
 
     if (_draftKey == null ||
         _draftWord != trimmedWord ||
-        _draftTranslation != trimmedTranslation) {
+        _draftTranslation != trimmedTranslation ||
+        _draftContext != normalizedContext) {
       _draftKey = _uuidV7.generate();
       _draftWord = trimmedWord;
       _draftTranslation = trimmedTranslation;
+      _draftContext = normalizedContext;
     }
 
     emit(
@@ -158,6 +166,7 @@ final class VocabCubit(
     final result = await _repository.addWord(
       word: trimmedWord,
       translation: trimmedTranslation,
+      contextSentence: normalizedContext,
       idempotencyKey: _draftKey ?? _uuidV7.generate(),
     );
     if (isClosed) {
@@ -174,6 +183,7 @@ final class VocabCubit(
         _draftKey = null;
         _draftWord = null;
         _draftTranslation = null;
+        _draftContext = null;
         final nextItems = List<VocabItemDomainModel>.unmodifiable([
           value.item,
           for (final existing in latest.snapshot.items)

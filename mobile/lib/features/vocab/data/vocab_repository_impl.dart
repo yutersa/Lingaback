@@ -71,13 +71,19 @@ final class VocabRepositoryImpl(
   Future<Result<VocabCreateOutcome, AppFailure>> addWord({
     required String word,
     required String translation,
+    String? contextSentence,
     required String idempotencyKey,
   }) async {
     final trimmedWord = word.trim();
     final trimmedTranslation = translation.trim();
+    final rawContext = contextSentence?.trim();
+    final normalizedContext = rawContext != null && rawContext.isNotEmpty
+        ? (rawContext.length > 500 ? rawContext.substring(0, 500) : rawContext)
+        : null;
     final remoteResult = await _remoteDataSource.createVocab(
       word: trimmedWord,
       translation: trimmedTranslation,
+      contextSentence: normalizedContext,
       idempotencyKey: idempotencyKey,
     );
     final userContext = await _localDataSource.readUserSrsContext();
@@ -85,14 +91,20 @@ final class VocabRepositoryImpl(
 
     switch (remoteResult) {
       case Ok(:final value):
+        final persistedItem =
+            value.contextSentence == null && normalizedContext != null
+            ? value.copyWith(contextSentence: normalizedContext)
+            : value;
         if (userContext != null) {
           await _localDataSource.upsertItem(
-            value,
+            persistedItem,
             syncStatus: 'synced',
             updatedAtMs: nowUtc.millisecondsSinceEpoch,
           );
         }
-        return Ok(VocabCreateOutcome(item: value, stagedOffline: false));
+        return Ok(
+          VocabCreateOutcome(item: persistedItem, stagedOffline: false),
+        );
       case Err(:final failure):
         final isOffline =
             failure.clientAction == ClientAction.queueRetry ||
@@ -126,6 +138,7 @@ final class VocabRepositoryImpl(
           userId: userContext.userId,
           word: trimmedWord,
           translation: trimmedTranslation,
+          contextSentence: normalizedContext,
           repetition: 0,
           interval: 0,
           easinessFactor: 2.5,
@@ -150,6 +163,7 @@ final class VocabRepositoryImpl(
           payload: <String, Object?>{
             'word': trimmedWord,
             'translation': trimmedTranslation,
+            'context_sentence': ?normalizedContext,
           },
         );
         return Ok(VocabCreateOutcome(item: localItem, stagedOffline: true));
@@ -174,14 +188,35 @@ final class VocabRepositoryImpl(
 
     switch (remoteResult) {
       case Ok(:final value):
+        final mergedItem =
+            value.item.contextSentence == null && item.contextSentence != null
+            ? value.item.copyWith(contextSentence: item.contextSentence)
+            : value.item;
         if (userContext != null) {
           await _localDataSource.upsertItem(
-            value.item,
+            mergedItem,
             syncStatus: 'synced',
             updatedAtMs: nowUtc.millisecondsSinceEpoch,
           );
+          if (value.xpAwarded > 0 || value.hearts != null) {
+            await _localDataSource.applyReviewRewards(
+              userId: userContext.userId,
+              xpAwarded: value.xpAwarded,
+              hearts: value.hearts,
+            );
+          }
         }
-        return Ok(VocabReviewOutcome(item: value.item, stagedOffline: false));
+        return Ok(
+          VocabReviewOutcome(
+            item: mergedItem,
+            stagedOffline: false,
+            xpAwarded: value.xpAwarded,
+            heartRestored: value.heartRestored,
+            hearts: value.hearts,
+            practiceReviewsToday: value.practiceReviewsToday,
+            practiceHeartTarget: value.practiceHeartTarget,
+          ),
+        );
       case Err(:final failure):
         if (userContext == null) {
           return Err(failure);

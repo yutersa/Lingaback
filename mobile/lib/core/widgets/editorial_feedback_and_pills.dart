@@ -50,7 +50,9 @@ final class const EditorialChoiceRow({
             child: Text(
               label,
               style: AppTypography.rowTitle.copyWith(
-                color: selected ? AppColors.inkOnPureWhite : AppColors.inkPrimary,
+                color: selected
+                    ? AppColors.inkOnPureWhite
+                    : AppColors.inkPrimary,
               ),
             ),
           ),
@@ -606,7 +608,10 @@ final class _EditorialFlashcardState()
                         Material(
                           type: MaterialType.transparency,
                           child: InkWell(
-                            onTap: switch ((widget.revealed, widget.onTapReveal)) {
+                            onTap: switch ((
+                              widget.revealed,
+                              widget.onTapReveal,
+                            )) {
                               (false, final VoidCallback callback) => () {
                                 AppHaptics.lightTap();
                                 callback();
@@ -654,7 +659,8 @@ final class _EditorialFlashcardState()
                                                     return Opacity(
                                                       opacity: curved.value,
                                                       child: Transform(
-                                                        alignment: Alignment.center,
+                                                        alignment:
+                                                            Alignment.center,
                                                         transform:
                                                             Matrix4.identity()
                                                               ..setEntry(
@@ -674,19 +680,23 @@ final class _EditorialFlashcardState()
                                                 key: const ValueKey<bool>(true),
                                                 mainAxisSize: MainAxisSize.min,
                                                 children: [
-                                                  if (resolvedTranslation != null)
+                                                  if (resolvedTranslation !=
+                                                      null)
                                                     Text(
                                                       resolvedTranslation,
-                                                      textAlign: TextAlign.center,
+                                                      textAlign:
+                                                          TextAlign.center,
                                                       style: AppTypography.h2,
                                                     ),
-                                                  if (resolvedSentence != null &&
+                                                  if (resolvedSentence !=
+                                                          null &&
                                                       resolvedSentence
                                                           .isNotEmpty) ...[
                                                     const SizedBox(height: 16),
                                                     Text(
                                                       resolvedSentence,
-                                                      textAlign: TextAlign.center,
+                                                      textAlign:
+                                                          TextAlign.center,
                                                       style: AppTypography.body
                                                           .copyWith(
                                                             color: const Color(
@@ -698,10 +708,13 @@ final class _EditorialFlashcardState()
                                                 ],
                                               )
                                             : ConstrainedBox(
-                                                key: const ValueKey<bool>(false),
-                                                constraints: const BoxConstraints(
-                                                  maxWidth: 240,
+                                                key: const ValueKey<bool>(
+                                                  false,
                                                 ),
+                                                constraints:
+                                                    const BoxConstraints(
+                                                      maxWidth: 240,
+                                                    ),
                                                 child: AmbientGlassButton(
                                                   label: widget.revealLabel,
                                                   onPressed: widget.onTapReveal,
@@ -749,54 +762,120 @@ final class const SrsRatingPillBar({
   required final VoidCallback? onHard,
   required final VoidCallback? onGood,
   required final VoidCallback? onEasy,
+  final int? highlightedIndex,
+  final String? suggestedBadgeLabel,
   super.key,
 }) extends StatelessWidget {
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Expanded(
-        child: _SrsRatingPill(
-          label: againLabel,
-          cluster: SemanticCluster.coral,
-          onTap: onAgain,
+  Widget build(BuildContext context) {
+    final badgeLabel = suggestedBadgeLabel;
+    final suggestedSlot = highlightedIndex;
+    final SemanticCluster? suggestedCluster = switch (suggestedSlot) {
+      0 => SemanticCluster.coral,
+      1 => SemanticCluster.amber,
+      2 => SemanticCluster.sky,
+      3 => SemanticCluster.mint,
+      _ => null,
+    };
+    final AlignmentGeometry badgeAlignment = switch (suggestedSlot) {
+      0 => Alignment.centerLeft,
+      1 => const Alignment(-0.34, 0),
+      2 => const Alignment(0.34, 0),
+      3 => Alignment.centerRight,
+      _ => Alignment.center,
+    };
+
+    final row = Row(
+      children: [
+        Expanded(
+          child: _SrsRatingPill(
+            label: againLabel,
+            cluster: SemanticCluster.coral,
+            highlighted: suggestedSlot == 0,
+            onTap: onAgain,
+          ),
         ),
-      ),
-      const SizedBox(width: 8),
-      Expanded(
-        child: _SrsRatingPill(
-          label: hardLabel,
-          cluster: SemanticCluster.amber,
-          onTap: onHard,
+        const SizedBox(width: 8),
+        Expanded(
+          child: _SrsRatingPill(
+            label: hardLabel,
+            cluster: SemanticCluster.amber,
+            highlighted: suggestedSlot == 1,
+            onTap: onHard,
+          ),
         ),
-      ),
-      const SizedBox(width: 8),
-      Expanded(
-        child: _SrsRatingPill(
-          label: goodLabel,
-          cluster: SemanticCluster.sky,
-          onTap: onGood,
+        const SizedBox(width: 8),
+        Expanded(
+          child: _SrsRatingPill(
+            label: goodLabel,
+            cluster: SemanticCluster.sky,
+            highlighted: suggestedSlot == 2,
+            onTap: onGood,
+          ),
         ),
-      ),
-      const SizedBox(width: 8),
-      Expanded(
-        child: _SrsRatingPill(
-          label: easyLabel,
-          cluster: SemanticCluster.mint,
-          onTap: onEasy,
+        const SizedBox(width: 8),
+        Expanded(
+          child: _SrsRatingPill(
+            label: easyLabel,
+            cluster: SemanticCluster.mint,
+            highlighted: suggestedSlot == 3,
+            onTap: onEasy,
+          ),
         ),
-      ),
-    ],
-  );
+      ],
+    );
+
+    if (suggestedCluster == null || badgeLabel == null || badgeLabel.isEmpty) {
+      return row;
+    }
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Align(
+          alignment: badgeAlignment,
+          child: DecoratedBox(
+            decoration: ShapeDecoration(
+              color: suggestedCluster.chipFill,
+              shape: StadiumBorder(
+                side: BorderSide(
+                  color: suggestedCluster.accent.withValues(alpha: 0.65),
+                ),
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              child: Text(
+                badgeLabel,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.micro.copyWith(
+                  color: suggestedCluster.accent,
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        row,
+      ],
+    );
+  }
 }
 
 final class const _SrsRatingPill({
   required final String label,
   required final SemanticCluster cluster,
   required final VoidCallback? onTap,
+  final bool highlighted = false,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onTap != null;
+    final shape = highlighted
+        ? StadiumBorder(side: BorderSide(color: cluster.accent, width: 1.5))
+        : const StadiumBorder();
 
     return Semantics(
       button: true,
@@ -807,10 +886,10 @@ final class const _SrsRatingPill({
         opacity: enabled ? 1 : 0.45,
         child: Material(
           color: cluster.chipFill,
-          shape: const StadiumBorder(),
+          shape: shape,
           clipBehavior: Clip.antiAlias,
           child: InkWell(
-            customBorder: const StadiumBorder(),
+            customBorder: shape,
             onTap: onTap,
             child: SizedBox(
               height: 48,
@@ -823,7 +902,9 @@ final class const _SrsRatingPill({
                       label,
                       maxLines: 1,
                       style: AppTypography.caption.copyWith(
-                        fontWeight: FontWeight.w600,
+                        fontWeight: highlighted
+                            ? FontWeight.w700
+                            : FontWeight.w600,
                         color: cluster.accent,
                       ),
                     ),
@@ -918,7 +999,6 @@ final class const EditorialLoadingState({
   super.key,
 }) extends StatelessWidget {
   @override
-  Widget build(BuildContext context) => const Center(
-    child: EditorialOrbitalLoader(size: 52),
-  );
+  Widget build(BuildContext context) =>
+      const Center(child: EditorialOrbitalLoader(size: 52));
 }
