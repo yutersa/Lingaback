@@ -2446,6 +2446,204 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Отмена'**
   String get learnRefillCancelAction;
+
+  /// No description provided for @learnPracticeVocabForHeart.
+  ///
+  /// In ru, this message translates to:
+  /// **'Повторить словарь (+1 сердце)'**
+  String get learnPracticeVocabForHeart;
+
+  /// No description provided for @learnGrammarLessonTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тренировка темы: {title}'**
+  String learnGrammarLessonTitle(String title);
+
+  /// No description provided for @learnGrammarTapHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нажмите, чтобы отработать тему'**
+  String get learnGrammarTapHint;
+
+  /// No description provided for @vocabReviewSuggestedBadge.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подходит по времени'**
+  String get vocabReviewSuggestedBadge;
+
+  /// No description provided for @vocabReviewRequeuedNotice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вернём эту карточку в конце сессии'**
+  String get vocabReviewRequeuedNotice;
+
+  /// No description provided for @vocabReviewXpEarned.
+  ///
+  /// In ru, this message translates to:
+  /// **'+{xp} XP за повторение'**
+  String vocabReviewXpEarned(int xp);
+
+  /// No description provided for @vocabReviewHeartRestored.
+  ///
+  /// In ru, this message translates to:
+  /// **'+1 сердце восстановлено за практику словаря!'**
+  String get vocabReviewHeartRestored;
+
+  /// No description provided for @vocabReviewHeartProgress.
+  ///
+  /// In ru, this message translates to:
+  /// **'До +1 сердца: {done} из {target}'**
+  String vocabReviewHeartProgress(int done, int target);
+
+  /// No description provided for @vocabContextLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Контекст'**
+  String get vocabContextLabel;
+
+  /// No description provided for @vocabContextPlaceholder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Предложение из текста (необязательно)'**
+  String get vocabContextPlaceholder;
+
+  /// No description provided for @readingTapWordHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нажмите на любое слово в тексте, чтобы сохранить его в словарь'**
+  String get readingTapWordHint;
+
+  /// No description provided for @readingSaveWordTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранить слово'**
+  String get readingSaveWordTitle;
+
+  /// No description provided for @readingWordSavedNotice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Слово «{word}» добавлено в словарь'**
+  String readingWordSavedNotice(String word);
+
+  /// No description provided for @readingPlayParagraph.
+  ///
+  /// In ru, this message translates to:
+  /// **'Озвучить абзац'**
+  String get readingPlayParagraph;
+
+  /// No description provided for @readingStopAudio.
+  ///
+  /// In ru, this message translates to:
+  /// **'Остановить озвучку'**
+  String get readingStopAudio;
+
+  /// No description provided for @readingOfflineBadge.
+  ///
+  /// In ru, this message translates to:
+  /// **'Доступно оффлайн'**
+  String get readingOfflineBadge;
+
+  /// No description provided for @readingOfflineSubmittedNotice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Результат сохранён локально и синхронизируется при появлении сети'**
+  String get readingOfflineSubmittedNotice;
+
+  /// No description provided for @profileVoiceSectionTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Озвучка и оффлайн-голос'**
+  String get profileVoiceSectionTitle;
+
+  /// No description provided for @profileVoiceStatusReady.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оффлайн-голос готов ({sizeMb} МБ)'**
+  String profileVoiceStatusReady(String sizeMb);
+
+  /// No description provided for @profileVoiceStatusMissing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оффлайн-голос не загружен (используется системный)'**
+  String get profileVoiceStatusMissing;
+
+  /// No description provided for @profileVoiceStatusDownloading.
+  ///
+  /// In ru, this message translates to:
+  /// **'Загрузка голоса: {percent}%'**
+  String profileVoiceStatusDownloading(int percent);
+
+  /// No description provided for @profileVoiceWifiOnlyTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Загружать голос только по Wi-Fi'**
+  String get profileVoiceWifiOnlyTitle;
+
+  /// No description provided for @profileVoiceDownloadAction.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скачать голос'**
+  String get profileVoiceDownloadAction;
+
+  /// No description provided for @profileVoiceDeleteAction.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить кеш голоса'**
+  String get profileVoiceDeleteAction;
+
+  /// No description provided for @profileOfflineSectionTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оффлайн-режим'**
+  String get profileOfflineSectionTitle;
+
+  /// No description provided for @profileOfflinePackSummary.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранено локально: {exercises} заданий, {passages} текстов'**
+  String profileOfflinePackSummary(int exercises, int passages);
+
+  /// No description provided for @profileOfflinePackRefresh.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обновить оффлайн-пак'**
+  String get profileOfflinePackRefresh;
+
+  /// No description provided for @profileOfflinePackUpdating.
+  ///
+  /// In ru, this message translates to:
+  /// **'Загружаем оффлайн-пак…'**
+  String get profileOfflinePackUpdating;
+
+  /// No description provided for @profileOfflinePackUpdated.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оффлайн-пак обновлён'**
+  String get profileOfflinePackUpdated;
+
+  /// No description provided for @profileNotificationsTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Напоминания о занятиях'**
+  String get profileNotificationsTitle;
+
+  /// No description provided for @profileNotificationsSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Уведомления о серии и словах к повторению'**
+  String get profileNotificationsSubtitle;
+
+  /// No description provided for @lessonOfflineBanner.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оффлайн-урок: прогресс синхронизируется при появлении сети'**
+  String get lessonOfflineBanner;
+
+  /// No description provided for @syncOfflinePackAvailable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без сети · доступно {exercises} заданий и {passages} текстов'**
+  String syncOfflinePackAvailable(int exercises, int passages);
 }
 
 class _AppLocalizationsDelegate

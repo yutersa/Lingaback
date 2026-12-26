@@ -8,7 +8,7 @@ final class AppDatabase(super.executor) extends _$AppDatabase {
   factory production() => AppDatabase(driftDatabase(name: 'yazykoved_local'));
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -206,12 +206,36 @@ final class AppDatabase(super.executor) extends _$AppDatabase {
           'ALTER TABLE cached_reading_passages ADD COLUMN local_completed_at_ms INTEGER;',
         );
       }
+      if (from < 4) {
+        await customStatement(
+          'ALTER TABLE local_vocab_items ADD COLUMN context_sentence TEXT;',
+        );
+        await customStatement(
+          "ALTER TABLE cached_exercises ADD COLUMN correct_answer TEXT NOT NULL DEFAULT '';",
+        );
+        await customStatement(
+          "ALTER TABLE cached_exercises ADD COLUMN acceptable_answers_json TEXT NOT NULL DEFAULT '[]';",
+        );
+        await customStatement(
+          "ALTER TABLE local_lesson_session_items ADD COLUMN correct_answer TEXT NOT NULL DEFAULT '';",
+        );
+        await customStatement(
+          "ALTER TABLE local_lesson_session_items ADD COLUMN acceptable_answers_json TEXT NOT NULL DEFAULT '[]';",
+        );
+        await customStatement(
+          "ALTER TABLE cached_reading_questions ADD COLUMN answer_key_json TEXT NOT NULL DEFAULT '[]';",
+        );
+        await customStatement(
+          'ALTER TABLE cached_reading_questions ADD COLUMN explanation TEXT;',
+        );
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON;');
       await customStatement('PRAGMA journal_mode = WAL;');
       await customStatement('PRAGMA synchronous = NORMAL;');
       await customStatement('PRAGMA busy_timeout = 5000;');
+      await customStatement('PRAGMA temp_store = MEMORY;');
     },
   );
 }

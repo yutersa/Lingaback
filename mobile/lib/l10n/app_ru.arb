@@ -816,5 +816,103 @@
   "learnRefillConfirmTitle": "Восстановить сердца?",
   "learnRefillConfirmBody": "Будет списано 100 кристаллов. Запас сердец пополнится до 5.",
   "learnRefillConfirmAction": "Восстановить",
-  "learnRefillCancelAction": "Отмена"
+  "learnRefillCancelAction": "Отмена",
+  "learnPracticeVocabForHeart": "Повторить словарь (+1 сердце)",
+  "learnGrammarLessonTitle": "Тренировка темы: {title}",
+  "@learnGrammarLessonTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "learnGrammarTapHint": "Нажмите, чтобы отработать тему",
+  "vocabReviewSuggestedBadge": "Подходит по времени",
+  "vocabReviewRequeuedNotice": "Вернём эту карточку в конце сессии",
+  "vocabReviewXpEarned": "+{xp} XP за повторение",
+  "@vocabReviewXpEarned": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "vocabReviewHeartRestored": "+1 сердце восстановлено за практику словаря!",
+  "vocabReviewHeartProgress": "До +1 сердца: {done} из {target}",
+  "@vocabReviewHeartProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "vocabContextLabel": "Контекст",
+  "vocabContextPlaceholder": "Предложение из текста (необязательно)",
+  "readingTapWordHint": "Нажмите на любое слово в тексте, чтобы сохранить его в словарь",
+  "readingSaveWordTitle": "Сохранить слово",
+  "readingWordSavedNotice": "Слово «{word}» добавлено в словарь",
+  "@readingWordSavedNotice": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "readingPlayParagraph": "Озвучить абзац",
+  "readingStopAudio": "Остановить озвучку",
+  "readingOfflineBadge": "Доступно оффлайн",
+  "readingOfflineSubmittedNotice": "Результат сохранён локально и синхронизируется при появлении сети",
+  "profileVoiceSectionTitle": "Озвучка и оффлайн-голос",
+  "profileVoiceStatusReady": "Оффлайн-голос готов ({sizeMb} МБ)",
+  "@profileVoiceStatusReady": {
+    "placeholders": {
+      "sizeMb": {
+        "type": "String"
+      }
+    }
+  },
+  "profileVoiceStatusMissing": "Оффлайн-голос не загружен (используется системный)",
+  "profileVoiceStatusDownloading": "Загрузка голоса: {percent}%",
+  "@profileVoiceStatusDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "profileVoiceWifiOnlyTitle": "Загружать голос только по Wi-Fi",
+  "profileVoiceDownloadAction": "Скачать голос",
+  "profileVoiceDeleteAction": "Удалить кеш голоса",
+  "profileOfflineSectionTitle": "Оффлайн-режим",
+  "profileOfflinePackSummary": "Сохранено локально: {exercises} заданий, {passages} текстов",
+  "@profileOfflinePackSummary": {
+    "placeholders": {
+      "exercises": {
+        "type": "int"
+      },
+      "passages": {
+        "type": "int"
+      }
+    }
+  },
+  "profileOfflinePackRefresh": "Обновить оффлайн-пак",
+  "profileOfflinePackUpdating": "Загружаем оффлайн-пак…",
+  "profileOfflinePackUpdated": "Оффлайн-пак обновлён",
+  "profileNotificationsTitle": "Напоминания о занятиях",
+  "profileNotificationsSubtitle": "Уведомления о серии и словах к повторению",
+  "lessonOfflineBanner": "Оффлайн-урок: прогресс синхронизируется при появлении сети",
+  "syncOfflinePackAvailable": "Без сети · доступно {exercises} заданий и {passages} текстов",
+  "@syncOfflinePackAvailable": {
+    "placeholders": {
+      "exercises": {
+        "type": "int"
+      },
+      "passages": {
+        "type": "int"
+      }
+    }
+  }
 }

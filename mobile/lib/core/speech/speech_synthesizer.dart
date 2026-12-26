@@ -37,6 +37,14 @@ abstract interface class MultiEngineSpeechSynthesizer()
   String describeEngine(TtsEngineKind engine);
 
   Future<bool> isNeuralModelReady();
+
+  Future<void> downloadNeuralModel({
+    void Function(double progress)? onProgress,
+  });
+
+  Future<void> deleteNeuralModel();
+
+  Future<int> getNeuralModelSizeBytes();
 }
 
 abstract interface class TtsFallbackAdapter() {
@@ -92,10 +100,10 @@ final class FlutterTtsAdapter({
     List<Map<String, String>> voices,
     String preferredLocale,
   ) {
-    final normalizedPreferred = preferredLocale
-        .trim()
-        .toLowerCase()
-        .replaceAll('_', '-');
+    final normalizedPreferred = preferredLocale.trim().toLowerCase().replaceAll(
+      '_',
+      '-',
+    );
     final langPrefix = normalizedPreferred.split('-').first;
     if (langPrefix.isEmpty) {
       return null;
@@ -374,15 +382,20 @@ final class HybridSpeechSynthesizer({
   TtsFallbackAdapter? fallbackAdapter,
   FlutterTts? flutterTts,
   NeuralTtsAdapter? neuralAdapter,
+  Future<bool> Function()? canPrefetchNeural,
 }) implements MultiEngineSpeechSynthesizer {
   static const MethodChannel defaultChannel = MethodChannel(
     'yazykoved/mlkit_genai_tts',
   );
 
+  static Future<bool> _defaultCanPrefetchNeural() async => true;
+
   final MethodChannel _channel = channel;
   final TtsFallbackAdapter? _providedFallback = fallbackAdapter;
   final FlutterTts? _providedFlutterTts = flutterTts;
   final NeuralTtsAdapter? _providedNeural = neuralAdapter;
+  final Future<bool> Function() _canPrefetchNeural =
+      canPrefetchNeural ?? _defaultCanPrefetchNeural;
 
   TtsFallbackAdapter? _fallbackInstance;
   NeuralTtsAdapter? _neuralInstance;
@@ -392,9 +405,8 @@ final class HybridSpeechSynthesizer({
   TtsFallbackAdapter get _fallback => _fallbackInstance ??=
       _providedFallback ?? FlutterTtsAdapter(providedTts: _providedFlutterTts);
 
-  NeuralTtsAdapter get _neural =>
-      _neuralInstance ??=
-          _providedNeural ?? PhononTtsAdapter(channel: _channel);
+  NeuralTtsAdapter get _neural => _neuralInstance ??=
+      _providedNeural ?? PhononTtsAdapter(channel: _channel);
 
   @override
   String describeEngine(TtsEngineKind engine) => switch (engine) {
@@ -407,6 +419,33 @@ final class HybridSpeechSynthesizer({
 
   @override
   Future<bool> isNeuralModelReady() => _neural.isModelReady();
+
+  @override
+  Future<void> downloadNeuralModel({
+    void Function(double progress)? onProgress,
+  }) => _neural.downloadModel(onProgress: onProgress);
+
+  @override
+  Future<void> deleteNeuralModel() => _neural.deleteModel();
+
+  @override
+  Future<int> getNeuralModelSizeBytes() => _neural.getModelSizeBytes();
+
+  Future<void> _maybePrefetchNeural() async {
+    if (_disposed) {
+      return;
+    }
+    var allowed = false;
+    try {
+      allowed = await _canPrefetchNeural();
+    } on Object {
+      allowed = false;
+    }
+    if (!allowed || _disposed) {
+      return;
+    }
+    await _neural.prefetchModel();
+  }
 
   @override
   Future<bool> isAvailable() async {
@@ -445,7 +484,7 @@ final class HybridSpeechSynthesizer({
       }
       return;
     }
-    unawaited(_neural.prefetchModel());
+    unawaited(_maybePrefetchNeural());
     if (await _isPrimaryAvailable(locale)) {
       try {
         await _channel.invokeMethod<void>('speak', <String, Object?>{

@@ -1430,6 +1430,17 @@ class LocalVocabItems extends Table
     requiredDuringInsert: true,
     $customConstraints: 'NOT NULL',
   );
+  static const VerificationMeta _contextSentenceMeta = const VerificationMeta(
+    'contextSentence',
+  );
+  late final GeneratedColumn<String> contextSentence = GeneratedColumn<String>(
+    'context_sentence',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: '',
+  );
   static const VerificationMeta _stabilityMeta = const VerificationMeta(
     'stability',
   );
@@ -1577,6 +1588,7 @@ class LocalVocabItems extends Table
     userId,
     word,
     translation,
+    contextSentence,
     stability,
     difficultyFsrs,
     easinessFactor,
@@ -1631,6 +1643,15 @@ class LocalVocabItems extends Table
       );
     } else if (isInserting) {
       context.missing(_translationMeta);
+    }
+    if (data.containsKey('context_sentence')) {
+      context.handle(
+        _contextSentenceMeta,
+        contextSentence.isAcceptableOrUnknown(
+          data['context_sentence']!,
+          _contextSentenceMeta,
+        ),
+      );
     }
     if (data.containsKey('stability')) {
       context.handle(
@@ -1758,6 +1779,10 @@ class LocalVocabItems extends Table
         DriftSqlType.string,
         data['${effectivePrefix}translation'],
       )!,
+      contextSentence: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}context_sentence'],
+      ),
       stability: attachedDatabase.typeMapping.read(
         DriftSqlType.double,
         data['${effectivePrefix}stability'],
@@ -1825,6 +1850,7 @@ class LocalVocabItem extends DataClass implements Insertable<LocalVocabItem> {
   final String userId;
   final String word;
   final String translation;
+  final String? contextSentence;
   final double stability;
   final double difficultyFsrs;
   final double easinessFactor;
@@ -1842,6 +1868,7 @@ class LocalVocabItem extends DataClass implements Insertable<LocalVocabItem> {
     required this.userId,
     required this.word,
     required this.translation,
+    this.contextSentence,
     required this.stability,
     required this.difficultyFsrs,
     required this.easinessFactor,
@@ -1864,6 +1891,9 @@ class LocalVocabItem extends DataClass implements Insertable<LocalVocabItem> {
     map['user_id'] = Variable<String>(userId);
     map['word'] = Variable<String>(word);
     map['translation'] = Variable<String>(translation);
+    if (!nullToAbsent || contextSentence != null) {
+      map['context_sentence'] = Variable<String>(contextSentence);
+    }
     map['stability'] = Variable<double>(stability);
     map['difficulty_fsrs'] = Variable<double>(difficultyFsrs);
     map['easiness_factor'] = Variable<double>(easinessFactor);
@@ -1887,6 +1917,9 @@ class LocalVocabItem extends DataClass implements Insertable<LocalVocabItem> {
       userId: Value(userId),
       word: Value(word),
       translation: Value(translation),
+      contextSentence: contextSentence == null && nullToAbsent
+          ? const Value.absent()
+          : Value(contextSentence),
       stability: Value(stability),
       difficultyFsrs: Value(difficultyFsrs),
       easinessFactor: Value(easinessFactor),
@@ -1914,6 +1947,7 @@ class LocalVocabItem extends DataClass implements Insertable<LocalVocabItem> {
       userId: serializer.fromJson<String>(json['user_id']),
       word: serializer.fromJson<String>(json['word']),
       translation: serializer.fromJson<String>(json['translation']),
+      contextSentence: serializer.fromJson<String?>(json['context_sentence']),
       stability: serializer.fromJson<double>(json['stability']),
       difficultyFsrs: serializer.fromJson<double>(json['difficulty_fsrs']),
       easinessFactor: serializer.fromJson<double>(json['easiness_factor']),
@@ -1938,6 +1972,7 @@ class LocalVocabItem extends DataClass implements Insertable<LocalVocabItem> {
       'user_id': serializer.toJson<String>(userId),
       'word': serializer.toJson<String>(word),
       'translation': serializer.toJson<String>(translation),
+      'context_sentence': serializer.toJson<String?>(contextSentence),
       'stability': serializer.toJson<double>(stability),
       'difficulty_fsrs': serializer.toJson<double>(difficultyFsrs),
       'easiness_factor': serializer.toJson<double>(easinessFactor),
@@ -1958,6 +1993,7 @@ class LocalVocabItem extends DataClass implements Insertable<LocalVocabItem> {
     String? userId,
     String? word,
     String? translation,
+    Value<String?> contextSentence = const Value.absent(),
     double? stability,
     double? difficultyFsrs,
     double? easinessFactor,
@@ -1975,6 +2011,9 @@ class LocalVocabItem extends DataClass implements Insertable<LocalVocabItem> {
     userId: userId ?? this.userId,
     word: word ?? this.word,
     translation: translation ?? this.translation,
+    contextSentence: contextSentence.present
+        ? contextSentence.value
+        : this.contextSentence,
     stability: stability ?? this.stability,
     difficultyFsrs: difficultyFsrs ?? this.difficultyFsrs,
     easinessFactor: easinessFactor ?? this.easinessFactor,
@@ -1998,6 +2037,9 @@ class LocalVocabItem extends DataClass implements Insertable<LocalVocabItem> {
       translation: data.translation.present
           ? data.translation.value
           : this.translation,
+      contextSentence: data.contextSentence.present
+          ? data.contextSentence.value
+          : this.contextSentence,
       stability: data.stability.present ? data.stability.value : this.stability,
       difficultyFsrs: data.difficultyFsrs.present
           ? data.difficultyFsrs.value
@@ -2040,6 +2082,7 @@ class LocalVocabItem extends DataClass implements Insertable<LocalVocabItem> {
           ..write('userId: $userId, ')
           ..write('word: $word, ')
           ..write('translation: $translation, ')
+          ..write('contextSentence: $contextSentence, ')
           ..write('stability: $stability, ')
           ..write('difficultyFsrs: $difficultyFsrs, ')
           ..write('easinessFactor: $easinessFactor, ')
@@ -2062,6 +2105,7 @@ class LocalVocabItem extends DataClass implements Insertable<LocalVocabItem> {
     userId,
     word,
     translation,
+    contextSentence,
     stability,
     difficultyFsrs,
     easinessFactor,
@@ -2083,6 +2127,7 @@ class LocalVocabItem extends DataClass implements Insertable<LocalVocabItem> {
           other.userId == this.userId &&
           other.word == this.word &&
           other.translation == this.translation &&
+          other.contextSentence == this.contextSentence &&
           other.stability == this.stability &&
           other.difficultyFsrs == this.difficultyFsrs &&
           other.easinessFactor == this.easinessFactor &&
@@ -2102,6 +2147,7 @@ class LocalVocabItemsCompanion extends UpdateCompanion<LocalVocabItem> {
   final Value<String> userId;
   final Value<String> word;
   final Value<String> translation;
+  final Value<String?> contextSentence;
   final Value<double> stability;
   final Value<double> difficultyFsrs;
   final Value<double> easinessFactor;
@@ -2120,6 +2166,7 @@ class LocalVocabItemsCompanion extends UpdateCompanion<LocalVocabItem> {
     this.userId = const Value.absent(),
     this.word = const Value.absent(),
     this.translation = const Value.absent(),
+    this.contextSentence = const Value.absent(),
     this.stability = const Value.absent(),
     this.difficultyFsrs = const Value.absent(),
     this.easinessFactor = const Value.absent(),
@@ -2139,6 +2186,7 @@ class LocalVocabItemsCompanion extends UpdateCompanion<LocalVocabItem> {
     required String userId,
     required String word,
     required String translation,
+    this.contextSentence = const Value.absent(),
     this.stability = const Value.absent(),
     this.difficultyFsrs = const Value.absent(),
     this.easinessFactor = const Value.absent(),
@@ -2162,6 +2210,7 @@ class LocalVocabItemsCompanion extends UpdateCompanion<LocalVocabItem> {
     Expression<String>? userId,
     Expression<String>? word,
     Expression<String>? translation,
+    Expression<String>? contextSentence,
     Expression<double>? stability,
     Expression<double>? difficultyFsrs,
     Expression<double>? easinessFactor,
@@ -2181,6 +2230,7 @@ class LocalVocabItemsCompanion extends UpdateCompanion<LocalVocabItem> {
       if (userId != null) 'user_id': userId,
       if (word != null) 'word': word,
       if (translation != null) 'translation': translation,
+      if (contextSentence != null) 'context_sentence': contextSentence,
       if (stability != null) 'stability': stability,
       if (difficultyFsrs != null) 'difficulty_fsrs': difficultyFsrs,
       if (easinessFactor != null) 'easiness_factor': easinessFactor,
@@ -2203,6 +2253,7 @@ class LocalVocabItemsCompanion extends UpdateCompanion<LocalVocabItem> {
     Value<String>? userId,
     Value<String>? word,
     Value<String>? translation,
+    Value<String?>? contextSentence,
     Value<double>? stability,
     Value<double>? difficultyFsrs,
     Value<double>? easinessFactor,
@@ -2222,6 +2273,7 @@ class LocalVocabItemsCompanion extends UpdateCompanion<LocalVocabItem> {
       userId: userId ?? this.userId,
       word: word ?? this.word,
       translation: translation ?? this.translation,
+      contextSentence: contextSentence ?? this.contextSentence,
       stability: stability ?? this.stability,
       difficultyFsrs: difficultyFsrs ?? this.difficultyFsrs,
       easinessFactor: easinessFactor ?? this.easinessFactor,
@@ -2252,6 +2304,9 @@ class LocalVocabItemsCompanion extends UpdateCompanion<LocalVocabItem> {
     }
     if (translation.present) {
       map['translation'] = Variable<String>(translation.value);
+    }
+    if (contextSentence.present) {
+      map['context_sentence'] = Variable<String>(contextSentence.value);
     }
     if (stability.present) {
       map['stability'] = Variable<double>(stability.value);
@@ -2302,6 +2357,7 @@ class LocalVocabItemsCompanion extends UpdateCompanion<LocalVocabItem> {
           ..write('userId: $userId, ')
           ..write('word: $word, ')
           ..write('translation: $translation, ')
+          ..write('contextSentence: $contextSentence, ')
           ..write('stability: $stability, ')
           ..write('difficultyFsrs: $difficultyFsrs, ')
           ..write('easinessFactor: $easinessFactor, ')
@@ -3360,6 +3416,30 @@ class CachedExercises extends Table
     requiredDuringInsert: true,
     $customConstraints: 'NOT NULL',
   );
+  static const VerificationMeta _correctAnswerMeta = const VerificationMeta(
+    'correctAnswer',
+  );
+  late final GeneratedColumn<String> correctAnswer = GeneratedColumn<String>(
+    'correct_answer',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT \'\'',
+    defaultValue: const CustomExpression('\'\''),
+  );
+  static const VerificationMeta _acceptableAnswersJsonMeta =
+      const VerificationMeta('acceptableAnswersJson');
+  late final GeneratedColumn<String> acceptableAnswersJson =
+      GeneratedColumn<String>(
+        'acceptable_answers_json',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        $customConstraints: 'NOT NULL DEFAULT \'[]\'',
+        defaultValue: const CustomExpression('\'[]\''),
+      );
   static const VerificationMeta _distractorsJsonMeta = const VerificationMeta(
     'distractorsJson',
   );
@@ -3469,6 +3549,8 @@ class CachedExercises extends Table
     exerciseType,
     topic,
     question,
+    correctAnswer,
+    acceptableAnswersJson,
     distractorsJson,
     optionsJson,
     matchingPairsJson,
@@ -3520,6 +3602,24 @@ class CachedExercises extends Table
       );
     } else if (isInserting) {
       context.missing(_questionMeta);
+    }
+    if (data.containsKey('correct_answer')) {
+      context.handle(
+        _correctAnswerMeta,
+        correctAnswer.isAcceptableOrUnknown(
+          data['correct_answer']!,
+          _correctAnswerMeta,
+        ),
+      );
+    }
+    if (data.containsKey('acceptable_answers_json')) {
+      context.handle(
+        _acceptableAnswersJsonMeta,
+        acceptableAnswersJson.isAcceptableOrUnknown(
+          data['acceptable_answers_json']!,
+          _acceptableAnswersJsonMeta,
+        ),
+      );
     }
     if (data.containsKey('distractors_json')) {
       context.handle(
@@ -3627,6 +3727,14 @@ class CachedExercises extends Table
         DriftSqlType.string,
         data['${effectivePrefix}question'],
       )!,
+      correctAnswer: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}correct_answer'],
+      )!,
+      acceptableAnswersJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}acceptable_answers_json'],
+      )!,
       distractorsJson: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}distractors_json'],
@@ -3680,6 +3788,8 @@ class CachedExercise extends DataClass implements Insertable<CachedExercise> {
   final String exerciseType;
   final String topic;
   final String question;
+  final String correctAnswer;
+  final String acceptableAnswersJson;
   final String distractorsJson;
   final String optionsJson;
   final String? matchingPairsJson;
@@ -3694,6 +3804,8 @@ class CachedExercise extends DataClass implements Insertable<CachedExercise> {
     required this.exerciseType,
     required this.topic,
     required this.question,
+    required this.correctAnswer,
+    required this.acceptableAnswersJson,
     required this.distractorsJson,
     required this.optionsJson,
     this.matchingPairsJson,
@@ -3713,6 +3825,8 @@ class CachedExercise extends DataClass implements Insertable<CachedExercise> {
     map['exercise_type'] = Variable<String>(exerciseType);
     map['topic'] = Variable<String>(topic);
     map['question'] = Variable<String>(question);
+    map['correct_answer'] = Variable<String>(correctAnswer);
+    map['acceptable_answers_json'] = Variable<String>(acceptableAnswersJson);
     map['distractors_json'] = Variable<String>(distractorsJson);
     map['options_json'] = Variable<String>(optionsJson);
     if (!nullToAbsent || matchingPairsJson != null) {
@@ -3737,6 +3851,8 @@ class CachedExercise extends DataClass implements Insertable<CachedExercise> {
       exerciseType: Value(exerciseType),
       topic: Value(topic),
       question: Value(question),
+      correctAnswer: Value(correctAnswer),
+      acceptableAnswersJson: Value(acceptableAnswersJson),
       distractorsJson: Value(distractorsJson),
       optionsJson: Value(optionsJson),
       matchingPairsJson: matchingPairsJson == null && nullToAbsent
@@ -3765,6 +3881,10 @@ class CachedExercise extends DataClass implements Insertable<CachedExercise> {
       exerciseType: serializer.fromJson<String>(json['exercise_type']),
       topic: serializer.fromJson<String>(json['topic']),
       question: serializer.fromJson<String>(json['question']),
+      correctAnswer: serializer.fromJson<String>(json['correct_answer']),
+      acceptableAnswersJson: serializer.fromJson<String>(
+        json['acceptable_answers_json'],
+      ),
       distractorsJson: serializer.fromJson<String>(json['distractors_json']),
       optionsJson: serializer.fromJson<String>(json['options_json']),
       matchingPairsJson: serializer.fromJson<String?>(
@@ -3786,6 +3906,10 @@ class CachedExercise extends DataClass implements Insertable<CachedExercise> {
       'exercise_type': serializer.toJson<String>(exerciseType),
       'topic': serializer.toJson<String>(topic),
       'question': serializer.toJson<String>(question),
+      'correct_answer': serializer.toJson<String>(correctAnswer),
+      'acceptable_answers_json': serializer.toJson<String>(
+        acceptableAnswersJson,
+      ),
       'distractors_json': serializer.toJson<String>(distractorsJson),
       'options_json': serializer.toJson<String>(optionsJson),
       'matching_pairs_json': serializer.toJson<String?>(matchingPairsJson),
@@ -3803,6 +3927,8 @@ class CachedExercise extends DataClass implements Insertable<CachedExercise> {
     String? exerciseType,
     String? topic,
     String? question,
+    String? correctAnswer,
+    String? acceptableAnswersJson,
     String? distractorsJson,
     String? optionsJson,
     Value<String?> matchingPairsJson = const Value.absent(),
@@ -3817,6 +3943,8 @@ class CachedExercise extends DataClass implements Insertable<CachedExercise> {
     exerciseType: exerciseType ?? this.exerciseType,
     topic: topic ?? this.topic,
     question: question ?? this.question,
+    correctAnswer: correctAnswer ?? this.correctAnswer,
+    acceptableAnswersJson: acceptableAnswersJson ?? this.acceptableAnswersJson,
     distractorsJson: distractorsJson ?? this.distractorsJson,
     optionsJson: optionsJson ?? this.optionsJson,
     matchingPairsJson: matchingPairsJson.present
@@ -3837,6 +3965,12 @@ class CachedExercise extends DataClass implements Insertable<CachedExercise> {
           : this.exerciseType,
       topic: data.topic.present ? data.topic.value : this.topic,
       question: data.question.present ? data.question.value : this.question,
+      correctAnswer: data.correctAnswer.present
+          ? data.correctAnswer.value
+          : this.correctAnswer,
+      acceptableAnswersJson: data.acceptableAnswersJson.present
+          ? data.acceptableAnswersJson.value
+          : this.acceptableAnswersJson,
       distractorsJson: data.distractorsJson.present
           ? data.distractorsJson.value
           : this.distractorsJson,
@@ -3870,6 +4004,8 @@ class CachedExercise extends DataClass implements Insertable<CachedExercise> {
           ..write('exerciseType: $exerciseType, ')
           ..write('topic: $topic, ')
           ..write('question: $question, ')
+          ..write('correctAnswer: $correctAnswer, ')
+          ..write('acceptableAnswersJson: $acceptableAnswersJson, ')
           ..write('distractorsJson: $distractorsJson, ')
           ..write('optionsJson: $optionsJson, ')
           ..write('matchingPairsJson: $matchingPairsJson, ')
@@ -3889,6 +4025,8 @@ class CachedExercise extends DataClass implements Insertable<CachedExercise> {
     exerciseType,
     topic,
     question,
+    correctAnswer,
+    acceptableAnswersJson,
     distractorsJson,
     optionsJson,
     matchingPairsJson,
@@ -3907,6 +4045,8 @@ class CachedExercise extends DataClass implements Insertable<CachedExercise> {
           other.exerciseType == this.exerciseType &&
           other.topic == this.topic &&
           other.question == this.question &&
+          other.correctAnswer == this.correctAnswer &&
+          other.acceptableAnswersJson == this.acceptableAnswersJson &&
           other.distractorsJson == this.distractorsJson &&
           other.optionsJson == this.optionsJson &&
           other.matchingPairsJson == this.matchingPairsJson &&
@@ -3923,6 +4063,8 @@ class CachedExercisesCompanion extends UpdateCompanion<CachedExercise> {
   final Value<String> exerciseType;
   final Value<String> topic;
   final Value<String> question;
+  final Value<String> correctAnswer;
+  final Value<String> acceptableAnswersJson;
   final Value<String> distractorsJson;
   final Value<String> optionsJson;
   final Value<String?> matchingPairsJson;
@@ -3938,6 +4080,8 @@ class CachedExercisesCompanion extends UpdateCompanion<CachedExercise> {
     this.exerciseType = const Value.absent(),
     this.topic = const Value.absent(),
     this.question = const Value.absent(),
+    this.correctAnswer = const Value.absent(),
+    this.acceptableAnswersJson = const Value.absent(),
     this.distractorsJson = const Value.absent(),
     this.optionsJson = const Value.absent(),
     this.matchingPairsJson = const Value.absent(),
@@ -3954,6 +4098,8 @@ class CachedExercisesCompanion extends UpdateCompanion<CachedExercise> {
     required String exerciseType,
     required String topic,
     required String question,
+    this.correctAnswer = const Value.absent(),
+    this.acceptableAnswersJson = const Value.absent(),
     this.distractorsJson = const Value.absent(),
     this.optionsJson = const Value.absent(),
     this.matchingPairsJson = const Value.absent(),
@@ -3975,6 +4121,8 @@ class CachedExercisesCompanion extends UpdateCompanion<CachedExercise> {
     Expression<String>? exerciseType,
     Expression<String>? topic,
     Expression<String>? question,
+    Expression<String>? correctAnswer,
+    Expression<String>? acceptableAnswersJson,
     Expression<String>? distractorsJson,
     Expression<String>? optionsJson,
     Expression<String>? matchingPairsJson,
@@ -3991,6 +4139,9 @@ class CachedExercisesCompanion extends UpdateCompanion<CachedExercise> {
       if (exerciseType != null) 'exercise_type': exerciseType,
       if (topic != null) 'topic': topic,
       if (question != null) 'question': question,
+      if (correctAnswer != null) 'correct_answer': correctAnswer,
+      if (acceptableAnswersJson != null)
+        'acceptable_answers_json': acceptableAnswersJson,
       if (distractorsJson != null) 'distractors_json': distractorsJson,
       if (optionsJson != null) 'options_json': optionsJson,
       if (matchingPairsJson != null) 'matching_pairs_json': matchingPairsJson,
@@ -4009,6 +4160,8 @@ class CachedExercisesCompanion extends UpdateCompanion<CachedExercise> {
     Value<String>? exerciseType,
     Value<String>? topic,
     Value<String>? question,
+    Value<String>? correctAnswer,
+    Value<String>? acceptableAnswersJson,
     Value<String>? distractorsJson,
     Value<String>? optionsJson,
     Value<String?>? matchingPairsJson,
@@ -4025,6 +4178,9 @@ class CachedExercisesCompanion extends UpdateCompanion<CachedExercise> {
       exerciseType: exerciseType ?? this.exerciseType,
       topic: topic ?? this.topic,
       question: question ?? this.question,
+      correctAnswer: correctAnswer ?? this.correctAnswer,
+      acceptableAnswersJson:
+          acceptableAnswersJson ?? this.acceptableAnswersJson,
       distractorsJson: distractorsJson ?? this.distractorsJson,
       optionsJson: optionsJson ?? this.optionsJson,
       matchingPairsJson: matchingPairsJson ?? this.matchingPairsJson,
@@ -4052,6 +4208,14 @@ class CachedExercisesCompanion extends UpdateCompanion<CachedExercise> {
     }
     if (question.present) {
       map['question'] = Variable<String>(question.value);
+    }
+    if (correctAnswer.present) {
+      map['correct_answer'] = Variable<String>(correctAnswer.value);
+    }
+    if (acceptableAnswersJson.present) {
+      map['acceptable_answers_json'] = Variable<String>(
+        acceptableAnswersJson.value,
+      );
     }
     if (distractorsJson.present) {
       map['distractors_json'] = Variable<String>(distractorsJson.value);
@@ -4093,6 +4257,8 @@ class CachedExercisesCompanion extends UpdateCompanion<CachedExercise> {
           ..write('exerciseType: $exerciseType, ')
           ..write('topic: $topic, ')
           ..write('question: $question, ')
+          ..write('correctAnswer: $correctAnswer, ')
+          ..write('acceptableAnswersJson: $acceptableAnswersJson, ')
           ..write('distractorsJson: $distractorsJson, ')
           ..write('optionsJson: $optionsJson, ')
           ..write('matchingPairsJson: $matchingPairsJson, ')
@@ -5082,6 +5248,30 @@ class LocalLessonSessionItems extends Table
     requiredDuringInsert: true,
     $customConstraints: 'NOT NULL',
   );
+  static const VerificationMeta _correctAnswerMeta = const VerificationMeta(
+    'correctAnswer',
+  );
+  late final GeneratedColumn<String> correctAnswer = GeneratedColumn<String>(
+    'correct_answer',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT \'\'',
+    defaultValue: const CustomExpression('\'\''),
+  );
+  static const VerificationMeta _acceptableAnswersJsonMeta =
+      const VerificationMeta('acceptableAnswersJson');
+  late final GeneratedColumn<String> acceptableAnswersJson =
+      GeneratedColumn<String>(
+        'acceptable_answers_json',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        $customConstraints: 'NOT NULL DEFAULT \'[]\'',
+        defaultValue: const CustomExpression('\'[]\''),
+      );
   static const VerificationMeta _distractorsJsonMeta = const VerificationMeta(
     'distractorsJson',
   );
@@ -5182,6 +5372,8 @@ class LocalLessonSessionItems extends Table
     exerciseType,
     topic,
     question,
+    correctAnswer,
+    acceptableAnswersJson,
     distractorsJson,
     optionsJson,
     matchingPairsJson,
@@ -5253,6 +5445,24 @@ class LocalLessonSessionItems extends Table
       );
     } else if (isInserting) {
       context.missing(_questionMeta);
+    }
+    if (data.containsKey('correct_answer')) {
+      context.handle(
+        _correctAnswerMeta,
+        correctAnswer.isAcceptableOrUnknown(
+          data['correct_answer']!,
+          _correctAnswerMeta,
+        ),
+      );
+    }
+    if (data.containsKey('acceptable_answers_json')) {
+      context.handle(
+        _acceptableAnswersJsonMeta,
+        acceptableAnswersJson.isAcceptableOrUnknown(
+          data['acceptable_answers_json']!,
+          _acceptableAnswersJsonMeta,
+        ),
+      );
     }
     if (data.containsKey('distractors_json')) {
       context.handle(
@@ -5357,6 +5567,14 @@ class LocalLessonSessionItems extends Table
         DriftSqlType.string,
         data['${effectivePrefix}question'],
       )!,
+      correctAnswer: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}correct_answer'],
+      )!,
+      acceptableAnswersJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}acceptable_answers_json'],
+      )!,
       distractorsJson: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}distractors_json'],
@@ -5413,6 +5631,8 @@ class LocalLessonSessionItem extends DataClass
   final String exerciseType;
   final String topic;
   final String question;
+  final String correctAnswer;
+  final String acceptableAnswersJson;
   final String distractorsJson;
   final String optionsJson;
   final String? matchingPairsJson;
@@ -5428,6 +5648,8 @@ class LocalLessonSessionItem extends DataClass
     required this.exerciseType,
     required this.topic,
     required this.question,
+    required this.correctAnswer,
+    required this.acceptableAnswersJson,
     required this.distractorsJson,
     required this.optionsJson,
     this.matchingPairsJson,
@@ -5446,6 +5668,8 @@ class LocalLessonSessionItem extends DataClass
     map['exercise_type'] = Variable<String>(exerciseType);
     map['topic'] = Variable<String>(topic);
     map['question'] = Variable<String>(question);
+    map['correct_answer'] = Variable<String>(correctAnswer);
+    map['acceptable_answers_json'] = Variable<String>(acceptableAnswersJson);
     map['distractors_json'] = Variable<String>(distractorsJson);
     map['options_json'] = Variable<String>(optionsJson);
     if (!nullToAbsent || matchingPairsJson != null) {
@@ -5471,6 +5695,8 @@ class LocalLessonSessionItem extends DataClass
       exerciseType: Value(exerciseType),
       topic: Value(topic),
       question: Value(question),
+      correctAnswer: Value(correctAnswer),
+      acceptableAnswersJson: Value(acceptableAnswersJson),
       distractorsJson: Value(distractorsJson),
       optionsJson: Value(optionsJson),
       matchingPairsJson: matchingPairsJson == null && nullToAbsent
@@ -5500,6 +5726,10 @@ class LocalLessonSessionItem extends DataClass
       exerciseType: serializer.fromJson<String>(json['exercise_type']),
       topic: serializer.fromJson<String>(json['topic']),
       question: serializer.fromJson<String>(json['question']),
+      correctAnswer: serializer.fromJson<String>(json['correct_answer']),
+      acceptableAnswersJson: serializer.fromJson<String>(
+        json['acceptable_answers_json'],
+      ),
       distractorsJson: serializer.fromJson<String>(json['distractors_json']),
       optionsJson: serializer.fromJson<String>(json['options_json']),
       matchingPairsJson: serializer.fromJson<String?>(
@@ -5522,6 +5752,10 @@ class LocalLessonSessionItem extends DataClass
       'exercise_type': serializer.toJson<String>(exerciseType),
       'topic': serializer.toJson<String>(topic),
       'question': serializer.toJson<String>(question),
+      'correct_answer': serializer.toJson<String>(correctAnswer),
+      'acceptable_answers_json': serializer.toJson<String>(
+        acceptableAnswersJson,
+      ),
       'distractors_json': serializer.toJson<String>(distractorsJson),
       'options_json': serializer.toJson<String>(optionsJson),
       'matching_pairs_json': serializer.toJson<String?>(matchingPairsJson),
@@ -5540,6 +5774,8 @@ class LocalLessonSessionItem extends DataClass
     String? exerciseType,
     String? topic,
     String? question,
+    String? correctAnswer,
+    String? acceptableAnswersJson,
     String? distractorsJson,
     String? optionsJson,
     Value<String?> matchingPairsJson = const Value.absent(),
@@ -5555,6 +5791,8 @@ class LocalLessonSessionItem extends DataClass
     exerciseType: exerciseType ?? this.exerciseType,
     topic: topic ?? this.topic,
     question: question ?? this.question,
+    correctAnswer: correctAnswer ?? this.correctAnswer,
+    acceptableAnswersJson: acceptableAnswersJson ?? this.acceptableAnswersJson,
     distractorsJson: distractorsJson ?? this.distractorsJson,
     optionsJson: optionsJson ?? this.optionsJson,
     matchingPairsJson: matchingPairsJson.present
@@ -5580,6 +5818,12 @@ class LocalLessonSessionItem extends DataClass
           : this.exerciseType,
       topic: data.topic.present ? data.topic.value : this.topic,
       question: data.question.present ? data.question.value : this.question,
+      correctAnswer: data.correctAnswer.present
+          ? data.correctAnswer.value
+          : this.correctAnswer,
+      acceptableAnswersJson: data.acceptableAnswersJson.present
+          ? data.acceptableAnswersJson.value
+          : this.acceptableAnswersJson,
       distractorsJson: data.distractorsJson.present
           ? data.distractorsJson.value
           : this.distractorsJson,
@@ -5612,6 +5856,8 @@ class LocalLessonSessionItem extends DataClass
           ..write('exerciseType: $exerciseType, ')
           ..write('topic: $topic, ')
           ..write('question: $question, ')
+          ..write('correctAnswer: $correctAnswer, ')
+          ..write('acceptableAnswersJson: $acceptableAnswersJson, ')
           ..write('distractorsJson: $distractorsJson, ')
           ..write('optionsJson: $optionsJson, ')
           ..write('matchingPairsJson: $matchingPairsJson, ')
@@ -5632,6 +5878,8 @@ class LocalLessonSessionItem extends DataClass
     exerciseType,
     topic,
     question,
+    correctAnswer,
+    acceptableAnswersJson,
     distractorsJson,
     optionsJson,
     matchingPairsJson,
@@ -5651,6 +5899,8 @@ class LocalLessonSessionItem extends DataClass
           other.exerciseType == this.exerciseType &&
           other.topic == this.topic &&
           other.question == this.question &&
+          other.correctAnswer == this.correctAnswer &&
+          other.acceptableAnswersJson == this.acceptableAnswersJson &&
           other.distractorsJson == this.distractorsJson &&
           other.optionsJson == this.optionsJson &&
           other.matchingPairsJson == this.matchingPairsJson &&
@@ -5669,6 +5919,8 @@ class LocalLessonSessionItemsCompanion
   final Value<String> exerciseType;
   final Value<String> topic;
   final Value<String> question;
+  final Value<String> correctAnswer;
+  final Value<String> acceptableAnswersJson;
   final Value<String> distractorsJson;
   final Value<String> optionsJson;
   final Value<String?> matchingPairsJson;
@@ -5685,6 +5937,8 @@ class LocalLessonSessionItemsCompanion
     this.exerciseType = const Value.absent(),
     this.topic = const Value.absent(),
     this.question = const Value.absent(),
+    this.correctAnswer = const Value.absent(),
+    this.acceptableAnswersJson = const Value.absent(),
     this.distractorsJson = const Value.absent(),
     this.optionsJson = const Value.absent(),
     this.matchingPairsJson = const Value.absent(),
@@ -5702,6 +5956,8 @@ class LocalLessonSessionItemsCompanion
     required String exerciseType,
     required String topic,
     required String question,
+    this.correctAnswer = const Value.absent(),
+    this.acceptableAnswersJson = const Value.absent(),
     this.distractorsJson = const Value.absent(),
     this.optionsJson = const Value.absent(),
     this.matchingPairsJson = const Value.absent(),
@@ -5726,6 +5982,8 @@ class LocalLessonSessionItemsCompanion
     Expression<String>? exerciseType,
     Expression<String>? topic,
     Expression<String>? question,
+    Expression<String>? correctAnswer,
+    Expression<String>? acceptableAnswersJson,
     Expression<String>? distractorsJson,
     Expression<String>? optionsJson,
     Expression<String>? matchingPairsJson,
@@ -5743,6 +6001,9 @@ class LocalLessonSessionItemsCompanion
       if (exerciseType != null) 'exercise_type': exerciseType,
       if (topic != null) 'topic': topic,
       if (question != null) 'question': question,
+      if (correctAnswer != null) 'correct_answer': correctAnswer,
+      if (acceptableAnswersJson != null)
+        'acceptable_answers_json': acceptableAnswersJson,
       if (distractorsJson != null) 'distractors_json': distractorsJson,
       if (optionsJson != null) 'options_json': optionsJson,
       if (matchingPairsJson != null) 'matching_pairs_json': matchingPairsJson,
@@ -5762,6 +6023,8 @@ class LocalLessonSessionItemsCompanion
     Value<String>? exerciseType,
     Value<String>? topic,
     Value<String>? question,
+    Value<String>? correctAnswer,
+    Value<String>? acceptableAnswersJson,
     Value<String>? distractorsJson,
     Value<String>? optionsJson,
     Value<String?>? matchingPairsJson,
@@ -5779,6 +6042,9 @@ class LocalLessonSessionItemsCompanion
       exerciseType: exerciseType ?? this.exerciseType,
       topic: topic ?? this.topic,
       question: question ?? this.question,
+      correctAnswer: correctAnswer ?? this.correctAnswer,
+      acceptableAnswersJson:
+          acceptableAnswersJson ?? this.acceptableAnswersJson,
       distractorsJson: distractorsJson ?? this.distractorsJson,
       optionsJson: optionsJson ?? this.optionsJson,
       matchingPairsJson: matchingPairsJson ?? this.matchingPairsJson,
@@ -5811,6 +6077,14 @@ class LocalLessonSessionItemsCompanion
     }
     if (question.present) {
       map['question'] = Variable<String>(question.value);
+    }
+    if (correctAnswer.present) {
+      map['correct_answer'] = Variable<String>(correctAnswer.value);
+    }
+    if (acceptableAnswersJson.present) {
+      map['acceptable_answers_json'] = Variable<String>(
+        acceptableAnswersJson.value,
+      );
     }
     if (distractorsJson.present) {
       map['distractors_json'] = Variable<String>(distractorsJson.value);
@@ -5851,6 +6125,8 @@ class LocalLessonSessionItemsCompanion
           ..write('exerciseType: $exerciseType, ')
           ..write('topic: $topic, ')
           ..write('question: $question, ')
+          ..write('correctAnswer: $correctAnswer, ')
+          ..write('acceptableAnswersJson: $acceptableAnswersJson, ')
           ..write('distractorsJson: $distractorsJson, ')
           ..write('optionsJson: $optionsJson, ')
           ..write('matchingPairsJson: $matchingPairsJson, ')
@@ -11077,6 +11353,29 @@ class CachedReadingQuestions extends Table
     requiredDuringInsert: false,
     $customConstraints: '',
   );
+  static const VerificationMeta _answerKeyJsonMeta = const VerificationMeta(
+    'answerKeyJson',
+  );
+  late final GeneratedColumn<String> answerKeyJson = GeneratedColumn<String>(
+    'answer_key_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT \'[]\'',
+    defaultValue: const CustomExpression('\'[]\''),
+  );
+  static const VerificationMeta _explanationMeta = const VerificationMeta(
+    'explanation',
+  );
+  late final GeneratedColumn<String> explanation = GeneratedColumn<String>(
+    'explanation',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    $customConstraints: '',
+  );
   static const VerificationMeta _cefrLevelMeta = const VerificationMeta(
     'cefrLevel',
   );
@@ -11106,6 +11405,8 @@ class CachedReadingQuestions extends Table
     questionNumber,
     promptText,
     optionsJson,
+    answerKeyJson,
+    explanation,
     cefrLevel,
     difficultyElo,
   ];
@@ -11160,6 +11461,24 @@ class CachedReadingQuestions extends Table
         ),
       );
     }
+    if (data.containsKey('answer_key_json')) {
+      context.handle(
+        _answerKeyJsonMeta,
+        answerKeyJson.isAcceptableOrUnknown(
+          data['answer_key_json']!,
+          _answerKeyJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('explanation')) {
+      context.handle(
+        _explanationMeta,
+        explanation.isAcceptableOrUnknown(
+          data['explanation']!,
+          _explanationMeta,
+        ),
+      );
+    }
     if (data.containsKey('cefr_level')) {
       context.handle(
         _cefrLevelMeta,
@@ -11208,6 +11527,14 @@ class CachedReadingQuestions extends Table
         DriftSqlType.string,
         data['${effectivePrefix}options_json'],
       ),
+      answerKeyJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}answer_key_json'],
+      )!,
+      explanation: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}explanation'],
+      ),
       cefrLevel: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}cefr_level'],
@@ -11235,6 +11562,8 @@ class CachedReadingQuestion extends DataClass
   final int questionNumber;
   final String promptText;
   final String? optionsJson;
+  final String answerKeyJson;
+  final String? explanation;
   final String cefrLevel;
   final int difficultyElo;
   const CachedReadingQuestion({
@@ -11243,6 +11572,8 @@ class CachedReadingQuestion extends DataClass
     required this.questionNumber,
     required this.promptText,
     this.optionsJson,
+    required this.answerKeyJson,
+    this.explanation,
     required this.cefrLevel,
     required this.difficultyElo,
   });
@@ -11258,6 +11589,10 @@ class CachedReadingQuestion extends DataClass
     if (!nullToAbsent || optionsJson != null) {
       map['options_json'] = Variable<String>(optionsJson);
     }
+    map['answer_key_json'] = Variable<String>(answerKeyJson);
+    if (!nullToAbsent || explanation != null) {
+      map['explanation'] = Variable<String>(explanation);
+    }
     map['cefr_level'] = Variable<String>(cefrLevel);
     map['difficulty_elo'] = Variable<int>(difficultyElo);
     return map;
@@ -11272,6 +11607,10 @@ class CachedReadingQuestion extends DataClass
       optionsJson: optionsJson == null && nullToAbsent
           ? const Value.absent()
           : Value(optionsJson),
+      answerKeyJson: Value(answerKeyJson),
+      explanation: explanation == null && nullToAbsent
+          ? const Value.absent()
+          : Value(explanation),
       cefrLevel: Value(cefrLevel),
       difficultyElo: Value(difficultyElo),
     );
@@ -11288,6 +11627,8 @@ class CachedReadingQuestion extends DataClass
       questionNumber: serializer.fromJson<int>(json['question_number']),
       promptText: serializer.fromJson<String>(json['prompt_text']),
       optionsJson: serializer.fromJson<String?>(json['options_json']),
+      answerKeyJson: serializer.fromJson<String>(json['answer_key_json']),
+      explanation: serializer.fromJson<String?>(json['explanation']),
       cefrLevel: serializer.fromJson<String>(json['cefr_level']),
       difficultyElo: serializer.fromJson<int>(json['difficulty_elo']),
     );
@@ -11301,6 +11642,8 @@ class CachedReadingQuestion extends DataClass
       'question_number': serializer.toJson<int>(questionNumber),
       'prompt_text': serializer.toJson<String>(promptText),
       'options_json': serializer.toJson<String?>(optionsJson),
+      'answer_key_json': serializer.toJson<String>(answerKeyJson),
+      'explanation': serializer.toJson<String?>(explanation),
       'cefr_level': serializer.toJson<String>(cefrLevel),
       'difficulty_elo': serializer.toJson<int>(difficultyElo),
     };
@@ -11312,6 +11655,8 @@ class CachedReadingQuestion extends DataClass
     int? questionNumber,
     String? promptText,
     Value<String?> optionsJson = const Value.absent(),
+    String? answerKeyJson,
+    Value<String?> explanation = const Value.absent(),
     String? cefrLevel,
     int? difficultyElo,
   }) => CachedReadingQuestion(
@@ -11320,6 +11665,8 @@ class CachedReadingQuestion extends DataClass
     questionNumber: questionNumber ?? this.questionNumber,
     promptText: promptText ?? this.promptText,
     optionsJson: optionsJson.present ? optionsJson.value : this.optionsJson,
+    answerKeyJson: answerKeyJson ?? this.answerKeyJson,
+    explanation: explanation.present ? explanation.value : this.explanation,
     cefrLevel: cefrLevel ?? this.cefrLevel,
     difficultyElo: difficultyElo ?? this.difficultyElo,
   );
@@ -11338,6 +11685,12 @@ class CachedReadingQuestion extends DataClass
       optionsJson: data.optionsJson.present
           ? data.optionsJson.value
           : this.optionsJson,
+      answerKeyJson: data.answerKeyJson.present
+          ? data.answerKeyJson.value
+          : this.answerKeyJson,
+      explanation: data.explanation.present
+          ? data.explanation.value
+          : this.explanation,
       cefrLevel: data.cefrLevel.present ? data.cefrLevel.value : this.cefrLevel,
       difficultyElo: data.difficultyElo.present
           ? data.difficultyElo.value
@@ -11353,6 +11706,8 @@ class CachedReadingQuestion extends DataClass
           ..write('questionNumber: $questionNumber, ')
           ..write('promptText: $promptText, ')
           ..write('optionsJson: $optionsJson, ')
+          ..write('answerKeyJson: $answerKeyJson, ')
+          ..write('explanation: $explanation, ')
           ..write('cefrLevel: $cefrLevel, ')
           ..write('difficultyElo: $difficultyElo')
           ..write(')'))
@@ -11366,6 +11721,8 @@ class CachedReadingQuestion extends DataClass
     questionNumber,
     promptText,
     optionsJson,
+    answerKeyJson,
+    explanation,
     cefrLevel,
     difficultyElo,
   );
@@ -11378,6 +11735,8 @@ class CachedReadingQuestion extends DataClass
           other.questionNumber == this.questionNumber &&
           other.promptText == this.promptText &&
           other.optionsJson == this.optionsJson &&
+          other.answerKeyJson == this.answerKeyJson &&
+          other.explanation == this.explanation &&
           other.cefrLevel == this.cefrLevel &&
           other.difficultyElo == this.difficultyElo);
 }
@@ -11389,6 +11748,8 @@ class CachedReadingQuestionsCompanion
   final Value<int> questionNumber;
   final Value<String> promptText;
   final Value<String?> optionsJson;
+  final Value<String> answerKeyJson;
+  final Value<String?> explanation;
   final Value<String> cefrLevel;
   final Value<int> difficultyElo;
   final Value<int> rowid;
@@ -11398,6 +11759,8 @@ class CachedReadingQuestionsCompanion
     this.questionNumber = const Value.absent(),
     this.promptText = const Value.absent(),
     this.optionsJson = const Value.absent(),
+    this.answerKeyJson = const Value.absent(),
+    this.explanation = const Value.absent(),
     this.cefrLevel = const Value.absent(),
     this.difficultyElo = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -11408,6 +11771,8 @@ class CachedReadingQuestionsCompanion
     required int questionNumber,
     required String promptText,
     this.optionsJson = const Value.absent(),
+    this.answerKeyJson = const Value.absent(),
+    this.explanation = const Value.absent(),
     required String cefrLevel,
     required int difficultyElo,
     this.rowid = const Value.absent(),
@@ -11422,6 +11787,8 @@ class CachedReadingQuestionsCompanion
     Expression<int>? questionNumber,
     Expression<String>? promptText,
     Expression<String>? optionsJson,
+    Expression<String>? answerKeyJson,
+    Expression<String>? explanation,
     Expression<String>? cefrLevel,
     Expression<int>? difficultyElo,
     Expression<int>? rowid,
@@ -11432,6 +11799,8 @@ class CachedReadingQuestionsCompanion
       if (questionNumber != null) 'question_number': questionNumber,
       if (promptText != null) 'prompt_text': promptText,
       if (optionsJson != null) 'options_json': optionsJson,
+      if (answerKeyJson != null) 'answer_key_json': answerKeyJson,
+      if (explanation != null) 'explanation': explanation,
       if (cefrLevel != null) 'cefr_level': cefrLevel,
       if (difficultyElo != null) 'difficulty_elo': difficultyElo,
       if (rowid != null) 'rowid': rowid,
@@ -11444,6 +11813,8 @@ class CachedReadingQuestionsCompanion
     Value<int>? questionNumber,
     Value<String>? promptText,
     Value<String?>? optionsJson,
+    Value<String>? answerKeyJson,
+    Value<String?>? explanation,
     Value<String>? cefrLevel,
     Value<int>? difficultyElo,
     Value<int>? rowid,
@@ -11454,6 +11825,8 @@ class CachedReadingQuestionsCompanion
       questionNumber: questionNumber ?? this.questionNumber,
       promptText: promptText ?? this.promptText,
       optionsJson: optionsJson ?? this.optionsJson,
+      answerKeyJson: answerKeyJson ?? this.answerKeyJson,
+      explanation: explanation ?? this.explanation,
       cefrLevel: cefrLevel ?? this.cefrLevel,
       difficultyElo: difficultyElo ?? this.difficultyElo,
       rowid: rowid ?? this.rowid,
@@ -11478,6 +11851,12 @@ class CachedReadingQuestionsCompanion
     if (optionsJson.present) {
       map['options_json'] = Variable<String>(optionsJson.value);
     }
+    if (answerKeyJson.present) {
+      map['answer_key_json'] = Variable<String>(answerKeyJson.value);
+    }
+    if (explanation.present) {
+      map['explanation'] = Variable<String>(explanation.value);
+    }
     if (cefrLevel.present) {
       map['cefr_level'] = Variable<String>(cefrLevel.value);
     }
@@ -11498,6 +11877,8 @@ class CachedReadingQuestionsCompanion
           ..write('questionNumber: $questionNumber, ')
           ..write('promptText: $promptText, ')
           ..write('optionsJson: $optionsJson, ')
+          ..write('answerKeyJson: $answerKeyJson, ')
+          ..write('explanation: $explanation, ')
           ..write('cefrLevel: $cefrLevel, ')
           ..write('difficultyElo: $difficultyElo, ')
           ..write('rowid: $rowid')
@@ -12790,6 +13171,7 @@ typedef $LocalVocabItemsCreateCompanionBuilder =
       required String userId,
       required String word,
       required String translation,
+      Value<String?> contextSentence,
       Value<double> stability,
       Value<double> difficultyFsrs,
       Value<double> easinessFactor,
@@ -12810,6 +13192,7 @@ typedef $LocalVocabItemsUpdateCompanionBuilder =
       Value<String> userId,
       Value<String> word,
       Value<String> translation,
+      Value<String?> contextSentence,
       Value<double> stability,
       Value<double> difficultyFsrs,
       Value<double> easinessFactor,
@@ -12868,6 +13251,11 @@ class $LocalVocabItemsFilterComposer
 
   ColumnFilters<String> get translation => $composableBuilder(
     column: $table.translation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get contextSentence => $composableBuilder(
+    column: $table.contextSentence,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -12979,6 +13367,11 @@ class $LocalVocabItemsOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get contextSentence => $composableBuilder(
+    column: $table.contextSentence,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<double> get stability => $composableBuilder(
     column: $table.stability,
     builder: (column) => ColumnOrderings(column),
@@ -13080,6 +13473,11 @@ class $LocalVocabItemsAnnotationComposer
 
   GeneratedColumn<String> get translation => $composableBuilder(
     column: $table.translation,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get contextSentence => $composableBuilder(
+    column: $table.contextSentence,
     builder: (column) => column,
   );
 
@@ -13195,6 +13593,7 @@ class $LocalVocabItemsTableManager
                 Value<String> userId = const Value.absent(),
                 Value<String> word = const Value.absent(),
                 Value<String> translation = const Value.absent(),
+                Value<String?> contextSentence = const Value.absent(),
                 Value<double> stability = const Value.absent(),
                 Value<double> difficultyFsrs = const Value.absent(),
                 Value<double> easinessFactor = const Value.absent(),
@@ -13213,6 +13612,7 @@ class $LocalVocabItemsTableManager
                 userId: userId,
                 word: word,
                 translation: translation,
+                contextSentence: contextSentence,
                 stability: stability,
                 difficultyFsrs: difficultyFsrs,
                 easinessFactor: easinessFactor,
@@ -13233,6 +13633,7 @@ class $LocalVocabItemsTableManager
                 required String userId,
                 required String word,
                 required String translation,
+                Value<String?> contextSentence = const Value.absent(),
                 Value<double> stability = const Value.absent(),
                 Value<double> difficultyFsrs = const Value.absent(),
                 Value<double> easinessFactor = const Value.absent(),
@@ -13251,6 +13652,7 @@ class $LocalVocabItemsTableManager
                 userId: userId,
                 word: word,
                 translation: translation,
+                contextSentence: contextSentence,
                 stability: stability,
                 difficultyFsrs: difficultyFsrs,
                 easinessFactor: easinessFactor,
@@ -14454,6 +14856,8 @@ typedef $CachedExercisesCreateCompanionBuilder =
       required String exerciseType,
       required String topic,
       required String question,
+      Value<String> correctAnswer,
+      Value<String> acceptableAnswersJson,
       Value<String> distractorsJson,
       Value<String> optionsJson,
       Value<String?> matchingPairsJson,
@@ -14471,6 +14875,8 @@ typedef $CachedExercisesUpdateCompanionBuilder =
       Value<String> exerciseType,
       Value<String> topic,
       Value<String> question,
+      Value<String> correctAnswer,
+      Value<String> acceptableAnswersJson,
       Value<String> distractorsJson,
       Value<String> optionsJson,
       Value<String?> matchingPairsJson,
@@ -14540,6 +14946,16 @@ class $CachedExercisesFilterComposer
 
   ColumnFilters<String> get question => $composableBuilder(
     column: $table.question,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get correctAnswer => $composableBuilder(
+    column: $table.correctAnswer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get acceptableAnswersJson => $composableBuilder(
+    column: $table.acceptableAnswersJson,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -14643,6 +15059,16 @@ class $CachedExercisesOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get correctAnswer => $composableBuilder(
+    column: $table.correctAnswer,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get acceptableAnswersJson => $composableBuilder(
+    column: $table.acceptableAnswersJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get distractorsJson => $composableBuilder(
     column: $table.distractorsJson,
     builder: (column) => ColumnOrderings(column),
@@ -14711,6 +15137,16 @@ class $CachedExercisesAnnotationComposer
 
   GeneratedColumn<String> get question =>
       $composableBuilder(column: $table.question, builder: (column) => column);
+
+  GeneratedColumn<String> get correctAnswer => $composableBuilder(
+    column: $table.correctAnswer,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get acceptableAnswersJson => $composableBuilder(
+    column: $table.acceptableAnswersJson,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get distractorsJson => $composableBuilder(
     column: $table.distractorsJson,
@@ -14812,6 +15248,8 @@ class $CachedExercisesTableManager
                 Value<String> exerciseType = const Value.absent(),
                 Value<String> topic = const Value.absent(),
                 Value<String> question = const Value.absent(),
+                Value<String> correctAnswer = const Value.absent(),
+                Value<String> acceptableAnswersJson = const Value.absent(),
                 Value<String> distractorsJson = const Value.absent(),
                 Value<String> optionsJson = const Value.absent(),
                 Value<String?> matchingPairsJson = const Value.absent(),
@@ -14827,6 +15265,8 @@ class $CachedExercisesTableManager
                 exerciseType: exerciseType,
                 topic: topic,
                 question: question,
+                correctAnswer: correctAnswer,
+                acceptableAnswersJson: acceptableAnswersJson,
                 distractorsJson: distractorsJson,
                 optionsJson: optionsJson,
                 matchingPairsJson: matchingPairsJson,
@@ -14844,6 +15284,8 @@ class $CachedExercisesTableManager
                 required String exerciseType,
                 required String topic,
                 required String question,
+                Value<String> correctAnswer = const Value.absent(),
+                Value<String> acceptableAnswersJson = const Value.absent(),
                 Value<String> distractorsJson = const Value.absent(),
                 Value<String> optionsJson = const Value.absent(),
                 Value<String?> matchingPairsJson = const Value.absent(),
@@ -14859,6 +15301,8 @@ class $CachedExercisesTableManager
                 exerciseType: exerciseType,
                 topic: topic,
                 question: question,
+                correctAnswer: correctAnswer,
+                acceptableAnswersJson: acceptableAnswersJson,
                 distractorsJson: distractorsJson,
                 optionsJson: optionsJson,
                 matchingPairsJson: matchingPairsJson,
@@ -15575,6 +16019,8 @@ typedef $LocalLessonSessionItemsCreateCompanionBuilder =
       required String exerciseType,
       required String topic,
       required String question,
+      Value<String> correctAnswer,
+      Value<String> acceptableAnswersJson,
       Value<String> distractorsJson,
       Value<String> optionsJson,
       Value<String?> matchingPairsJson,
@@ -15593,6 +16039,8 @@ typedef $LocalLessonSessionItemsUpdateCompanionBuilder =
       Value<String> exerciseType,
       Value<String> topic,
       Value<String> question,
+      Value<String> correctAnswer,
+      Value<String> acceptableAnswersJson,
       Value<String> distractorsJson,
       Value<String> optionsJson,
       Value<String?> matchingPairsJson,
@@ -15682,6 +16130,16 @@ class $LocalLessonSessionItemsFilterComposer
 
   ColumnFilters<String> get question => $composableBuilder(
     column: $table.question,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get correctAnswer => $composableBuilder(
+    column: $table.correctAnswer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get acceptableAnswersJson => $composableBuilder(
+    column: $table.acceptableAnswersJson,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -15801,6 +16259,16 @@ class $LocalLessonSessionItemsOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get correctAnswer => $composableBuilder(
+    column: $table.correctAnswer,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get acceptableAnswersJson => $composableBuilder(
+    column: $table.acceptableAnswersJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get distractorsJson => $composableBuilder(
     column: $table.distractorsJson,
     builder: (column) => ColumnOrderings(column),
@@ -15910,6 +16378,16 @@ class $LocalLessonSessionItemsAnnotationComposer
 
   GeneratedColumn<String> get question =>
       $composableBuilder(column: $table.question, builder: (column) => column);
+
+  GeneratedColumn<String> get correctAnswer => $composableBuilder(
+    column: $table.correctAnswer,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get acceptableAnswersJson => $composableBuilder(
+    column: $table.acceptableAnswersJson,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get distractorsJson => $composableBuilder(
     column: $table.distractorsJson,
@@ -16033,6 +16511,8 @@ class $LocalLessonSessionItemsTableManager
                 Value<String> exerciseType = const Value.absent(),
                 Value<String> topic = const Value.absent(),
                 Value<String> question = const Value.absent(),
+                Value<String> correctAnswer = const Value.absent(),
+                Value<String> acceptableAnswersJson = const Value.absent(),
                 Value<String> distractorsJson = const Value.absent(),
                 Value<String> optionsJson = const Value.absent(),
                 Value<String?> matchingPairsJson = const Value.absent(),
@@ -16049,6 +16529,8 @@ class $LocalLessonSessionItemsTableManager
                 exerciseType: exerciseType,
                 topic: topic,
                 question: question,
+                correctAnswer: correctAnswer,
+                acceptableAnswersJson: acceptableAnswersJson,
                 distractorsJson: distractorsJson,
                 optionsJson: optionsJson,
                 matchingPairsJson: matchingPairsJson,
@@ -16067,6 +16549,8 @@ class $LocalLessonSessionItemsTableManager
                 required String exerciseType,
                 required String topic,
                 required String question,
+                Value<String> correctAnswer = const Value.absent(),
+                Value<String> acceptableAnswersJson = const Value.absent(),
                 Value<String> distractorsJson = const Value.absent(),
                 Value<String> optionsJson = const Value.absent(),
                 Value<String?> matchingPairsJson = const Value.absent(),
@@ -16083,6 +16567,8 @@ class $LocalLessonSessionItemsTableManager
                 exerciseType: exerciseType,
                 topic: topic,
                 question: question,
+                correctAnswer: correctAnswer,
+                acceptableAnswersJson: acceptableAnswersJson,
                 distractorsJson: distractorsJson,
                 optionsJson: optionsJson,
                 matchingPairsJson: matchingPairsJson,
@@ -19204,6 +19690,8 @@ typedef $CachedReadingQuestionsCreateCompanionBuilder =
       required int questionNumber,
       required String promptText,
       Value<String?> optionsJson,
+      Value<String> answerKeyJson,
+      Value<String?> explanation,
       required String cefrLevel,
       required int difficultyElo,
       Value<int> rowid,
@@ -19215,6 +19703,8 @@ typedef $CachedReadingQuestionsUpdateCompanionBuilder =
       Value<int> questionNumber,
       Value<String> promptText,
       Value<String?> optionsJson,
+      Value<String> answerKeyJson,
+      Value<String?> explanation,
       Value<String> cefrLevel,
       Value<int> difficultyElo,
       Value<int> rowid,
@@ -19282,6 +19772,16 @@ class $CachedReadingQuestionsFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get answerKeyJson => $composableBuilder(
+    column: $table.answerKeyJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get explanation => $composableBuilder(
+    column: $table.explanation,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get cefrLevel => $composableBuilder(
     column: $table.cefrLevel,
     builder: (column) => ColumnFilters(column),
@@ -19345,6 +19845,16 @@ class $CachedReadingQuestionsOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get answerKeyJson => $composableBuilder(
+    column: $table.answerKeyJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get explanation => $composableBuilder(
+    column: $table.explanation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get cefrLevel => $composableBuilder(
     column: $table.cefrLevel,
     builder: (column) => ColumnOrderings(column),
@@ -19403,6 +19913,16 @@ class $CachedReadingQuestionsAnnotationComposer
 
   GeneratedColumn<String> get optionsJson => $composableBuilder(
     column: $table.optionsJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get answerKeyJson => $composableBuilder(
+    column: $table.answerKeyJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get explanation => $composableBuilder(
+    column: $table.explanation,
     builder: (column) => column,
   );
 
@@ -19473,6 +19993,8 @@ class $CachedReadingQuestionsTableManager
                 Value<int> questionNumber = const Value.absent(),
                 Value<String> promptText = const Value.absent(),
                 Value<String?> optionsJson = const Value.absent(),
+                Value<String> answerKeyJson = const Value.absent(),
+                Value<String?> explanation = const Value.absent(),
                 Value<String> cefrLevel = const Value.absent(),
                 Value<int> difficultyElo = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -19482,6 +20004,8 @@ class $CachedReadingQuestionsTableManager
                 questionNumber: questionNumber,
                 promptText: promptText,
                 optionsJson: optionsJson,
+                answerKeyJson: answerKeyJson,
+                explanation: explanation,
                 cefrLevel: cefrLevel,
                 difficultyElo: difficultyElo,
                 rowid: rowid,
@@ -19493,6 +20017,8 @@ class $CachedReadingQuestionsTableManager
                 required int questionNumber,
                 required String promptText,
                 Value<String?> optionsJson = const Value.absent(),
+                Value<String> answerKeyJson = const Value.absent(),
+                Value<String?> explanation = const Value.absent(),
                 required String cefrLevel,
                 required int difficultyElo,
                 Value<int> rowid = const Value.absent(),
@@ -19502,6 +20028,8 @@ class $CachedReadingQuestionsTableManager
                 questionNumber: questionNumber,
                 promptText: promptText,
                 optionsJson: optionsJson,
+                answerKeyJson: answerKeyJson,
+                explanation: explanation,
                 cefrLevel: cefrLevel,
                 difficultyElo: difficultyElo,
                 rowid: rowid,

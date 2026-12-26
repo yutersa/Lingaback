@@ -7,7 +7,8 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
-final class const TtsEngineException(final String message) implements Exception {
+final class const TtsEngineException(final String message)
+    implements Exception {
   @override
   String toString() => 'TtsEngineException($message)';
 }
@@ -20,6 +21,12 @@ abstract interface class NeuralTtsAdapter() {
   Future<bool> prefetchModel({
     void Function(double progress)? onDownloadProgress,
   });
+
+  Future<void> downloadModel({void Function(double progress)? onProgress});
+
+  Future<void> deleteModel();
+
+  Future<int> getModelSizeBytes();
 
   Future<void> speak(
     String text, {
@@ -51,8 +58,7 @@ final class PhononTtsAdapter({
 }) implements NeuralTtsAdapter {
   static const String defaultModelBaseUrl = String.fromEnvironment(
     'PHONON_MODEL_BASE_URL',
-    defaultValue:
-        'https://huggingface.co/gradium/phonon-31m-en/resolve/a924866d9e6e2ad91fc3c797d3ef28587f021026',
+    defaultValue: 'https://huggingface.co/gradium/phonon-31m-en/resolve/a924866d9e6e2ad91fc3c797d3ef28587f021026',
   );
   static const String defaultModelLabel = String.fromEnvironment(
     'PHONON_MODEL_LABEL',
@@ -101,6 +107,7 @@ final class PhononTtsAdapter({
   final double _volumeBoostGain = volumeBoostGain;
 
   Future<Directory>? _downloadInFlight;
+  CancelToken? _activeCancelToken;
   final Set<void Function(double)> _progressListeners =
       <void Function(double)>{};
   double _lastDownloadProgress = 0.0;
@@ -206,6 +213,67 @@ final class PhononTtsAdapter({
     }
   }
 
+  @override
+  Future<void> downloadModel({
+    void Function(double progress)? onProgress,
+  }) async {
+    if (_disposed) {
+      return;
+    }
+    await _ensureModelReady(onDownloadProgress: onProgress);
+  }
+
+  @override
+  Future<void> deleteModel() async {
+    final cancelToken = _activeCancelToken;
+    if (cancelToken != null && !cancelToken.isCancelled) {
+      cancelToken.cancel('Model deleted');
+    }
+    final inFlight = _downloadInFlight;
+    if (inFlight != null) {
+      try {
+        await inFlight;
+      } on Object {
+        await Future<void>.value();
+      }
+    }
+    await stop();
+    await _disposeNativePhonon();
+    _lastDownloadProgress = 0.0;
+    try {
+      final modelDir = await _resolveModelDir();
+      if (modelDir.existsSync()) {
+        await modelDir.delete(recursive: true);
+      }
+    } on Exception {
+      return;
+    }
+  }
+
+  @override
+  Future<int> getModelSizeBytes() async {
+    if (_disposed) {
+      return 0;
+    }
+    try {
+      if (!await isModelReady()) {
+        return 0;
+      }
+      final modelDir = await _resolveModelDir();
+      final sep = Platform.pathSeparator;
+      var totalBytes = 0;
+      for (final spec in _requiredFiles) {
+        final file = File('${modelDir.path}$sep${spec.fileName}');
+        if (file.existsSync()) {
+          totalBytes += await file.length();
+        }
+      }
+      return totalBytes;
+    } on Exception {
+      return 0;
+    }
+  }
+
   @visibleForTesting
   Future<void> prepareModelForTest({
     void Function(double progress)? onDownloadProgress,
@@ -221,6 +289,7 @@ final class PhononTtsAdapter({
       '${modelDir.path}${Platform.pathSeparator}$_readyMarkerName',
     );
     if (marker.existsSync() && await _hasAllFiles(modelDir)) {
+      onDownloadProgress?.call(1.0);
       return modelDir;
     }
     if (onDownloadProgress != null) {
@@ -273,6 +342,7 @@ final class PhononTtsAdapter({
         partFiles.add(partFile);
         final url = '$_modelBaseUrl/${spec.fileName}';
         final cancelToken = CancelToken();
+        _activeCancelToken = cancelToken;
         var exceededLimit = false;
         try {
           await _dio.download(
@@ -303,6 +373,10 @@ final class PhononTtsAdapter({
             );
           }
           rethrow;
+        } finally {
+          if (identical(_activeCancelToken, cancelToken)) {
+            _activeCancelToken = null;
+          }
         }
         if (exceededLimit) {
           throw TtsEngineException(
@@ -310,11 +384,15 @@ final class PhononTtsAdapter({
           );
         }
         if (!partFile.existsSync()) {
-          throw TtsEngineException('Downloaded file is empty: ${spec.fileName}');
+          throw TtsEngineException(
+            'Downloaded file is empty: ${spec.fileName}',
+          );
         }
         final downloadedSize = await partFile.length();
         if (downloadedSize == 0) {
-          throw TtsEngineException('Downloaded file is empty: ${spec.fileName}');
+          throw TtsEngineException(
+            'Downloaded file is empty: ${spec.fileName}',
+          );
         }
         if (downloadedSize > spec.maxBytes) {
           await partFile.delete();
@@ -410,13 +488,7 @@ final class PhononTtsAdapter({
     }
   }
 
-  @override
-  Future<void> dispose() async {
-    if (_disposed) {
-      return;
-    }
-    _disposed = true;
-    await stop();
+  Future<void> _disposeNativePhonon() async {
     try {
       await _channel.invokeMethod<void>('disposePhonon');
     } on MissingPluginException {
@@ -426,5 +498,19 @@ final class PhononTtsAdapter({
     } on Exception {
       return;
     }
+  }
+
+  @override
+  Future<void> dispose() async {
+    if (_disposed) {
+      return;
+    }
+    _disposed = true;
+    final cancelToken = _activeCancelToken;
+    if (cancelToken != null && !cancelToken.isCancelled) {
+      cancelToken.cancel('Phonon TTS disposed');
+    }
+    await stop();
+    await _disposeNativePhonon();
   }
 }

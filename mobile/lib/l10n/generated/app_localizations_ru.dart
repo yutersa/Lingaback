@@ -1431,4 +1431,125 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get learnRefillCancelAction => 'Отмена';
+
+  @override
+  String get learnPracticeVocabForHeart => 'Повторить словарь (+1 сердце)';
+
+  @override
+  String learnGrammarLessonTitle(String title) {
+    return 'Тренировка темы: $title';
+  }
+
+  @override
+  String get learnGrammarTapHint => 'Нажмите, чтобы отработать тему';
+
+  @override
+  String get vocabReviewSuggestedBadge => 'Подходит по времени';
+
+  @override
+  String get vocabReviewRequeuedNotice => 'Вернём эту карточку в конце сессии';
+
+  @override
+  String vocabReviewXpEarned(int xp) {
+    return '+$xp XP за повторение';
+  }
+
+  @override
+  String get vocabReviewHeartRestored =>
+      '+1 сердце восстановлено за практику словаря!';
+
+  @override
+  String vocabReviewHeartProgress(int done, int target) {
+    return 'До +1 сердца: $done из $target';
+  }
+
+  @override
+  String get vocabContextLabel => 'Контекст';
+
+  @override
+  String get vocabContextPlaceholder => 'Предложение из текста (необязательно)';
+
+  @override
+  String get readingTapWordHint =>
+      'Нажмите на любое слово в тексте, чтобы сохранить его в словарь';
+
+  @override
+  String get readingSaveWordTitle => 'Сохранить слово';
+
+  @override
+  String readingWordSavedNotice(String word) {
+    return 'Слово «$word» добавлено в словарь';
+  }
+
+  @override
+  String get readingPlayParagraph => 'Озвучить абзац';
+
+  @override
+  String get readingStopAudio => 'Остановить озвучку';
+
+  @override
+  String get readingOfflineBadge => 'Доступно оффлайн';
+
+  @override
+  String get readingOfflineSubmittedNotice =>
+      'Результат сохранён локально и синхронизируется при появлении сети';
+
+  @override
+  String get profileVoiceSectionTitle => 'Озвучка и оффлайн-голос';
+
+  @override
+  String profileVoiceStatusReady(String sizeMb) {
+    return 'Оффлайн-голос готов ($sizeMb МБ)';
+  }
+
+  @override
+  String get profileVoiceStatusMissing =>
+      'Оффлайн-голос не загружен (используется системный)';
+
+  @override
+  String profileVoiceStatusDownloading(int percent) {
+    return 'Загрузка голоса: $percent%';
+  }
+
+  @override
+  String get profileVoiceWifiOnlyTitle => 'Загружать голос только по Wi-Fi';
+
+  @override
+  String get profileVoiceDownloadAction => 'Скачать голос';
+
+  @override
+  String get profileVoiceDeleteAction => 'Удалить кеш голоса';
+
+  @override
+  String get profileOfflineSectionTitle => 'Оффлайн-режим';
+
+  @override
+  String profileOfflinePackSummary(int exercises, int passages) {
+    return 'Сохранено локально: $exercises заданий, $passages текстов';
+  }
+
+  @override
+  String get profileOfflinePackRefresh => 'Обновить оффлайн-пак';
+
+  @override
+  String get profileOfflinePackUpdating => 'Загружаем оффлайн-пак…';
+
+  @override
+  String get profileOfflinePackUpdated => 'Оффлайн-пак обновлён';
+
+  @override
+  String get profileNotificationsTitle => 'Напоминания о занятиях';
+
+  @override
+  String get profileNotificationsSubtitle =>
+      'Уведомления о серии и словах к повторению';
+
+  @override
+  String get lessonOfflineBanner =>
+      'Оффлайн-урок: прогресс синхронизируется при появлении сети';
+
+  @override
+  String syncOfflinePackAvailable(int exercises, int passages) {
+    return 'Без сети · доступно $exercises заданий и $passages текстов';
+  }
 }

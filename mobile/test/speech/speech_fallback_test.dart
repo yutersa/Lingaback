@@ -7,6 +7,7 @@ import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yazykoved_mobile/core/security/voice_preference_store.dart';
 import 'package:yazykoved_mobile/core/speech/phonon_tts_adapter.dart';
 import 'package:yazykoved_mobile/core/speech/speech_recognizer.dart';
 import 'package:yazykoved_mobile/core/speech/speech_synthesizer.dart';
@@ -15,8 +16,11 @@ final class _FakeNeuralTtsAdapter() implements NeuralTtsAdapter {
   bool ready = false;
   bool throwOnSpeak = false;
   bool prefetchResult = true;
+  int sizeBytes = 0;
   final List<String> spokenTexts = <String>[];
   int prefetchCalls = 0;
+  int downloadCalls = 0;
+  int deleteCalls = 0;
   int stopCalls = 0;
   int disposeCalls = 0;
 
@@ -34,6 +38,27 @@ final class _FakeNeuralTtsAdapter() implements NeuralTtsAdapter {
     onDownloadProgress?.call(1.0);
     return prefetchResult;
   }
+
+  @override
+  Future<void> downloadModel({
+    void Function(double progress)? onProgress,
+  }) async {
+    downloadCalls += 1;
+    onProgress?.call(0.5);
+    ready = true;
+    sizeBytes = 64 * 1024 * 1024;
+    onProgress?.call(1.0);
+  }
+
+  @override
+  Future<void> deleteModel() async {
+    deleteCalls += 1;
+    ready = false;
+    sizeBytes = 0;
+  }
+
+  @override
+  Future<int> getModelSizeBytes() async => ready ? sizeBytes : 0;
 
   @override
   Future<void> speak(
@@ -152,9 +177,8 @@ final class _FakeFallbackSttClient({
   Future<void> cancel() async {}
 }
 
-final class _FakeHttpClientAdapter(
-  final Map<String, List<int>> _responses,
-) implements HttpClientAdapter {
+final class _FakeHttpClientAdapter(final Map<String, List<int>> _responses)
+    implements HttpClientAdapter {
   int requestCount = 0;
 
   @override
@@ -276,10 +300,7 @@ void main() {
       expect(synth.describeEngine(TtsEngineKind.system), 'Android TTS');
       expect(synth.describeEngine(TtsEngineKind.neural), 'Phonon 31M');
 
-      await synth.speakWithEngine(
-        'System check',
-        engine: TtsEngineKind.system,
-      );
+      await synth.speakWithEngine('System check', engine: TtsEngineKind.system);
       expect(fallback.spokenTexts, ['en-US:1.0:System check']);
       expect(neural.spokenTexts, isEmpty);
 
@@ -293,10 +314,8 @@ void main() {
 
       neural.throwOnSpeak = true;
       await expectLater(
-        () => synth.speakWithEngine(
-          'Should fail',
-          engine: TtsEngineKind.neural,
-        ),
+        () =>
+            synth.speakWithEngine('Should fail', engine: TtsEngineKind.neural),
         throwsA(isA<TtsEngineException>()),
       );
       expect(fallback.spokenTexts, ['en-US:1.0:System check']);
@@ -463,12 +482,10 @@ void main() {
         '${tempDir.path}${Platform.pathSeparator}tts_models${Platform.pathSeparator}phonon_en',
       );
       await modelDir.create(recursive: true);
-      await File(
-        '${modelDir.path}${Platform.pathSeparator}config.json',
-      ).writeAsBytes(utf8.encode('corrupted'));
-      await File(
-        '${modelDir.path}${Platform.pathSeparator}.ready_phonon_v1',
-      ).writeAsString('v1');
+      await File('${modelDir.path}${Platform.pathSeparator}config.json')
+          .writeAsBytes(utf8.encode('corrupted'));
+      await File('${modelDir.path}${Platform.pathSeparator}.ready_phonon_v1')
+          .writeAsString('v1');
 
       final goodAdapter = _FakeHttpClientAdapter(<String, List<int>>{
         '$baseUrl/config.json': validConfig,
@@ -489,9 +506,8 @@ void main() {
       expect(await goodPhonon.isModelReady(), isTrue);
       expect(goodAdapter.requestCount, 2);
       expect(
-        File(
-          '${modelDir.path}${Platform.pathSeparator}.ready_phonon_v2',
-        ).existsSync(),
+        File('${modelDir.path}${Platform.pathSeparator}.ready_phonon_v2')
+            .existsSync(),
         isTrue,
       );
     });
@@ -520,6 +536,121 @@ void main() {
       ]);
       expect(neural.prefetchCalls, 1);
     });
+
+    test('HybridSpeechSynthesizer gates background neural prefetch via canPrefetchNeural and delegates voice manager calls', () async {
+      final fallback = _FakeTtsFallback();
+      final neural = _FakeNeuralTtsAdapter();
+      final gatedSynth = HybridSpeechSynthesizer(
+        fallbackAdapter: fallback,
+        neuralAdapter: neural,
+        canPrefetchNeural: () async => false,
+      );
+      addTearDown(gatedSynth.dispose);
+
+      await gatedSynth.speak('Cellular playback');
+      await Future<void>.delayed(Duration.zero);
+      expect(fallback.spokenTexts, ['en-US:1.0:Cellular playback']);
+      expect(neural.prefetchCalls, 0);
+
+      final throwingGateSynth = HybridSpeechSynthesizer(
+        fallbackAdapter: fallback,
+        neuralAdapter: neural,
+        canPrefetchNeural: () async => throw StateError('connectivity error'),
+      );
+      addTearDown(throwingGateSynth.dispose);
+
+      await throwingGateSynth.speak('Safe playback');
+      await Future<void>.delayed(Duration.zero);
+      expect(neural.prefetchCalls, 0);
+
+      expect(await gatedSynth.getNeuralModelSizeBytes(), 0);
+      final progress = <double>[];
+      await gatedSynth.downloadNeuralModel(onProgress: progress.add);
+      expect(neural.downloadCalls, 1);
+      expect(progress, <double>[0.5, 1.0]);
+      expect(await gatedSynth.isNeuralModelReady(), isTrue);
+      expect(await gatedSynth.getNeuralModelSizeBytes(), 64 * 1024 * 1024);
+
+      await gatedSynth.deleteNeuralModel();
+      expect(neural.deleteCalls, 1);
+      expect(await gatedSynth.isNeuralModelReady(), isFalse);
+      expect(await gatedSynth.getNeuralModelSizeBytes(), 0);
+    });
+
+    test('PhononTtsAdapter downloadModel, getModelSizeBytes, and deleteModel manage cache lifecycle cleanly', () async {
+      final tempDir = await Directory.systemTemp.createTemp('phonon_mgr_');
+      addTearDown(() async {
+        if (tempDir.existsSync()) {
+          await tempDir.delete(recursive: true);
+        }
+      });
+
+      const baseUrl = 'https://example.test/phonon-mgr';
+      final configBytes = utf8.encode('{"v":1}');
+      final tokenizerBytes = utf8.encode('{"t":2}');
+      final voiceBytes = <int>[10, 20, 30, 40];
+      final weightsBytes = <int>[1, 2, 3, 4, 5, 6, 7, 8];
+      final expectedBytes =
+          configBytes.length +
+          tokenizerBytes.length +
+          voiceBytes.length +
+          weightsBytes.length;
+      final fakeAdapter = _FakeHttpClientAdapter(<String, List<int>>{
+        '$baseUrl/config.json': configBytes,
+        '$baseUrl/tokenizer.json': tokenizerBytes,
+        '$baseUrl/default-voice.safetensors': voiceBytes,
+        '$baseUrl/model.q8.gguf': weightsBytes,
+      });
+      final dio = Dio()..httpClientAdapter = fakeAdapter;
+
+      final invokedMethods = <String>[];
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            invokedMethods.add(call.method);
+            return null;
+          });
+
+      final adapter = PhononTtsAdapter(
+        dio: dio,
+        supportDirProvider: () async => tempDir,
+        modelBaseUrl: baseUrl,
+      );
+      addTearDown(adapter.dispose);
+
+      expect(await adapter.isModelReady(), isFalse);
+      expect(await adapter.getModelSizeBytes(), 0);
+
+      final progressEvents = <double>[];
+      await adapter.downloadModel(onProgress: progressEvents.add);
+      expect(await adapter.isModelReady(), isTrue);
+      expect(await adapter.getModelSizeBytes(), expectedBytes);
+      expect(progressEvents, isNotEmpty);
+      expect(progressEvents.last, 1.0);
+
+      await adapter.deleteModel();
+      expect(invokedMethods, containsAll(<String>['stop', 'disposePhonon']));
+      expect(await adapter.isModelReady(), isFalse);
+      expect(await adapter.getModelSizeBytes(), 0);
+
+      await adapter.downloadModel();
+      expect(await adapter.isModelReady(), isTrue);
+      expect(await adapter.getModelSizeBytes(), expectedBytes);
+      expect(fakeAdapter.requestCount, 8);
+    });
+
+    test(
+      'InMemoryVoicePreferenceStore defaults and persists toggles',
+      () async {
+        final store = InMemoryVoicePreferenceStore();
+        expect(await store.readWifiOnly(), isTrue);
+        expect(await store.readNotificationsEnabled(), isTrue);
+
+        await store.writeWifiOnly(false);
+        await store.writeNotificationsEnabled(false);
+        expect(await store.readWifiOnly(), isFalse);
+        expect(await store.readNotificationsEnabled(), isFalse);
+      },
+    );
 
     test('FlutterTtsAdapter synthesizes boosted wav and falls back to speak when channel returns false', () async {
       const ttsChannel = MethodChannel('flutter_tts');

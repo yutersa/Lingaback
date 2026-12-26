@@ -1410,4 +1410,126 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get learnRefillCancelAction => 'Cancel';
+
+  @override
+  String get learnPracticeVocabForHeart => 'Practice vocabulary (+1 heart)';
+
+  @override
+  String learnGrammarLessonTitle(String title) {
+    return 'Practice topic: $title';
+  }
+
+  @override
+  String get learnGrammarTapHint => 'Tap to practice this topic';
+
+  @override
+  String get vocabReviewSuggestedBadge => 'Good pace match';
+
+  @override
+  String get vocabReviewRequeuedNotice =>
+      'We will bring this card back at the end';
+
+  @override
+  String vocabReviewXpEarned(int xp) {
+    return '+$xp XP for review';
+  }
+
+  @override
+  String get vocabReviewHeartRestored =>
+      '+1 heart restored from vocabulary practice!';
+
+  @override
+  String vocabReviewHeartProgress(int done, int target) {
+    return 'To +1 heart: $done of $target';
+  }
+
+  @override
+  String get vocabContextLabel => 'Context';
+
+  @override
+  String get vocabContextPlaceholder => 'Sentence from text (optional)';
+
+  @override
+  String get readingTapWordHint =>
+      'Tap any word in the text to save it to your vocabulary';
+
+  @override
+  String get readingSaveWordTitle => 'Save word';
+
+  @override
+  String readingWordSavedNotice(String word) {
+    return 'Saved \"$word\" to vocabulary';
+  }
+
+  @override
+  String get readingPlayParagraph => 'Read paragraph aloud';
+
+  @override
+  String get readingStopAudio => 'Stop audio';
+
+  @override
+  String get readingOfflineBadge => 'Available offline';
+
+  @override
+  String get readingOfflineSubmittedNotice =>
+      'Saved locally and will sync when back online';
+
+  @override
+  String get profileVoiceSectionTitle => 'Voice & offline audio';
+
+  @override
+  String profileVoiceStatusReady(String sizeMb) {
+    return 'Offline voice ready ($sizeMb MB)';
+  }
+
+  @override
+  String get profileVoiceStatusMissing =>
+      'Offline voice not downloaded (using system voice)';
+
+  @override
+  String profileVoiceStatusDownloading(int percent) {
+    return 'Downloading voice: $percent%';
+  }
+
+  @override
+  String get profileVoiceWifiOnlyTitle => 'Download voice on Wi-Fi only';
+
+  @override
+  String get profileVoiceDownloadAction => 'Download voice';
+
+  @override
+  String get profileVoiceDeleteAction => 'Delete voice cache';
+
+  @override
+  String get profileOfflineSectionTitle => 'Offline mode';
+
+  @override
+  String profileOfflinePackSummary(int exercises, int passages) {
+    return 'Saved locally: $exercises exercises, $passages passages';
+  }
+
+  @override
+  String get profileOfflinePackRefresh => 'Update offline pack';
+
+  @override
+  String get profileOfflinePackUpdating => 'Downloading offline pack…';
+
+  @override
+  String get profileOfflinePackUpdated => 'Offline pack updated';
+
+  @override
+  String get profileNotificationsTitle => 'Study reminders';
+
+  @override
+  String get profileNotificationsSubtitle =>
+      'Alerts for streak protection and due words';
+
+  @override
+  String get lessonOfflineBanner =>
+      'Offline lesson: progress will sync when online';
+
+  @override
+  String syncOfflinePackAvailable(int exercises, int passages) {
+    return 'Offline · $exercises exercises and $passages passages ready';
+  }
 }

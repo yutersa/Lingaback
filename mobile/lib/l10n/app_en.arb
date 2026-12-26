@@ -442,5 +442,103 @@
   "learnRefillConfirmTitle": "Restore hearts?",
   "learnRefillConfirmBody": "This will spend 100 gems and refill your hearts to 5.",
   "learnRefillConfirmAction": "Restore",
-  "learnRefillCancelAction": "Cancel"
+  "learnRefillCancelAction": "Cancel",
+  "learnPracticeVocabForHeart": "Practice vocabulary (+1 heart)",
+  "learnGrammarLessonTitle": "Practice topic: {title}",
+  "@learnGrammarLessonTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "learnGrammarTapHint": "Tap to practice this topic",
+  "vocabReviewSuggestedBadge": "Good pace match",
+  "vocabReviewRequeuedNotice": "We will bring this card back at the end",
+  "vocabReviewXpEarned": "+{xp} XP for review",
+  "@vocabReviewXpEarned": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "vocabReviewHeartRestored": "+1 heart restored from vocabulary practice!",
+  "vocabReviewHeartProgress": "To +1 heart: {done} of {target}",
+  "@vocabReviewHeartProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "vocabContextLabel": "Context",
+  "vocabContextPlaceholder": "Sentence from text (optional)",
+  "readingTapWordHint": "Tap any word in the text to save it to your vocabulary",
+  "readingSaveWordTitle": "Save word",
+  "readingWordSavedNotice": "Saved \"{word}\" to vocabulary",
+  "@readingWordSavedNotice": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "readingPlayParagraph": "Read paragraph aloud",
+  "readingStopAudio": "Stop audio",
+  "readingOfflineBadge": "Available offline",
+  "readingOfflineSubmittedNotice": "Saved locally and will sync when back online",
+  "profileVoiceSectionTitle": "Voice & offline audio",
+  "profileVoiceStatusReady": "Offline voice ready ({sizeMb} MB)",
+  "@profileVoiceStatusReady": {
+    "placeholders": {
+      "sizeMb": {
+        "type": "String"
+      }
+    }
+  },
+  "profileVoiceStatusMissing": "Offline voice not downloaded (using system voice)",
+  "profileVoiceStatusDownloading": "Downloading voice: {percent}%",
+  "@profileVoiceStatusDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "profileVoiceWifiOnlyTitle": "Download voice on Wi-Fi only",
+  "profileVoiceDownloadAction": "Download voice",
+  "profileVoiceDeleteAction": "Delete voice cache",
+  "profileOfflineSectionTitle": "Offline mode",
+  "profileOfflinePackSummary": "Saved locally: {exercises} exercises, {passages} passages",
+  "@profileOfflinePackSummary": {
+    "placeholders": {
+      "exercises": {
+        "type": "int"
+      },
+      "passages": {
+        "type": "int"
+      }
+    }
+  },
+  "profileOfflinePackRefresh": "Update offline pack",
+  "profileOfflinePackUpdating": "Downloading offline pack…",
+  "profileOfflinePackUpdated": "Offline pack updated",
+  "profileNotificationsTitle": "Study reminders",
+  "profileNotificationsSubtitle": "Alerts for streak protection and due words",
+  "lessonOfflineBanner": "Offline lesson: progress will sync when online",
+  "syncOfflinePackAvailable": "Offline · {exercises} exercises and {passages} passages ready",
+  "@syncOfflinePackAvailable": {
+    "placeholders": {
+      "exercises": {
+        "type": "int"
+      },
+      "passages": {
+        "type": "int"
+      }
+    }
+  }
 }

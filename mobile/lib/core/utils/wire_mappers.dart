@@ -464,7 +464,7 @@ Result<VocabItemDomainModel, AppFailure> vocabItemFromJson(
     }
 
     final contextSentence = switch (json['context_sentence']) {
-      final String s => s,
+      final String s when s.trim().isNotEmpty => s.trim(),
       _ => null,
     };
 
@@ -525,10 +525,15 @@ Map<String, Object?> vocabItemToCrdtJson(
   final nextReview =
       (item.nextReviewDateUtc ?? fallbackNextReviewAtUtc ?? updatedAtUtc)
           .toUtc();
+  final trimmedContext = item.contextSentence?.trim();
+  final contextSentence = trimmedContext != null && trimmedContext.isNotEmpty
+      ? trimmedContext
+      : null;
 
   return {
     'word': item.word,
     'translation': item.translation,
+    'context_sentence': contextSentence,
     'stability': safeStability,
     'difficulty_fsrs': safeDifficulty,
     'easiness_factor': safeEf,
@@ -665,14 +670,25 @@ Result<ExerciseDomainModel, AppFailure> exerciseFromJson(
       final String s => s,
       _ => null,
     };
+    final correctAnswer = switch (json['correct_answer']) {
+      final String s => s,
+      _ => '',
+    };
+    final acceptableAnswers = switch (json['acceptable_answers']) {
+      final List<Object?> rawAnswers => List<String>.unmodifiable([
+        for (final item in rawAnswers)
+          if (item case final String s) s,
+      ]),
+      _ => const <String>[],
+    };
 
     return Ok(
       ExerciseDomainModel(
         id: id,
         type: type,
         question: question,
-        correctAnswer: '',
-        acceptableAnswers: const [],
+        correctAnswer: correctAnswer,
+        acceptableAnswers: acceptableAnswers,
         options: options,
         pairs: pairs,
         shuffledWords: shuffledWords,
@@ -893,4 +909,466 @@ String resolveWordOrderHeading(
     return defaultArrangeWordsHeading;
   }
   return exercise.question;
+}
+
+final class const VocabReviewWireResponse({
+  required final VocabItemDomainModel item,
+  required final SrsEngineMode algorithm,
+  required final double retrievability,
+  required final int scheduledIntervalDays,
+  final int xpAwarded = 0,
+  final bool heartRestored = false,
+  final int? hearts,
+  final int practiceReviewsToday = 0,
+  final int practiceHeartTarget = 3,
+}) {
+  static Result<VocabReviewWireResponse, AppFailure> fromJson(
+    Map<String, Object?> json,
+  ) => vocabReviewResponseFromJson(json);
+}
+
+Result<VocabReviewWireResponse, AppFailure> vocabReviewResponseFromJson(
+  Map<String, Object?> json,
+) {
+  if (json case {
+    'item': final Map<Object?, Object?> rawItem,
+    'algorithm': final String rawAlgorithm,
+    'retrievability': final num rawRetrievability,
+    'scheduled_interval_days': final int scheduledIntervalDays,
+  }) {
+    final algorithm = srsModeFromWire(rawAlgorithm);
+    final retrievability = rawRetrievability.toDouble();
+    if (algorithm == null || !retrievability.isFinite) {
+      return Err(AppFailure.validation());
+    }
+    final itemMap = _asStringKeyMap(rawItem);
+    if (itemMap == null) {
+      return Err(AppFailure.validation());
+    }
+    final xpAwarded = switch (json['xp_awarded']) {
+      final int v when v >= 0 => v,
+      _ => 0,
+    };
+    final heartRestored = switch (json['heart_restored']) {
+      final bool b => b,
+      _ => false,
+    };
+    final int? hearts = switch (json['hearts']) {
+      final int v => v.clamp(0, 5),
+      _ => null,
+    };
+    final practiceReviewsToday = switch (json['practice_reviews_today']) {
+      final int v when v >= 0 => v,
+      _ => 0,
+    };
+    final practiceHeartTarget = switch (json['practice_heart_target']) {
+      final int v when v >= 1 => v,
+      _ => 3,
+    };
+    switch (vocabItemFromJson(itemMap)) {
+      case Ok(:final value):
+        return Ok(
+          VocabReviewWireResponse(
+            item: value,
+            algorithm: algorithm,
+            retrievability: retrievability.clamp(0.0, 1.0),
+            scheduledIntervalDays: scheduledIntervalDays < 0
+                ? 0
+                : scheduledIntervalDays,
+            xpAwarded: xpAwarded,
+            heartRestored: heartRestored,
+            hearts: hearts,
+            practiceReviewsToday: practiceReviewsToday,
+            practiceHeartTarget: practiceHeartTarget,
+          ),
+        );
+      case Err(:final failure):
+        return Err(failure);
+    }
+  }
+  return Err(AppFailure.validation());
+}
+
+final class const OfflineExerciseWire({
+  required final ExerciseDomainModel exercise,
+  required final String correctAnswer,
+  required final List<String> acceptableAnswers,
+}) {
+  static Result<OfflineExerciseWire, AppFailure> fromJson(
+    Map<String, Object?> json,
+  ) => offlineExerciseFromJson(json);
+}
+
+Result<OfflineExerciseWire, AppFailure> offlineExerciseFromJson(
+  Map<String, Object?> json,
+) {
+  final rawCorrectAnswer = json['correct_answer'];
+  if (rawCorrectAnswer is! String) {
+    return Err(AppFailure.validation());
+  }
+  final acceptableAnswers = switch (json['acceptable_answers']) {
+    null => const <String>[],
+    final List<Object?> rawList => List<String>.unmodifiable([
+      for (final item in rawList)
+        if (item case final String s) s,
+    ]),
+    _ => null,
+  };
+  if (acceptableAnswers == null) {
+    return Err(AppFailure.validation());
+  }
+  switch (exerciseFromJson(json)) {
+    case Ok(:final value):
+      final enriched = value.copyWith(
+        correctAnswer: rawCorrectAnswer,
+        acceptableAnswers: acceptableAnswers,
+      );
+      return Ok(
+        OfflineExerciseWire(
+          exercise: enriched,
+          correctAnswer: rawCorrectAnswer,
+          acceptableAnswers: acceptableAnswers,
+        ),
+      );
+    case Err(:final failure):
+      return Err(failure);
+  }
+}
+
+Result<ReadingPassage, AppFailure> readingPassageFromJson(
+  Map<String, Object?> json,
+) {
+  if (json case {
+    'id': final String id,
+    'title': final String title,
+    'subtitle': final String subtitle,
+    'paragraphs': final List<Object?> rawParagraphs,
+    'word_count': final int wordCount,
+    'estimated_minutes': final int estimatedMinutes,
+    'primary_interest': final String primaryInterest,
+    'interest_codes': final List<Object?> rawInterests,
+    'cefr_level': final String rawCefr,
+    'difficulty_elo': final int difficultyElo,
+    'groups': final List<Object?> rawGroups,
+  }) {
+    final level = cefrFromWire(rawCefr);
+    if (level == null || wordCount < 1 || estimatedMinutes < 1) {
+      return Err(AppFailure.validation());
+    }
+    final paragraphs = <ReadingParagraph>[];
+    for (final rawParagraph in rawParagraphs) {
+      final map = _asStringKeyMap(rawParagraph);
+      if (map case {'id': final String pId, 'text': final String pText}) {
+        paragraphs.add(ReadingParagraph(id: pId, text: pText));
+      } else {
+        return Err(AppFailure.validation());
+      }
+    }
+    final groups = <ReadingQuestionGroup>[];
+    for (final rawGroup in rawGroups) {
+      final map = _asStringKeyMap(rawGroup);
+      if (map == null) {
+        return Err(AppFailure.validation());
+      }
+      switch (_readingGroupFromJson(map)) {
+        case Ok(:final value):
+          groups.add(value);
+        case Err(:final failure):
+          return Err(failure);
+      }
+    }
+    groups.sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
+    return Ok(
+      ReadingPassage(
+        id: id,
+        title: title,
+        subtitle: subtitle,
+        paragraphs: List<ReadingParagraph>.unmodifiable(paragraphs),
+        wordCount: wordCount,
+        estimatedMinutes: estimatedMinutes,
+        primaryInterest: primaryInterest,
+        interestCodes: List<String>.unmodifiable([
+          for (final item in rawInterests)
+            if (item case final String code) code,
+        ]),
+        cefrLevel: level,
+        difficultyElo: difficultyElo.clamp(100, 3000),
+        groups: List<ReadingQuestionGroup>.unmodifiable(groups),
+      ),
+    );
+  }
+  return Err(AppFailure.validation());
+}
+
+Result<ReadingQuestionGroup, AppFailure> _readingGroupFromJson(
+  Map<String, Object?> json,
+) {
+  if (json case {
+    'id': final String id,
+    'sort_order': final int sortOrder,
+    'question_type': final String questionType,
+    'selection_mode': final String selectionMode,
+    'instruction': final String instruction,
+    'has_word_bank': final bool hasWordBank,
+    'options': final List<Object?> rawOptions,
+    'questions': final List<Object?> rawQuestions,
+  }) {
+    final questions = <ReadingQuestion>[];
+    for (final rawQuestion in rawQuestions) {
+      final map = _asStringKeyMap(rawQuestion);
+      if (map == null) {
+        return Err(AppFailure.validation());
+      }
+      switch (_readingQuestionFromJson(map)) {
+        case Ok(:final value):
+          questions.add(value);
+        case Err(:final failure):
+          return Err(failure);
+      }
+    }
+    questions.sort((a, b) => a.questionNumber.compareTo(b.questionNumber));
+    return Ok(
+      ReadingQuestionGroup(
+        id: id,
+        sortOrder: sortOrder,
+        questionType: questionType,
+        selectionMode: selectionMode,
+        instruction: instruction,
+        contextTitle: switch (json['context_title']) {
+          final String s => s,
+          _ => null,
+        },
+        contextText: switch (json['context_text']) {
+          final String s => s,
+          _ => null,
+        },
+        hasWordBank: hasWordBank,
+        options: List<String>.unmodifiable([
+          for (final item in rawOptions)
+            if (item case final String opt) opt,
+        ]),
+        questions: List<ReadingQuestion>.unmodifiable(questions),
+      ),
+    );
+  }
+  return Err(AppFailure.validation());
+}
+
+Result<ReadingQuestion, AppFailure> _readingQuestionFromJson(
+  Map<String, Object?> json,
+) {
+  if (json case {
+    'id': final String id,
+    'question_number': final int questionNumber,
+    'text': final String text,
+    'cefr_level': final String rawCefr,
+    'difficulty_elo': final int difficultyElo,
+  }) {
+    final level = cefrFromWire(rawCefr);
+    if (level == null || questionNumber < 1) {
+      return Err(AppFailure.validation());
+    }
+    final List<String>? options = switch (json['options']) {
+      final List<Object?> rawList => List<String>.unmodifiable([
+        for (final item in rawList)
+          if (item case final String s) s,
+      ]),
+      _ => null,
+    };
+    return Ok(
+      ReadingQuestion(
+        id: id,
+        questionNumber: questionNumber,
+        text: text,
+        options: options,
+        cefrLevel: level,
+        difficultyElo: difficultyElo.clamp(100, 3000),
+      ),
+    );
+  }
+  return Err(AppFailure.validation());
+}
+
+final class const OfflineReadingPackWire({
+  required final ReadingPassage passage,
+  required final Map<String, List<String>> answerKeys,
+  required final Map<String, String?> explanations,
+}) {
+  static Result<OfflineReadingPackWire, AppFailure> fromJson(
+    Map<String, Object?> json,
+  ) => offlineReadingPackFromJson(json);
+}
+
+Result<OfflineReadingPackWire, AppFailure> offlineReadingPackFromJson(
+  Map<String, Object?> json,
+) {
+  final passageMap = _asStringKeyMap(json['passage']);
+  final answerKeysRaw = _asStringKeyMap(json['answer_keys']);
+  final explanationsRaw = _asStringKeyMap(json['explanations']);
+  if (passageMap == null || answerKeysRaw == null || explanationsRaw == null) {
+    return Err(AppFailure.validation());
+  }
+  final answerKeys = <String, List<String>>{};
+  for (final entry in answerKeysRaw.entries) {
+    if (entry.value case final List<Object?> rawAnswers) {
+      answerKeys[entry.key] = List<String>.unmodifiable([
+        for (final item in rawAnswers)
+          if (item case final String s) s,
+      ]);
+    } else {
+      return Err(AppFailure.validation());
+    }
+  }
+  final explanations = <String, String?>{};
+  for (final entry in explanationsRaw.entries) {
+    switch (entry.value) {
+      case null:
+        explanations[entry.key] = null;
+      case final String s:
+        final trimmed = s.trim();
+        explanations[entry.key] = trimmed.isEmpty ? null : trimmed;
+      default:
+        return Err(AppFailure.validation());
+    }
+  }
+  switch (readingPassageFromJson(passageMap)) {
+    case Ok(:final value):
+      return Ok(
+        OfflineReadingPackWire(
+          passage: value,
+          answerKeys: Map<String, List<String>>.unmodifiable(answerKeys),
+          explanations: Map<String, String?>.unmodifiable(explanations),
+        ),
+      );
+    case Err(:final failure):
+      return Err(failure);
+  }
+}
+
+final class const OfflineSyncPackWire({
+  required final List<OfflineExerciseWire> exercises,
+  required final List<OfflineReadingPackWire> readingPassages,
+  required final DateTime generatedAtUtc,
+}) {
+  static Result<OfflineSyncPackWire, AppFailure> fromJson(
+    Map<String, Object?> json,
+  ) => offlineSyncPackFromJson(json);
+}
+
+Result<OfflineSyncPackWire, AppFailure> offlineSyncPackFromJson(
+  Map<String, Object?> json,
+) {
+  if (json case {
+    'exercises': final List<Object?> rawExercises,
+    'reading_passages': final List<Object?> rawPassages,
+    'generated_at': final String rawGeneratedAt,
+  }) {
+    final generatedAt = DateTime.tryParse(rawGeneratedAt)?.toUtc();
+    if (generatedAt == null) {
+      return Err(AppFailure.validation());
+    }
+    final exercises = <OfflineExerciseWire>[];
+    for (final rawEx in rawExercises) {
+      final exMap = _asStringKeyMap(rawEx);
+      if (exMap == null) {
+        return Err(AppFailure.validation());
+      }
+      switch (offlineExerciseFromJson(exMap)) {
+        case Ok(:final value):
+          exercises.add(value);
+        case Err(:final failure):
+          return Err(failure);
+      }
+    }
+    final readingPassages = <OfflineReadingPackWire>[];
+    for (final rawPack in rawPassages) {
+      final packMap = _asStringKeyMap(rawPack);
+      if (packMap == null) {
+        return Err(AppFailure.validation());
+      }
+      switch (offlineReadingPackFromJson(packMap)) {
+        case Ok(:final value):
+          readingPassages.add(value);
+        case Err(:final failure):
+          return Err(failure);
+      }
+    }
+    return Ok(
+      OfflineSyncPackWire(
+        exercises: List<OfflineExerciseWire>.unmodifiable(exercises),
+        readingPassages: List<OfflineReadingPackWire>.unmodifiable(
+          readingPassages,
+        ),
+        generatedAtUtc: generatedAt,
+      ),
+    );
+  }
+  return Err(AppFailure.validation());
+}
+
+final class const OfflineLessonAnswerWire({
+  required final String exerciseId,
+  required final String userAnswer,
+  required final double responseTimeSeconds,
+  final bool isPronunciation = false,
+  final int? accuracyScore,
+}) {
+  Map<String, Object?> toJson() => <String, Object?>{
+    'exercise_id': exerciseId,
+    'user_answer': userAnswer,
+    'response_time_seconds': responseTimeSeconds.clamp(0.0, 600.0),
+    'is_pronunciation': isPronunciation,
+    if (accuracyScore case final int score)
+      'accuracy_score': score.clamp(0, 100),
+  };
+}
+
+final class const OfflineLessonSubmissionWire({
+  required final String lessonId,
+  required final DateTime startedAtUtc,
+  required final DateTime completedAtUtc,
+  required final List<OfflineLessonAnswerWire> answers,
+}) {
+  Map<String, Object?> toJson() => <String, Object?>{
+    'lesson_id': lessonId,
+    'started_at': startedAtUtc.toUtc().toIso8601String(),
+    'completed_at': completedAtUtc.toUtc().toIso8601String(),
+    'answers': [for (final item in answers) item.toJson()],
+  };
+}
+
+final class const OfflineReadingAnswerWire({
+  required final String questionId,
+  final String answer = '',
+  final List<String>? answers,
+}) {
+  Map<String, Object?> toJson() => <String, Object?>{
+    'question_id': questionId,
+    'answer': answer,
+    if (answers case final List<String> list) 'answers': list,
+  };
+}
+
+final class const OfflineReadingSubmissionWire({
+  required final String sessionId,
+  required final String passageId,
+  required final int durationSeconds,
+  required final List<OfflineReadingAnswerWire> answers,
+}) {
+  Map<String, Object?> toJson() => <String, Object?>{
+    'session_id': sessionId,
+    'passage_id': passageId,
+    'duration_seconds': durationSeconds.clamp(0, 7200),
+    'answers': [for (final item in answers) item.toJson()],
+  };
+}
+
+Map<String, Object?>? _asStringKeyMap(Object? raw) {
+  if (raw is Map<Object?, Object?>) {
+    return <String, Object?>{
+      for (final entry in raw.entries)
+        if (entry.key case final String k) k: entry.value,
+    };
+  }
+  return null;
 }
