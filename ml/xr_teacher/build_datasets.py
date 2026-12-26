@@ -11,6 +11,13 @@ from typing import Final
 if str(Path(__file__).resolve().parents[2]) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from ml.xr_teacher.curated_v2 import (
+    POLYSEMY_WORDS,
+    build_freeform_qa_records,
+    build_ood_holdout_records,
+    build_polysemy_records,
+    build_pronunciation_records,
+)
 from ml.xr_teacher.schemas import (
     CEFR_LEVELS,
     CYRILLIC_RE,
@@ -428,7 +435,12 @@ def _extract_passage_vocab_candidates(
                     continue
                 for match in _WORD_RE.finditer(clean_sent):
                     word = match.group(0).lower()
-                    if word in found or word in _STOPWORDS or word not in dictionary:
+                    if (
+                        word in found
+                        or word in _STOPWORDS
+                        or word in POLYSEMY_WORDS
+                        or word not in dictionary
+                    ):
                         continue
                     word_cefr = _infer_vocab_cefr(word, passage_cefr)
                     found[word] = (word_cefr, clean_sent)
@@ -453,32 +465,62 @@ def _make_vocab_word_records(
     sentence: str,
     ipa: str,
     glosses: list[str],
+    idx: int = 0,
 ) -> list[dict[str, object]]:
-    translation = ", ".join(glosses[:2])
+    dedup_glosses: list[str] = []
+    seen_lower: set[str] = set()
+    for gloss in glosses:
+        low = gloss.strip().lower()
+        if low and low not in seen_lower:
+            seen_lower.add(low)
+            dedup_glosses.append(gloss.strip())
+    translation = ", ".join(dedup_glosses[:2])
     ipa_part = f" {ipa}" if ipa else ""
     group_id = f"vocab:{word}"
 
-    save_user = (
-        f"[CEFR: {cefr}]\n"
-        f'Что значит слово "{word}" в предложении: "{sentence}"? Сохрани его в словарь.'
-    )
+    if idx % 2 == 0:
+        save_user = (
+            f"[CEFR: {cefr}]\n"
+            f'Что значит слово "{word}" в предложении: "{sentence}"? Сохрани его в словарь.'
+        )
+    else:
+        save_user = (
+            f"Explain '{word}' in: '{sentence}' Level: {cefr}. "
+            "Please save this word to my vocabulary."
+        )
     tool_block = format_tool_call_block(
         "save_vocab_word",
         {"word": word, "translation": translation, "context_sentence": sentence},
     )
     save_assistant = (
-        f'"{word}"{ipa_part} means "{translation}". '
-        f"В этом контексте слово передаёт смысл «{glosses[0]}». I saved it to your vocabulary.\n"
+        f'"{word}"{ipa_part} — "{translation}". '
+        f"Основные значения: «{translation}» — опирайтесь на контекст фразы. "
+        "I saved it to your vocabulary.\n"
         f"{tool_block}"
     )
 
-    ask_user = (
-        f"[CEFR: {cefr}]\n"
-        f'Подскажи перевод слова "{word}" в фразе: "{sentence}" (в словарь пока не добавляй).'
+    neg_templates = (
+        (
+            f"[CEFR: {cefr}]\n"
+            f'Подскажи перевод слова "{word}" в фразе: "{sentence}" (в словарь пока не добавляй).'
+        ),
+        (
+            f"Explain the word '{word}' in: '{sentence}' "
+            f"Level: {cefr}. No save requested."
+        ),
+        (
+            f"What does '{word}' mean in '{sentence}'? "
+            "Just explain, don't save it."
+        ),
+        (
+            f"[CEFR: {cefr}]\n"
+            f'Объясни слово "{word}" из фразы "{sentence}", сохранять не нужно.'
+        ),
     )
+    ask_user = neg_templates[idx % len(neg_templates)]
     ask_assistant = (
         f'"{word}"{ipa_part} — «{translation}». '
-        f'Try reading the phrase once aloud: "{sentence}"'
+        f'Основные значения: «{translation}». Try reading the phrase once aloud: "{sentence}"'
     )
 
     return [
@@ -511,22 +553,27 @@ def _build_vocab_coach_track(
 ) -> list[dict[str, object]]:
     records: list[dict[str, object]] = []
     seen_words: set[str] = set()
+    idx = 0
     for word, cefr, sentence in _CURATED_CEFR_VOCAB:
+        if word in POLYSEMY_WORDS:
+            continue
         entry = dictionary.get(word)
         if entry is None:
             continue
         ipa, _, glosses = entry
-        records.extend(_make_vocab_word_records(word, cefr, sentence, ipa, glosses))
+        records.extend(_make_vocab_word_records(word, cefr, sentence, ipa, glosses, idx=idx))
         seen_words.add(word)
+        idx += 1
     for word, cefr, sentence in _extract_passage_vocab_candidates(repo_root, dictionary, limit=480):
-        if word in seen_words:
+        if word in seen_words or word in POLYSEMY_WORDS:
             continue
         entry = dictionary.get(word)
         if entry is None:
             continue
         ipa, _, glosses = entry
-        records.extend(_make_vocab_word_records(word, cefr, sentence, ipa, glosses))
+        records.extend(_make_vocab_word_records(word, cefr, sentence, ipa, glosses, idx=idx))
         seen_words.add(word)
+        idx += 1
     return records
 
 
@@ -644,6 +691,16 @@ def _build_xr_item_records(item: XrObjectItem, cefr: str) -> list[dict[str, obje
         f"{question}\n{save_tool}"
     )
 
+    scene_nosave_user = (
+        f"[CEFR: {cefr}, Env: {item.env}]\n"
+        f"[XR_SCENE: {item.scene_desc}]\n"
+        "Ask me one short question about this object. No save requested."
+    )
+    scene_nosave_assistant = (
+        f'Look at the "{item.word}" {item.ipa} («{item.translation}»). '
+        f"{question}"
+    )
+
     scene_fluent_user = (
         f"[CEFR: {cefr}, Env: {item.env}]\n"
         f"[XR_SCENE: {item.scene_desc}]\n"
@@ -689,6 +746,16 @@ def _build_xr_item_records(item: XrObjectItem, cefr: str) -> list[dict[str, obje
             turns=[
                 {"role": "user", "content": scene_save_user},
                 {"role": "assistant", "content": scene_save_assistant},
+            ],
+        ),
+        _make_record(
+            record_id=f"xr_{item.env}_{slug}_{cefr}_nosave",
+            source_group_id=scene_group,
+            track="xr_scene_coach",
+            cefr_level=cefr,
+            turns=[
+                {"role": "user", "content": scene_nosave_user},
+                {"role": "assistant", "content": scene_nosave_assistant},
             ],
         ),
         _make_record(
@@ -904,6 +971,29 @@ def _summarize_split(items: list[dict[str, object]], sha256_hex: str) -> dict[st
     }
 
 
+def _verify_ood_disjoint(
+    splits: dict[str, list[dict[str, object]]],
+    ood_records: list[dict[str, object]],
+) -> None:
+    train_val_eval_fps: set[str] = set()
+    train_val_eval_groups: set[str] = set()
+    for items in splits.values():
+        for rec in items:
+            train_val_eval_groups.add(str(rec["source_group_id"]))
+            msgs = rec["messages"]
+            if isinstance(msgs, list):
+                train_val_eval_fps.add(compute_example_fingerprint(msgs))
+    for rec in ood_records:
+        errors = validate_example_record(rec)
+        if errors:
+            raise ValueError(f"Invalid OOD record {rec.get('id')}: {errors}")
+        if str(rec["source_group_id"]) in train_val_eval_groups:
+            raise ValueError(f"OOD group leak: {rec.get('source_group_id')}")
+        msgs = rec["messages"]
+        if isinstance(msgs, list) and compute_example_fingerprint(msgs) in train_val_eval_fps:
+            raise ValueError(f"OOD fingerprint leak: {rec.get('id')}")
+
+
 def build_all_datasets(
     *,
     repo_root: Path,
@@ -916,12 +1006,17 @@ def build_all_datasets(
     all_records: list[dict[str, object]] = []
     all_records.extend(_build_grammar_explainer_track(repo_root))
     all_records.extend(_build_vocab_coach_track(repo_root, dictionary))
+    all_records.extend(build_polysemy_records())
     all_records.extend(_build_reading_coach_track(repo_root))
     all_records.extend(_build_xr_and_speaking_tracks())
+    all_records.extend(build_pronunciation_records())
+    all_records.extend(build_freeform_qa_records())
     all_records.extend(_build_grammar_node_drill_track())
 
     splits = _stratified_group_split(all_records, seed=seed)
     _verify_splits(splits)
+    ood_records = build_ood_holdout_records()
+    _verify_ood_disjoint(splits, ood_records)
 
     output_dir.mkdir(parents=True, exist_ok=True)
     stats_splits: dict[str, object] = {}
@@ -930,10 +1025,16 @@ def build_all_datasets(
         digest = _write_jsonl_and_sha256(out_file, splits[split_name])
         stats_splits[split_name] = _summarize_split(splits[split_name], digest)
 
+    ood_file = output_dir / "ood_eval.jsonl"
+    ood_digest = _write_jsonl_and_sha256(ood_file, ood_records)
+    ood_summary = _summarize_split(ood_records, ood_digest)
+
     stats: dict[str, object] = {
+        "dataset_version": "v2",
         "seed": seed,
         "total_examples": sum(len(v) for v in splits.values()),
         "splits": stats_splits,
+        "ood_eval": ood_summary,
     }
     (output_dir / "dataset_stats.json").write_text(
         json.dumps(stats, ensure_ascii=False, indent=2) + "\n",

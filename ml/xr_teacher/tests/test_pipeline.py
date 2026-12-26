@@ -92,6 +92,50 @@ def test_committed_datasets_match_schema_and_stats() -> None:
             assert validate_example_record(row) == []
 
 
+    assert stats["dataset_version"] == "v2"
+    ood_file = data_dir / "ood_eval.jsonl"
+    assert ood_file.exists()
+    ood_meta = stats["ood_eval"]
+    assert hashlib.sha256(ood_file.read_bytes()).hexdigest() == ood_meta["sha256"]
+    ood_rows = _read_jsonl(ood_file)
+    assert len(ood_rows) == ood_meta["count"]
+    assert len(ood_rows) >= 15
+    for row in ood_rows:
+        assert validate_example_record(row) == []
+
+
+def test_v2_polysemy_and_english_negatives() -> None:
+    data_dir = REPO_ROOT / "ml" / "xr_teacher" / "data"
+    train_rows = _read_jsonl(data_dir / "train.jsonl")
+    en_no_save = [
+        r
+        for r in train_rows
+        if not r.get("expected_tools")
+        and any(
+            marker in str(r["messages"][-2]["content"]).lower()
+            for marker in ("no save", "don't save", "just explain", "no need to save")
+        )
+    ]
+    assert len(en_no_save) >= 100
+    all_rows = (
+        train_rows + _read_jsonl(data_dir / "val.jsonl") + _read_jsonl(data_dir / "eval.jsonl")
+    )
+    match_fire = [r for r in all_rows if r["id"] == "poly_match_firestick_nosave"]
+    if match_fire:
+        text = str(match_fire[0]["messages"][-1]["content"]).lower()
+        assert "спичка" in text
+        assert "зажигалка" not in text
+    parcel_rows = [r for r in all_rows if str(r["id"]).startswith("poly_parcel_delivery_")]
+    assert parcel_rows
+    for row in parcel_rows:
+        content = str(row["messages"][-1]["content"]).lower()
+        assert "посылка" in content
+        assert "участок земли" not in content or "а не участок земли" in content
+    pron_went = [r for r in all_rows if r["id"] == "pron_irregular_went_shy"]
+    if pron_went:
+        assert "никакого «-ed» не нужно" in str(pron_went[0]["messages"][-1]["content"]).lower()
+
+
 def test_eval_scorer_metrics_and_compare() -> None:
     eval_file = REPO_ROOT / "ml" / "xr_teacher" / "data" / "eval.jsonl"
     eval_items = _read_jsonl(eval_file)
