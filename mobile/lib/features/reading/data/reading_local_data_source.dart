@@ -4,12 +4,14 @@ import 'dart:math' as math;
 import 'package:drift/drift.dart';
 import 'package:lingua_math_core/lingua_math_core.dart';
 import 'package:yazykoved_mobile/core/database/app_database.dart';
+import 'package:yazykoved_mobile/core/database/outbox_dispatcher.dart';
 import 'package:yazykoved_mobile/core/utils/wire_mappers.dart';
 import 'package:yazykoved_mobile/features/reading/domain/reading_models.dart';
 
 final class ReadingLocalDataSource(
   final AppDatabase _db, {
   int Function()? nowMsProvider,
+  final OutboxDispatcher? outboxDispatcher,
 }) {
   final int Function() _nowMsProvider = nowMsProvider ?? _defaultNowMs;
 
@@ -478,8 +480,7 @@ final class ReadingLocalDataSource(
     required String deviceId,
     required String idempotencyKey,
   }) async {
-    final nowMs = _nowMsProvider();
-    final payloadJson = jsonEncode(<String, Object?>{
+    final payload = <String, Object?>{
       'device_id': deviceId,
       'xp_g_counter': const <String, int>{},
       'gems_g_counter': const <String, int>{},
@@ -488,7 +489,18 @@ final class ReadingLocalDataSource(
       'offline_reading_submissions': <Map<String, Object?>>[
         submission.toJson(),
       ],
-    });
+    };
+    if (outboxDispatcher case final dispatcher?) {
+      await dispatcher.enqueue(
+        idempotencyKey: idempotencyKey,
+        operationType: OutboxOperationType.crdtSync,
+        httpMethod: 'POST',
+        endpointPath: '/api/v1/sync/crdt',
+        payload: payload,
+      );
+      return;
+    }
+    final nowMs = _nowMsProvider();
     await _db.customStatement(
       '''
       INSERT INTO offline_mutation_outbox (
@@ -505,7 +517,7 @@ final class ReadingLocalDataSource(
       ) VALUES (?, 'crdt_sync', 'POST', '/api/v1/sync/crdt', ?, ?, 0, 8, ?, 'pending')
       ON CONFLICT(idempotency_key) DO NOTHING;
       ''',
-      [idempotencyKey, payloadJson, nowMs, nowMs],
+      [idempotencyKey, jsonEncode(payload), nowMs, nowMs],
     );
   }
 

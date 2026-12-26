@@ -32,6 +32,10 @@ import 'package:yazykoved_mobile/features/reading/presentation/reading_list_cubi
 import 'package:yazykoved_mobile/features/reading/presentation/reading_list_page.dart';
 import 'package:yazykoved_mobile/features/reading/presentation/reading_session_cubit.dart';
 import 'package:yazykoved_mobile/features/reading/presentation/reading_session_page.dart';
+import 'package:yazykoved_mobile/features/sync/data/connectivity_monitor.dart';
+import 'package:yazykoved_mobile/features/sync/data/sync_local_data_source.dart';
+import 'package:yazykoved_mobile/features/sync/data/sync_remote_data_source.dart';
+import 'package:yazykoved_mobile/features/sync/data/sync_repository_impl.dart';
 import 'package:yazykoved_mobile/features/sync/domain/sync_models.dart';
 import 'package:yazykoved_mobile/features/sync/domain/sync_repository.dart';
 import 'package:yazykoved_mobile/features/sync/presentation/sync_cubit.dart';
@@ -115,6 +119,17 @@ final class _FakeSpeechSynthesizer() implements SpeechSynthesizer {
     }
     _activeSpeakCompleter = null;
   }
+}
+
+final class _StaticOnlineMonitor() implements ConnectivityMonitor {
+  @override
+  Future<bool> checkOnline() async => true;
+
+  @override
+  Future<void> dispose() async {}
+
+  @override
+  Stream<bool> get onOnlineChanged => const Stream<bool>.empty();
 }
 
 final class _FakeSyncRepository() implements SyncRepository {
@@ -888,6 +903,277 @@ void main() {
         _ => const <Object?>[],
       };
       expect(subAnswers.length, 3);
+    });
+
+    test('ReadingLocalDataSource delegates enqueueOfflineReadingSubmission to OutboxDispatcher and reconciles profile balance on drain', () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      await _seedUserProfile(db);
+
+      var offline = true;
+      var crdtPosts = 0;
+      final apiClient = ApiClient(
+        baseUrl: 'https://api.yazykoved.ru',
+        tokenStore: InMemoryTokenStore(
+          accessToken: 'jwt-1',
+          deviceFingerprint: 'device-reading-outbox-1',
+        ),
+        errorCatalogRegistry: ErrorCatalogRegistry.fromJsonString('[]'),
+        enforceReleaseUrlCheck: false,
+        onForceLogout: () async {},
+        httpClientAdapter: _FakeHttpAdapter((options) async {
+          if (offline) {
+            throw DioException.connectionError(
+              requestOptions: options,
+              reason: 'offline',
+            );
+          }
+          if (options.path == '/api/v1/sync/crdt' && options.method == 'POST') {
+            crdtPosts++;
+            return _jsonResponse(200, const <String, Object?>{
+              'merged_xp_delta': 60,
+              'merged_gems_delta': 0,
+              'merged_vocab_count': 0,
+              'balance': <String, Object?>{
+                'gems': 77,
+                'total_xp': 260,
+                'daily_xp_earned': 70,
+                'daily_goal_xp': 50,
+                'hearts': 5,
+                'current_streak': 5,
+                'longest_streak': 8,
+                'streak_freezes': 2,
+                'subscription_tier': 'free',
+              },
+            });
+          }
+          return _jsonResponse(404, const <String, Object?>{});
+        }),
+      );
+      addTearDown(apiClient.dio.close);
+
+      final dispatcher = OutboxDispatcher(
+        db: db,
+        transport: ApiOutboxTransport(apiClient),
+        uuidV7: UuidV7(),
+        initialOnline: false,
+      );
+      addTearDown(dispatcher.dispose);
+
+      final emittedStates = <OutboxFsmState>[];
+      final sub = dispatcher.stateStream.listen(emittedStates.add);
+      addTearDown(sub.cancel);
+
+      final passage = _buildSamplePassage();
+      final readingLocal = ReadingLocalDataSource(
+        db,
+        outboxDispatcher: dispatcher,
+      );
+      await readingLocal.saveOfflineReadingPack(
+        OfflineReadingPackWire(
+          passage: passage,
+          answerKeys: const {
+            'q-1': ['TRUE'],
+            'q-2': ['Compasses', 'Provisions'],
+            'q-3': ['Nansen'],
+          },
+          explanations: const {},
+        ),
+      );
+
+      final repo = ReadingRepositoryImpl(
+        ReadingRemoteDataSource(apiClient),
+        readingLocal,
+        tokenStore: InMemoryTokenStore(
+          deviceFingerprint: 'device-reading-outbox-1',
+        ),
+        nowUtcProvider: () => DateTime.utc(2026, 6, 1, 13),
+      );
+
+      final started = (await repo.startSession(
+        passageId: passage.id,
+        idempotencyKey: UuidV7().generate(),
+      )).valueOrNull;
+      expect(started, isNotNull);
+
+      final submitted = await repo.submitAnswers(
+        sessionId: started?.id ?? 'fallback',
+        durationSeconds: 120,
+        answers: const [
+          ReadingAnswerSubmission(
+            questionId: 'q-1',
+            answer: 'TRUE',
+            answers: ['TRUE'],
+          ),
+        ],
+        idempotencyKey: UuidV7().generate(),
+      );
+      expect(submitted.isOk, isTrue);
+
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(emittedStates, contains(OutboxFsmState.offlinePaused));
+
+      offline = false;
+      dispatcher.setOnline(true);
+      await dispatcher.drain();
+
+      expect(crdtPosts, 1);
+      final remainingOutbox = await db
+          .customSelect('SELECT COUNT(*) AS cnt FROM offline_mutation_outbox;')
+          .getSingle();
+      expect(remainingOutbox.read<int>('cnt'), 0);
+
+      final profileRow = await db.customSelect('''
+            SELECT
+              gems,
+              total_xp,
+              daily_xp_earned,
+              hearts,
+              streak_freezes,
+              current_streak,
+              longest_streak
+            FROM local_user_profile
+            WHERE user_id = 'user-1';
+            ''').getSingle();
+      expect(profileRow.read<int>('gems'), 77);
+      expect(profileRow.read<int>('total_xp'), 260);
+      expect(profileRow.read<int>('daily_xp_earned'), 70);
+      expect(profileRow.read<int>('hearts'), 5);
+      expect(profileRow.read<int>('streak_freezes'), 2);
+      expect(profileRow.read<int>('current_streak'), 5);
+      expect(profileRow.read<int>('longest_streak'), 8);
+    });
+  });
+
+  group('SyncLocalDataSource context_sentence preservation', () {
+    test('readPendingVocabUpdates, syncNow payload, and reconcileConflictFromServer preserve context_sentence', () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      await _seedUserProfile(db);
+      final nowUtc = DateTime.utc(2026, 6, 1, 14);
+      final nowMs = nowUtc.millisecondsSinceEpoch;
+
+      final vocabLocal = VocabLocalDataSource(db, nowMsProvider: () => nowMs);
+      await vocabLocal.upsertItem(
+        _word(
+          id: 'w-ctx-1',
+          word: 'lantern',
+          translation: 'фонарь',
+          contextSentence: 'She kept a lantern near the harbor.',
+        ),
+        syncStatus: 'pending',
+        updatedAtMs: nowMs,
+      );
+
+      final syncLocal = SyncLocalDataSource(db, nowMsProvider: () => nowMs);
+      final pending = await syncLocal.readPendingVocabUpdates('user-1');
+      expect(pending.length, 1);
+      expect(
+        pending.single.item.contextSentence,
+        'She kept a lantern near the harbor.',
+      );
+
+      Map<String, Object?>? capturedSyncBody;
+      final tokenStore = InMemoryTokenStore(
+        accessToken: 'jwt-1',
+        deviceFingerprint: 'device-ctx-sync-1',
+      );
+      final apiClient = ApiClient(
+        baseUrl: 'https://api.yazykoved.ru',
+        tokenStore: tokenStore,
+        errorCatalogRegistry: ErrorCatalogRegistry.fromJsonString('[]'),
+        enforceReleaseUrlCheck: false,
+        onForceLogout: () async {},
+        httpClientAdapter: _FakeHttpAdapter((options) async {
+          if (options.path == '/api/v1/sync/crdt' && options.method == 'POST') {
+            capturedSyncBody = options.data as Map<String, Object?>;
+            return _jsonResponse(200, const <String, Object?>{
+              'merged_xp_delta': 0,
+              'merged_gems_delta': 0,
+              'merged_vocab_count': 1,
+              'balance': <String, Object?>{
+                'gems': 50,
+                'total_xp': 200,
+                'daily_xp_earned': 10,
+                'daily_goal_xp': 50,
+                'hearts': 3,
+                'current_streak': 4,
+                'longest_streak': 7,
+                'streak_freezes': 1,
+                'subscription_tier': 'free',
+              },
+            });
+          }
+          return _jsonResponse(404, const <String, Object?>{});
+        }),
+      );
+      addTearDown(apiClient.dio.close);
+
+      final dispatcher = OutboxDispatcher(
+        db: db,
+        transport: ApiOutboxTransport(apiClient),
+        uuidV7: UuidV7(),
+      );
+      addTearDown(dispatcher.dispose);
+
+      final connectivity = _StaticOnlineMonitor();
+      final syncRepo = SyncRepositoryImpl(
+        remoteDataSource: SyncRemoteDataSource(apiClient),
+        localDataSource: syncLocal,
+        outboxDispatcher: dispatcher,
+        connectivityMonitor: connectivity,
+        tokenStore: tokenStore,
+      );
+      addTearDown(syncRepo.dispose);
+
+      final syncResult = await syncRepo.syncNow();
+      expect(syncResult.isOk, isTrue);
+      final vocabUpdates = capturedSyncBody?['vocab_updates'];
+      expect(vocabUpdates, isA<List<Object?>>());
+      if (vocabUpdates case final List<Object?> updates) {
+        expect(updates.length, 1);
+        expect(updates.single, isA<Map<String, Object?>>());
+        if (updates.single case final Map<String, Object?> first) {
+          expect(
+            first['context_sentence'],
+            'She kept a lantern near the harbor.',
+          );
+        }
+      }
+
+      await syncLocal.reconcileConflictFromServer(
+        userId: 'user-1',
+        balance: const CrdtBalanceSnapshot(
+          gems: 50,
+          totalXp: 200,
+          dailyXpEarned: 10,
+          dailyGoalXp: 50,
+          hearts: 3,
+          currentStreak: 4,
+          longestStreak: 7,
+          streakFreezes: 1,
+          subscriptionTier: SubscriptionTier.free,
+        ),
+        serverVocabItems: [
+          _word(
+            id: 'srv-ctx-2',
+            word: 'strait',
+            translation: 'пролив',
+            contextSentence: 'The vessel crossed the frozen strait.',
+          ),
+        ],
+      );
+
+      final conflictRows = await db
+          .customSelect(
+            "SELECT word, context_sentence FROM local_vocab_items WHERE id = 'srv-ctx-2';",
+          )
+          .get();
+      expect(conflictRows.length, 1);
+      expect(
+        conflictRows.single.readNullable<String>('context_sentence'),
+        'The vessel crossed the frozen strait.',
+      );
     });
   });
 

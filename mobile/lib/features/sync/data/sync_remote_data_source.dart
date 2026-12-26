@@ -95,8 +95,8 @@ final class SyncRemoteDataSource(final ApiClient _apiClient) {
   }) => _apiClient.get<OfflineSyncPackWire>(
     '/api/v1/sync/offline-pack',
     queryParameters: <String, Object?>{
-      'exercise_limit': exerciseLimit.clamp(1, 200),
-      'reading_limit': readingLimit.clamp(1, 20),
+      'exercise_limit': exerciseLimit.clamp(1, 60),
+      'reading_limit': readingLimit.clamp(0, 10),
     },
     decoder: (data) {
       final map = _asJsonMap(data);

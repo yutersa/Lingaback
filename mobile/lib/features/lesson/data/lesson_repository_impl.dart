@@ -257,10 +257,12 @@ final class LessonRepositoryImpl(
     if (!profile.isPremium && profile.hearts <= 0) {
       return const Err(
         AppFailure(
-          errorCode: 'NO_HEARTS_LEFT',
+          errorCode: 'LESSON_HEARTS_EXHAUSTED',
           clientAction: ClientAction.showBanner,
-          uiMessageRu: 'Недостаточно сердец для начала урока.',
-          uiMessageEn: 'Not enough hearts to start a lesson.',
+          uiMessageRu:
+              'Сердца закончились. Восстановите запас, чтобы продолжить урок.',
+          uiMessageEn:
+              'Out of hearts. Refill or wait for regeneration to continue.',
           httpStatus: 409,
         ),
       );
@@ -542,7 +544,7 @@ final class LessonRepositoryImpl(
           await _local.applyOfflineCompletionBonus(
             userId: session.userId,
             bonusXp: value.bonusXp,
-            gemReward: session.completionGemReward,
+            gemReward: 0,
             remainingHearts: session.remainingHearts,
           );
         } else {
@@ -586,7 +588,7 @@ final class LessonRepositoryImpl(
           await _local.applyOfflineCompletionBonus(
             userId: value.userId,
             bonusXp: bonusXp > 0 ? bonusXp : 0,
-            gemReward: value.completionGemReward,
+            gemReward: 0,
             remainingHearts: value.remainingHearts,
           );
           await _maybeEnqueueOfflineSubmission(

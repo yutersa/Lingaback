@@ -10,7 +10,9 @@ import 'package:lingua_math_core/lingua_math_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yazykoved_mobile/core/database/app_database.dart';
 import 'package:yazykoved_mobile/core/database/outbox_dispatcher.dart';
+import 'package:yazykoved_mobile/core/di/app_dependencies.dart';
 import 'package:yazykoved_mobile/core/error/app_failure.dart';
+import 'package:yazykoved_mobile/core/error/client_action.dart';
 import 'package:yazykoved_mobile/core/error/error_catalog_registry.dart';
 import 'package:yazykoved_mobile/core/error/result.dart';
 import 'package:yazykoved_mobile/core/network/api_client.dart';
@@ -22,6 +24,7 @@ import 'package:yazykoved_mobile/features/lesson/data/lesson_local_data_source.d
 import 'package:yazykoved_mobile/features/lesson/data/lesson_remote_data_source.dart';
 import 'package:yazykoved_mobile/features/lesson/data/lesson_repository_impl.dart';
 import 'package:yazykoved_mobile/features/lesson/domain/lesson_models.dart';
+import 'package:yazykoved_mobile/features/reading/domain/reading_models.dart';
 import 'package:yazykoved_mobile/features/sync/data/connectivity_monitor.dart';
 import 'package:yazykoved_mobile/features/sync/data/sync_local_data_source.dart';
 import 'package:yazykoved_mobile/features/sync/data/sync_remote_data_source.dart';
@@ -676,7 +679,7 @@ void main() {
       expect(profileAfter, isNotNull);
       expect(profileAfter!.hearts, 4);
       expect(profileAfter.totalXp, 100 + currentSession.xpEarned);
-      expect(profileAfter.gems, 40 + 25);
+      expect(profileAfter.gems, 40);
 
       final outboxRows = await db.customSelect('''
           SELECT operation_type, http_method, endpoint_path, payload_json, status
@@ -777,6 +780,366 @@ void main() {
       };
       expect(grammarSession.isOffline, isTrue);
       expect(grammarSession.exercises.first.topic, 'past_simple');
+    });
+
+    test('returns LESSON_HEARTS_EXHAUSTED when starting offline lesson with 0 hearts', () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      final nowUtc = DateTime.utc(2026, 6, 1, 12);
+      final uuidV7 = UuidV7();
+
+      await _seedUserProfile(
+        db,
+        hearts: 0,
+        nowMs: nowUtc.millisecondsSinceEpoch,
+      );
+      await SyncLocalDataSource(
+        db,
+        nowMsProvider: () => nowUtc.millisecondsSinceEpoch,
+      ).saveOfflinePack(_buildSampleOfflinePack(generatedAtUtc: nowUtc));
+
+      final offlineAdapter = _FakeHttpAdapter(
+        (options, _) => Future<ResponseBody>.error(
+          DioException.connectionError(
+            requestOptions: options,
+            reason: 'offline',
+          ),
+        ),
+      );
+      final apiClient = ApiClient(
+        baseUrl: 'https://api.yazykoved.ru',
+        tokenStore: InMemoryTokenStore(accessToken: 'jwt-1'),
+        errorCatalogRegistry: ErrorCatalogRegistry.fromJsonString('[]'),
+        httpClientAdapter: offlineAdapter,
+        onForceLogout: () async {},
+      );
+      addTearDown(apiClient.dio.close);
+
+      final repo = LessonRepositoryImpl(
+        LessonRemoteDataSource(apiClient),
+        LessonLocalDataSource(
+          db,
+          nowMsProvider: () => nowUtc.millisecondsSinceEpoch,
+          uuidV7: uuidV7,
+        ),
+        uuidV7: uuidV7,
+        nowUtcProvider: () => nowUtc,
+      );
+
+      final result = await repo.generateLesson(
+        idempotencyKey: uuidV7.generate(),
+      );
+      expect(result.isErr, isTrue);
+      expect(result.failureOrNull?.errorCode, 'LESSON_HEARTS_EXHAUSTED');
+      expect(result.failureOrNull?.httpStatus, 409);
+      expect(result.failureOrNull?.clientAction, ClientAction.showBanner);
+    });
+
+    test('OutboxDispatcher enqueues offline lesson, updates pendingMutationCount, drains on reconnect, marks session synced, and reconciles balance', () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      var nowUtc = DateTime.utc(2026, 6, 1, 12);
+      var uuidClockMs = 1750000200000;
+      final uuidV7 = UuidV7(nowMsProvider: () => uuidClockMs++);
+
+      await _seedUserProfile(db, nowMs: nowUtc.millisecondsSinceEpoch);
+      final syncLocal = SyncLocalDataSource(
+        db,
+        nowMsProvider: () => nowUtc.millisecondsSinceEpoch,
+      );
+      await syncLocal.saveOfflinePack(
+        _buildSampleOfflinePack(generatedAtUtc: nowUtc),
+      );
+
+      var offline = true;
+      var crdtPosts = 0;
+      final adapter = _FakeHttpAdapter((options, _) async {
+        if (offline) {
+          throw DioException.connectionError(
+            requestOptions: options,
+            reason: 'offline',
+          );
+        }
+        if (options.path == '/api/v1/sync/crdt' && options.method == 'POST') {
+          crdtPosts++;
+          return _jsonResponse(200, const <String, Object?>{
+            'merged_xp_delta': 85,
+            'merged_gems_delta': 0,
+            'merged_vocab_count': 0,
+            'balance': <String, Object?>{
+              'gems': 42,
+              'total_xp': 185,
+              'daily_xp_earned': 85,
+              'daily_goal_xp': 50,
+              'hearts': 4,
+              'current_streak': 6,
+              'longest_streak': 9,
+              'streak_freezes': 1,
+              'subscription_tier': 'free',
+            },
+          });
+        }
+        return _jsonResponse(404, const <String, Object?>{});
+      });
+
+      final tokenStore = InMemoryTokenStore(
+        accessToken: 'jwt-1',
+        deviceFingerprint: 'device-outbox-sync-01',
+      );
+      final apiClient = ApiClient(
+        baseUrl: 'https://api.yazykoved.ru',
+        tokenStore: tokenStore,
+        errorCatalogRegistry: ErrorCatalogRegistry.fromJsonString('[]'),
+        httpClientAdapter: adapter,
+        onForceLogout: () async {},
+      );
+      addTearDown(apiClient.dio.close);
+
+      final connectivity = _FakeConnectivityMonitor(initialOnline: false);
+      addTearDown(connectivity.dispose);
+      final outbox = OutboxDispatcher(
+        db: db,
+        transport: ApiOutboxTransport(apiClient),
+        uuidV7: uuidV7,
+        nowMsProvider: () => nowUtc.millisecondsSinceEpoch,
+        initialOnline: false,
+      );
+      addTearDown(outbox.dispose);
+
+      final syncRepo = SyncRepositoryImpl(
+        remoteDataSource: SyncRemoteDataSource(apiClient),
+        localDataSource: syncLocal,
+        outboxDispatcher: outbox,
+        connectivityMonitor: connectivity,
+        tokenStore: tokenStore,
+        uuidV7: uuidV7,
+      );
+      addTearDown(syncRepo.dispose);
+      await syncRepo.start();
+
+      final lessonLocal = LessonLocalDataSource(
+        db,
+        nowMsProvider: () => nowUtc.millisecondsSinceEpoch,
+        uuidV7: uuidV7,
+        outboxDispatcher: outbox,
+      );
+      final lessonRepo = LessonRepositoryImpl(
+        LessonRemoteDataSource(apiClient),
+        lessonLocal,
+        tokenStore: tokenStore,
+        uuidV7: uuidV7,
+        nowUtcProvider: () => nowUtc,
+      );
+
+      final genResult = await lessonRepo.generateLesson(
+        idempotencyKey: uuidV7.generate(),
+      );
+      var currentSession = switch (genResult) {
+        Ok(:final value) => value,
+        Err(:final failure) => fail('Expected offline lesson: $failure'),
+      };
+
+      for (var i = 0; i < currentSession.exercises.length; i++) {
+        final exercise = currentSession.currentExercise;
+        expect(exercise, isNotNull);
+        nowUtc = nowUtc.add(const Duration(seconds: 3));
+        final evalResult = await lessonRepo.submitAnswer(
+          lessonId: currentSession.id,
+          userAnswer: exercise?.correctAnswer ?? '',
+          responseTimeSeconds: 3.0,
+          idempotencyKey: uuidV7.generate(),
+        );
+        expect(evalResult.isOk, isTrue);
+        final nextResult = await lessonRepo.advanceNext(
+          lessonId: currentSession.id,
+          idempotencyKey: uuidV7.generate(),
+        );
+        currentSession = switch (nextResult) {
+          Ok(:final value) => value,
+          Err(:final failure) => fail('Expected advanceNext Ok: $failure'),
+        };
+      }
+
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(syncRepo.currentStatus.pendingMutationCount, 1);
+
+      final beforeSyncRow = await db
+          .customSelect(
+            'SELECT sync_status FROM local_lesson_sessions WHERE id = ?;',
+            variables: [Variable<String>(currentSession.id)],
+          )
+          .getSingle();
+      expect(beforeSyncRow.read<String>('sync_status'), 'pending');
+
+      offline = false;
+      outbox.setOnline(true);
+      await outbox.drain();
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+
+      expect(crdtPosts, 1);
+      expect(syncRepo.currentStatus.pendingMutationCount, 0);
+
+      final afterSyncRow = await db
+          .customSelect(
+            'SELECT sync_status FROM local_lesson_sessions WHERE id = ?;',
+            variables: [Variable<String>(currentSession.id)],
+          )
+          .getSingle();
+      expect(afterSyncRow.read<String>('sync_status'), 'synced');
+
+      final profileRow = await db.customSelect('''
+            SELECT
+              gems,
+              total_xp,
+              daily_xp_earned,
+              hearts,
+              streak_freezes,
+              current_streak,
+              longest_streak
+            FROM local_user_profile
+            WHERE user_id = 'user-off-1';
+            ''').getSingle();
+      expect(profileRow.read<int>('gems'), 42);
+      expect(profileRow.read<int>('total_xp'), 185);
+      expect(profileRow.read<int>('daily_xp_earned'), 85);
+      expect(profileRow.read<int>('hearts'), 4);
+      expect(profileRow.read<int>('streak_freezes'), 1);
+      expect(profileRow.read<int>('current_streak'), 6);
+      expect(profileRow.read<int>('longest_streak'), 9);
+    });
+
+    test('SyncRemoteDataSource.fetchOfflinePack clamps exerciseLimit to 1..60 and readingLimit to 0..10', () async {
+      final nowUtc = DateTime.utc(2026, 6, 1, 10);
+      final recordedParams = <Map<String, Object?>>[];
+      final adapter = _FakeHttpAdapter((options, _) async {
+        recordedParams.add(Map<String, Object?>.from(options.queryParameters));
+        return _jsonResponse(200, <String, Object?>{
+          'generated_at': nowUtc.toIso8601String(),
+          'exercises': const <Object?>[],
+          'reading_passages': const <Object?>[],
+        });
+      });
+      final apiClient = ApiClient(
+        baseUrl: 'https://api.yazykoved.ru',
+        tokenStore: InMemoryTokenStore(accessToken: 'jwt-1'),
+        errorCatalogRegistry: ErrorCatalogRegistry.fromJsonString('[]'),
+        httpClientAdapter: adapter,
+        onForceLogout: () async {},
+      );
+      addTearDown(apiClient.dio.close);
+
+      final remote = SyncRemoteDataSource(apiClient);
+      await remote.fetchOfflinePack(exerciseLimit: 0, readingLimit: -5);
+      await remote.fetchOfflinePack(exerciseLimit: 200, readingLimit: 20);
+      await remote.fetchOfflinePack(exerciseLimit: 25, readingLimit: 0);
+
+      expect(recordedParams, const <Map<String, Object?>>[
+        <String, Object?>{'exercise_limit': 1, 'reading_limit': 0},
+        <String, Object?>{'exercise_limit': 60, 'reading_limit': 10},
+        <String, Object?>{'exercise_limit': 25, 'reading_limit': 0},
+      ]);
+    });
+
+    test('AppDependencies.bootstrap wires persistent deviceFingerprint and outboxDispatcher into lesson and reading repositories', () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      final nowUtc = DateTime.utc(2026, 6, 1, 12);
+      await _seedUserProfile(db, nowMs: nowUtc.millisecondsSinceEpoch);
+      await SyncLocalDataSource(
+        db,
+        nowMsProvider: () => nowUtc.millisecondsSinceEpoch,
+      ).saveOfflinePack(_buildSampleOfflinePack(generatedAtUtc: nowUtc));
+
+      final tokenStore = InMemoryTokenStore(
+        accessToken: 'jwt-bootstrap-1',
+        deviceFingerprint: 'device-bootstrap-persistent-01',
+      );
+      final offlineAdapter = _FakeHttpAdapter(
+        (options, _) => Future<ResponseBody>.error(
+          DioException.connectionError(
+            requestOptions: options,
+            reason: 'offline',
+          ),
+        ),
+      );
+      final apiClient = ApiClient(
+        baseUrl: 'https://api.yazykoved.ru',
+        tokenStore: tokenStore,
+        errorCatalogRegistry: ErrorCatalogRegistry.fromJsonString('[]'),
+        httpClientAdapter: offlineAdapter,
+        onForceLogout: () async {},
+      );
+
+      final deps = await AppDependencies.bootstrap(
+        database: db,
+        tokenStore: tokenStore,
+        errorCatalogRegistry: ErrorCatalogRegistry.fromJsonString('[]'),
+        apiClient: apiClient,
+        connectivityMonitor: _FakeConnectivityMonitor(initialOnline: false),
+        startOutbox: false,
+      );
+      addTearDown(deps.dispose);
+      deps.outboxDispatcher.setOnline(false);
+
+      final uuid = deps.uuidV7;
+      final lessonGen = await deps.lessonRepository.generateLesson(
+        idempotencyKey: uuid.generate(),
+      );
+      var lessonSession = switch (lessonGen) {
+        Ok(:final value) => value,
+        Err(:final failure) => fail('Expected offline lesson: $failure'),
+      };
+      for (var i = 0; i < lessonSession.exercises.length; i++) {
+        final exercise = lessonSession.currentExercise;
+        await deps.lessonRepository.submitAnswer(
+          lessonId: lessonSession.id,
+          userAnswer: exercise?.correctAnswer ?? '',
+          responseTimeSeconds: 2.0,
+          idempotencyKey: uuid.generate(),
+        );
+        final next = await deps.lessonRepository.advanceNext(
+          lessonId: lessonSession.id,
+          idempotencyKey: uuid.generate(),
+        );
+        lessonSession = switch (next) {
+          Ok(:final value) => value,
+          Err(:final failure) => fail('Expected advanceNext Ok: $failure'),
+        };
+      }
+
+      final readingStart = await deps.readingRepository.startSession(
+        passageId: 'passage-off-1',
+        idempotencyKey: uuid.generate(),
+      );
+      final readingSession = switch (readingStart) {
+        Ok(:final value) => value,
+        Err(:final failure) => fail('Expected offline reading: $failure'),
+      };
+      final readingSubmit = await deps.readingRepository.submitAnswers(
+        sessionId: readingSession.id,
+        durationSeconds: 30,
+        answers: const [
+          ReadingAnswerSubmission(
+            questionId: 'q-1',
+            answer: 'Calm spaces',
+            answers: ['Calm spaces'],
+          ),
+        ],
+        idempotencyKey: uuid.generate(),
+      );
+      expect(readingSubmit.isOk, isTrue);
+
+      final outboxRows = await db
+          .customSelect(
+            'SELECT payload_json FROM offline_mutation_outbox ORDER BY outbox_id ASC;',
+          )
+          .get();
+      expect(outboxRows.length, 2);
+      for (final row in outboxRows) {
+        final payload = jsonDecode(
+          row.read<String>('payload_json'),
+        ) as Map<String, Object?>;
+        expect(payload['device_id'], 'device-bootstrap-persistent-01');
+      }
     });
   });
 }

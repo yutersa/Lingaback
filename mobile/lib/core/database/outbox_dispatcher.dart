@@ -110,7 +110,8 @@ final class OutboxDispatcher({
         max_retries,
         next_retry_at_ms,
         status
-      ) VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?, 'pending');
+      ) VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?, 'pending')
+      ON CONFLICT(idempotency_key) DO NOTHING;
       ''',
       [
         effectiveKey,
@@ -123,6 +124,10 @@ final class OutboxDispatcher({
         nowMs,
       ],
     );
+
+    if (!_stateController.isClosed) {
+      _stateController.add(_currentState);
+    }
 
     if (!_stopped && _isOnline && _currentState != OutboxFsmState.authPaused) {
       unawaited(drain());
@@ -400,9 +405,11 @@ final class OutboxDispatcher({
     required Map<String, Object?> payload,
     required Map<String, Object?>? responseData,
   }) async {
-    final userRows = await db.customSelect(
-      'SELECT user_id FROM local_user_profile ORDER BY updated_at_ms DESC LIMIT 1;',
-    ).get();
+    final userRows = await db
+        .customSelect(
+          'SELECT user_id FROM local_user_profile ORDER BY updated_at_ms DESC LIMIT 1;',
+        )
+        .get();
     final activeUserId = userRows.isEmpty
         ? null
         : userRows.first.read<String>('user_id');
@@ -459,32 +466,131 @@ final class OutboxDispatcher({
       return;
     }
 
-    if (operationType == 'crdt_sync' && activeUserId != null) {
-      if (payload['vocab_updates'] case final List<Object?> updates) {
-        for (final entry in updates) {
-          if (entry case {'word': final String rawWord}
-              when rawWord.trim().isNotEmpty) {
-            final updatedAtMs = switch (entry['updated_at']) {
-              final String iso => DateTime.tryParse(
-                iso,
-              )?.toUtc().millisecondsSinceEpoch,
-              _ => null,
-            };
-            if (updatedAtMs != null) {
-              await db.customStatement(
-                "UPDATE local_vocab_items SET sync_status = 'synced' WHERE user_id = ? AND LOWER(TRIM(word)) = LOWER(TRIM(?)) AND updated_at_ms <= ? AND sync_status = 'pending';",
-                [activeUserId, rawWord, updatedAtMs],
-              );
-            } else {
-              await db.customStatement(
-                "UPDATE local_vocab_items SET sync_status = 'synced' WHERE user_id = ? AND LOWER(TRIM(word)) = LOWER(TRIM(?)) AND sync_status = 'pending';",
-                [activeUserId, rawWord],
-              );
-            }
+    if (operationType == 'crdt_sync') {
+      if (payload['offline_lesson_submissions']
+          case final List<Object?> submissions) {
+        for (final entry in submissions) {
+          if (entry case {'lesson_id': final String lessonId}
+              when lessonId.trim().isNotEmpty) {
+            await db.customStatement(
+              "UPDATE local_lesson_sessions SET sync_status = 'synced' WHERE id = ?;",
+              [lessonId.trim()],
+            );
           }
         }
       }
+
+      if (activeUserId != null) {
+        if (payload['vocab_updates'] case final List<Object?> updates) {
+          for (final entry in updates) {
+            if (entry case {'word': final String rawWord}
+                when rawWord.trim().isNotEmpty) {
+              final updatedAtMs = switch (entry['updated_at']) {
+                final String iso => DateTime.tryParse(
+                  iso,
+                )?.toUtc().millisecondsSinceEpoch,
+                _ => null,
+              };
+              if (updatedAtMs != null) {
+                await db.customStatement(
+                  "UPDATE local_vocab_items SET sync_status = 'synced' WHERE user_id = ? AND LOWER(TRIM(word)) = LOWER(TRIM(?)) AND updated_at_ms <= ? AND sync_status = 'pending';",
+                  [activeUserId, rawWord, updatedAtMs],
+                );
+              } else {
+                await db.customStatement(
+                  "UPDATE local_vocab_items SET sync_status = 'synced' WHERE user_id = ? AND LOWER(TRIM(word)) = LOWER(TRIM(?)) AND sync_status = 'pending';",
+                  [activeUserId, rawWord],
+                );
+              }
+            }
+          }
+        }
+
+        if (responseData?['balance']
+            case final Map<Object?, Object?> rawBalance) {
+          await _reconcileProfileBalance(
+            userId: activeUserId,
+            rawBalance: rawBalance,
+          );
+        }
+      }
     }
+  }
+
+  Future<void> _reconcileProfileBalance({
+    required String userId,
+    required Map<Object?, Object?> rawBalance,
+  }) async {
+    final setClauses = <String>[];
+    final values = <Object?>[];
+
+    if (rawBalance['gems'] case final int gems) {
+      setClauses.add('gems = ?');
+      values.add(gems < 0 ? 0 : gems);
+    }
+    if (rawBalance['total_xp'] case final int totalXp) {
+      setClauses.add('total_xp = ?');
+      values.add(totalXp < 0 ? 0 : totalXp);
+    }
+    if (rawBalance['daily_xp_earned'] case final int dailyXpEarned) {
+      setClauses.add('daily_xp_earned = ?');
+      values.add(dailyXpEarned < 0 ? 0 : dailyXpEarned);
+    }
+    if (rawBalance['hearts'] case final int hearts) {
+      setClauses.add('hearts = ?');
+      values.add(hearts.clamp(0, 5));
+    }
+    if (rawBalance['streak_freezes'] case final int streakFreezes) {
+      setClauses.add('streak_freezes = ?');
+      values.add(streakFreezes.clamp(0, 2));
+    }
+    if (rawBalance['current_streak'] case final int currentStreak) {
+      setClauses.add('current_streak = ?');
+      values.add(currentStreak < 0 ? 0 : currentStreak);
+    }
+    if (rawBalance['longest_streak'] case final int longestStreak) {
+      setClauses.add('longest_streak = ?');
+      values.add(longestStreak < 0 ? 0 : longestStreak);
+    }
+    if (rawBalance['last_heart_regen_at'] case final String rawRegen) {
+      final parsed = DateTime.tryParse(rawRegen);
+      if (parsed != null) {
+        setClauses.add('last_heart_regen_at_ms = ?');
+        values.add(parsed.toUtc().millisecondsSinceEpoch);
+      }
+    }
+    if (rawBalance['subscription_tier'] case final String tier
+        when tier == 'free' || tier == 'basic' || tier == 'premium') {
+      setClauses.add('subscription_tier = ?');
+      values.add(tier);
+    }
+    if (rawBalance['daily_goal_xp'] case final int dailyGoalXp
+        when dailyGoalXp >= 1) {
+      final pendingProfileRows = await db.customSelect('''
+        SELECT 1
+        FROM offline_mutation_outbox
+        WHERE operation_type = 'profile_update'
+          AND status IN ('pending', 'in_flight')
+        LIMIT 1;
+        ''').get();
+      if (pendingProfileRows.isEmpty) {
+        setClauses.add('daily_goal_xp = ?');
+        values.add(dailyGoalXp);
+      }
+    }
+
+    if (setClauses.isEmpty) {
+      return;
+    }
+
+    setClauses.add('updated_at_ms = ?');
+    values
+      ..add(_nowMsProvider())
+      ..add(userId);
+    await db.customStatement(
+      'UPDATE local_user_profile SET ${setClauses.join(', ')} WHERE user_id = ?;',
+      values,
+    );
   }
 
   Future<void> _markFailedPermanent(int outboxId, String errorCode) =>

@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:drift/drift.dart';
 import 'package:lingua_math_core/lingua_math_core.dart';
 import 'package:yazykoved_mobile/core/database/app_database.dart';
+import 'package:yazykoved_mobile/core/database/outbox_dispatcher.dart';
 import 'package:yazykoved_mobile/core/utils/uuid_v7.dart';
 import 'package:yazykoved_mobile/core/utils/wire_mappers.dart';
 import 'package:yazykoved_mobile/features/lesson/domain/lesson_models.dart';
@@ -12,6 +13,7 @@ final class LessonLocalDataSource(
   final AppDatabase _db, {
   int Function()? nowMsProvider,
   UuidV7? uuidV7,
+  final OutboxDispatcher? outboxDispatcher,
 }) {
   final int Function() _nowMsProvider = nowMsProvider ?? _defaultNowMs;
   final UuidV7 _uuidV7 = uuidV7 ?? UuidV7();
@@ -582,7 +584,6 @@ final class LessonLocalDataSource(
     final resolvedKey = idempotencyKey != null && UuidV7.isValid(idempotencyKey)
         ? idempotencyKey
         : _uuidV7.generate();
-    final nowMs = _nowMsProvider();
     final payload = <String, Object?>{
       'device_id': resolvedDeviceId,
       'xp_g_counter': const <String, int>{},
@@ -591,6 +592,16 @@ final class LessonLocalDataSource(
       'offline_lesson_submissions': <Map<String, Object?>>[submission.toJson()],
       'offline_reading_submissions': const <Object?>[],
     };
+    if (outboxDispatcher case final dispatcher?) {
+      return await dispatcher.enqueue(
+        idempotencyKey: resolvedKey,
+        operationType: OutboxOperationType.crdtSync,
+        httpMethod: 'POST',
+        endpointPath: '/api/v1/sync/crdt',
+        payload: payload,
+      );
+    }
+    final nowMs = _nowMsProvider();
     await _db.customStatement(
       '''
       INSERT INTO offline_mutation_outbox (
@@ -604,7 +615,8 @@ final class LessonLocalDataSource(
         max_retries,
         next_retry_at_ms,
         status
-      ) VALUES (?, 'crdt_sync', 'POST', '/api/v1/sync/crdt', ?, ?, 0, 8, ?, 'pending');
+      ) VALUES (?, 'crdt_sync', 'POST', '/api/v1/sync/crdt', ?, ?, 0, 8, ?, 'pending')
+      ON CONFLICT(idempotency_key) DO NOTHING;
       ''',
       [resolvedKey, jsonEncode(payload), nowMs, nowMs],
     );

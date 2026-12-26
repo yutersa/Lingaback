@@ -116,6 +116,7 @@ final class SyncLocalDataSource(
         user_id,
         word,
         translation,
+        context_sentence,
         stability,
         difficulty_fsrs,
         easiness_factor,
@@ -149,6 +150,7 @@ final class SyncLocalDataSource(
             userId: row.read<String>('user_id'),
             word: row.read<String>('word'),
             translation: row.read<String>('translation'),
+            contextSentence: row.readNullable<String>('context_sentence'),
             repetition: math.max(0, row.read<int>('repetition')),
             interval: math.max(0, row.read<int>('interval_days')),
             easinessFactor: ef.isFinite ? math.max(1.3, ef) : 2.5,
@@ -375,6 +377,11 @@ final class SyncLocalDataSource(
                     DateTime.fromMillisecondsSinceEpoch(nowMs, isUtc: true))
                 .toUtc()
                 .millisecondsSinceEpoch;
+        final trimmedContext = item.contextSentence?.trim();
+        final contextSentence =
+            trimmedContext != null && trimmedContext.isNotEmpty
+            ? trimmedContext
+            : null;
 
         await _db.customStatement(
           '''
@@ -383,6 +390,7 @@ final class SyncLocalDataSource(
             user_id,
             word,
             translation,
+            context_sentence,
             stability,
             difficulty_fsrs,
             easiness_factor,
@@ -395,10 +403,11 @@ final class SyncLocalDataSource(
             next_review_at_ms,
             updated_at_ms,
             sync_status
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'synced')
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'synced')
           ON CONFLICT(id) DO UPDATE SET
             word = excluded.word,
             translation = excluded.translation,
+            context_sentence = excluded.context_sentence,
             stability = excluded.stability,
             difficulty_fsrs = excluded.difficulty_fsrs,
             easiness_factor = excluded.easiness_factor,
@@ -417,6 +426,7 @@ final class SyncLocalDataSource(
             userId,
             item.word,
             item.translation,
+            contextSentence,
             safeStability,
             safeDifficulty,
             safeEf,

@@ -314,7 +314,13 @@ final class AppDependencies._({
         lessonRepository ??
         LessonRepositoryImpl(
           LessonRemoteDataSource(resolvedApiClient),
-          LessonLocalDataSource(resolvedDatabase),
+          LessonLocalDataSource(
+            resolvedDatabase,
+            uuidV7: uuidV7,
+            outboxDispatcher: outboxDispatcher,
+          ),
+          tokenStore: resolvedTokenStore,
+          uuidV7: uuidV7,
         );
     final resolvedConnectivityMonitor =
         connectivityMonitor ?? ConnectivityPlusMonitor();
@@ -356,7 +362,12 @@ final class AppDependencies._({
         readingRepository ??
         ReadingRepositoryImpl(
           ReadingRemoteDataSource(resolvedApiClient),
-          ReadingLocalDataSource(resolvedDatabase),
+          ReadingLocalDataSource(
+            resolvedDatabase,
+            outboxDispatcher: outboxDispatcher,
+          ),
+          tokenStore: resolvedTokenStore,
+          uuidV7: uuidV7,
         );
     final appRouter = AppRouter(
       authSessionNotifier: authSessionNotifier,
