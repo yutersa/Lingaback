@@ -338,14 +338,12 @@ class _FakeOfflineRepoConn:
         passage_records: list[dict[str, object]] | None = None,
         group_records: list[dict[str, object]] | None = None,
         question_records: list[dict[str, object]] | None = None,
-        has_context_column: bool = True,
         insert_conflict: bool = False,
     ) -> None:
         self.exercise_records = exercise_records or []
         self.passage_records = passage_records or []
         self.group_records = group_records or []
         self.question_records = question_records or []
-        self.has_context_column = has_context_column
         self.insert_conflict = insert_conflict
         self.executed: list[tuple[str, tuple[object, ...]]] = []
         self.executemany_calls: list[tuple[str, list[tuple[object, ...]]]] = []
@@ -364,8 +362,6 @@ class _FakeOfflineRepoConn:
         return []
 
     async def fetchval(self, query: str, *args: object) -> object:
-        if "information_schema.columns" in query:
-            return self.has_context_column
         if "INSERT INTO lesson_sessions" in query or "INSERT INTO reading_sessions" in query:
             self.executed.append((query, args))
             return None if self.insert_conflict else args[0]
@@ -416,7 +412,7 @@ def _exercise_record(
 
 
 @pytest.mark.asyncio
-async def test_offline_pack_repo_diversity_interest_priority_and_context_guard() -> None:
+async def test_offline_pack_repo_diversity_interest_priority_and_conflict_guard() -> None:
     records = [
         _exercise_record(
             ex_id=uuid7(),
@@ -454,7 +450,7 @@ async def test_offline_pack_repo_diversity_interest_priority_and_context_guard()
             interest_codes=["science"],
         ),
     ]
-    fake_conn = _FakeOfflineRepoConn(exercise_records=records, has_context_column=False)
+    fake_conn = _FakeOfflineRepoConn(exercise_records=records)
     selected = await offline_pack_repo.fetch_offline_exercises(
         cast(DbConnection, fake_conn),
         target_elo=1200,
@@ -467,24 +463,6 @@ async def test_offline_pack_repo_diversity_interest_priority_and_context_guard()
     assert mc_chosen.topic == "science"
 
     uid = uuid7()
-    updated_without_col = await offline_pack_repo.update_vocab_context_sentences_if_column_exists(
-        cast(DbConnection, fake_conn),
-        user_id=uid,
-        context_by_lower_word={"resilient": "She was resilient."},
-    )
-    assert updated_without_col == 0
-    assert fake_conn.executemany_calls == []
-
-    fake_conn_with_col = _FakeOfflineRepoConn(has_context_column=True)
-    updated_with_col = await offline_pack_repo.update_vocab_context_sentences_if_column_exists(
-        cast(DbConnection, fake_conn_with_col),
-        user_id=uid,
-        context_by_lower_word={"Resilient": "  She was resilient.  ", "empty": "   "},
-    )
-    assert updated_with_col == 1
-    assert len(fake_conn_with_col.executemany_calls) == 1
-    assert fake_conn_with_col.executemany_calls[0][1] == [(uid, "resilient", "She was resilient.")]
-
     conflict_conn = _FakeOfflineRepoConn(insert_conflict=True)
     now = datetime.now(UTC)
     assert (
@@ -635,8 +613,8 @@ class _SyncHarness:
         self.league_calls: list[int] = []
         self.mastery_calls: list[tuple[tuple[UUID, ...], float]] = []
         self.elo_updates: list[tuple[int, str, int]] = []
+        self.existing_vocab: dict[str, VocabRow] = {}
         self.vocab_batches: list[list[VocabCrdtUpsertParams]] = []
-        self.context_updates: list[dict[str, str]] = []
 
     async def _find_user(
         self,
@@ -672,7 +650,7 @@ class _SyncHarness:
         user_id: UUID,
         lower_words: Sequence[str],
     ) -> dict[str, VocabRow]:
-        return {}
+        return {w: self.existing_vocab[w] for w in lower_words if w in self.existing_vocab}
 
     async def _upsert_vocab(
         self,
@@ -682,16 +660,6 @@ class _SyncHarness:
         items: Sequence[VocabCrdtUpsertParams],
     ) -> None:
         self.vocab_batches.append(list(items))
-
-    async def _update_contexts(
-        self,
-        _conn: DbConnection,
-        *,
-        user_id: UUID,
-        context_by_lower_word: Mapping[str, str],
-    ) -> int:
-        self.context_updates.append(dict(context_by_lower_word))
-        return len(context_by_lower_word)
 
     async def _lesson_exists(self, _conn: DbConnection, *, lesson_id: UUID) -> bool:
         return lesson_id in self.existing_lesson_ids
@@ -826,11 +794,6 @@ class _SyncHarness:
         monkeypatch.setattr(sync_service.vocab_repo, "upsert_vocab_crdt_batch", self._upsert_vocab)
         monkeypatch.setattr(
             sync_service.offline_pack_repo,
-            "update_vocab_context_sentences_if_column_exists",
-            self._update_contexts,
-        )
-        monkeypatch.setattr(
-            sync_service.offline_pack_repo,
             "lesson_session_exists",
             self._lesson_exists,
         )
@@ -937,7 +900,147 @@ async def test_crdt_sync_anticheat_ignores_raw_xp_and_gems_counters(
     assert harness.streak_calls == []
     assert harness.quest_calls == []
     assert harness.league_calls == []
-    assert harness.context_updates == [{"ephemeral": "Fame can be ephemeral."}]
+    assert len(harness.vocab_batches) == 1
+    assert len(harness.vocab_batches[0]) == 1
+    assert harness.vocab_batches[0][0].word == "ephemeral"
+    assert harness.vocab_batches[0][0].context_sentence == "Fame can be ephemeral."
+
+
+@pytest.mark.asyncio
+async def test_crdt_sync_wires_and_preserves_vocab_context_sentence_in_upsert_params(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    now = datetime.now(UTC)
+    older = now - timedelta(hours=2)
+    newer = now - timedelta(minutes=5)
+    uid = uuid7()
+    harness = _SyncHarness(_make_user(uid, now))
+    harness.existing_vocab = {
+        "remote_wins": VocabRow(
+            id=uuid7(),
+            user_id=uid,
+            word="remote_wins",
+            translation="удалённый",
+            context_sentence=None,
+            stability=4.0,
+            difficulty_fsrs=4.0,
+            easiness_factor=2.5,
+            interval_days=5,
+            repetition=3,
+            lapse_count=0,
+            consecutive_failures=0,
+            is_leech=False,
+            last_reviewed_at=newer,
+            next_review_at=now + timedelta(days=5),
+            updated_at=newer,
+        ),
+        "keep_existing": VocabRow(
+            id=uuid7(),
+            user_id=uid,
+            word="keep_existing",
+            translation="сохранить",
+            context_sentence="Existing server sentence.",
+            stability=1.0,
+            difficulty_fsrs=5.0,
+            easiness_factor=2.5,
+            interval_days=1,
+            repetition=1,
+            lapse_count=0,
+            consecutive_failures=0,
+            is_leech=False,
+            last_reviewed_at=older,
+            next_review_at=now + timedelta(days=1),
+            updated_at=older,
+        ),
+        "update_winner": VocabRow(
+            id=uuid7(),
+            user_id=uid,
+            word="update_winner",
+            translation="обновить",
+            context_sentence="Old server sentence.",
+            stability=1.0,
+            difficulty_fsrs=5.0,
+            easiness_factor=2.5,
+            interval_days=1,
+            repetition=1,
+            lapse_count=0,
+            consecutive_failures=0,
+            is_leech=False,
+            last_reviewed_at=older,
+            next_review_at=now + timedelta(days=1),
+            updated_at=older,
+        ),
+    }
+    harness.install(monkeypatch)
+    settings = Settings(jwt_secret_key=SecretStr("sync-context-test-secret-32-bytes-min"))
+    principal = Principal(user_id=uid, session_id=uuid7())
+
+    resp = await sync_service.sync_offline_crdt(
+        cast(DbConnection, object()),
+        settings=settings,
+        principal=principal,
+        request_body=CrdtSyncRequest(
+            device_id="ctx-phone-01",
+            vocab_updates=[
+                CrdtVocabUpdateItem(
+                    word="remote_wins",
+                    translation="удалённый",
+                    context_sentence="Incoming fallback context.",
+                    stability=1.5,
+                    difficulty_fsrs=5.0,
+                    easiness_factor=2.5,
+                    interval_days=2,
+                    repetition=1,
+                    lapse_count=0,
+                    consecutive_failures=0,
+                    is_leech=False,
+                    last_reviewed_at=older,
+                    next_review_at=now + timedelta(days=2),
+                    updated_at=older,
+                ),
+                CrdtVocabUpdateItem(
+                    word="keep_existing",
+                    translation="сохранить",
+                    context_sentence=None,
+                    stability=3.0,
+                    difficulty_fsrs=4.5,
+                    easiness_factor=2.5,
+                    interval_days=4,
+                    repetition=2,
+                    lapse_count=0,
+                    consecutive_failures=0,
+                    is_leech=False,
+                    last_reviewed_at=newer,
+                    next_review_at=now + timedelta(days=4),
+                    updated_at=newer,
+                ),
+                CrdtVocabUpdateItem(
+                    word="update_winner",
+                    translation="обновить",
+                    context_sentence="Newer client context.",
+                    stability=3.5,
+                    difficulty_fsrs=4.2,
+                    easiness_factor=2.5,
+                    interval_days=5,
+                    repetition=2,
+                    lapse_count=0,
+                    consecutive_failures=0,
+                    is_leech=False,
+                    last_reviewed_at=newer,
+                    next_review_at=now + timedelta(days=5),
+                    updated_at=newer,
+                ),
+            ],
+        ),
+        mutation_key=uuid7(),
+    )
+
+    assert resp.merged_vocab_count == 3
+    assert len(harness.vocab_batches) == 1
+    by_word = {item.word: item for item in harness.vocab_batches[0]}
+    assert by_word["remote_wins"].context_sentence == "Incoming fallback context."
+    assert by_word["keep_existing"].context_sentence == "Existing server sentence."
+    assert by_word["update_winner"].context_sentence == "Newer client context."
 
 
 @pytest.mark.asyncio

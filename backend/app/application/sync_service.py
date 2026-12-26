@@ -281,6 +281,13 @@ async def get_offline_sync_pack(
     )
 
 
+def _non_empty_context(value: str | None) -> str | None:
+    if value is None:
+        return None
+    cleaned = value.strip()
+    return cleaned[:500] if cleaned else None
+
+
 def _incoming_to_domain(user_id: UUID, item: CrdtVocabUpdateItem) -> VocabItemDomainModel:
     cleaned_word = item.word.strip()
     return VocabItemDomainModel(
@@ -288,7 +295,7 @@ def _incoming_to_domain(user_id: UUID, item: CrdtVocabUpdateItem) -> VocabItemDo
         user_id=str(user_id),
         word=cleaned_word,
         translation=item.translation.strip(),
-        context_sentence=item.context_sentence,
+        context_sentence=_non_empty_context(item.context_sentence),
         repetition=item.repetition,
         interval=item.interval_days,
         easiness_factor=item.easiness_factor,
@@ -325,8 +332,9 @@ def _collapse_incoming_vocab(
         updated_at_by_word[word_key] = (
             max(existing_ts, incoming_ts) if existing_ts is not None else incoming_ts
         )
-        if item.context_sentence is not None:
-            context_by_word[word_key] = item.context_sentence
+        cleaned_context = _non_empty_context(item.context_sentence)
+        if cleaned_context is not None:
+            context_by_word[word_key] = cleaned_context
         prior = by_word.get(word_key)
         if prior is None:
             by_word[word_key] = domain_item
@@ -388,7 +396,6 @@ async def _merge_and_upsert_vocab(
         remote_items=remote_items,
     )
     batch_params: list[VocabCrdtUpsertParams] = []
-    merged_contexts: dict[str, str] = {}
     for merged in merged_items:
         word_key = merged.word.lower()
         existing_row = existing_by_word.get(word_key)
@@ -398,14 +405,20 @@ async def _merge_and_upsert_vocab(
             if existing_row is not None
             else incoming_ts
         )
-        effective_context = merged.context_sentence or context_by_word.get(word_key)
-        if effective_context:
-            merged_contexts[word_key] = effective_context
+        existing_context = (
+            _non_empty_context(existing_row.context_sentence) if existing_row is not None else None
+        )
+        effective_context = (
+            _non_empty_context(merged.context_sentence)
+            or context_by_word.get(word_key)
+            or existing_context
+        )
         batch_params.append(
             VocabCrdtUpsertParams(
                 vocab_id=existing_row.id if existing_row is not None else uuid7(),
                 word=existing_row.word if existing_row is not None else merged.word,
                 translation=merged.translation,
+                context_sentence=effective_context,
                 stability=clamp_float(merged.stability, 0.01, 36500.0),
                 difficulty_fsrs=merged.difficulty_fsrs,
                 easiness_factor=clamp_float(merged.easiness_factor, 1.3, 10.0),
@@ -420,12 +433,6 @@ async def _merge_and_upsert_vocab(
             )
         )
     await vocab_repo.upsert_vocab_crdt_batch(conn, user_id=user_id, items=batch_params)
-    if merged_contexts:
-        await offline_pack_repo.update_vocab_context_sentences_if_column_exists(
-            conn,
-            user_id=user_id,
-            context_by_lower_word=merged_contexts,
-        )
     return len(merged_items)
 
 

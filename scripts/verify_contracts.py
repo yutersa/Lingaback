@@ -190,8 +190,8 @@ IDEMPOTENCY_EXEMPT_OPERATIONS: Final[frozenset[str]] = frozenset(
 
 HTTP_METHODS: Final[frozenset[str]] = frozenset({"get", "post", "put", "patch", "delete"})
 MUTATING_METHODS: Final[frozenset[str]] = frozenset({"post", "put", "patch", "delete"})
-EXPECTED_OPENAPI_PATHS: Final[int] = 38
-EXPECTED_OPENAPI_OPERATIONS: Final[int] = 41
+EXPECTED_OPENAPI_PATHS: Final[int] = 40
+EXPECTED_OPENAPI_OPERATIONS: Final[int] = 43
 MIN_ERROR_CODES: Final[int] = 41
 REQUIRED_ERROR_FIELDS: Final[frozenset[str]] = frozenset(
     {

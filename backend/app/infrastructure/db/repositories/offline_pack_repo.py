@@ -1,5 +1,5 @@
 import json
-from collections.abc import Mapping, Sequence
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Final
@@ -114,22 +114,6 @@ _SQL_UPSERT_DEVICE_WATERMARK: Final[str] = (
     "xp_applied = GREATEST(crdt_device_watermarks.xp_applied, EXCLUDED.xp_applied), "
     "gems_applied = GREATEST(crdt_device_watermarks.gems_applied, EXCLUDED.gems_applied), "
     "updated_at = NOW()"
-)
-
-_SQL_CHECK_VOCAB_CONTEXT_COLUMN: Final[str] = (
-    "SELECT EXISTS ("
-    "    SELECT 1 FROM information_schema.columns "
-    "    WHERE table_schema = current_schema() "
-    "    AND table_name = 'vocab_items' "
-    "    AND column_name = 'context_sentence'"
-    ")"
-)
-
-_SQL_UPDATE_VOCAB_CONTEXT_SENTENCE: Final[str] = (
-    "UPDATE vocab_items "
-    "SET context_sentence = $3 "
-    "WHERE user_id = $1 AND LOWER(word) = $2 "
-    "AND (context_sentence IS NULL OR btrim(context_sentence) = '')"
 )
 
 _INTEREST_ELO_BONUS: Final[int] = 60
@@ -499,26 +483,3 @@ async def upsert_device_watermark(
         clamp_int(xp_counter, 0, 2_147_483_647),
         clamp_int(gems_counter, 0, 2_147_483_647),
     )
-
-
-async def update_vocab_context_sentences_if_column_exists(
-    conn: DbConnection,
-    *,
-    user_id: UUID,
-    context_by_lower_word: Mapping[str, str],
-) -> int:
-    cleaned_pairs = [
-        (word.strip().lower(), sentence.strip())
-        for word, sentence in context_by_lower_word.items()
-        if word.strip() and sentence.strip()
-    ]
-    if not cleaned_pairs:
-        return 0
-    col_exists: object = await conn.fetchval(_SQL_CHECK_VOCAB_CONTEXT_COLUMN)
-    if not bool(col_exists):
-        return 0
-    await conn.executemany(
-        _SQL_UPDATE_VOCAB_CONTEXT_SENTENCE,
-        [(user_id, lower_word, sentence[:500]) for lower_word, sentence in cleaned_pairs],
-    )
-    return len(cleaned_pairs)
