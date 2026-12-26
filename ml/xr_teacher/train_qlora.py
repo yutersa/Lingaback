@@ -289,6 +289,47 @@ def _apply_modality_strip_to_merged_dir(merged_dir: Path, mode: str) -> dict[str
     return {"stripped_mode": mode, "dropped_tensors": dropped_total, "kept_tensors": kept_total}
 
 
+def _build_sft_kwargs(
+    *,
+    profile: TrainingProfile,
+    base_model: str,
+    output_dir: Path,
+    seed: int,
+    total_steps: int,
+) -> dict[str, object]:
+    import inspect
+    from trl import SFTConfig
+
+    sig = inspect.signature(SFTConfig.__init__).parameters
+    is_gemma4 = "gemma-4" in base_model.lower() or "gemma4" in base_model.lower()
+    use_fp16 = False if (profile.fp16 and is_gemma4) else profile.fp16
+    use_bf16 = False if (profile.fp16 and is_gemma4) else profile.bf16
+    kwargs: dict[str, object] = {
+        "output_dir": str(output_dir / "checkpoints"),
+        "per_device_train_batch_size": profile.per_device_train_batch_size,
+        "per_device_eval_batch_size": profile.per_device_train_batch_size,
+        "gradient_accumulation_steps": profile.gradient_accumulation_steps,
+        "num_train_epochs": profile.num_train_epochs,
+        "learning_rate": profile.learning_rate,
+        "bf16": use_bf16,
+        "fp16": use_fp16,
+        "optim": profile.optim,
+        "logging_steps": profile.logging_steps,
+        "eval_strategy": "epoch",
+        "save_strategy": profile.save_strategy,
+        "prediction_loss_only": True,
+        "seed": seed,
+        "dataset_text_field": "text",
+        "max_length": profile.max_seq_length,
+        "report_to": "none",
+    }
+    if "warmup_ratio" in sig:
+        kwargs["warmup_ratio"] = profile.warmup_ratio
+    elif "warmup_steps" in sig:
+        kwargs["warmup_steps"] = max(1, int(total_steps * profile.warmup_ratio))
+    return kwargs
+
+
 def _run_gpu_training(
     *,
     plan: dict[str, object],
@@ -301,9 +342,9 @@ def _run_gpu_training(
     merge_16bit: bool,
     strip_modalities: str,
 ) -> int:
+    from unsloth import FastVisionModel
     from datasets import Dataset
     from trl import SFTConfig, SFTTrainer
-    from unsloth import FastVisionModel
 
     train_rows = _load_and_validate_jsonl(train_file)
     val_rows = _load_and_validate_jsonl(val_file)
@@ -314,6 +355,8 @@ def _run_gpu_training(
         load_in_4bit=True,
         use_gradient_checkpointing="unsloth",
     )
+    text_tokenizer = getattr(tokenizer, "tokenizer", tokenizer)
+    text_tokenizer.padding_side = "right"
     model = FastVisionModel.get_peft_model(
         model,
         finetune_vision_layers=False,
@@ -328,7 +371,7 @@ def _run_gpu_training(
     )
 
     def _format_row(row: dict[str, object]) -> dict[str, str]:
-        rendered = tokenizer.apply_chat_template(
+        rendered = text_tokenizer.apply_chat_template(
             row["messages"],
             tokenize=False,
             add_generation_prompt=False,
@@ -345,27 +388,19 @@ def _run_gpu_training(
         encoding="utf-8",
     )
 
+    total_steps = int(plan.get("estimated_total_steps", 1))
     sft_args = SFTConfig(
-        output_dir=str(output_dir / "checkpoints"),
-        per_device_train_batch_size=profile.per_device_train_batch_size,
-        gradient_accumulation_steps=profile.gradient_accumulation_steps,
-        num_train_epochs=profile.num_train_epochs,
-        learning_rate=profile.learning_rate,
-        warmup_ratio=profile.warmup_ratio,
-        bf16=profile.bf16,
-        fp16=profile.fp16,
-        optim=profile.optim,
-        logging_steps=profile.logging_steps,
-        eval_strategy="epoch",
-        save_strategy=profile.save_strategy,
-        seed=seed,
-        dataset_text_field="text",
-        max_length=profile.max_seq_length,
-        report_to="none",
+        **_build_sft_kwargs(
+            profile=profile,
+            base_model=base_model,
+            output_dir=output_dir,
+            seed=seed,
+            total_steps=total_steps,
+        )
     )
     trainer = SFTTrainer(
         model=model,
-        processing_class=tokenizer,
+        processing_class=text_tokenizer,
         train_dataset=train_ds,
         eval_dataset=val_ds,
         args=sft_args,
@@ -374,7 +409,7 @@ def _run_gpu_training(
 
     adapter_dir.mkdir(parents=True, exist_ok=True)
     model.save_pretrained(str(adapter_dir))
-    tokenizer.save_pretrained(str(adapter_dir))
+    text_tokenizer.save_pretrained(str(adapter_dir))
     print(f"Saved LoRA adapter -> {adapter_dir}")
 
     if merge_16bit:

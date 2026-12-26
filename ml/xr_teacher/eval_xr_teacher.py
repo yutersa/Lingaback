@@ -199,23 +199,10 @@ def _extract_prompt_messages(eval_item: dict[str, object]) -> list[dict[str, str
     return prompt_messages
 
 
-def generate_predictions(
-    *,
-    eval_file: Path,
-    model_name_or_path: str,
-    output_predictions: Path,
-    max_new_tokens: int = 256,
-    load_in_4bit: bool = True,
-    limit: int = 0,
-) -> int:
+def _load_generation_model(model_name_or_path: str, *, load_in_4bit: bool):
     import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from transformers import AutoConfig, AutoModelForCausalLM
 
-    eval_items = _load_jsonl(eval_file)
-    if limit > 0:
-        eval_items = eval_items[:limit]
-
-    tokenizer = AutoTokenizer.from_pretrained(model_name_or_path)
     load_kwargs: dict[str, object] = {"device_map": "auto"}
     if load_in_4bit:
         from transformers import BitsAndBytesConfig
@@ -231,34 +218,76 @@ def generate_predictions(
             torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
         )
 
-    model = AutoModelForCausalLM.from_pretrained(model_name_or_path, **load_kwargs)
+    cfg = AutoConfig.from_pretrained(model_name_or_path)
+    if getattr(cfg, "model_type", "") == "gemma4":
+        from transformers import Gemma4ForConditionalGeneration
+
+        return Gemma4ForConditionalGeneration.from_pretrained(model_name_or_path, **load_kwargs)
+    return AutoModelForCausalLM.from_pretrained(model_name_or_path, **load_kwargs)
+
+
+def generate_predictions(
+    *,
+    eval_file: Path,
+    model_name_or_path: str,
+    output_predictions: Path,
+    max_new_tokens: int = 256,
+    load_in_4bit: bool = True,
+    limit: int = 0,
+    batch_size: int = 4,
+) -> int:
+    import torch
+    from transformers import AutoTokenizer
+
+    eval_items = _load_jsonl(eval_file)
+    if limit > 0:
+        eval_items = eval_items[:limit]
+
+    tokenizer = AutoTokenizer.from_pretrained(model_name_or_path)
+    text_tokenizer = getattr(tokenizer, "tokenizer", tokenizer)
+    text_tokenizer.padding_side = "left"
+    pad_id = text_tokenizer.pad_token_id if text_tokenizer.pad_token_id is not None else 0
+    model = _load_generation_model(model_name_or_path, load_in_4bit=load_in_4bit)
     model.eval()
+    eos_id = getattr(model.generation_config, "eos_token_id", None) or text_tokenizer.eos_token_id
 
     output_predictions.parent.mkdir(parents=True, exist_ok=True)
     rows: list[str] = []
-    for item in eval_items:
-        prompt_msgs = _extract_prompt_messages(item)
-        prompt_text = tokenizer.apply_chat_template(
-            prompt_msgs,
-            tokenize=False,
-            add_generation_prompt=True,
-        )
-        inputs = tokenizer(prompt_text, return_tensors="pt").to(model.device)
+    step = max(1, batch_size)
+    for start in range(0, len(eval_items), step):
+        batch = eval_items[start : start + step]
+        prompts = [
+            text_tokenizer.apply_chat_template(
+                _extract_prompt_messages(item),
+                tokenize=False,
+                add_generation_prompt=True,
+            )
+            for item in batch
+        ]
+        inputs = text_tokenizer(
+            prompts,
+            return_tensors="pt",
+            padding=True,
+            truncation=True,
+            max_length=1024,
+        ).to(model.device)
+        input_len = inputs["input_ids"].shape[1]
         with torch.no_grad():
             generated = model.generate(
                 **inputs,
                 max_new_tokens=max_new_tokens,
                 do_sample=False,
-                pad_token_id=tokenizer.eos_token_id,
+                pad_token_id=pad_id,
+                eos_token_id=eos_id,
             )
-        new_tokens = generated[0][inputs["input_ids"].shape[1] :]
-        decoded = tokenizer.decode(new_tokens, skip_special_tokens=True).strip()
-        rows.append(
-            json.dumps(
-                {"id": str(item.get("id", "")), "prediction": decoded},
-                ensure_ascii=False,
+        for item, seq in zip(batch, generated, strict=True):
+            decoded = text_tokenizer.decode(seq[input_len:], skip_special_tokens=True).strip()
+            rows.append(
+                json.dumps(
+                    {"id": str(item.get("id", "")), "prediction": decoded},
+                    ensure_ascii=False,
+                )
             )
-        )
     output_predictions.write_text("\n".join(rows) + "\n", encoding="utf-8")
     print(f"Generated {len(rows)} predictions -> {output_predictions}")
     return 0
@@ -285,6 +314,8 @@ def compare_reports(
 
 def _run_score_cmd(args: argparse.Namespace) -> int:
     eval_items = _load_jsonl(args.eval_file)
+    if args.limit > 0:
+        eval_items = eval_items[: args.limit]
     pred_rows = _load_jsonl(args.predictions_file)
     preds_by_id = {
         str(row.get("id", "")): str(row.get("prediction", ""))
@@ -328,6 +359,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p_score.add_argument("--eval-file", type=Path, required=True)
     p_score.add_argument("--predictions-file", type=Path, required=True)
     p_score.add_argument("--output", type=Path, default=None)
+    p_score.add_argument("--limit", type=int, default=0)
 
     p_gen = sub.add_parser("generate")
     p_gen.add_argument("--eval-file", type=Path, required=True)
@@ -336,6 +368,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p_gen.add_argument("--max-new-tokens", type=int, default=256)
     p_gen.add_argument("--load-in-4bit", action="store_true")
     p_gen.add_argument("--limit", type=int, default=0)
+    p_gen.add_argument("--batch-size", type=int, default=4)
 
     p_cmp = sub.add_parser("compare")
     p_cmp.add_argument("--baseline", type=Path, required=True)
@@ -356,6 +389,7 @@ def main(argv: list[str] | None = None) -> int:
             max_new_tokens=args.max_new_tokens,
             load_in_4bit=args.load_in_4bit,
             limit=args.limit,
+            batch_size=args.batch_size,
         )
     return _run_compare_cmd(args)
 
