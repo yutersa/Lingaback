@@ -86,6 +86,7 @@ class RuntimeSettings(BaseSettings):
     google_oauth_client_ids: Annotated[tuple[str, ...], NoDecode] = ()
     firebase_service_account_json: SecretStr = Field(default=SecretStr(""))
     internal_cron_secret: SecretStr = Field(default=SecretStr(""))
+    yandex_dictionary_api_key: SecretStr = Field(default=SecretStr(""))
     push_scheduler_interval_seconds: int = Field(default=0, ge=0, le=86400)
     vk_oauth_client_id: str | None = None
     vk_oauth_client_secret: SecretStr = Field(default=SecretStr(""))

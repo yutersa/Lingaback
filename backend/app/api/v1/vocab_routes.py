@@ -1,14 +1,21 @@
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Query, status
+from fastapi import APIRouter, Depends, Query, status
 
-from app.api.dependencies import AppSettings, AuthUser, Db, MutationKey
+from app.api.dependencies import (
+    AppSettings,
+    AuthUser,
+    Db,
+    MutationKey,
+    limit_heavy_user_requests,
+)
 from app.application import vocab_service
 from app.schemas.vocab import (
     CreateVocabItemRequest,
     VocabItemResponse,
     VocabListResponse,
+    VocabLookupResponse,
     VocabReviewRequest,
     VocabReviewResponse,
 )
@@ -57,6 +64,29 @@ async def create_vocab_item_route(
         principal=principal,
         request_body=body,
         mutation_key=mutation_key,
+    )
+
+
+@router.get(
+    "/lookup",
+    status_code=status.HTTP_200_OK,
+    operation_id="lookupVocabTranslations",
+    response_model=VocabLookupResponse,
+    dependencies=[Depends(limit_heavy_user_requests)],
+)
+async def lookup_vocab_translations_route(
+    conn: Db,
+    settings: AppSettings,
+    principal: AuthUser,
+    q: Annotated[str, Query(min_length=1, max_length=120)],
+    context: Annotated[str | None, Query(max_length=500)] = None,
+) -> VocabLookupResponse:
+    del principal
+    return await vocab_service.lookup_vocab_translations(
+        conn,
+        settings=settings,
+        query=q,
+        context=context,
     )
 
 

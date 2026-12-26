@@ -45,3 +45,5 @@ services:
         value: ""
       - key: INTERNAL_CRON_SECRET
         sync: false
+      - key: YANDEX_DICTIONARY_API_KEY
+        sync: false

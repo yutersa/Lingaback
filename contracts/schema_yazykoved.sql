@@ -217,6 +217,16 @@ CREATE INDEX idx_vocab_items_user_leech
     ON vocab_items (user_id, is_leech)
     WHERE is_leech = TRUE;
 
+CREATE TABLE vocab_lookup_cache (
+    normalized_query VARCHAR(120) PRIMARY KEY CHECK (btrim(normalized_query) <> ''),
+    lemma VARCHAR(120),
+    transcription VARCHAR(120),
+    source VARCHAR(32) NOT NULL CHECK (source IN ('yandex_dict', 'wiktionary', 'mymemory')),
+    suggestions JSONB NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(suggestions) = 'array'),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 CREATE TABLE exercises (
     id UUID PRIMARY KEY DEFAULT uuidv7(),
     exercise_type exercise_type NOT NULL,

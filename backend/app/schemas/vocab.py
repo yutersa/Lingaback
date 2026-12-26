@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -75,3 +76,21 @@ class VocabReviewResponse(BaseModel):
     hearts: int | None = Field(default=None, ge=0, le=5)
     practice_reviews_today: int = Field(default=0, ge=0)
     practice_heart_target: int = Field(default=3, ge=1)
+
+
+class VocabLookupSuggestion(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    translation: str = Field(min_length=1, max_length=120)
+    part_of_speech: str | None = Field(default=None, max_length=16)
+
+
+class VocabLookupResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    query: str = Field(min_length=1, max_length=120)
+    lemma: str | None = Field(default=None, max_length=120)
+    transcription: str | None = Field(default=None, max_length=120)
+    source: Literal["yandex_dict", "wiktionary", "mymemory", "none"]
+    attribution: str | None = Field(default=None, max_length=160)
+    suggestions: list[VocabLookupSuggestion] = Field(default_factory=list, max_length=8)

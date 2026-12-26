@@ -325,6 +325,39 @@ paths:
         '422':
           $ref: '#/components/responses/UnprocessableEntityError'
 
+  /api/v1/vocab/lookup:
+    get:
+      tags: [Vocab]
+      operationId: lookupVocabTranslations
+      summary: Look up Russian translations for an English word or phrase with server-side caching
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 120
+        - name: context
+          in: query
+          required: false
+          schema:
+            type: [string, 'null']
+            maxLength: 500
+      responses:
+        '200':
+          description: Translation lookup suggestions (may be empty if no translation is found)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VocabLookupResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntityError'
+        '429':
+          $ref: '#/components/responses/TooManyRequestsError'
+
   /api/v1/vocab/{vocab_id}/review:
     post:
       tags: [Vocab]
@@ -1874,6 +1907,47 @@ components:
           type: integer
           minimum: 1
           default: 3
+
+    VocabLookupSuggestion:
+      type: object
+      additionalProperties: false
+      required: [translation]
+      properties:
+        translation:
+          type: string
+          minLength: 1
+          maxLength: 120
+        part_of_speech:
+          type: [string, 'null']
+          maxLength: 16
+
+    VocabLookupResponse:
+      type: object
+      additionalProperties: false
+      required: [query, source]
+      properties:
+        query:
+          type: string
+          minLength: 1
+          maxLength: 120
+        lemma:
+          type: [string, 'null']
+          maxLength: 120
+        transcription:
+          type: [string, 'null']
+          maxLength: 120
+        source:
+          type: string
+          enum: [yandex_dict, wiktionary, mymemory, none]
+        attribution:
+          type: [string, 'null']
+          maxLength: 160
+        suggestions:
+          type: array
+          maxItems: 8
+          default: []
+          items:
+            $ref: '#/components/schemas/VocabLookupSuggestion'
 
     MatchingPayload:
       type: object

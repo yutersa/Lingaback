@@ -1,3 +1,4 @@
+import re
 from datetime import UTC, datetime
 from typing import Final
 from uuid import UUID
@@ -15,16 +16,28 @@ from app.domain.models import QuestActionType as DomainQuestActionType
 from app.domain.rounding import clamp_float, clamp_int, delta_ms_trunc
 from app.domain.srs import LeechDetector, Sm2FsrsHybridEngine, SrsEngineMode
 from app.domain.time_utils import resolve_user_local_date
-from app.errors import CatalogException
+from app.errors import CatalogException, ErrorDetailItem
 from app.infrastructure.db.idempotency import replay_mutation
 from app.infrastructure.db.pool import DbConnection
-from app.infrastructure.db.repositories import economy_repo, user_repo, vocab_repo
+from app.infrastructure.db.repositories import (
+    economy_repo,
+    user_repo,
+    vocab_lookup_repo,
+    vocab_repo,
+)
 from app.infrastructure.db.repositories.user_repo import UserRow
+from app.infrastructure.dictionary import (
+    YANDEX_DICT_ATTRIBUTION,
+    ExternalDictionaryLookupClient,
+    VocabLookupClientProtocol,
+)
 from app.schemas.common import SrsAlgorithmMode
 from app.schemas.vocab import (
     CreateVocabItemRequest,
     VocabItemResponse,
     VocabListResponse,
+    VocabLookupResponse,
+    VocabLookupSuggestion,
     VocabReviewRequest,
     VocabReviewResponse,
 )
@@ -35,6 +48,9 @@ _VOCAB_DAILY_XP_CAP_REVIEWS: Final[int] = 6
 _VOCAB_HEART_RECOVERY_STEP: Final[int] = 3
 _VOCAB_MAX_HEARTS_PER_DAY: Final[int] = 2
 _MAX_USER_HEARTS: Final[int] = 5
+_LOOKUP_WHITESPACE_RE: Final[re.Pattern[str]] = re.compile(r"\s+")
+_LOOKUP_MAX_QUERY_LENGTH: Final[int] = 120
+_LOOKUP_MAX_SUGGESTIONS: Final[int] = 8
 
 
 def _compute_retrievability(
@@ -68,6 +84,83 @@ async def list_vocab_items(
     return VocabListResponse(
         items=[build_vocab_response(row) for row in rows],
         total=total,
+    )
+
+
+async def lookup_vocab_translations(
+    conn: DbConnection,
+    *,
+    settings: Settings,
+    query: str,
+    context: str | None = None,
+    client: VocabLookupClientProtocol | None = None,
+) -> VocabLookupResponse:
+    normalized_query = _LOOKUP_WHITESPACE_RE.sub(" ", query.strip()).lower()
+    if not normalized_query or len(normalized_query) > _LOOKUP_MAX_QUERY_LENGTH:
+        raise CatalogException(
+            "VALIDATION_ERROR",
+            details=(ErrorDetailItem(field="q", issue="must be between 1 and 120 characters"),),
+        )
+
+    cached = await vocab_lookup_repo.get_cached_lookup(
+        conn,
+        normalized_query=normalized_query,
+    )
+    if cached is not None:
+        return VocabLookupResponse(
+            query=normalized_query,
+            lemma=cached.lemma,
+            transcription=cached.transcription,
+            source=cached.source,
+            attribution=YANDEX_DICT_ATTRIBUTION if cached.source == "yandex_dict" else None,
+            suggestions=[
+                VocabLookupSuggestion(
+                    translation=item.translation,
+                    part_of_speech=item.part_of_speech,
+                )
+                for item in cached.suggestions[:_LOOKUP_MAX_SUGGESTIONS]
+            ],
+        )
+
+    lookup_client = client if client is not None else ExternalDictionaryLookupClient(settings)
+    result = await lookup_client.lookup(normalized_query, context=context)
+    if result is None or not result.suggestions:
+        return VocabLookupResponse(
+            query=normalized_query,
+            lemma=None,
+            transcription=None,
+            source="none",
+            attribution=None,
+            suggestions=[],
+        )
+
+    capped_suggestions = result.suggestions[:_LOOKUP_MAX_SUGGESTIONS]
+    await vocab_lookup_repo.upsert_cached_lookup(
+        conn,
+        normalized_query=normalized_query,
+        lemma=result.lemma,
+        transcription=result.transcription,
+        source=result.source,
+        suggestions=capped_suggestions,
+    )
+    attribution = (
+        result.attribution
+        if result.attribution is not None
+        else (YANDEX_DICT_ATTRIBUTION if result.source == "yandex_dict" else None)
+    )
+    return VocabLookupResponse(
+        query=normalized_query,
+        lemma=result.lemma,
+        transcription=result.transcription,
+        source=result.source,
+        attribution=attribution,
+        suggestions=[
+            VocabLookupSuggestion(
+                translation=item.translation,
+                part_of_speech=item.part_of_speech,
+            )
+            for item in capped_suggestions
+        ],
     )
 
 
