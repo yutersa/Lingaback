@@ -811,5 +811,10 @@
   "lessonReadAloudHeading": "Прочитайте вслух",
   "lessonArrangeWordsHeading": "Составьте фразу из слов",
   "lessonPlayAudioSlowSpeed": "0.6×",
-  "profileHapticsTitle": "Виброотклик"
+  "profileHapticsTitle": "Виброотклик",
+  "vocabSpeakTooltip": "Озвучить слово",
+  "learnRefillConfirmTitle": "Восстановить сердца?",
+  "learnRefillConfirmBody": "Будет списано 100 кристаллов. Запас сердец пополнится до 5.",
+  "learnRefillConfirmAction": "Восстановить",
+  "learnRefillCancelAction": "Отмена"
 }

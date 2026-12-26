@@ -28,7 +28,7 @@ final class LessonCubit(
   String? _pendingSubmitKey;
   double? _pendingSubmitResponseTimeSeconds;
   String? _pendingPronunciationKey;
-  (int, bool)? _pendingPronunciationSignature;
+  (int, bool, String)? _pendingPronunciationSignature;
   String? _pendingNextKey;
   String? _pendingRefillKey;
   String? _pendingSkipKey;
@@ -239,7 +239,8 @@ final class LessonCubit(
       accuracyScore = matchResult.accuracyPercentage;
     }
 
-    final signature = (accuracyScore, isSilent);
+    final normalizedTranscript = isSilent ? '' : trimmedTranscript;
+    final signature = (accuracyScore, isSilent, normalizedTranscript);
     if (_pendingPronunciationSignature != signature) {
       _pendingPronunciationSignature = signature;
       _pendingPronunciationKey = _uuidV7.generate();

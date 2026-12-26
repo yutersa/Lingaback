@@ -437,5 +437,10 @@
   "lessonReadAloudHeading": "Read aloud",
   "lessonArrangeWordsHeading": "Arrange the words",
   "lessonPlayAudioSlowSpeed": "0.6×",
-  "profileHapticsTitle": "Haptic feedback"
+  "profileHapticsTitle": "Haptic feedback",
+  "vocabSpeakTooltip": "Pronounce word",
+  "learnRefillConfirmTitle": "Restore hearts?",
+  "learnRefillConfirmBody": "This will spend 100 gems and refill your hearts to 5.",
+  "learnRefillConfirmAction": "Restore",
+  "learnRefillCancelAction": "Cancel"
 }

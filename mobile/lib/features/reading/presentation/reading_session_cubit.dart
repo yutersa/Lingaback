@@ -20,11 +20,20 @@ final class ReadingSessionCubit(
   String? _passageId;
   String? _pendingStartKey;
   String? _pendingSubmitKey;
+  List<ReadingAnswerSubmission>? _pendingSubmitAnswers;
+  int? _pendingSubmitDurationSeconds;
   int _epoch = 0;
+
+  void _clearPendingSubmit() {
+    _pendingSubmitKey = null;
+    _pendingSubmitAnswers = null;
+    _pendingSubmitDurationSeconds = null;
+  }
 
   Future<void> load(String passageId) async {
     final epoch = ++_epoch;
     _stopTimer();
+    _clearPendingSubmit();
     _passageId = passageId;
     emit(const ReadingSessionLoading());
 
@@ -152,6 +161,10 @@ final class ReadingSessionCubit(
     if (current is! ReadingSessionActive || current.isSubmitting) {
       return;
     }
+    final previous = current.answersByQuestionId[questionId];
+    if (previous == null || previous.length != 1 || previous.first != option) {
+      _clearPendingSubmit();
+    }
     final next = Map<String, List<String>>.from(current.answersByQuestionId);
     next[questionId] = List<String>.unmodifiable([option]);
     final nextState = current.copyWith(
@@ -166,6 +179,7 @@ final class ReadingSessionCubit(
     if (current is! ReadingSessionActive || current.isSubmitting) {
       return;
     }
+    _clearPendingSubmit();
     final next = Map<String, List<String>>.from(current.answersByQuestionId);
     final selected = List<String>.from(next[questionId] ?? const []);
     if (selected.contains(option)) {
@@ -186,6 +200,10 @@ final class ReadingSessionCubit(
     if (current is! ReadingSessionActive || current.isSubmitting) {
       return;
     }
+    final previous = current.answersByQuestionId[questionId];
+    if (previous == null || previous.length != 1 || previous.first != value) {
+      _clearPendingSubmit();
+    }
     final next = Map<String, List<String>>.from(current.answersByQuestionId);
     next[questionId] = List<String>.unmodifiable([value]);
     final nextState = current.copyWith(
@@ -201,38 +219,52 @@ final class ReadingSessionCubit(
       return;
     }
     final key = _pendingSubmitKey ??= _uuidV7.generate();
-    emit(current.copyWith(isSubmitting: true, clearBannerFailure: true));
-
-    final submissions = <ReadingAnswerSubmission>[];
-    for (final group in current.session.passage.groups) {
-      for (final question in group.questions) {
-        final values = [
-          for (final raw
-              in current.answersByQuestionId[question.id] ?? const <String>[])
-            if (raw.trim().isNotEmpty) raw.trim(),
-        ];
-        if (group.selectionMode == 'multiple') {
-          submissions.add(
-            ReadingAnswerSubmission(
-              questionId: question.id,
-              answer: values.join(', '),
-              answers: values,
-            ),
-          );
-        } else {
-          final first = values.isNotEmpty ? values.first : '';
-          submissions.add(
-            ReadingAnswerSubmission(
-              questionId: question.id,
-              answer: first,
-              answers: first.isEmpty ? const [] : [first],
-            ),
-          );
+    final List<ReadingAnswerSubmission> submissions;
+    final int durationSeconds;
+    if ((_pendingSubmitAnswers, _pendingSubmitDurationSeconds)
+        case (final frozenAnswers?, final frozenDuration?)) {
+      submissions = frozenAnswers;
+      durationSeconds = frozenDuration;
+    } else {
+      final built = <ReadingAnswerSubmission>[];
+      for (final group in current.session.passage.groups) {
+        for (final question in group.questions) {
+          final values = [
+            for (final raw
+                in current.answersByQuestionId[question.id] ??
+                    const <String>[])
+              if (raw.trim().isNotEmpty) raw.trim(),
+          ];
+          if (group.selectionMode == 'multiple') {
+            built.add(
+              ReadingAnswerSubmission(
+                questionId: question.id,
+                answer: values.join(', '),
+                answers: List<String>.unmodifiable(values),
+              ),
+            );
+          } else {
+            final first = values.isNotEmpty ? values.first : '';
+            built.add(
+              ReadingAnswerSubmission(
+                questionId: question.id,
+                answer: first,
+                answers: List<String>.unmodifiable(
+                  first.isEmpty ? const <String>[] : <String>[first],
+                ),
+              ),
+            );
+          }
         }
       }
+      submissions = List<ReadingAnswerSubmission>.unmodifiable(built);
+      durationSeconds = _elapsedSeconds.clamp(0, 7200);
+      _pendingSubmitAnswers = submissions;
+      _pendingSubmitDurationSeconds = durationSeconds;
     }
 
-    final durationSeconds = _elapsedSeconds.clamp(0, 7200);
+    emit(current.copyWith(isSubmitting: true, clearBannerFailure: true));
+
     final result = await _repository.submitAnswers(
       sessionId: current.session.id,
       durationSeconds: durationSeconds,
@@ -245,7 +277,7 @@ final class ReadingSessionCubit(
 
     switch (result) {
       case Ok(:final value):
-        _pendingSubmitKey = null;
+        _clearPendingSubmit();
         _stopTimer();
         emit(
           ReadingSessionCompleted(
@@ -257,7 +289,7 @@ final class ReadingSessionCubit(
         );
       case Err(:final failure):
         if (!failure.retryable) {
-          _pendingSubmitKey = null;
+          _clearPendingSubmit();
         }
         final latest = state;
         if (latest is ReadingSessionActive) {

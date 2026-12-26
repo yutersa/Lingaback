@@ -11,8 +11,13 @@ import 'package:yazykoved_mobile/features/auth/presentation/auth_state.dart';
 
 final class const AuthPage({
   final ErrorBannerController? errorBannerController,
+  final bool? showVkAuth,
   super.key,
 }) extends StatefulWidget {
+  static const bool _vkAuthEnabledByEnv = bool.fromEnvironment(
+    'ENABLE_VK_AUTH',
+  );
+
   @override
   State<AuthPage> createState() => _AuthPageState();
 }
@@ -154,6 +159,7 @@ final class _AuthPageState() extends State<AuthPage> {
     final passwordError = form.fieldErrors['password'];
     final interestsError = form.fieldErrors['interests'];
     final isRegister = form.mode == AuthMode.register;
+    final showVk = widget.showVkAuth ?? AuthPage._vkAuthEnabledByEnv;
 
     return Stack(
       children: [
@@ -384,18 +390,20 @@ final class _AuthPageState() extends State<AuthPage> {
                                       ),
                                     ),
                             ),
-                            const SizedBox(height: 10),
-                            SecondaryGhostPillButton(
-                              key: const ValueKey<String>('auth-vk-button'),
-                              label: l10n.authContinueWithVk,
-                              onPressed: form.isSubmitting
-                                  ? null
-                                  : () => unawaited(
-                                      cubit.signInWithProvider(
-                                        OAuthProviderKind.vk,
+                            if (showVk) ...[
+                              const SizedBox(height: 10),
+                              SecondaryGhostPillButton(
+                                key: const ValueKey<String>('auth-vk-button'),
+                                label: l10n.authContinueWithVk,
+                                onPressed: form.isSubmitting
+                                    ? null
+                                    : () => unawaited(
+                                        cubit.signInWithProvider(
+                                          OAuthProviderKind.vk,
+                                        ),
                                       ),
-                                    ),
-                            ),
+                              ),
+                            ],
                           ],
                         ),
                       ),

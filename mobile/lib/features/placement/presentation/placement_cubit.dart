@@ -19,6 +19,8 @@ final class PlacementCubit(
   final int Function() _nowMs = nowMsProvider ?? _defaultNowMs;
 
   String? _pendingStartIdempotencyKey;
+  String? _pendingAnswerKey;
+  double? _pendingAnswerResponseTimeSeconds;
   String? _pendingSkipTypeKey;
   String? _pendingSkipTypeExerciseId;
   bool _isStarting = false;
@@ -131,6 +133,10 @@ final class PlacementCubit(
     if (state case final PlacementQuestionActive active
         when !active.isSubmitting) {
       final answerChanged = value != active.currentAnswer;
+      if (answerChanged) {
+        _pendingAnswerKey = null;
+        _pendingAnswerResponseTimeSeconds = null;
+      }
       emit(
         active.copyWith(
           currentAnswer: value,
@@ -172,7 +178,15 @@ final class PlacementCubit(
 
       final pendingKey =
           active.pendingAnswerIdempotencyKey ?? _uuidV7.generate();
-      final elapsedSeconds = _computeActiveQuestionSeconds();
+      final double elapsedSeconds;
+      if (_pendingAnswerKey == pendingKey &&
+          _pendingAnswerResponseTimeSeconds != null) {
+        elapsedSeconds = _pendingAnswerResponseTimeSeconds ?? 0.0;
+      } else {
+        elapsedSeconds = _computeActiveQuestionSeconds();
+        _pendingAnswerKey = pendingKey;
+        _pendingAnswerResponseTimeSeconds = elapsedSeconds;
+      }
 
       emit(
         active.copyWith(
@@ -313,6 +327,8 @@ final class PlacementCubit(
   }
 
   void _emitSessionState(PlacementSession session) {
+    _pendingAnswerKey = null;
+    _pendingAnswerResponseTimeSeconds = null;
     if (session.isFinished) {
       pauseQuestionTimer();
       emit(PlacementCompleted(session: session));
@@ -337,8 +353,8 @@ final class PlacementCubit(
       switch (failure.clientAction) {
         ClientAction.showBanner ||
         ClientAction.queueRetry ||
-        ClientAction.forceLogout => failure,
-        ClientAction.none ||
+        ClientAction.forceLogout ||
+        ClientAction.none => failure,
         ClientAction.refreshToken ||
         ClientAction.showInline => null,
       };

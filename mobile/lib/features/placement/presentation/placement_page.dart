@@ -38,7 +38,6 @@ final class _PlacementPageState()
   String? _selectedLeftKey;
   bool _hasPlayedAudio = false;
   double? _playingRate;
-  double? _neuralDownloadProgress;
   String? _ttsErrorMessage;
   bool _isAudioTextRevealed = false;
   int _playGeneration = 0;
@@ -98,7 +97,6 @@ final class _PlacementPageState()
     _selectedLeftKey = null;
     _hasPlayedAudio = false;
     _playingRate = null;
-    _neuralDownloadProgress = null;
     _ttsErrorMessage = null;
     _isAudioTextRevealed = false;
     _playGeneration += 1;
@@ -176,41 +174,22 @@ final class _PlacementPageState()
       _ttsErrorMessage = null;
     });
     try {
-      if (synthesizer is MultiEngineSpeechSynthesizer) {
-        await synthesizer.speakWithEngine(
-          speakable,
-          engine: TtsEngineKind.neural,
-          rate: rate,
-          onDownloadProgress: (progress) {
-            if (!mounted || generation != _playGeneration) {
-              return;
-            }
-            setState(() {
-              _neuralDownloadProgress = progress >= 1.0 ? null : progress;
-            });
-          },
-        );
-      } else {
-        await synthesizer.speak(speakable, rate: rate);
-      }
+      await synthesizer.speak(speakable, rate: rate);
     } on TtsEngineException {
       if (mounted && generation == _playGeneration) {
         setState(() {
-          _neuralDownloadProgress = null;
           _ttsErrorMessage = context.l10n.ttsModelUnavailable;
         });
       }
     } on Exception {
       if (mounted && generation == _playGeneration) {
         setState(() {
-          _neuralDownloadProgress = null;
           _ttsErrorMessage = context.l10n.ttsModelUnavailable;
         });
       }
     } catch (_) {
       if (mounted && generation == _playGeneration) {
         setState(() {
-          _neuralDownloadProgress = null;
           _ttsErrorMessage = context.l10n.ttsModelUnavailable;
         });
       }
@@ -218,7 +197,6 @@ final class _PlacementPageState()
       if (mounted && generation == _playGeneration) {
         setState(() {
           _playingRate = null;
-          _neuralDownloadProgress = null;
         });
       }
     }
@@ -895,7 +873,6 @@ final class _PlacementPageState()
     final l10n = context.l10n;
     final speakable = resolveSpeakableText(exercise);
     final isTranslationListening = isListeningTranslationExercise(exercise);
-    final downloadProgress = _neuralDownloadProgress;
     final ttsError = _ttsErrorMessage;
 
     return Column(
@@ -927,22 +904,6 @@ final class _PlacementPageState()
                       ? null
                       : () => unawaited(_playAudio(speakable, rate: 0.6)),
                 ),
-                if (downloadProgress != null) ...[
-                  const SizedBox(height: 10),
-                  EditorialProgressBar(
-                    progress: downloadProgress,
-                    cluster: SemanticCluster.mint,
-                    height: 3.5,
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    l10n.ttsModelDownloading((downloadProgress * 100).round()),
-                    textAlign: TextAlign.center,
-                    style: AppTypography.tabular(AppTypography.meta).copyWith(
-                      color: SemanticCluster.mint.accent,
-                    ),
-                  ),
-                ],
                 if (ttsError != null) ...[
                   const SizedBox(height: 10),
                   Text(

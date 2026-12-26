@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/theme/app_colors.dart';
 import 'package:yazykoved_mobile/core/theme/app_gradients.dart';
+import 'package:yazykoved_mobile/core/theme/app_icons.dart';
 import 'package:yazykoved_mobile/core/theme/app_tokens.dart';
 import 'package:yazykoved_mobile/core/theme/app_typography.dart';
 import 'package:yazykoved_mobile/core/widgets/editorial_buttons.dart';
@@ -436,6 +437,8 @@ final class const EditorialFlashcard({
   required final VoidCallback? onTapReveal,
   final VoidCallback? onSwipeLeft,
   final VoidCallback? onSwipeRight,
+  final VoidCallback? onSpeak,
+  final String? speakTooltip,
   final String? translation,
   final String? contextSentence,
   final EditorialPalette palette = EditorialPalette.pineForest,
@@ -501,6 +504,8 @@ final class _EditorialFlashcardState()
     final resolvedSentence = widget.contextSentence;
     final swipeLeft = widget.onSwipeLeft;
     final swipeRight = widget.onSwipeRight;
+    final speakCallback = widget.onSpeak;
+    final speakLabel = widget.speakTooltip ?? '';
     final allowSwipe =
         widget.revealed && (swipeLeft != null || swipeRight != null);
     final disableAnimations = MediaQuery.disableAnimationsOf(context);
@@ -596,115 +601,133 @@ final class _EditorialFlashcardState()
                       gradient: AppGradients.editorialTile(widget.palette),
                       borderRadius: BorderRadius.circular(AppRadii.cardLarge),
                     ),
-                    child: Material(
-                      type: MaterialType.transparency,
-                      child: InkWell(
-                        onTap: switch ((widget.revealed, widget.onTapReveal)) {
-                          (false, final VoidCallback callback) => () {
-                            AppHaptics.lightTap();
-                            callback();
-                          },
-                          _ => null,
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 24,
-                            vertical: 32,
-                          ),
-                          child: Center(
-                            child: SingleChildScrollView(
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    widget.word,
-                                    textAlign: TextAlign.center,
-                                    style: AppTypography.h1SemiBold,
-                                  ),
-                                  const SizedBox(height: 24),
-                                  AnimatedSwitcher(
-                                    duration: disableAnimations
-                                        ? Duration.zero
-                                        : const Duration(milliseconds: 320),
-                                    transitionBuilder: disableAnimations
-                                        ? (child, _) => child
-                                        : (child, animation) {
-                                            final curved = CurvedAnimation(
-                                              parent: animation,
-                                              curve: Curves.easeOutCubic,
-                                            );
-                                            return AnimatedBuilder(
-                                              animation: curved,
-                                              child: child,
-                                              builder: (context, target) {
-                                                final angle =
-                                                    (1 - curved.value) *
-                                                    math.pi *
-                                                    0.35;
-                                                return Opacity(
-                                                  opacity: curved.value,
-                                                  child: Transform(
-                                                    alignment: Alignment.center,
-                                                    transform:
-                                                        Matrix4.identity()
-                                                          ..setEntry(
-                                                            3,
-                                                            2,
-                                                            0.0012,
-                                                          )
-                                                          ..rotateY(angle),
-                                                    child: target,
-                                                  ),
+                    child: Stack(
+                      children: [
+                        Material(
+                          type: MaterialType.transparency,
+                          child: InkWell(
+                            onTap: switch ((widget.revealed, widget.onTapReveal)) {
+                              (false, final VoidCallback callback) => () {
+                                AppHaptics.lightTap();
+                                callback();
+                              },
+                              _ => null,
+                            },
+                            child: Padding(
+                              padding: speakCallback != null
+                                  ? const EdgeInsets.fromLTRB(24, 64, 24, 32)
+                                  : const EdgeInsets.symmetric(
+                                      horizontal: 24,
+                                      vertical: 32,
+                                    ),
+                              child: Center(
+                                child: SingleChildScrollView(
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        widget.word,
+                                        textAlign: TextAlign.center,
+                                        style: AppTypography.h1SemiBold,
+                                      ),
+                                      const SizedBox(height: 24),
+                                      AnimatedSwitcher(
+                                        duration: disableAnimations
+                                            ? Duration.zero
+                                            : const Duration(milliseconds: 320),
+                                        transitionBuilder: disableAnimations
+                                            ? (child, _) => child
+                                            : (child, animation) {
+                                                final curved = CurvedAnimation(
+                                                  parent: animation,
+                                                  curve: Curves.easeOutCubic,
+                                                );
+                                                return AnimatedBuilder(
+                                                  animation: curved,
+                                                  child: child,
+                                                  builder: (context, target) {
+                                                    final angle =
+                                                        (1 - curved.value) *
+                                                        math.pi *
+                                                        0.35;
+                                                    return Opacity(
+                                                      opacity: curved.value,
+                                                      child: Transform(
+                                                        alignment: Alignment.center,
+                                                        transform:
+                                                            Matrix4.identity()
+                                                              ..setEntry(
+                                                                3,
+                                                                2,
+                                                                0.0012,
+                                                              )
+                                                              ..rotateY(angle),
+                                                        child: target,
+                                                      ),
+                                                    );
+                                                  },
                                                 );
                                               },
-                                            );
-                                          },
-                                    child: widget.revealed
-                                        ? Column(
-                                            key: const ValueKey<bool>(true),
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              if (resolvedTranslation != null)
-                                                Text(
-                                                  resolvedTranslation,
-                                                  textAlign: TextAlign.center,
-                                                  style: AppTypography.h2,
+                                        child: widget.revealed
+                                            ? Column(
+                                                key: const ValueKey<bool>(true),
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  if (resolvedTranslation != null)
+                                                    Text(
+                                                      resolvedTranslation,
+                                                      textAlign: TextAlign.center,
+                                                      style: AppTypography.h2,
+                                                    ),
+                                                  if (resolvedSentence != null &&
+                                                      resolvedSentence
+                                                          .isNotEmpty) ...[
+                                                    const SizedBox(height: 16),
+                                                    Text(
+                                                      resolvedSentence,
+                                                      textAlign: TextAlign.center,
+                                                      style: AppTypography.body
+                                                          .copyWith(
+                                                            color: const Color(
+                                                              0xC7FFFFFF,
+                                                            ),
+                                                          ),
+                                                    ),
+                                                  ],
+                                                ],
+                                              )
+                                            : ConstrainedBox(
+                                                key: const ValueKey<bool>(false),
+                                                constraints: const BoxConstraints(
+                                                  maxWidth: 240,
                                                 ),
-                                              if (resolvedSentence != null &&
-                                                  resolvedSentence
-                                                      .isNotEmpty) ...[
-                                                const SizedBox(height: 16),
-                                                Text(
-                                                  resolvedSentence,
-                                                  textAlign: TextAlign.center,
-                                                  style: AppTypography.body
-                                                      .copyWith(
-                                                        color: const Color(
-                                                          0xC7FFFFFF,
-                                                        ),
-                                                      ),
+                                                child: AmbientGlassButton(
+                                                  label: widget.revealLabel,
+                                                  onPressed: widget.onTapReveal,
                                                 ),
-                                              ],
-                                            ],
-                                          )
-                                        : ConstrainedBox(
-                                            key: const ValueKey<bool>(false),
-                                            constraints: const BoxConstraints(
-                                              maxWidth: 240,
-                                            ),
-                                            child: AmbientGlassButton(
-                                              label: widget.revealLabel,
-                                              onPressed: widget.onTapReveal,
-                                            ),
-                                          ),
+                                              ),
+                                      ),
+                                    ],
                                   ),
-                                ],
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
+                        if (speakCallback != null)
+                          Positioned(
+                            top: 16,
+                            right: 16,
+                            child: DarkUtilityIconButton(
+                              icon: AppIcons.speakerHigh,
+                              size: 40,
+                              tooltip: widget.speakTooltip,
+                              semanticsLabel: speakLabel,
+                              onPressed: speakCallback,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                 ),

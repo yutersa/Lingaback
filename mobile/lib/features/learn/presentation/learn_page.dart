@@ -49,7 +49,8 @@ final class const LearnPage({super.key}) extends StatelessWidget {
                     presetId: presetId,
                     focusInterest: focusInterest,
                   ),
-              onRefillHearts: () => _handleRefillHearts(context),
+              onRefillHearts: () =>
+                  unawaited(_confirmAndRefillHearts(context)),
               onOpenReading: () => context.push(AppRoutes.reading),
               onOpenLesson: (lessonId) =>
                   _handleOpenLesson(context, lessonId),
@@ -89,6 +90,20 @@ final class const LearnPage({super.key}) extends StatelessWidget {
         }
       case Err(:final failure):
         ErrorBannerHost.maybeOf(context)?.presentForeground(failure);
+    }
+  }
+
+  Future<void> _confirmAndRefillHearts(BuildContext context) async {
+    final l10n = context.l10n;
+    final confirmed = await EditorialConfirmDialog.show(
+      context: context,
+      title: l10n.learnRefillConfirmTitle,
+      body: l10n.learnRefillConfirmBody,
+      confirmLabel: l10n.learnRefillConfirmAction,
+      cancelLabel: l10n.learnRefillCancelAction,
+    );
+    if (confirmed == true && context.mounted) {
+      await _handleRefillHearts(context);
     }
   }
 
@@ -198,8 +213,12 @@ final class const _LearnReadyView({
                     child: HabitMosaicPromoCard(
                       title: l10n.learnHabitPromoTitle,
                       body: l10n.learnHabitPromoBody,
-                      ctaLabel: l10n.learnHabitPromoCta,
-                      isLoading: state.isStartingLesson,
+                      ctaLabel: hasHearts
+                          ? l10n.learnHabitPromoCta
+                          : l10n.learnRefillHeartsButton,
+                      isLoading: hasHearts
+                          ? state.isStartingLesson
+                          : state.isRefillingHearts,
                       enabled: !isBusy,
                       onCtaTap: () {
                         if (isBusy) {

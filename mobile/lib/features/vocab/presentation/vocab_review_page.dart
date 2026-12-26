@@ -7,6 +7,7 @@ import 'package:yazykoved_mobile/core/error/error_banner_presenter.dart';
 import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/l10n/l10n_extension.dart';
 import 'package:yazykoved_mobile/core/security/vocab_guide_store.dart';
+import 'package:yazykoved_mobile/core/speech/speech_synthesizer.dart';
 import 'package:yazykoved_mobile/core/theme/design_system.dart';
 import 'package:yazykoved_mobile/features/sync/presentation/sync_status_banner.dart';
 import 'package:yazykoved_mobile/features/vocab/domain/vocab_models.dart';
@@ -32,6 +33,7 @@ Future<void> _showVocabReviewGuide(BuildContext context) =>
 
 final class const VocabReviewPage({
   final VocabGuideStore? guideStore,
+  final SpeechSynthesizer? speechSynthesizer,
   super.key,
 }) extends StatefulWidget {
   @override
@@ -158,6 +160,7 @@ final class _VocabReviewPageState() extends State<VocabReviewPage> {
                   final VocabReviewActive active => _ReviewActiveView(
                     key: const ValueKey<String>('active'),
                     state: active,
+                    speechSynthesizer: widget.speechSynthesizer,
                     onOpenGuide: () => unawaited(_openGuideDialog()),
                   ),
                   final VocabReviewCompleted completed => _ReviewCompletedView(
@@ -178,6 +181,7 @@ final class _VocabReviewPageState() extends State<VocabReviewPage> {
 final class const _ReviewActiveView({
   required final VocabReviewActive state,
   required final VoidCallback onOpenGuide,
+  final SpeechSynthesizer? speechSynthesizer,
   super.key,
 }) extends StatefulWidget {
   @override
@@ -195,7 +199,29 @@ final class _ReviewActiveViewState() extends State<_ReviewActiveView> {
 
   int _lastExitDirection = -1;
 
+  void _stopAudio() {
+    final synth = widget.speechSynthesizer;
+    if (synth != null) {
+      unawaited(synth.stop());
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant _ReviewActiveView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.state.currentItem.id != widget.state.currentItem.id) {
+      _stopAudio();
+    }
+  }
+
+  @override
+  void dispose() {
+    _stopAudio();
+    super.dispose();
+  }
+
   void _rate(VocabReviewRating rating, int direction) {
+    _stopAudio();
     switch (rating) {
       case VocabReviewRating.again:
         AppHaptics.error();
@@ -219,6 +245,7 @@ final class _ReviewActiveViewState() extends State<_ReviewActiveView> {
     final palette = _palettes[state.currentIndex % _palettes.length];
     final canSwipe = state.isTranslationRevealed && !state.isSubmitting;
     final disableAnimations = MediaQuery.disableAnimationsOf(context);
+    final synth = widget.speechSynthesizer;
 
     return Padding(
       padding: const EdgeInsets.only(top: 12, bottom: 20),
@@ -317,6 +344,10 @@ final class _ReviewActiveViewState() extends State<_ReviewActiveView> {
                     revealLabel: l10n.vocabReviewShowTranslation,
                     revealed: state.isTranslationRevealed,
                     onTapReveal: cubit.revealTranslation,
+                    onSpeak: synth != null
+                        ? () => unawaited(synth.speak(item.word))
+                        : null,
+                    speakTooltip: l10n.vocabSpeakTooltip,
                     onSwipeLeft: canSwipe
                         ? () => _rate(VocabReviewRating.again, -1)
                         : null,

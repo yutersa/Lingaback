@@ -63,7 +63,6 @@ final class _LessonExerciseInputState() extends State<LessonExerciseInput> {
   bool _micPermissionDenied = false;
   bool _micPermissionPermanentlyDenied = false;
   double? _playingRate;
-  double? _neuralDownloadProgress;
   String? _ttsErrorMessage;
   bool _isAudioTextRevealed = false;
   int _playGeneration = 0;
@@ -120,7 +119,6 @@ final class _LessonExerciseInputState() extends State<LessonExerciseInput> {
     _micPermissionDenied = false;
     _micPermissionPermanentlyDenied = false;
     _playingRate = null;
-    _neuralDownloadProgress = null;
     _ttsErrorMessage = null;
     _isAudioTextRevealed = false;
     if (widget.exercise.type == ExerciseType.speaking) {
@@ -574,7 +572,6 @@ final class _LessonExerciseInputState() extends State<LessonExerciseInput> {
     final speakableText = _resolveListeningText(exercise);
     final isDictation = isListeningDictationExercise(exercise);
     final isTranslationListening = isListeningTranslationExercise(exercise);
-    final downloadProgress = _neuralDownloadProgress;
     final ttsError = _ttsErrorMessage;
     final skipCallback = widget.onSkipExerciseType;
 
@@ -607,22 +604,6 @@ final class _LessonExerciseInputState() extends State<LessonExerciseInput> {
                   _playListeningAudio(speakableText, rate: 0.6),
                 ),
               ),
-              if (downloadProgress != null) ...[
-                const SizedBox(height: 10),
-                EditorialProgressBar(
-                  progress: downloadProgress,
-                  cluster: SemanticCluster.mint,
-                  height: 3.5,
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  l10n.ttsModelDownloading((downloadProgress * 100).round()),
-                  textAlign: TextAlign.center,
-                  style: AppTypography.tabular(AppTypography.meta).copyWith(
-                    color: SemanticCluster.mint.accent,
-                  ),
-                ),
-              ],
               if (ttsError != null) ...[
                 const SizedBox(height: 10),
                 Text(
@@ -718,42 +699,22 @@ final class _LessonExerciseInputState() extends State<LessonExerciseInput> {
       });
     }
     try {
-      final synth = widget.speechSynthesizer;
-      if (synth is MultiEngineSpeechSynthesizer) {
-        await synth.speakWithEngine(
-          text,
-          engine: TtsEngineKind.neural,
-          rate: rate,
-          onDownloadProgress: (progress) {
-            if (!mounted || generation != _playGeneration) {
-              return;
-            }
-            setState(() {
-              _neuralDownloadProgress = progress >= 1.0 ? null : progress;
-            });
-          },
-        );
-      } else {
-        await synth.speak(text, rate: rate);
-      }
+      await widget.speechSynthesizer.speak(text, rate: rate);
     } on TtsEngineException {
       if (mounted && generation == _playGeneration) {
         setState(() {
-          _neuralDownloadProgress = null;
           _ttsErrorMessage = context.l10n.ttsModelUnavailable;
         });
       }
     } on Exception {
       if (mounted && generation == _playGeneration) {
         setState(() {
-          _neuralDownloadProgress = null;
           _ttsErrorMessage = context.l10n.ttsModelUnavailable;
         });
       }
     } catch (_) {
       if (mounted && generation == _playGeneration) {
         setState(() {
-          _neuralDownloadProgress = null;
           _ttsErrorMessage = context.l10n.ttsModelUnavailable;
         });
       }
@@ -761,7 +722,6 @@ final class _LessonExerciseInputState() extends State<LessonExerciseInput> {
       if (mounted && generation == _playGeneration) {
         setState(() {
           _playingRate = null;
-          _neuralDownloadProgress = null;
         });
       }
     }

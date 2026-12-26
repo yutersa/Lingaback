@@ -167,7 +167,10 @@ final class AppRouter({
                     unawaited(cubit.load());
                     return cubit;
                   },
-                  child: const VocabPage(),
+                  child: VocabPage(
+                    speechSynthesizer:
+                        _speechSynthesizer ?? context.read<SpeechSynthesizer>(),
+                  ),
                 ),
               ),
             ],
@@ -283,7 +286,11 @@ final class AppRouter({
             unawaited(cubit.load());
             return cubit;
           },
-          child: VocabReviewPage(guideStore: _vocabGuideStore),
+          child: VocabReviewPage(
+            guideStore: _vocabGuideStore,
+            speechSynthesizer:
+                _speechSynthesizer ?? context.read<SpeechSynthesizer>(),
+          ),
         ),
       ),
       GoRoute(

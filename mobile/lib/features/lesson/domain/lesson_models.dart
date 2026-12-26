@@ -161,6 +161,7 @@ final class const LessonEvaluationSnapshot({
   final String? messageKey,
   final String? expectedAnswer,
   final String? matchedAnswer,
+  final String? explanation,
   required final int xpAwarded,
   required final int eloDelta,
   required final LessonSessionSnapshot session,
@@ -200,6 +201,10 @@ final class const LessonEvaluationSnapshot({
         final String s when s.isNotEmpty => s,
         _ => null,
       };
+      final explanation = switch (json['explanation']) {
+        final String s when s.trim().isNotEmpty => s.trim(),
+        _ => null,
+      };
 
       return switch (LessonSessionSnapshot.fromJson(sessionMap)) {
         Ok(:final value) => Ok(
@@ -210,6 +215,7 @@ final class const LessonEvaluationSnapshot({
             messageKey: messageKey,
             expectedAnswer: expectedAnswer,
             matchedAnswer: matchedAnswer,
+            explanation: explanation,
             xpAwarded: xpAwarded < 0 ? 0 : xpAwarded,
             eloDelta: eloDelta,
             session: value,

@@ -719,6 +719,8 @@ final class const _LessonFeedbackBar({
     final cluster = isTypo
         ? SemanticCluster.amber
         : (isCorrect ? SemanticCluster.mint : SemanticCluster.coral);
+    final rawExplanation = evaluation?.explanation?.trim() ?? '';
+    final explanation = rawExplanation.isNotEmpty ? rawExplanation : null;
 
     return SafeArea(
       top: false,
@@ -753,6 +755,20 @@ final class const _LessonFeedbackBar({
                 Text(
                   subtitle,
                   style: AppTypography.body.copyWith(color: AppColors.inkSkip),
+                ),
+              ],
+              if (explanation != null) ...[
+                const SizedBox(height: 10),
+                const SizedBox(
+                  height: 1,
+                  child: ColoredBox(color: AppColors.borderGhost),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  explanation,
+                  style: AppTypography.body.copyWith(
+                    color: AppColors.inkSecondary,
+                  ),
                 ),
               ],
               const SizedBox(height: 16),

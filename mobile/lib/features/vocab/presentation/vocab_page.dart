@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:yazykoved_mobile/core/error/error_banner_presenter.dart';
 import 'package:yazykoved_mobile/core/l10n/l10n_extension.dart';
 import 'package:yazykoved_mobile/core/router/app_routes.dart';
+import 'package:yazykoved_mobile/core/speech/speech_synthesizer.dart';
 import 'package:yazykoved_mobile/core/theme/design_system.dart';
 import 'package:yazykoved_mobile/core/utils/ru_formatters.dart';
 import 'package:yazykoved_mobile/features/sync/presentation/sync_status_banner.dart';
@@ -14,13 +15,33 @@ import 'package:yazykoved_mobile/features/vocab/domain/vocab_models.dart';
 import 'package:yazykoved_mobile/features/vocab/presentation/vocab_cubit.dart';
 import 'package:yazykoved_mobile/features/vocab/presentation/vocab_state.dart';
 
-final class const VocabPage({super.key}) extends StatefulWidget {
+final class const VocabPage({
+  final SpeechSynthesizer? speechSynthesizer,
+  super.key,
+}) extends StatefulWidget {
   @override
   State<VocabPage> createState() => _VocabPageState();
 }
 
 final class _VocabPageState() extends State<VocabPage> {
   final Set<String> _expandedIds = <String>{};
+
+  @override
+  void dispose() {
+    final synth = widget.speechSynthesizer;
+    if (synth != null) {
+      unawaited(synth.stop());
+    }
+    super.dispose();
+  }
+
+  void _speakWord(String word) {
+    final synth = widget.speechSynthesizer;
+    if (synth == null) {
+      return;
+    }
+    unawaited(synth.speak(word));
+  }
 
   void _toggleExpanded(String itemId) {
     setState(() {
@@ -149,6 +170,9 @@ final class _VocabPageState() extends State<VocabPage> {
                                   nowUtc: loaded.nowUtc,
                                   expandedIds: _expandedIds,
                                   onToggleExpand: _toggleExpanded,
+                                  onSpeak: widget.speechSynthesizer != null
+                                      ? _speakWord
+                                      : null,
                                 ),
                         ),
                       ],
@@ -234,23 +258,30 @@ final class const _VocabList({
   required final DateTime nowUtc,
   required final Set<String> expandedIds,
   required final ValueChanged<String> onToggleExpand,
+  final ValueChanged<String>? onSpeak,
   super.key,
 }) extends StatelessWidget {
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      for (var i = 0; i < items.length; i++) ...[
-        _VocabItemCard(
-          item: items[i],
-          nowUtc: nowUtc,
-          isExpanded: expandedIds.contains(items[i].id),
-          onToggle: () => onToggleExpand(items[i].id),
-        ),
-        if (i < items.length - 1) const SizedBox(height: 10),
+  Widget build(BuildContext context) {
+    final speakCallback = onSpeak;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < items.length; i++) ...[
+          _VocabItemCard(
+            item: items[i],
+            nowUtc: nowUtc,
+            isExpanded: expandedIds.contains(items[i].id),
+            onToggle: () => onToggleExpand(items[i].id),
+            onSpeak: speakCallback != null
+                ? () => speakCallback(items[i].word)
+                : null,
+          ),
+          if (i < items.length - 1) const SizedBox(height: 10),
+        ],
       ],
-    ],
-  );
+    );
+  }
 }
 
 final class const _VocabItemCard({
@@ -258,6 +289,7 @@ final class const _VocabItemCard({
   required final DateTime nowUtc,
   required final bool isExpanded,
   required final VoidCallback onToggle,
+  final VoidCallback? onSpeak,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -344,8 +376,22 @@ final class const _VocabItemCard({
                           ],
                         ),
                       ),
-                      const SizedBox(width: 16),
-                      SemanticGlyph(cluster: cluster, shape: shape, size: 48),
+                      const SizedBox(width: 12),
+                      SemanticGlyph(
+                        cluster: cluster,
+                        shape: shape,
+                        size: onSpeak != null ? 40 : 48,
+                      ),
+                      if (onSpeak case final speakCallback?) ...[
+                        const SizedBox(width: 8),
+                        DarkUtilityIconButton(
+                          icon: AppIcons.speakerHigh,
+                          size: 36,
+                          tooltip: l10n.vocabSpeakTooltip,
+                          semanticsLabel: l10n.vocabSpeakTooltip,
+                          onPressed: speakCallback,
+                        ),
+                      ],
                       const SizedBox(width: 8),
                       AnimatedRotation(
                         turns: isExpanded ? 0.5 : 0,
