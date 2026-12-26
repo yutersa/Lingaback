@@ -1,0 +1,90 @@
+{
+  "seed": 42,
+  "total_examples": 2044,
+  "splits": {
+    "train": {
+      "count": 1644,
+      "unique_groups": 1008,
+      "with_tool_calls": 636,
+      "without_tool_calls": 1008,
+      "tool_counts": {
+        "log_grammar_hint": 69,
+        "save_vocab_word": 507,
+        "suggest_speaking_retry": 60
+      },
+      "by_track": {
+        "grammar_explainer": 138,
+        "vocab_coach": 894,
+        "reading_coach": 350,
+        "xr_scene_coach": 120,
+        "speaking_coach": 120,
+        "grammar_node_drill": 22
+      },
+      "by_cefr": {
+        "A1": 115,
+        "A2": 114,
+        "B1": 318,
+        "B2": 492,
+        "C1": 495,
+        "C2": 110
+      },
+      "sha256": "773d0d20c633871bc9f99480f52bb577dc2c4f39d79e6b39c669ea914a773732"
+    },
+    "val": {
+      "count": 200,
+      "unique_groups": 124,
+      "with_tool_calls": 73,
+      "without_tool_calls": 127,
+      "tool_counts": {
+        "log_grammar_hint": 5,
+        "save_vocab_word": 62,
+        "suggest_speaking_retry": 6
+      },
+      "by_track": {
+        "grammar_explainer": 16,
+        "vocab_coach": 112,
+        "reading_coach": 44,
+        "xr_scene_coach": 12,
+        "speaking_coach": 12,
+        "grammar_node_drill": 4
+      },
+      "by_cefr": {
+        "A1": 13,
+        "A2": 13,
+        "B1": 39,
+        "B2": 61,
+        "C1": 62,
+        "C2": 12
+      },
+      "sha256": "4e613955b37d1be743afb5bb8e2416099ea163666d182f0dd6709e76d1db38d1"
+    },
+    "eval": {
+      "count": 200,
+      "unique_groups": 124,
+      "with_tool_calls": 77,
+      "without_tool_calls": 123,
+      "tool_counts": {
+        "log_grammar_hint": 9,
+        "save_vocab_word": 62,
+        "suggest_speaking_retry": 6
+      },
+      "by_track": {
+        "grammar_explainer": 16,
+        "vocab_coach": 112,
+        "reading_coach": 44,
+        "xr_scene_coach": 12,
+        "speaking_coach": 12,
+        "grammar_node_drill": 4
+      },
+      "by_cefr": {
+        "A1": 13,
+        "A2": 13,
+        "B1": 39,
+        "B2": 61,
+        "C1": 62,
+        "C2": 12
+      },
+      "sha256": "c6471a3754987bb92938ff0071e6f8c9d186b4c88893782c43e991f58965aede"
+    }
+  }
+}

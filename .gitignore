@@ -18,3 +18,8 @@ mobile/android/key.properties
 mobile/android/local.properties
 *service-account*.json
 .agents/
+ml/xr_teacher/artifacts/
+ml/xr_teacher/outputs/
+*.litertlm
+*.gguf
+*.safetensors

@@ -1,0 +1,13 @@
+[tool.ruff]
+target-version = "py315"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "ASYNC", "S", "SIM", "UP", "RUF", "FA", "TID", "C90"]
+ignore = ["RUF001"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S603"]
