@@ -99,10 +99,15 @@ EXPECTED_SQLITE_INDEXES: Final[frozenset[str]] = frozenset(
     {
         "idx_local_vocab_due",
         "idx_local_vocab_leech",
+        "idx_local_vocab_user_lower_word",
+        "idx_local_vocab_sync_status",
         "idx_local_mastery_user",
         "idx_cached_exercises_type_elo",
         "idx_local_lessons_user_state",
+        "idx_local_lessons_user_started",
+        "idx_cached_quests_user_expires",
         "idx_outbox_pending_schedule",
+        "idx_cached_reading_passages_level",
         "idx_cached_reading_groups_passage",
         "idx_cached_reading_questions_group",
     }

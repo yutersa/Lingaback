@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "dataset_version": "1.0.0",
+  "dataset_version": "2.0.0",
   "source_notes": {
     "included_sources": [
       "contracts/schema_yazykoved.sql:552-926",
@@ -15,7 +15,11 @@
       "reading/reading_08.json",
       "reading/reading_09.json",
       "reading/reading_10.json",
-      "generated_tests/reading/reading_14.json"
+      "generated_tests/reading/reading_14.json",
+      "content_v2",
+      "adapted_a1",
+      "adapted_a2",
+      "adapted_b1"
     ],
     "excluded_sources": [
       "writing/writing_01..10.json",
@@ -58,7 +62,11 @@
       "past_perfect",
       "conditionals_first",
       "conditionals_second",
-      "passive_voice"
+      "passive_voice",
+      "mixed_conditionals",
+      "participle_clauses",
+      "inversion_emphasis",
+      "cleft_sentences"
     ],
     "session_modes": [
       "micro_lesson",
@@ -67,11 +75,11 @@
     ]
   },
   "counts": {
-    "micro_exercises": 106,
+    "micro_exercises": 666,
     "micro_shards": 30,
-    "reading_passages": 33,
-    "reading_groups": 100,
-    "reading_questions": 438,
+    "reading_passages": 42,
+    "reading_groups": 118,
+    "reading_questions": 492,
     "reading_questions_media_unavailable": 7,
     "presets": 7
   },
@@ -86,246 +94,327 @@
     "micro": [
       {
         "path": "micro/daily/A1.json",
-        "sha256": "112dd9c78a953c289a2fb8d5c816791d0639e0df2ef788bab0b38af0089364d3",
-        "bytes": 7240,
-        "item_count": 7,
+        "sha256": "8a601a4e2c94409b7052b174ee25272f616ca3b49e789f78f6ec84efa005bb8f",
+        "bytes": 23601,
+        "item_count": 21,
         "interest_code": "daily",
         "cefr_level": "A1"
       },
       {
         "path": "micro/daily/A2.json",
-        "sha256": "e4d73ac15c48a1a1f7c79ed4bb91b505c2eef80d79a3f04a6314b452a2b3e1ca",
-        "bytes": 2114,
-        "item_count": 2,
+        "sha256": "2089f8faf87c68b25671f3a7a7b410cd0ee2ec93245cdc460335c948cedfe8fc",
+        "bytes": 24032,
+        "item_count": 21,
         "interest_code": "daily",
         "cefr_level": "A2"
       },
       {
         "path": "micro/daily/B1.json",
-        "sha256": "d44206ee828e167a1d373537d1936ad5076fb8a63f18b58bd6c831270234065a",
-        "bytes": 3305,
-        "item_count": 3,
+        "sha256": "e34086b905fb0f08f10545f536d5b70cbb8de9bc79fe3f0be6b158ce3751a4ad",
+        "bytes": 24748,
+        "item_count": 21,
         "interest_code": "daily",
         "cefr_level": "B1"
       },
       {
         "path": "micro/daily/B2.json",
-        "sha256": "5f4c8420513bd76a651df6ce5b8d12f4e65e6657bb4cfd349a369ed7aee1896b",
-        "bytes": 3682,
-        "item_count": 3,
+        "sha256": "71ac073154ab803da14b9ba0379f1eb5d6de524d923a1cf3e2b0560d9d957d2b",
+        "bytes": 25630,
+        "item_count": 21,
         "interest_code": "daily",
         "cefr_level": "B2"
       },
       {
         "path": "micro/daily/C1.json",
-        "sha256": "b7685df45a2d816a136191fd9c5030392172b75536febeea7d5b5e2709008c9f",
-        "bytes": 4819,
-        "item_count": 4,
+        "sha256": "e7ec7414c34d9abb19027741cd0e0c6fe81c6a4b7d419d33d9667340fb71000b",
+        "bytes": 27084,
+        "item_count": 21,
         "interest_code": "daily",
         "cefr_level": "C1"
       },
       {
         "path": "micro/daily/C2.json",
-        "sha256": "f3ab1c1589a68071ec12f241978d9fd8f2ccb5803e59a0f5414e600fe8e16d1e",
-        "bytes": 2715,
-        "item_count": 2,
+        "sha256": "711b4956a471737257de429a270597c9e94599d4f8d75b569aebd17a668c9da4",
+        "bytes": 26722,
+        "item_count": 21,
         "interest_code": "daily",
         "cefr_level": "C2"
       },
       {
         "path": "micro/travel/A1.json",
-        "sha256": "a79ccd2394a0c4aa2f7ab58417bf0270f537073f6b87248908e1f3e7cc49afbc",
-        "bytes": 5997,
-        "item_count": 6,
+        "sha256": "dd8493ee0d0308f32f95c39535363531dd1867629a6bb1766e42bf4d71df257c",
+        "bytes": 24017,
+        "item_count": 21,
         "interest_code": "travel",
         "cefr_level": "A1"
       },
       {
         "path": "micro/travel/A2.json",
-        "sha256": "a2adb96d42d892ffcb6181dba444e96c360dcbdc71afd8b23d6ca131962ea4cf",
-        "bytes": 3095,
-        "item_count": 3,
+        "sha256": "bf09c96eecb08fe88b0aa94981a2c39007e057b3b7617ec4d3a70f6bff380ede",
+        "bytes": 24350,
+        "item_count": 21,
         "interest_code": "travel",
         "cefr_level": "A2"
       },
       {
         "path": "micro/travel/B1.json",
-        "sha256": "5003af2644cc457604044a8d1ab12d2f6b134e20463dc61e9b2e8679aed763d2",
-        "bytes": 4521,
-        "item_count": 4,
+        "sha256": "47c4cfbf3aaced663a3c36602e06ac6969b12b6d5da246cac3233b646c55b83c",
+        "bytes": 25123,
+        "item_count": 21,
         "interest_code": "travel",
         "cefr_level": "B1"
       },
       {
         "path": "micro/travel/B2.json",
-        "sha256": "734cffbbb8ea00035ec2525d0adb7f23eb4cb2156559157f77e8915b0c7b7e43",
-        "bytes": 3516,
-        "item_count": 3,
+        "sha256": "ec5f315e9ce3bb19d1d1f2fe6251849ef2c1ce7b711654e2274908c5d0d1d380",
+        "bytes": 26028,
+        "item_count": 21,
         "interest_code": "travel",
         "cefr_level": "B2"
       },
       {
         "path": "micro/travel/C1.json",
-        "sha256": "e88da734605891a2b19efa4ff751a233320f6cb40110be4ffdb62b2ae49c4472",
-        "bytes": 3662,
-        "item_count": 3,
+        "sha256": "ddfd49bb60eb22f7b902afefe9ce141f83ce590eaae820eb80152bb1c190dcd2",
+        "bytes": 27150,
+        "item_count": 21,
         "interest_code": "travel",
         "cefr_level": "C1"
       },
       {
         "path": "micro/travel/C2.json",
-        "sha256": "9354df0efe7620452b0c09310a7e2f93d49909c17b4448f735027036346b138b",
-        "bytes": 3575,
-        "item_count": 3,
+        "sha256": "46bc1c8f57a9e648fa3697d83dd287de49345d886ad6392e1df761fde40b53e4",
+        "bytes": 27259,
+        "item_count": 21,
         "interest_code": "travel",
         "cefr_level": "C2"
       },
       {
         "path": "micro/business/A1.json",
-        "sha256": "5090e5d2732af94f3c6a90d0c25869a6c45eebeb0436260f79586da113b09c4a",
-        "bytes": 2092,
-        "item_count": 2,
+        "sha256": "87c0d00ec1987bc7a5ee7eaa41a97b384b99137faf7755f32d5a46b98d7ca9a2",
+        "bytes": 23953,
+        "item_count": 21,
         "interest_code": "business",
         "cefr_level": "A1"
       },
       {
         "path": "micro/business/A2.json",
-        "sha256": "86f6fb6617a693da19928ab41a1997bab75dc3590241e21d3a4a0e5087ebb97c",
-        "bytes": 5222,
-        "item_count": 5,
+        "sha256": "a9fa2f7720e996a2ea42b4d137323dffed9fdeb2a7ad1028ffe29c838ff8d3dd",
+        "bytes": 24126,
+        "item_count": 21,
         "interest_code": "business",
         "cefr_level": "A2"
       },
       {
         "path": "micro/business/B1.json",
-        "sha256": "98bff2da39d247ce877e933b15453ee58e6b3c929f5f0c8e8452d8cafd4896a9",
-        "bytes": 3374,
-        "item_count": 3,
+        "sha256": "2ad3adc488b6add748710d2746b83b88044aa3f760e74fe2032637bf4c813609",
+        "bytes": 25862,
+        "item_count": 21,
         "interest_code": "business",
         "cefr_level": "B1"
       },
       {
         "path": "micro/business/B2.json",
-        "sha256": "c8a0ec4411a651cc1bbafd20d55dbfdf96acae59ab679ce465428d9a58e6d567",
-        "bytes": 5903,
-        "item_count": 5,
+        "sha256": "5a89a7567fd6d0e5e231576cd1710d574e2c4e1299528935bb3e9e5cdcde2950",
+        "bytes": 26054,
+        "item_count": 21,
         "interest_code": "business",
         "cefr_level": "B2"
       },
       {
         "path": "micro/business/C1.json",
-        "sha256": "06b493286f7a0b8a87a43fd76ff021311ed367e0c63d1a6c50d2c721faa23746",
-        "bytes": 3675,
-        "item_count": 3,
+        "sha256": "be556f42d9a7d1b50579ad2fa430d73a4f84ef91bf367aed62335be97299d16a",
+        "bytes": 27752,
+        "item_count": 21,
         "interest_code": "business",
         "cefr_level": "C1"
       },
       {
         "path": "micro/business/C2.json",
-        "sha256": "8c641c70f7611406632ad564c554b7cc95e449473efec372a623036d9eacb0df",
-        "bytes": 3679,
-        "item_count": 3,
+        "sha256": "3263e83cf94442be4c89528f5950786636a1309261f97343beb7900076c44967",
+        "bytes": 27343,
+        "item_count": 21,
         "interest_code": "business",
         "cefr_level": "C2"
       },
       {
         "path": "micro/culture/A1.json",
-        "sha256": "1a16e9aaf3c2b921b3b54d3ae2f5434ea0411c6e8ad0b200521cd15f488f81a5",
-        "bytes": 2171,
-        "item_count": 2,
+        "sha256": "6fdd59d37a01dfdc4acaf4808e9d324b34c298adb8e6204c92d7156255822123",
+        "bytes": 26034,
+        "item_count": 24,
         "interest_code": "culture",
         "cefr_level": "A1"
       },
       {
         "path": "micro/culture/A2.json",
-        "sha256": "c052344e5b24c954a472f1c86f5ead707e84fd7076ed393db20834ee68c19b21",
-        "bytes": 4204,
-        "item_count": 4,
+        "sha256": "b69cfcccb9e8083773a632d5c3dd02f78588149d76038541a652ffc14db9d97d",
+        "bytes": 26912,
+        "item_count": 24,
         "interest_code": "culture",
         "cefr_level": "A2"
       },
       {
         "path": "micro/culture/B1.json",
-        "sha256": "c212efb1e5edba9421d1ceb7c86b21fe55ce8e496a8c1f9a6a8ab91b2a6d7804",
-        "bytes": 3310,
-        "item_count": 3,
+        "sha256": "7e2dd62c30109137e6fe7714dfa7cf964fb109ff88950fa01df7247402ada439",
+        "bytes": 27607,
+        "item_count": 24,
         "interest_code": "culture",
         "cefr_level": "B1"
       },
       {
         "path": "micro/culture/B2.json",
-        "sha256": "58f0e3f0c23f4f635c1d75f34e34ec09ddd8ec8c9ea434cc2ea5c0c60b53a839",
-        "bytes": 4740,
-        "item_count": 4,
+        "sha256": "f1ee7f8c42ebb47f927354e5cac2a9e6e440891e2dca4bf29c21b308c58ce7da",
+        "bytes": 28660,
+        "item_count": 24,
         "interest_code": "culture",
         "cefr_level": "B2"
       },
       {
         "path": "micro/culture/C1.json",
-        "sha256": "ffb3333f6195a9dc34fd5bcf7f9ce232a249c0b32ddf2395ef8d5aec03e4a56d",
-        "bytes": 4613,
-        "item_count": 4,
+        "sha256": "9c8d620334c25f95055a8361782a4759b75a4c0978626485e61fecb7363090f9",
+        "bytes": 29399,
+        "item_count": 24,
         "interest_code": "culture",
         "cefr_level": "C1"
       },
       {
         "path": "micro/culture/C2.json",
-        "sha256": "4565e227517f081d0c41f8beb16d2e7b95c19a921eaa0e10959fd1a487cbf999",
-        "bytes": 4743,
-        "item_count": 4,
+        "sha256": "7a51f5fcef2e4b141f174b7b9f16f0cebb7262cb1f7d13c572fced1c0551fbde",
+        "bytes": 28755,
+        "item_count": 24,
         "interest_code": "culture",
         "cefr_level": "C2"
       },
       {
         "path": "micro/science/A1.json",
-        "sha256": "25ceafa2fb218cc41a6faa6c339a7192831d7863a4074264ec4c7f8450dd5979",
-        "bytes": 2213,
-        "item_count": 2,
+        "sha256": "e151efdae3a50873e5e2394fafce8369056a94195692acad89613ffabd9c7a3d",
+        "bytes": 26049,
+        "item_count": 24,
         "interest_code": "science",
         "cefr_level": "A1"
       },
       {
         "path": "micro/science/A2.json",
-        "sha256": "f34285780cf4b9f17f5f8a4fab46830a309eac1dc1106611d82b60c85a9e5c51",
-        "bytes": 2212,
-        "item_count": 2,
+        "sha256": "0042f6b95858f9c9745e177bb1a37f8576f36d6228af7bc024ead1614c95f0e3",
+        "bytes": 26962,
+        "item_count": 24,
         "interest_code": "science",
         "cefr_level": "A2"
       },
       {
         "path": "micro/science/B1.json",
-        "sha256": "1c3539edb3a71eec7e1b589e9f3bd8e871f1448b237d852d4a77399274b799eb",
-        "bytes": 3440,
-        "item_count": 3,
+        "sha256": "e84f34a99c956f599e8ffcc4eb16d63569120bbac7ae7d3f32c53ae6f8b46dd1",
+        "bytes": 27964,
+        "item_count": 24,
         "interest_code": "science",
         "cefr_level": "B1"
       },
       {
         "path": "micro/science/B2.json",
-        "sha256": "d499ccce1f443a392bec741caa446bab629231dc64acbf11fb43e049b17cd535",
-        "bytes": 6862,
-        "item_count": 6,
+        "sha256": "0def789b8779436aee63d88faf5be9ea327d137857075058112168fbb889fdf7",
+        "bytes": 28763,
+        "item_count": 24,
         "interest_code": "science",
         "cefr_level": "B2"
       },
       {
         "path": "micro/science/C1.json",
-        "sha256": "d86332b69c2417ff29e8357a6b600bf260d43b5d40260055d94aea82d5692a28",
-        "bytes": 4678,
-        "item_count": 4,
+        "sha256": "fa359df3fc71d8f7210cfb2ac439bc455c294aedbd1723519fde5a3d1a27591f",
+        "bytes": 29870,
+        "item_count": 24,
         "interest_code": "science",
         "cefr_level": "C1"
       },
       {
         "path": "micro/science/C2.json",
-        "sha256": "5fa53ca2e1bc6e7d8f0afdfe612ec4779fa2ded6a309de85ba6f68bda0192568",
-        "bytes": 4847,
-        "item_count": 4,
+        "sha256": "167062cf2470b06c5d14be79e64170a248bb67f78cc8ff5a52f3c7ddcfdc82c9",
+        "bytes": 30009,
+        "item_count": 24,
         "interest_code": "science",
         "cefr_level": "C2"
       }
     ],
     "reading_passages": [
+      {
+        "path": "reading/passages/a1_p1.json",
+        "id": "a1_p1",
+        "sha256": "a7d9d0ff87fcba14d265d5945ee6ed1a56f46aaa5d9792f3e66e6aa944f0e514",
+        "bytes": 2127,
+        "primary_interest": "daily",
+        "cefr_level": "A1",
+        "question_count": 6
+      },
+      {
+        "path": "reading/passages/a1_p2.json",
+        "id": "a1_p2",
+        "sha256": "52629b6a0847a247c0f70976403fa86bd3ac40859c680fa101b03b4f2cca8914",
+        "bytes": 2300,
+        "primary_interest": "travel",
+        "cefr_level": "A1",
+        "question_count": 6
+      },
+      {
+        "path": "reading/passages/a1_p3.json",
+        "id": "a1_p3",
+        "sha256": "ca417c1469bc1b664b73e3d890f3a0830a54712f05097f56b9a68f036c5e7b7f",
+        "bytes": 2368,
+        "primary_interest": "business",
+        "cefr_level": "A1",
+        "question_count": 6
+      },
+      {
+        "path": "reading/passages/a2_p1.json",
+        "id": "a2_p1",
+        "sha256": "ef239ac1241a8d238888aa2c76471d4f07f37ee91d906a7690d4e2a8216f90c7",
+        "bytes": 3275,
+        "primary_interest": "culture",
+        "cefr_level": "A2",
+        "question_count": 6
+      },
+      {
+        "path": "reading/passages/a2_p2.json",
+        "id": "a2_p2",
+        "sha256": "49e5724168825eaa2b9263fc8defaf1c4d9a1c35012fa347239e73290313aa93",
+        "bytes": 3241,
+        "primary_interest": "science",
+        "cefr_level": "A2",
+        "question_count": 6
+      },
+      {
+        "path": "reading/passages/a2_p3.json",
+        "id": "a2_p3",
+        "sha256": "b47eebf7ab262401d24986a59ce7e48f26c75c7629e950bda3fc43b1fc26491f",
+        "bytes": 3251,
+        "primary_interest": "travel",
+        "cefr_level": "A2",
+        "question_count": 6
+      },
+      {
+        "path": "reading/passages/b1_p1.json",
+        "id": "b1_p1",
+        "sha256": "1f3f363a1c5938869ade8b24ee6e5f89c7a9fbd03af20f08266834a90a695983",
+        "bytes": 4772,
+        "primary_interest": "business",
+        "cefr_level": "B1",
+        "question_count": 6
+      },
+      {
+        "path": "reading/passages/b1_p2.json",
+        "id": "b1_p2",
+        "sha256": "03bf2b8a904a43353955df4366299b2823b555bce962e14860ac69061a927254",
+        "bytes": 4401,
+        "primary_interest": "science",
+        "cefr_level": "B1",
+        "question_count": 6
+      },
+      {
+        "path": "reading/passages/b1_p3.json",
+        "id": "b1_p3",
+        "sha256": "7485529fbfeb30dc4cd21cb4a81723ad66e025395c8d55be967716e328885984",
+        "bytes": 4716,
+        "primary_interest": "culture",
+        "cefr_level": "B1",
+        "question_count": 6
+      },
       {
         "path": "reading/passages/r01_p1.json",
         "id": "r01_p1",
@@ -356,8 +445,8 @@
       {
         "path": "reading/passages/r02_p1.json",
         "id": "r02_p1",
-        "sha256": "ad9edccb7dc71e32bfa6d78a16d6d5577ea61d6260acfd00b88790cbbee72bfd",
-        "bytes": 12644,
+        "sha256": "067ae173c63d85523dc94ca5620737becad2cf36b3a09db05ab30a787beb184d",
+        "bytes": 12288,
         "primary_interest": "science",
         "cefr_level": "C1",
         "question_count": 12
@@ -365,8 +454,8 @@
       {
         "path": "reading/passages/r02_p2.json",
         "id": "r02_p2",
-        "sha256": "08ee2dd954f28ceb4c1372eafad5cff7da54b145b499796da35a356728ae1ef5",
-        "bytes": 10625,
+        "sha256": "0bc3c4ae7f26e6f8ce33a30449ad2747e1477ca511bb0b563ade305cbfc7ef47",
+        "bytes": 10325,
         "primary_interest": "science",
         "cefr_level": "B2",
         "question_count": 15
@@ -374,8 +463,8 @@
       {
         "path": "reading/passages/r02_p3.json",
         "id": "r02_p3",
-        "sha256": "542108d9fbb375509e05bee3f0a11aa5f1ea6e33602092469b12f3ebdcf743ae",
-        "bytes": 12308,
+        "sha256": "5bc269c0064fb7810addc569ebea62ec192c3436b938f09358dff8b5bd60d7ff",
+        "bytes": 10737,
         "primary_interest": "travel",
         "cefr_level": "C1",
         "question_count": 14
@@ -383,8 +472,8 @@
       {
         "path": "reading/passages/r03_p1.json",
         "id": "r03_p1",
-        "sha256": "853f36528ec4b2b339a8f55708884110f72c215f2675aee2a54718820f21108b",
-        "bytes": 8380,
+        "sha256": "1d91e67ad078e54bf5c52ba7735d8b9983b36eb56594cc7d9cdfa1c73b9fcfb7",
+        "bytes": 8221,
         "primary_interest": "culture",
         "cefr_level": "C1",
         "question_count": 12
@@ -392,8 +481,8 @@
       {
         "path": "reading/passages/r03_p2.json",
         "id": "r03_p2",
-        "sha256": "e5fd1cf78d1994eabf369b1bcc0ef381bb103f1011c0727012aed2a2f36c9802",
-        "bytes": 11718,
+        "sha256": "d4ead3800d979876fa6c6afecd141aec791bb83bf9754cb0d26ddb00980aaa83",
+        "bytes": 11453,
         "primary_interest": "travel",
         "cefr_level": "B2",
         "question_count": 14
@@ -401,8 +490,8 @@
       {
         "path": "reading/passages/r03_p3.json",
         "id": "r03_p3",
-        "sha256": "b1fdd3f2be96fbb0d06f4ef358db4f8ce0e937027cce0bd175261d8cfd8df27e",
-        "bytes": 10720,
+        "sha256": "428eb5a33b7ef8ff418e6c01aa9fec96f31bd92ee450fab269ed5fa8055d90ca",
+        "bytes": 10423,
         "primary_interest": "business",
         "cefr_level": "C1",
         "question_count": 12
@@ -410,8 +499,8 @@
       {
         "path": "reading/passages/r04_p1.json",
         "id": "r04_p1",
-        "sha256": "1bc174b0c8384a752766f5a66038c51a7d48810c1138dee9f10ee95c645c5a96",
-        "bytes": 10290,
+        "sha256": "4efcdb840351c52809546c4cb8e02256b230b4b2171d51c5c8d3c265fac3b68b",
+        "bytes": 10070,
         "primary_interest": "culture",
         "cefr_level": "B2",
         "question_count": 13
@@ -419,8 +508,8 @@
       {
         "path": "reading/passages/r04_p2.json",
         "id": "r04_p2",
-        "sha256": "296d50733fb4a9168b336f1cdaf542fdb98fd0cbcbda115a71da40d12216fb6c",
-        "bytes": 8784,
+        "sha256": "ac9794f2a7d197d2c5f7f6411fde9db5c01de6fd250f2487ec2ecb31d3ea7e23",
+        "bytes": 8401,
         "primary_interest": "business",
         "cefr_level": "B2",
         "question_count": 14
@@ -428,8 +517,8 @@
       {
         "path": "reading/passages/r04_p3.json",
         "id": "r04_p3",
-        "sha256": "6f8e0ea3510d8ee01d0491c46e537dd63b915ccb3f00c6b55bf690859101c719",
-        "bytes": 7271,
+        "sha256": "f5927d66bab440bee79f4478162b3af2897a59239f023f750548faff5e45b77b",
+        "bytes": 4706,
         "primary_interest": "science",
         "cefr_level": "C1",
         "question_count": 12
@@ -437,8 +526,8 @@
       {
         "path": "reading/passages/r05_p1.json",
         "id": "r05_p1",
-        "sha256": "26733396061c100de6b5e0d1d8f22aea21dae30af27e6533c3f646f254884a20",
-        "bytes": 13816,
+        "sha256": "138245458751359c5768707df0d34371c862db9c1f9b874f2ce67ccb30498c22",
+        "bytes": 12842,
         "primary_interest": "science",
         "cefr_level": "C1",
         "question_count": 14
@@ -446,8 +535,8 @@
       {
         "path": "reading/passages/r05_p2.json",
         "id": "r05_p2",
-        "sha256": "fef27931bf1a8a1f70e4e6d8e29aeb53d4b200e01d64b93779e255b5d18921eb",
-        "bytes": 10787,
+        "sha256": "671e69bb9f9654a3a860911b567dd8fc4ed2cf7d497d3e56514f0c36a5a28d63",
+        "bytes": 10598,
         "primary_interest": "daily",
         "cefr_level": "B2",
         "question_count": 14
@@ -455,8 +544,8 @@
       {
         "path": "reading/passages/r05_p3.json",
         "id": "r05_p3",
-        "sha256": "276e8c4d6ee46566f1251dc04a7843ddc04e5e0a3bee6890461794508002040e",
-        "bytes": 10480,
+        "sha256": "fe2b9c250dcbc880c6c0e4a63f9bf418ff1ab1ed14f1470e55de95ce45757466",
+        "bytes": 9369,
         "primary_interest": "science",
         "cefr_level": "C1",
         "question_count": 12
@@ -464,8 +553,8 @@
       {
         "path": "reading/passages/r06_p1.json",
         "id": "r06_p1",
-        "sha256": "2d738d22d455e04c6a1df5feab60e4fdda951f91e713607b8f4040136144610c",
-        "bytes": 10990,
+        "sha256": "4d922cc65e32cf4fd345ec7a888ddc5b8314da25bfff11d2596d023254785138",
+        "bytes": 10747,
         "primary_interest": "science",
         "cefr_level": "B2",
         "question_count": 13
@@ -473,8 +562,8 @@
       {
         "path": "reading/passages/r06_p2.json",
         "id": "r06_p2",
-        "sha256": "f9e65776dabb62e538df40ce8b9e85f1eea69f33c37495b2e756eb3f3dfa803f",
-        "bytes": 15630,
+        "sha256": "ed968c723b713563b7c9b8f4003e0b654ce99355f776d825c49e344f8e2dff9c",
+        "bytes": 14553,
         "primary_interest": "business",
         "cefr_level": "C1",
         "question_count": 15
@@ -482,8 +571,8 @@
       {
         "path": "reading/passages/r06_p3.json",
         "id": "r06_p3",
-        "sha256": "304736a698cfa33ba2af0082471a1ea7085ef486bacfa2d483f4facbcd307d4e",
-        "bytes": 11976,
+        "sha256": "cf7e5c0734a93ba9cc7399f91b8d6da1f08668c1b10b63de59a428a590fe032f",
+        "bytes": 11811,
         "primary_interest": "business",
         "cefr_level": "C1",
         "question_count": 12
@@ -491,8 +580,8 @@
       {
         "path": "reading/passages/r07_p1.json",
         "id": "r07_p1",
-        "sha256": "53d7823df95f620fd2f702cc127e3d46f845bb06f03af3efb3e9d8e8fa597e60",
-        "bytes": 11364,
+        "sha256": "48ce1cd8a009c6829d737fae151c8d247f5b0d42fca7ab64e7a36fc702af9e72",
+        "bytes": 11042,
         "primary_interest": "culture",
         "cefr_level": "C1",
         "question_count": 12
@@ -500,8 +589,8 @@
       {
         "path": "reading/passages/r07_p2.json",
         "id": "r07_p2",
-        "sha256": "b17cd72cab70f7e9a7bc0b921495cda865e1f8f520ecbc731722203b1fe13461",
-        "bytes": 11405,
+        "sha256": "8fd44b2b45edb6d5a090728f5ca06e016fba4e899da99adc415f94b19b198b2a",
+        "bytes": 10467,
         "primary_interest": "culture",
         "cefr_level": "C1",
         "question_count": 13
@@ -509,8 +598,8 @@
       {
         "path": "reading/passages/r07_p3.json",
         "id": "r07_p3",
-        "sha256": "5c2a3ba6b70a8a0fc8e6bc5ba84b86fb892ff451d1c5a1a6924481bdd0bb92c2",
-        "bytes": 11649,
+        "sha256": "c0209d6b677dcb184dc4bdda71b74ed06174de0f09f45b68b0552bf35767d081",
+        "bytes": 11412,
         "primary_interest": "daily",
         "cefr_level": "C1",
         "question_count": 15
@@ -518,8 +607,8 @@
       {
         "path": "reading/passages/r08_p1.json",
         "id": "r08_p1",
-        "sha256": "8660d1944139f4d6c1a78f99ceaaa1736ed30fa02a64a0c2caf6525e69d628d5",
-        "bytes": 11794,
+        "sha256": "1d520752d455850ad405b5e924cfa465f0a7e781a961acc5c8581cf0c951cf98",
+        "bytes": 11612,
         "primary_interest": "science",
         "cefr_level": "C1",
         "question_count": 13
@@ -527,8 +616,8 @@
       {
         "path": "reading/passages/r08_p2.json",
         "id": "r08_p2",
-        "sha256": "093d9e2da674c6e78dfce9c5dc2fdbb4d3f3fe7ee2c9c8699a62353131c0050a",
-        "bytes": 11364,
+        "sha256": "98fdaf06e67f006b200cce8503ae94beb13ce679f59768c0c24e875c0fb6a302",
+        "bytes": 11056,
         "primary_interest": "culture",
         "cefr_level": "C1",
         "question_count": 14
@@ -536,8 +625,8 @@
       {
         "path": "reading/passages/r08_p3.json",
         "id": "r08_p3",
-        "sha256": "cc90238304f8fda43ae893485c85cb58280bce65dcc0a34a99d234ec94e5448d",
-        "bytes": 13395,
+        "sha256": "ef87df470b81011b6cea331e975b3b506480531e66014ab4f972ffbf17f3bb09",
+        "bytes": 13203,
         "primary_interest": "business",
         "cefr_level": "C1",
         "question_count": 13
@@ -625,6 +714,186 @@
       }
     ],
     "reading_groups": [
+      {
+        "path": "reading/groups/a1_p1_g01.json",
+        "id": "a1_p1_g01",
+        "passage_id": "a1_p1",
+        "sha256": "357afbc36a428554f67485584e5473b4730b385850d2a590cd09f21c889fbb0e",
+        "bytes": 2354,
+        "question_type": "true_false_not_given",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/a1_p1_g02.json",
+        "id": "a1_p1_g02",
+        "passage_id": "a1_p1",
+        "sha256": "e0030f97099d8baf8bfa0bc10f6984de6e4852efdc0eb4c5e358bc90333d37b6",
+        "bytes": 2701,
+        "question_type": "multiple_choice",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/a1_p2_g01.json",
+        "id": "a1_p2_g01",
+        "passage_id": "a1_p2",
+        "sha256": "6b842c2dded438f1b490b9bce5131262adffd67e27791ac0e9d8cc84033ae66b",
+        "bytes": 2383,
+        "question_type": "true_false_not_given",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/a1_p2_g02.json",
+        "id": "a1_p2_g02",
+        "passage_id": "a1_p2",
+        "sha256": "b1ed734c480c18eeeeab2a1c076dfac0fd8b669144fd11a5e2dd2924cbb7a426",
+        "bytes": 2748,
+        "question_type": "multiple_choice",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/a1_p3_g01.json",
+        "id": "a1_p3_g01",
+        "passage_id": "a1_p3",
+        "sha256": "e4a6338912c468a86e63aacbbcb3257c8bb74d1a2232d38d4a48e08b4afb77f0",
+        "bytes": 2382,
+        "question_type": "true_false_not_given",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/a1_p3_g02.json",
+        "id": "a1_p3_g02",
+        "passage_id": "a1_p3",
+        "sha256": "6940a105f64db7d2e56d671cc39cd2679ff783f5c92f614c376030c08543b90e",
+        "bytes": 2805,
+        "question_type": "summary_completion",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/a2_p1_g01.json",
+        "id": "a2_p1_g01",
+        "passage_id": "a2_p1",
+        "sha256": "7b730a6fec2fa74010a4b6caf14d6b8dbe23d4d9a1c1ec22134ad12b9fa1e5c2",
+        "bytes": 2664,
+        "question_type": "true_false_not_given",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/a2_p1_g02.json",
+        "id": "a2_p1_g02",
+        "passage_id": "a2_p1",
+        "sha256": "58be1bf1cfb966402bee8dbb329b7f4e2b135c9551ca7f4eb0511dbfa8c70a44",
+        "bytes": 3309,
+        "question_type": "multiple_choice",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/a2_p2_g01.json",
+        "id": "a2_p2_g01",
+        "passage_id": "a2_p2",
+        "sha256": "d7e34595a0d33a4617d3054e13b9f62208aa0e95093c2554a4125f7c84e9536a",
+        "bytes": 2643,
+        "question_type": "true_false_not_given",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/a2_p2_g02.json",
+        "id": "a2_p2_g02",
+        "passage_id": "a2_p2",
+        "sha256": "098219343590471bfcb951d72dc7853f9741980cb7f16a30d372ebf9df0ba6a4",
+        "bytes": 2294,
+        "question_type": "short_answer",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/a2_p3_g01.json",
+        "id": "a2_p3_g01",
+        "passage_id": "a2_p3",
+        "sha256": "41a6f2a7257d4f22d282fbf64e35b969bbea72a65cd4f3b719a28b46c225aa9d",
+        "bytes": 2637,
+        "question_type": "true_false_not_given",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/a2_p3_g02.json",
+        "id": "a2_p3_g02",
+        "passage_id": "a2_p3",
+        "sha256": "ff7d8a4526ca84dc6df069cefc5d778d1bcfcf05b3b846b529c5225fb9e2d729",
+        "bytes": 3228,
+        "question_type": "multiple_choice",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/b1_p1_g01.json",
+        "id": "b1_p1_g01",
+        "passage_id": "b1_p1",
+        "sha256": "af478f881243237a7a6795aca72b1cf5f8e125a46d2ebc64fc5061e726668479",
+        "bytes": 2808,
+        "question_type": "true_false_not_given",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/b1_p1_g02.json",
+        "id": "b1_p1_g02",
+        "passage_id": "b1_p1",
+        "sha256": "89afb3a95f785b383e0c2f2530603a40c2d80c30f1c56a4738078997c979b043",
+        "bytes": 3878,
+        "question_type": "multiple_choice",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/b1_p2_g01.json",
+        "id": "b1_p2_g01",
+        "passage_id": "b1_p2",
+        "sha256": "adea7413e60c8bc3e3bfdfa07c42ffd1860137e825e45113b3f08dc124958af9",
+        "bytes": 2641,
+        "question_type": "true_false_not_given",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/b1_p2_g02.json",
+        "id": "b1_p2_g02",
+        "passage_id": "b1_p2",
+        "sha256": "ab17aa3fa9c97f8dc5dae63a86b035754140d9ec382f1d0489211fdaaebfb102",
+        "bytes": 3055,
+        "question_type": "summary_completion",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/b1_p3_g01.json",
+        "id": "b1_p3_g01",
+        "passage_id": "b1_p3",
+        "sha256": "113df17526e82150774eb7d531c59c453d0a07376413c78f192c87b093335b91",
+        "bytes": 2707,
+        "question_type": "true_false_not_given",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
+      {
+        "path": "reading/groups/b1_p3_g02.json",
+        "id": "b1_p3_g02",
+        "passage_id": "b1_p3",
+        "sha256": "8146cffe8dbdb736f468c5ddb64cf3077ec9c9cac73143b6ccfe76799fa2d0f5",
+        "bytes": 2592,
+        "question_type": "short_answer",
+        "question_count": 3,
+        "media_status": "not_required"
+      },
       {
         "path": "reading/groups/r01_p1_g01.json",
         "id": "r01_p1_g01",
