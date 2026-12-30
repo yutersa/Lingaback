@@ -71,5 +71,820 @@
     "explanation": "Наречие rarely ставится перед глаголом snows; безличные предложения о погоде начинаются с формального подлежащего It.",
     "requires_passage": false,
     "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_01",
+    "source": "content_v2:ex_v2_science_a1_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "astronomy"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 610,
+    "question": "The Earth ___ around the Sun once a year.",
+    "options": [
+      "moves",
+      "moving",
+      "is moved",
+      "to move"
+    ],
+    "correct_answer": "moves",
+    "acceptable_answers": [
+      "moves"
+    ],
+    "distractors": [
+      "moving",
+      "is moved",
+      "to move"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "Научные факты описываются в Present Simple; с подлежащим The Earth добавляется -s.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_02",
+    "source": "content_v2:ex_v2_science_a1_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "biology",
+      "nature"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 695,
+    "question": "Green plants ___ sunlight and water to grow.",
+    "options": [
+      "need",
+      "needed",
+      "needing",
+      "to need"
+    ],
+    "correct_answer": "need",
+    "acceptable_answers": [
+      "need"
+    ],
+    "distractors": [
+      "needed",
+      "needing",
+      "to need"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Во множественном числе (Green plants) в Present Simple глагол употребляется без окончания -s.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_03",
+    "source": "content_v2:ex_v2_science_a1_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "weather",
+      "climate"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency",
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 785,
+    "question": "In winter, ice ___ forms on cold mountain lakes.",
+    "options": [
+      "often",
+      "now",
+      "ago",
+      "soon"
+    ],
+    "correct_answer": "often",
+    "acceptable_answers": [
+      "often"
+    ],
+    "distractors": [
+      "now",
+      "ago",
+      "soon"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие частотности often ставится перед глаголом в Present Simple.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_04",
+    "source": "content_v2:ex_v2_science_a1_04",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "lab",
+      "chemistry"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 895,
+    "question": "Look closely! The warm ice cube ___ very fast.",
+    "options": [
+      "is melting",
+      "melts",
+      "melted",
+      "to melt"
+    ],
+    "correct_answer": "is melting",
+    "acceptable_answers": [
+      "is melting"
+    ],
+    "distractors": [
+      "melts",
+      "melted",
+      "to melt"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Слово Look указывает на процесс прямо сейчас — используется Present Continuous (is melting).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_05",
+    "source": "content_v2:ex_v2_science_a1_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "nature",
+      "physics"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 640,
+    "question": "Cold water ___ into solid ice at zero degrees.",
+    "options": [
+      "turns",
+      "turned",
+      "turning",
+      "to turn"
+    ],
+    "correct_answer": "turns",
+    "acceptable_answers": [
+      "turns"
+    ],
+    "distractors": [
+      "turned",
+      "turning",
+      "to turn"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "Постоянный закон природы с неисчисляемым water требует форму с окончанием -s.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_06",
+    "source": "content_v2:ex_v2_science_a1_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "astronomy"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency",
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 740,
+    "question": "The Sun ___ rises in the east every morning.",
+    "options": [
+      "always",
+      "yesterday",
+      "already",
+      "yet"
+    ],
+    "correct_answer": "always",
+    "acceptable_answers": [
+      "always"
+    ],
+    "distractors": [
+      "yesterday",
+      "already",
+      "yet"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие always выражает постоянство и стоит перед смысловым глаголом rises.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_07",
+    "source": "content_v2:ex_v2_science_a1_07",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "biology",
+      "lab"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 830,
+    "question": "Our class is ___ tiny leaf cells under a microscope right now.",
+    "options": [
+      "checking",
+      "checked",
+      "to check",
+      "checks"
+    ],
+    "correct_answer": "checking",
+    "acceptable_answers": [
+      "checking"
+    ],
+    "distractors": [
+      "checked",
+      "to check",
+      "checks"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "После is для действия в данный момент (right now) требуется причастие с -ing.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_08",
+    "source": "content_v2:ex_v2_science_a1_08",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "physics",
+      "energy"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 960,
+    "question": "A strong magnet ___ small iron nails easily.",
+    "options": [
+      "pulls",
+      "pulled",
+      "pulling",
+      "to pull"
+    ],
+    "correct_answer": "pulls",
+    "acceptable_answers": [
+      "pulls"
+    ],
+    "distractors": [
+      "pulled",
+      "pulling",
+      "to pull"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "Общее свойство предмета в единственном числе (A strong magnet) передаётся через pulls.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_09",
+    "source": "content_v2:ex_v2_science_a1_09",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "astronomy"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 670,
+    "question": "Arrange the words: shines / brightly / The / at / Moon / night",
+    "options": [
+      "shines",
+      "brightly",
+      "The",
+      "at",
+      "Moon",
+      "night"
+    ],
+    "correct_answer": "The Moon shines brightly at night",
+    "acceptable_answers": [
+      "The Moon shines brightly at night",
+      "The Moon shines brightly at night."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Порядок слов в утверждении: подлежащее (The Moon) + глагол (shines) + наречие + время.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_10",
+    "source": "content_v2:ex_v2_science_a1_10",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "biology"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 810,
+    "question": "Arrange the words: growing / fast / young / are / The / trees",
+    "options": [
+      "growing",
+      "fast",
+      "young",
+      "are",
+      "The",
+      "trees"
+    ],
+    "correct_answer": "The young trees are growing fast",
+    "acceptable_answers": [
+      "The young trees are growing fast",
+      "The young trees are growing fast."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Present Continuous для множественного числа: подлежащее + are + глагол с -ing.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_11",
+    "source": "content_v2:ex_v2_science_a1_11",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "nature",
+      "weather"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency",
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 910,
+    "question": "Arrange the words: rains / in / often / spring / It / here",
+    "options": [
+      "rains",
+      "in",
+      "often",
+      "spring",
+      "It",
+      "here"
+    ],
+    "correct_answer": "It often rains here in spring",
+    "acceptable_answers": [
+      "It often rains here in spring",
+      "It often rains here in spring."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие often ставится перед глаголом rains; безличные фразы о погоде начинаются с It.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_12",
+    "source": "content_v2:ex_v2_science_a1_12",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "astronomy",
+      "space"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A1",
+    "difficulty_elo": 630,
+    "question": "Match the space words with their Russian translations.",
+    "options": null,
+    "correct_answer": "planet:планета,star:звезда,moon:луна",
+    "acceptable_answers": [
+      "planet:планета,star:звезда,moon:луна"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "planet",
+        "right": "планета"
+      },
+      {
+        "left": "star",
+        "right": "звезда"
+      },
+      {
+        "left": "moon",
+        "right": "луна"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Базовые слова о космосе: planet — планета, star — звезда, moon — луна.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_13",
+    "source": "content_v2:ex_v2_science_a1_13",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "biology",
+      "nature"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A1",
+    "difficulty_elo": 770,
+    "question": "Match the nature words with their Russian translations.",
+    "options": null,
+    "correct_answer": "leaf:лист,root:корень,seed:семя",
+    "acceptable_answers": [
+      "leaf:лист,root:корень,seed:семя"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "leaf",
+        "right": "лист"
+      },
+      {
+        "left": "root",
+        "right": "корень"
+      },
+      {
+        "left": "seed",
+        "right": "семя"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Слова о растениях: leaf — лист, root — корень, seed — семя.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_14",
+    "source": "content_v2:ex_v2_science_a1_14",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "physics",
+      "chemistry"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A1",
+    "difficulty_elo": 940,
+    "question": "Match the science words with their Russian translations.",
+    "options": null,
+    "correct_answer": "heat:тепло,light:свет,sound:звук",
+    "acceptable_answers": [
+      "heat:тепло,light:свет,sound:звук"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "heat",
+        "right": "тепло"
+      },
+      {
+        "left": "light",
+        "right": "свет"
+      },
+      {
+        "left": "sound",
+        "right": "звук"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Физические понятия: heat — тепло, light — свет, sound — звук.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_15",
+    "source": "content_v2:ex_v2_science_a1_15",
+    "exercise_type": "translation",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "biology"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 680,
+    "question": "Translate into English: Пчёлы собирают нектар с цветов.",
+    "options": null,
+    "correct_answer": "Bees collect nectar from flowers.",
+    "acceptable_answers": [
+      "Bees collect nectar from flowers.",
+      "Bees gather nectar from flowers."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Регулярный природный факт во множественном числе передаётся в Present Simple без -s.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_16",
+    "source": "content_v2:ex_v2_science_a1_16",
+    "exercise_type": "translation",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "lab"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 820,
+    "question": "Translate into English: Учитель сейчас показывает простой опыт с водой.",
+    "options": null,
+    "correct_answer": "The teacher is showing a simple experiment with water now.",
+    "acceptable_answers": [
+      "The teacher is showing a simple experiment with water now.",
+      "The teacher is showing a simple water experiment now.",
+      "The teacher is demonstrating a simple experiment with water now."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Действие в момент речи (сейчас) оформляется через Present Continuous (is showing).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_17",
+    "source": "content_v2:ex_v2_science_a1_17",
+    "exercise_type": "translation",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "astronomy"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency",
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 950,
+    "question": "Translate into English: Мы часто видим яркие звёзды летом.",
+    "options": null,
+    "correct_answer": "We often see bright stars in summer.",
+    "acceptable_answers": [
+      "We often see bright stars in summer.",
+      "We often see bright stars in the summer."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие often стоит перед глаголом see; с временами года используется предлог in.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_18",
+    "source": "content_v2:ex_v2_science_a1_18",
+    "exercise_type": "listening",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "biology",
+      "nature"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 720,
+    "question": "Type the nature fact you hear.",
+    "options": null,
+    "correct_answer": "Sound travels faster in water than in air",
+    "acceptable_answers": [
+      "Sound travels faster in water than in air",
+      "Sound travels faster in water than in air."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Sound travels faster in water than in air",
+    "required_morpheme_suffix": "s",
+    "explanation": "Научный факт оформляется в Present Simple; с неисчисляемым Sound добавляется -s.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_19",
+    "source": "content_v2:ex_v2_science_a1_19",
+    "exercise_type": "listening",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "weather"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 860,
+    "question": "Type the weather report line you hear.",
+    "options": null,
+    "correct_answer": "Dark storm clouds are moving across the valley",
+    "acceptable_answers": [
+      "Dark storm clouds are moving across the valley",
+      "Dark storm clouds are moving across the valley."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Dark storm clouds are moving across the valley",
+    "required_morpheme_suffix": null,
+    "explanation": "Наблюдаемое сейчас изменение погоды передаётся через are + глагол с -ing.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_20",
+    "source": "content_v2:ex_v2_science_a1_20",
+    "exercise_type": "speaking",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "nature"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 660,
+    "question": "Read aloud: Fresh water freezes quickly on cold winter nights.",
+    "options": null,
+    "correct_answer": "Fresh water freezes quickly on cold winter nights",
+    "acceptable_answers": [
+      "Fresh water freezes quickly on cold winter nights",
+      "Fresh water freezes quickly on cold winter nights."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Fresh water freezes quickly on cold winter nights",
+    "required_morpheme_suffix": null,
+    "explanation": "С неисчисляемым подлежащим water глагол в Present Simple получает окончание -s.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_21",
+    "source": "content_v2:ex_v2_science_a1_21",
+    "exercise_type": "speaking",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "lab",
+      "chemistry"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 850,
+    "question": "Read aloud: The students are mixing salt and warm water.",
+    "options": null,
+    "correct_answer": "The students are mixing salt and warm water",
+    "acceptable_answers": [
+      "The students are mixing salt and warm water",
+      "The students are mixing salt and warm water."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The students are mixing salt and warm water",
+    "required_morpheme_suffix": null,
+    "explanation": "Для текущего действия в классе используется Present Continuous: are mixing.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a1_22",
+    "source": "content_v2:ex_v2_science_a1_22",
+    "exercise_type": "speaking",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "biology"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency",
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 980,
+    "question": "Read aloud: Small birds usually build nests in tall trees.",
+    "options": null,
+    "correct_answer": "Small birds usually build nests in tall trees",
+    "acceptable_answers": [
+      "Small birds usually build nests in tall trees",
+      "Small birds usually build nests in tall trees."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Small birds usually build nests in tall trees",
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие usually стоит перед основным глаголом build в Present Simple.",
+    "requires_passage": false,
+    "requires_media": false
   }
 ]

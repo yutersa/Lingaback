@@ -185,7 +185,7 @@
     ],
     "audio_text": null,
     "required_morpheme_suffix": null,
-    "explanation": null,
+    "explanation": "Базовые термины научного исследования: hypothesis — гипотеза, sample — выборка, catalyst — катализатор.",
     "requires_passage": false,
     "requires_media": false
   },
@@ -224,7 +224,679 @@
     "matching_pairs": null,
     "audio_text": null,
     "required_morpheme_suffix": "ed",
-    "explanation": null,
+    "explanation": "Действие, завершённое раньше открытия обсерватории (Before ... opened), оформляется через Past Perfect (had calculated).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b2_01",
+    "source": "content_v2:ex_v2_science_b2_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "medicine",
+      "research"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1545,
+    "question": "Every clinical sample ___ stored at minus eighty degrees before sequencing.",
+    "options": [
+      "is",
+      "has",
+      "did",
+      "being"
+    ],
+    "correct_answer": "is",
+    "acceptable_answers": [
+      "is"
+    ],
+    "distractors": [
+      "has",
+      "did",
+      "being"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Регулярная лабораторная процедура в пассиве передаётся через Present Simple Passive (is stored).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b2_02",
+    "source": "content_v2:ex_v2_science_b2_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "climate",
+      "energy"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1685,
+    "question": "If geothermal plants ___ deployed across volcanic basins, baseload emissions would fall sharply.",
+    "options": [
+      "were",
+      "are",
+      "will be",
+      "being"
+    ],
+    "correct_answer": "were",
+    "acceptable_answers": [
+      "were"
+    ],
+    "distractors": [
+      "are",
+      "will be",
+      "being"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В Second Conditional в пассиве для нереального/гипотетического условия используется were + V3.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b2_03",
+    "source": "content_v2:ex_v2_science_b2_03",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "robotics",
+      "engineering"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1515,
+    "question": "The autonomous drone was ___ to navigate dense smoke without GPS.",
+    "options": [
+      "programmed",
+      "programming",
+      "to program",
+      "program"
+    ],
+    "correct_answer": "programmed",
+    "acceptable_answers": [
+      "programmed"
+    ],
+    "distractors": [
+      "programming",
+      "to program",
+      "program"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "После was в Past Simple Passive требуется третья форма глагола (programmed).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b2_04",
+    "source": "content_v2:ex_v2_science_b2_04",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "genetics",
+      "biology"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1590,
+    "question": "If researchers ___ a cheaper catalyst, hydrogen production would scale globally.",
+    "options": [
+      "developed",
+      "develop",
+      "will develop",
+      "developing"
+    ],
+    "correct_answer": "developed",
+    "acceptable_answers": [
+      "developed"
+    ],
+    "distractors": [
+      "develop",
+      "will develop",
+      "developing"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Гипотетическое условие в настоящем (Second Conditional) требует Past Simple (developed).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b2_05",
+    "source": "content_v2:ex_v2_science_b2_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "oceanography",
+      "climate"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1660,
+    "question": "Deep-sea thermal vents are currently being ___ by remotely operated submersibles.",
+    "options": [
+      "mapped",
+      "mapping",
+      "to map",
+      "map"
+    ],
+    "correct_answer": "mapped",
+    "acceptable_answers": [
+      "mapped"
+    ],
+    "distractors": [
+      "mapping",
+      "to map",
+      "map"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Present Continuous Passive строится по схеме are being + третья форма (mapped).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b2_06",
+    "source": "content_v2:ex_v2_science_b2_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "physics",
+      "astronomy"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1760,
+    "question": "If gravity on that exoplanet ___ twice as strong, launch rockets would need far more fuel.",
+    "options": [
+      "were",
+      "is",
+      "will be",
+      "has been"
+    ],
+    "correct_answer": "were",
+    "acceptable_answers": [
+      "were"
+    ],
+    "distractors": [
+      "is",
+      "will be",
+      "has been"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Для воображаемого физического условия используется сослагательное were в придаточной части.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b2_07",
+    "source": "content_v2:ex_v2_science_b2_07",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "chemistry"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1560,
+    "question": "Arrange the words: filtered / before / The / was / solution / heating / carefully",
+    "options": [
+      "filtered",
+      "before",
+      "The",
+      "was",
+      "solution",
+      "heating",
+      "carefully"
+    ],
+    "correct_answer": "The solution was carefully filtered before heating",
+    "acceptable_answers": [
+      "The solution was carefully filtered before heating",
+      "The solution was carefully filtered before heating."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В Past Simple Passive наречие carefully обычно стоит между was и причастием filtered.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b2_08",
+    "source": "content_v2:ex_v2_science_b2_08",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "neuroscience"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1640,
+    "question": "Arrange the words: would / slept / If / longer / recall / subjects / improve",
+    "options": [
+      "would",
+      "slept",
+      "If",
+      "longer",
+      "recall",
+      "subjects",
+      "improve"
+    ],
+    "correct_answer": "If subjects slept longer recall would improve",
+    "acceptable_answers": [
+      "If subjects slept longer recall would improve",
+      "If subjects slept longer recall would improve."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Second Conditional: If + Past Simple (slept) задаёт гипотезу, а would improve — следствие.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b2_09",
+    "source": "content_v2:ex_v2_science_b2_09",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "data",
+      "research"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1740,
+    "question": "Arrange the words: been / dataset / has / The / by / verified / two / labs",
+    "options": [
+      "been",
+      "dataset",
+      "has",
+      "The",
+      "by",
+      "verified",
+      "two",
+      "labs"
+    ],
+    "correct_answer": "The dataset has been verified by two labs",
+    "acceptable_answers": [
+      "The dataset has been verified by two labs",
+      "The dataset has been verified by two labs."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Present Perfect Passive строится по схеме has been + третья форма глагола (verified).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b2_10",
+    "source": "content_v2:ex_v2_science_b2_10",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "genetics",
+      "biology"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B2",
+    "difficulty_elo": 1575,
+    "question": "Match the molecular biology terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "mutation:мутация,enzyme:фермент,genome:геном,membrane:мембрана",
+    "acceptable_answers": [
+      "mutation:мутация,enzyme:фермент,genome:геном,membrane:мембрана"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "mutation",
+        "right": "мутация"
+      },
+      {
+        "left": "enzyme",
+        "right": "фермент"
+      },
+      {
+        "left": "genome",
+        "right": "геном"
+      },
+      {
+        "left": "membrane",
+        "right": "мембрана"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Молекулярная биология: mutation — мутация, enzyme — фермент, genome — геном, membrane — мембрана.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b2_11",
+    "source": "content_v2:ex_v2_science_b2_11",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "physics",
+      "engineering"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B2",
+    "difficulty_elo": 1725,
+    "question": "Match the physics terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "friction:трение,velocity:скорость,wavelength:длина волны,isotope:изотоп",
+    "acceptable_answers": [
+      "friction:трение,velocity:скорость,wavelength:длина волны,isotope:изотоп"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "friction",
+        "right": "трение"
+      },
+      {
+        "left": "velocity",
+        "right": "скорость"
+      },
+      {
+        "left": "wavelength",
+        "right": "длина волны"
+      },
+      {
+        "left": "isotope",
+        "right": "изотоп"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Физические термины: friction — трение, velocity — скорость, wavelength — длина волны, isotope — изотоп.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b2_12",
+    "source": "content_v2:ex_v2_science_b2_12",
+    "exercise_type": "translation",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "astronomy"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1630,
+    "question": "Translate into English: Данные с телескопа обрабатываются суперкомпьютером каждую ночь.",
+    "options": null,
+    "correct_answer": "Data from the telescope are processed by a supercomputer every night.",
+    "acceptable_answers": [
+      "Data from the telescope are processed by a supercomputer every night.",
+      "The telescope data is processed by a supercomputer every night.",
+      "The data from the telescope is processed by a supercomputer every night."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Регулярное действие над объектом передаётся в Present Simple Passive (are/is processed).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b2_13",
+    "source": "content_v2:ex_v2_science_b2_13",
+    "exercise_type": "translation",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "medicine"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1750,
+    "question": "Translate into English: Если бы этот тест давал результат за пять минут, клиники сэкономили бы тысячи часов.",
+    "options": null,
+    "correct_answer": "If this test gave results in five minutes, clinics would save thousands of hours.",
+    "acceptable_answers": [
+      "If this test gave results in five minutes, clinics would save thousands of hours.",
+      "If this test produced results in five minutes, clinics would save thousands of hours."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Нереальное условие в настоящем (Second Conditional): Past Simple (gave) и would save.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b2_14",
+    "source": "content_v2:ex_v2_science_b2_14",
+    "exercise_type": "listening",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "geology",
+      "seismic"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1580,
+    "question": "Type the geophysical briefing line you hear.",
+    "options": null,
+    "correct_answer": "Acoustic sensors were anchored along the fault line last autumn",
+    "acceptable_answers": [
+      "Acoustic sensors were anchored along the fault line last autumn",
+      "Acoustic sensors were anchored along the fault line last autumn."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Acoustic sensors were anchored along the fault line last autumn",
+    "required_morpheme_suffix": null,
+    "explanation": "Завершённое действие в прошлом с фокусом на датчиках выражено через Past Simple Passive.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b2_15",
+    "source": "content_v2:ex_v2_science_b2_15",
+    "exercise_type": "listening",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "energy",
+      "engineering"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1710,
+    "question": "Type the engineering panel comment you hear.",
+    "options": null,
+    "correct_answer": "If grid transformers operated with less heat loss, cities would cut peak demand",
+    "acceptable_answers": [
+      "If grid transformers operated with less heat loss, cities would cut peak demand",
+      "If grid transformers operated with less heat loss, cities would cut peak demand."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If grid transformers operated with less heat loss, cities would cut peak demand",
+    "required_morpheme_suffix": null,
+    "explanation": "Гипотетическое условие (operated) сочетается с результатом через would cut.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b2_16",
+    "source": "content_v2:ex_v2_science_b2_16",
+    "exercise_type": "speaking",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "chemistry"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1555,
+    "question": "Read aloud: Trace impurities are removed before the silicon wafer is sealed.",
+    "options": null,
+    "correct_answer": "Trace impurities are removed before the silicon wafer is sealed",
+    "acceptable_answers": [
+      "Trace impurities are removed before the silicon wafer is sealed",
+      "Trace impurities are removed before the silicon wafer is sealed."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Trace impurities are removed before the silicon wafer is sealed",
+    "required_morpheme_suffix": null,
+    "explanation": "Обе части описывают технологический процесс в Present Simple Passive (are removed, is sealed).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b2_17",
+    "source": "content_v2:ex_v2_science_b2_17",
+    "exercise_type": "speaking",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "ecology"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1670,
+    "question": "Read aloud: If wetlands were restored along the delta, flood peaks would drop noticeably.",
+    "options": null,
+    "correct_answer": "If wetlands were restored along the delta, flood peaks would drop noticeably",
+    "acceptable_answers": [
+      "If wetlands were restored along the delta, flood peaks would drop noticeably",
+      "If wetlands were restored along the delta, flood peaks would drop noticeably."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If wetlands were restored along the delta, flood peaks would drop noticeably",
+    "required_morpheme_suffix": null,
+    "explanation": "Пассивное условие в Second Conditional (were restored) и следствие с would drop.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b2_18",
+    "source": "content_v2:ex_v2_science_b2_18",
+    "exercise_type": "speaking",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "neuroscience",
+      "medicine"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1785,
+    "question": "Read aloud: Neural response patterns have been tracked across four sleep stages.",
+    "options": null,
+    "correct_answer": "Neural response patterns have been tracked across four sleep stages",
+    "acceptable_answers": [
+      "Neural response patterns have been tracked across four sleep stages",
+      "Neural response patterns have been tracked across four sleep stages."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Neural response patterns have been tracked across four sleep stages",
+    "required_morpheme_suffix": null,
+    "explanation": "Present Perfect Passive (have been tracked) подчёркивает накопленный научный результат.",
     "requires_passage": false,
     "requires_media": false
   }

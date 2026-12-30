@@ -80,5 +80,803 @@
     "explanation": "После глагола am для действия в момент речи (right now) требуется причастие с окончанием -ing.",
     "requires_passage": false,
     "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_01",
+    "source": "content_v2:ex_v2_culture_a1_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "museums"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 620,
+    "question": "The art museum ___ at ten o'clock every morning.",
+    "options": [
+      "opens",
+      "opening",
+      "opened",
+      "to open"
+    ],
+    "correct_answer": "opens",
+    "acceptable_answers": [
+      "opens"
+    ],
+    "distractors": [
+      "opening",
+      "opened",
+      "to open"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "В Present Simple для расписания с подлежащим в 3-м лице ед. ч. добавляется -s.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_02",
+    "source": "content_v2:ex_v2_culture_a1_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "music"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 680,
+    "question": "My brother ___ the guitar in a small band.",
+    "options": [
+      "plays",
+      "playing",
+      "played",
+      "to play"
+    ],
+    "correct_answer": "plays",
+    "acceptable_answers": [
+      "plays"
+    ],
+    "distractors": [
+      "playing",
+      "played",
+      "to play"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "Для регулярного занятия с he/she/it используется Present Simple с окончанием -s.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_03",
+    "source": "content_v2:ex_v2_culture_a1_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency",
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 760,
+    "question": "We ___ watch old black-and-white comedies on Sunday.",
+    "options": [
+      "often",
+      "now",
+      "yesterday",
+      "tomorrow"
+    ],
+    "correct_answer": "often",
+    "acceptable_answers": [
+      "often"
+    ],
+    "distractors": [
+      "now",
+      "yesterday",
+      "tomorrow"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие частотности often сочетается с Present Simple для регулярных привычек.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_04",
+    "source": "content_v2:ex_v2_culture_a1_04",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "theatre"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 840,
+    "question": "Look at the stage! The dancers ___ a traditional waltz.",
+    "options": [
+      "are performing",
+      "perform",
+      "performed",
+      "to perform"
+    ],
+    "correct_answer": "are performing",
+    "acceptable_answers": [
+      "are performing"
+    ],
+    "distractors": [
+      "perform",
+      "performed",
+      "to perform"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Слово Look указывает на действие в момент речи — требуется Present Continuous.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_05",
+    "source": "content_v2:ex_v2_culture_a1_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "books",
+      "libraries"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 650,
+    "question": "She ___ two poems before bed every night.",
+    "options": [
+      "reads",
+      "reading",
+      "to read",
+      "is read"
+    ],
+    "correct_answer": "reads",
+    "acceptable_answers": [
+      "reads"
+    ],
+    "distractors": [
+      "reading",
+      "to read",
+      "is read"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "Привычка (every night) в 3-м лице ед. ч. передаётся через Present Simple: reads.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_06",
+    "source": "content_v2:ex_v2_culture_a1_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "art"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 790,
+    "question": "The young artist is ___ a bright portrait of her cat right now.",
+    "options": [
+      "painting",
+      "painted",
+      "to paint",
+      "paints"
+    ],
+    "correct_answer": "painting",
+    "acceptable_answers": [
+      "painting"
+    ],
+    "distractors": [
+      "painted",
+      "to paint",
+      "paints"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "После is для действия прямо сейчас (right now) нужна форма с -ing.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_07",
+    "source": "content_v2:ex_v2_culture_a1_07",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "music",
+      "festivals"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency",
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 920,
+    "question": "Our choir ___ sings at the winter festival in December.",
+    "options": [
+      "always",
+      "already",
+      "yet",
+      "ago"
+    ],
+    "correct_answer": "always",
+    "acceptable_answers": [
+      "always"
+    ],
+    "distractors": [
+      "already",
+      "yet",
+      "ago"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие always ставится перед смысловым глаголом в Present Simple.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_08",
+    "source": "content_v2:ex_v2_culture_a1_08",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 660,
+    "question": "Arrange the words: films / likes / short / Anna / French",
+    "options": [
+      "films",
+      "likes",
+      "short",
+      "Anna",
+      "French"
+    ],
+    "correct_answer": "Anna likes short French films",
+    "acceptable_answers": [
+      "Anna likes short French films",
+      "Anna likes short French films."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Базовый порядок слов: подлежащее (Anna) + глагол (likes) + дополнение (short French films).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_09",
+    "source": "content_v2:ex_v2_culture_a1_09",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "museums"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency",
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 740,
+    "question": "Arrange the words: visit / We / museums / often / local",
+    "options": [
+      "visit",
+      "We",
+      "museums",
+      "often",
+      "local"
+    ],
+    "correct_answer": "We often visit local museums",
+    "acceptable_answers": [
+      "We often visit local museums",
+      "We often visit local museums."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие частотности often стоит перед основным глаголом visit.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_10",
+    "source": "content_v2:ex_v2_culture_a1_10",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "music"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 860,
+    "question": "Arrange the words: is / piano / the / Leo / playing / now",
+    "options": [
+      "is",
+      "piano",
+      "the",
+      "Leo",
+      "playing",
+      "now"
+    ],
+    "correct_answer": "Leo is playing the piano now",
+    "acceptable_answers": [
+      "Leo is playing the piano now",
+      "Leo is playing the piano now."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В Present Continuous после подлежащего идёт is + глагол с -ing, а now ставится в конце.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_11",
+    "source": "content_v2:ex_v2_culture_a1_11",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "books"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency",
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 950,
+    "question": "Arrange the words: never / reads / He / long / novels",
+    "options": [
+      "never",
+      "reads",
+      "He",
+      "long",
+      "novels"
+    ],
+    "correct_answer": "He never reads long novels",
+    "acceptable_answers": [
+      "He never reads long novels",
+      "He never reads long novels."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Отрицательное наречие never ставится перед глаголом в утвердительной форме (reads).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_12",
+    "source": "content_v2:ex_v2_culture_a1_12",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "art",
+      "museums"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A1",
+    "difficulty_elo": 640,
+    "question": "Match the art words with their Russian translations.",
+    "options": null,
+    "correct_answer": "painting:картина,museum:музей,artist:художник",
+    "acceptable_answers": [
+      "painting:картина,museum:музей,artist:художник"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "painting",
+        "right": "картина"
+      },
+      {
+        "left": "museum",
+        "right": "музей"
+      },
+      {
+        "left": "artist",
+        "right": "художник"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Базовая лексика о музеях и живописи: painting — картина, museum — музей, artist — художник.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_13",
+    "source": "content_v2:ex_v2_culture_a1_13",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "books",
+      "literature"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A1",
+    "difficulty_elo": 810,
+    "question": "Match the book words with their Russian translations.",
+    "options": null,
+    "correct_answer": "author:автор,poem:стихотворение,library:библиотека",
+    "acceptable_answers": [
+      "author:автор,poem:стихотворение,library:библиотека"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "author",
+        "right": "автор"
+      },
+      {
+        "left": "poem",
+        "right": "стихотворение"
+      },
+      {
+        "left": "library",
+        "right": "библиотека"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Слова о книгах: author — автор, poem — стихотворение, library — библиотека.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_14",
+    "source": "content_v2:ex_v2_culture_a1_14",
+    "exercise_type": "translation",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 700,
+    "question": "Translate into English: Я люблю смотреть комедии по выходным.",
+    "options": null,
+    "correct_answer": "I like watching comedies on weekends.",
+    "acceptable_answers": [
+      "I like watching comedies on weekends.",
+      "I love watching comedies on weekends.",
+      "I like to watch comedies on weekends."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Для предпочтений и привычек (on weekends) используется Present Simple: like + -ing / to-infinitive.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_15",
+    "source": "content_v2:ex_v2_culture_a1_15",
+    "exercise_type": "translation",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "music"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 820,
+    "question": "Translate into English: Она сейчас слушает классическую музыку.",
+    "options": null,
+    "correct_answer": "She is listening to classical music now.",
+    "acceptable_answers": [
+      "She is listening to classical music now.",
+      "She is listening to classical music right now.",
+      "She's listening to classical music now."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Действие в момент речи передаётся Present Continuous; после listen нужен предлог to.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_16",
+    "source": "content_v2:ex_v2_culture_a1_16",
+    "exercise_type": "translation",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "museums"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency",
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 940,
+    "question": "Translate into English: Они редко ходят в театр.",
+    "options": null,
+    "correct_answer": "They rarely go to the theatre.",
+    "acceptable_answers": [
+      "They rarely go to the theatre.",
+      "They rarely go to the theater.",
+      "They seldom go to the theatre."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие rarely ставится перед глаголом go; с theatre используется артикль the.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_17",
+    "source": "content_v2:ex_v2_culture_a1_17",
+    "exercise_type": "listening",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "museums"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 690,
+    "question": "Type the museum rule you hear.",
+    "options": null,
+    "correct_answer": "The gallery closes at six every evening",
+    "acceptable_answers": [
+      "The gallery closes at six every evening",
+      "The gallery closes at six every evening."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The gallery closes at six every evening",
+    "required_morpheme_suffix": "s",
+    "explanation": "Расписание работы передаётся в Present Simple; с единственным числом gallery глагол получает -s.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_18",
+    "source": "content_v2:ex_v2_culture_a1_18",
+    "exercise_type": "listening",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "music"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 800,
+    "question": "Type the sentence you hear about the concert hall.",
+    "options": null,
+    "correct_answer": "The singer is testing the microphone on stage",
+    "acceptable_answers": [
+      "The singer is testing the microphone on stage",
+      "The singer is testing the microphone on stage."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The singer is testing the microphone on stage",
+    "required_morpheme_suffix": null,
+    "explanation": "Действие в данный момент выражается конструкцией is + глагол с -ing (is testing).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_19",
+    "source": "content_v2:ex_v2_culture_a1_19",
+    "exercise_type": "listening",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency",
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 960,
+    "question": "Type the habit you hear about watching films.",
+    "options": null,
+    "correct_answer": "My parents usually watch a film on Friday",
+    "acceptable_answers": [
+      "My parents usually watch a film on Friday",
+      "My parents usually watch a film on Friday."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "My parents usually watch a film on Friday",
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие usually стоит перед смысловым глаголом watch; с днями недели нужен предлог on.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_20",
+    "source": "content_v2:ex_v2_culture_a1_20",
+    "exercise_type": "speaking",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "books"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 710,
+    "question": "Read aloud: Our city library opens every morning at nine.",
+    "options": null,
+    "correct_answer": "Our city library opens every morning at nine",
+    "acceptable_answers": [
+      "Our city library opens every morning at nine",
+      "Our city library opens every morning at nine."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Our city library opens every morning at nine",
+    "required_morpheme_suffix": null,
+    "explanation": "Простое расписание выражается в Present Simple с окончанием -s у глагола opens.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_21",
+    "source": "content_v2:ex_v2_culture_a1_21",
+    "exercise_type": "speaking",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "art"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 880,
+    "question": "Read aloud: Students are drawing old houses in the square.",
+    "options": null,
+    "correct_answer": "Students are drawing old houses in the square",
+    "acceptable_answers": [
+      "Students are drawing old houses in the square",
+      "Students are drawing old houses in the square."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Students are drawing old houses in the square",
+    "required_morpheme_suffix": null,
+    "explanation": "Для действия, происходящего сейчас, используется are + причастие с -ing (are drawing).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a1_22",
+    "source": "content_v2:ex_v2_culture_a1_22",
+    "exercise_type": "speaking",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "music",
+      "dance"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency",
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 980,
+    "question": "Read aloud: People always dance at the summer street festival.",
+    "options": null,
+    "correct_answer": "People always dance at the summer street festival",
+    "acceptable_answers": [
+      "People always dance at the summer street festival",
+      "People always dance at the summer street festival."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "People always dance at the summer street festival",
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие always располагается перед глаголом dance в утвердительном предложении.",
+    "requires_passage": false,
+    "requires_media": false
   }
 ]

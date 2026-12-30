@@ -73,5 +73,818 @@
     "explanation": "Названия единственных в своём роде небесных тел (the Earth, the Sun) пишутся с артиклем the; научный факт передаёт Present Simple.",
     "requires_passage": false,
     "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_01",
+    "source": "content_v2:ex_v2_science_a2_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "astronomy"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1015,
+    "question": "Last night our science club ___ Jupiter through a small telescope.",
+    "options": [
+      "observed",
+      "will observe",
+      "observing",
+      "to observe"
+    ],
+    "correct_answer": "observed",
+    "acceptable_answers": [
+      "observed"
+    ],
+    "distractors": [
+      "will observe",
+      "observing",
+      "to observe"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Конкретное время в прошлом (Last night) требует Past Simple (observed).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_02",
+    "source": "content_v2:ex_v2_science_a2_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "lab",
+      "chemistry"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1110,
+    "question": "While the solution ___ slowly, we wrote down the temperature.",
+    "options": [
+      "was cooling",
+      "cooled",
+      "cools",
+      "to cool"
+    ],
+    "correct_answer": "was cooling",
+    "acceptable_answers": [
+      "was cooling"
+    ],
+    "distractors": [
+      "cooled",
+      "cools",
+      "to cool"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Союз while вводит длительный процесс в прошлом — Past Continuous (was cooling).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_03",
+    "source": "content_v2:ex_v2_science_a2_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "geology",
+      "museums"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1215,
+    "question": "A hiker ___ a fossilized shell near the dry riverbed.",
+    "options": [
+      "discovered",
+      "discovering",
+      "to discover",
+      "discover"
+    ],
+    "correct_answer": "discovered",
+    "acceptable_answers": [
+      "discovered"
+    ],
+    "distractors": [
+      "discovering",
+      "to discover",
+      "discover"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Завершённая находка в прошлом передаётся в Past Simple (discovered).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_04",
+    "source": "content_v2:ex_v2_science_a2_04",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "biology"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1035,
+    "question": "The botanist ___ thirty seed samples from the mountain meadow.",
+    "options": [
+      "collected",
+      "collecting",
+      "to collect",
+      "collect"
+    ],
+    "correct_answer": "collected",
+    "acceptable_answers": [
+      "collected"
+    ],
+    "distractors": [
+      "collecting",
+      "to collect",
+      "collect"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Однократное завершённое действие в прошлом оформляется через Past Simple (collected).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_05",
+    "source": "content_v2:ex_v2_science_a2_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "physics",
+      "lab"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1095,
+    "question": "We were ___ the battery voltage when the bulb suddenly flashed.",
+    "options": [
+      "measuring",
+      "measured",
+      "to measure",
+      "will measure"
+    ],
+    "correct_answer": "measuring",
+    "acceptable_answers": [
+      "measuring"
+    ],
+    "distractors": [
+      "measured",
+      "to measure",
+      "will measure"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "После were для фонового действия в прошлом нужна форма с -ing (measuring).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_06",
+    "source": "content_v2:ex_v2_science_a2_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "weather"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1165,
+    "question": "Heavy winds ___ down several weather sensors on the hill.",
+    "options": [
+      "blew",
+      "blowing",
+      "to blow",
+      "blows"
+    ],
+    "correct_answer": "blew",
+    "acceptable_answers": [
+      "blew"
+    ],
+    "distractors": [
+      "blowing",
+      "to blow",
+      "blows"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Неправильный глагол blow в Past Simple имеет форму blew.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_07",
+    "source": "content_v2:ex_v2_science_a2_07",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "robotics",
+      "tech"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1235,
+    "question": "The engineers were ___ a new solar rover across the sandy track.",
+    "options": [
+      "testing",
+      "tested",
+      "to test",
+      "tests"
+    ],
+    "correct_answer": "testing",
+    "acceptable_answers": [
+      "testing"
+    ],
+    "distractors": [
+      "tested",
+      "to test",
+      "tests"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Длительное испытание в прошлом строится как were + причастие с -ing (testing).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_08",
+    "source": "content_v2:ex_v2_science_a2_08",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "chemistry"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1045,
+    "question": "Arrange the words: heated / slowly / The / blue / scientist / liquid / the",
+    "options": [
+      "heated",
+      "slowly",
+      "The",
+      "blue",
+      "scientist",
+      "liquid",
+      "the"
+    ],
+    "correct_answer": "The scientist heated the blue liquid slowly",
+    "acceptable_answers": [
+      "The scientist heated the blue liquid slowly",
+      "The scientist heated the blue liquid slowly."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Утверждение в Past Simple: подлежащее + глагол (heated) + дополнение + наречие образа действия.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_09",
+    "source": "content_v2:ex_v2_science_a2_09",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "astronomy"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1125,
+    "question": "Arrange the words: watching / were / the / They / eclipse / solar",
+    "options": [
+      "watching",
+      "were",
+      "the",
+      "They",
+      "eclipse",
+      "solar"
+    ],
+    "correct_answer": "They were watching the solar eclipse",
+    "acceptable_answers": [
+      "They were watching the solar eclipse",
+      "They were watching the solar eclipse."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Past Continuous образуется по схеме подлежащее + were + глагол с -ing.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_10",
+    "source": "content_v2:ex_v2_science_a2_10",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "biology",
+      "lab"
+    ],
+    "knowledge_node_codes": [
+      "past_simple",
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1175,
+    "question": "Arrange the words: rang / the / was / When / bell / writing / she / notes",
+    "options": [
+      "rang",
+      "the",
+      "was",
+      "When",
+      "bell",
+      "writing",
+      "she",
+      "notes"
+    ],
+    "correct_answer": "When the bell rang she was writing notes",
+    "acceptable_answers": [
+      "When the bell rang she was writing notes",
+      "When the bell rang she was writing notes."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Короткое прерывающее событие стоит в Past Simple (rang), а фоновое — в Past Continuous (was writing).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_11",
+    "source": "content_v2:ex_v2_science_a2_11",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "energy"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1225,
+    "question": "Arrange the words: installed / Last / panels / solar / year / school / our",
+    "options": [
+      "installed",
+      "Last",
+      "panels",
+      "solar",
+      "year",
+      "school",
+      "our"
+    ],
+    "correct_answer": "Last year our school installed solar panels",
+    "acceptable_answers": [
+      "Last year our school installed solar panels",
+      "Last year our school installed solar panels."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Обстоятельство времени Last year выносится в начало, за ним следует прямой порядок слов.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_12",
+    "source": "content_v2:ex_v2_science_a2_12",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "lab",
+      "chemistry"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A2",
+    "difficulty_elo": 1025,
+    "question": "Match the lab tools with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "thermometer:термометр,microscope:микроскоп,magnet:магнит",
+    "acceptable_answers": [
+      "thermometer:термометр,microscope:микроскоп,magnet:магнит"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "thermometer",
+        "right": "термометр"
+      },
+      {
+        "left": "microscope",
+        "right": "микроскоп"
+      },
+      {
+        "left": "magnet",
+        "right": "магнит"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Приборы для опытов: thermometer — термометр, microscope — микроскоп, magnet — магнит.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_13",
+    "source": "content_v2:ex_v2_science_a2_13",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "geology",
+      "nature"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A2",
+    "difficulty_elo": 1105,
+    "question": "Match the earth science words with their Russian translations.",
+    "options": null,
+    "correct_answer": "volcano:вулкан,fossil:окаменелость,glacier:ледник",
+    "acceptable_answers": [
+      "volcano:вулкан,fossil:окаменелость,glacier:ледник"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "volcano",
+        "right": "вулкан"
+      },
+      {
+        "left": "fossil",
+        "right": "окаменелость"
+      },
+      {
+        "left": "glacier",
+        "right": "ледник"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Геологические слова: volcano — вулкан, fossil — окаменелость, glacier — ледник.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_14",
+    "source": "content_v2:ex_v2_science_a2_14",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "biology",
+      "medicine"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A2",
+    "difficulty_elo": 1195,
+    "question": "Match the biology terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "cell:клетка,oxygen:кислород,muscle:мышца",
+    "acceptable_answers": [
+      "cell:клетка,oxygen:кислород,muscle:мышца"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "cell",
+        "right": "клетка"
+      },
+      {
+        "left": "oxygen",
+        "right": "кислород"
+      },
+      {
+        "left": "muscle",
+        "right": "мышца"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Биологическая лексика: cell — клетка, oxygen — кислород, muscle — мышца.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_15",
+    "source": "content_v2:ex_v2_science_a2_15",
+    "exercise_type": "translation",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "lab"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1075,
+    "question": "Translate into English: Вчера на уроке мы измерили вес трёх камней.",
+    "options": null,
+    "correct_answer": "Yesterday in class we measured the weight of three stones.",
+    "acceptable_answers": [
+      "Yesterday in class we measured the weight of three stones.",
+      "Yesterday during class we measured the weight of three rocks.",
+      "We measured the weight of three stones in class yesterday."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Маркер Yesterday требует Past Simple (measured).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_16",
+    "source": "content_v2:ex_v2_science_a2_16",
+    "exercise_type": "translation",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "astronomy"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1185,
+    "question": "Translate into English: В полночь астрономы всё ещё фотографировали комету.",
+    "options": null,
+    "correct_answer": "At midnight the astronomers were still photographing the comet.",
+    "acceptable_answers": [
+      "At midnight the astronomers were still photographing the comet.",
+      "At midnight, astronomers were still photographing the comet."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Незавершённое действие в конкретный момент прошлого передаётся через Past Continuous.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_17",
+    "source": "content_v2:ex_v2_science_a2_17",
+    "exercise_type": "listening",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "weather",
+      "climate"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1055,
+    "question": "Type the weather station note you hear.",
+    "options": null,
+    "correct_answer": "The temperature dropped five degrees after sunset yesterday",
+    "acceptable_answers": [
+      "The temperature dropped five degrees after sunset yesterday",
+      "The temperature dropped five degrees after sunset yesterday."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The temperature dropped five degrees after sunset yesterday",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Завершённое изменение в прошлом (yesterday) оформляется в Past Simple (dropped).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_18",
+    "source": "content_v2:ex_v2_science_a2_18",
+    "exercise_type": "listening",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "biology",
+      "oceanography"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1145,
+    "question": "Type the marine biology note you hear.",
+    "options": null,
+    "correct_answer": "Divers were filming sea turtles near the shallow reef",
+    "acceptable_answers": [
+      "Divers were filming sea turtles near the shallow reef",
+      "Divers were filming sea turtles near the shallow reef."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Divers were filming sea turtles near the shallow reef",
+    "required_morpheme_suffix": null,
+    "explanation": "Длительный процесс в прошлом передаётся формой were + глагол с -ing (were filming).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_19",
+    "source": "content_v2:ex_v2_science_a2_19",
+    "exercise_type": "listening",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "physics"
+    ],
+    "knowledge_node_codes": [
+      "past_simple",
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1205,
+    "question": "Type the lab log line you hear.",
+    "options": null,
+    "correct_answer": "The sensor stopped working while the motor was spinning",
+    "acceptable_answers": [
+      "The sensor stopped working while the motor was spinning",
+      "The sensor stopped working while the motor was spinning."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The sensor stopped working while the motor was spinning",
+    "required_morpheme_suffix": null,
+    "explanation": "Короткий сбой (stopped) стоит в Past Simple, фоновый процесс (was spinning) — в Past Continuous.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_20",
+    "source": "content_v2:ex_v2_science_a2_20",
+    "exercise_type": "speaking",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "astronomy"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1065,
+    "question": "Read aloud: Our class visited the city planetarium last Friday.",
+    "options": null,
+    "correct_answer": "Our class visited the city planetarium last Friday",
+    "acceptable_answers": [
+      "Our class visited the city planetarium last Friday",
+      "Our class visited the city planetarium last Friday."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Our class visited the city planetarium last Friday",
+    "required_morpheme_suffix": null,
+    "explanation": "Прошлое завершённое событие (last Friday) требует Past Simple (visited).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_21",
+    "source": "content_v2:ex_v2_science_a2_21",
+    "exercise_type": "speaking",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "chemistry"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1155,
+    "question": "Read aloud: The lab assistant was pouring clear water into glass jars.",
+    "options": null,
+    "correct_answer": "The lab assistant was pouring clear water into glass jars",
+    "acceptable_answers": [
+      "The lab assistant was pouring clear water into glass jars",
+      "The lab assistant was pouring clear water into glass jars."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The lab assistant was pouring clear water into glass jars",
+    "required_morpheme_suffix": null,
+    "explanation": "Длительное действие в прошлом строится с was + причастие с -ing (was pouring).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_a2_22",
+    "source": "content_v2:ex_v2_science_a2_22",
+    "exercise_type": "speaking",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "ecology"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1240,
+    "question": "Read aloud: Volunteers planted forty young pines along the hillside.",
+    "options": null,
+    "correct_answer": "Volunteers planted forty young pines along the hillside",
+    "acceptable_answers": [
+      "Volunteers planted forty young pines along the hillside",
+      "Volunteers planted forty young pines along the hillside."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Volunteers planted forty young pines along the hillside",
+    "required_morpheme_suffix": null,
+    "explanation": "Завершённое действие в прошлом оформляется правильным глаголом в Past Simple (planted).",
+    "requires_passage": false,
+    "requires_media": false
   }
 ]

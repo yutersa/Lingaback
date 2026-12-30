@@ -139,7 +139,752 @@
     "matching_pairs": null,
     "audio_text": "Subtle shifts in intonation can completely invert pragmatic intent",
     "required_morpheme_suffix": null,
-    "explanation": null,
+    "explanation": "Фраза тренирует чёткую интонацию и произношение научной лексики уровня C2 (intonation, pragmatic intent).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c2_01",
+    "source": "content_v2:ex_v2_culture_c2_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "criticism",
+      "literature"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2120,
+    "question": "Seldom ___ a debut monograph provoked such a polarized reassessment of modernist verse.",
+    "options": [
+      "has",
+      "did",
+      "was",
+      "having"
+    ],
+    "correct_answer": "has",
+    "acceptable_answers": [
+      "has"
+    ],
+    "distractors": [
+      "did",
+      "was",
+      "having"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Отрицательное наречие Seldom в начале фразы требует инверсии: has + подлежащее + V3 (provoked).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c2_02",
+    "source": "content_v2:ex_v2_culture_c2_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema",
+      "aesthetics"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2210,
+    "question": "It was the austere sound design, rather than the plot, ___ unsettled festival audiences.",
+    "options": [
+      "that",
+      "what",
+      "whom",
+      "where"
+    ],
+    "correct_answer": "that",
+    "acceptable_answers": [
+      "that"
+    ],
+    "distractors": [
+      "what",
+      "whom",
+      "where"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В расщеплённом предложении It-cleft для выделения подлежащего используется союз that.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c2_03",
+    "source": "content_v2:ex_v2_culture_c2_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "architecture",
+      "history"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2310,
+    "question": "Not only ___ the vaulted atrium amplify acoustics, but it also reframes civic ritual.",
+    "options": [
+      "does",
+      "is",
+      "has",
+      "was"
+    ],
+    "correct_answer": "does",
+    "acceptable_answers": [
+      "does"
+    ],
+    "distractors": [
+      "is",
+      "has",
+      "was"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Конструкция Not only в начале предложения требует инверсии вспомогательного глагола (does + V1).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c2_04",
+    "source": "content_v2:ex_v2_culture_c2_04",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "philology",
+      "linguistics"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2415,
+    "question": "___ distinguishes her translation from earlier editions is its restraint with archaic syntax.",
+    "options": [
+      "What",
+      "That",
+      "Which",
+      "Where"
+    ],
+    "correct_answer": "What",
+    "acceptable_answers": [
+      "What"
+    ],
+    "distractors": [
+      "That",
+      "Which",
+      "Where"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Псевдорасщеплённое предложение (Wh-cleft) начинается с What в значении 'то, что'.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c2_05",
+    "source": "content_v2:ex_v2_culture_c2_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "music",
+      "criticism"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2150,
+    "question": "Never before ___ chamber audiences witnessed such stark microtonal counterpoint.",
+    "options": [
+      "had",
+      "were",
+      "did",
+      "being"
+    ],
+    "correct_answer": "had",
+    "acceptable_answers": [
+      "had"
+    ],
+    "distractors": [
+      "were",
+      "did",
+      "being"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "После Never before в начале предложения ставится инверсия с had перед причастием witnessed.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c2_06",
+    "source": "content_v2:ex_v2_culture_c2_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "art_history"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2260,
+    "question": "It is precisely the deliberate omission of perspective ___ lends the mural its eerie tension.",
+    "options": [
+      "that",
+      "what",
+      "whom",
+      "whose"
+    ],
+    "correct_answer": "that",
+    "acceptable_answers": [
+      "that"
+    ],
+    "distractors": [
+      "what",
+      "whom",
+      "whose"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Конструкция It is ... that акцентирует конкретный элемент высказывания.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c2_07",
+    "source": "content_v2:ex_v2_culture_c2_07",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "theatre",
+      "rhetoric"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2385,
+    "question": "Little ___ the censors suspect that the pastoral comedy concealed a barbed political satire.",
+    "options": [
+      "did",
+      "were",
+      "had",
+      "does"
+    ],
+    "correct_answer": "did",
+    "acceptable_answers": [
+      "did"
+    ],
+    "distractors": [
+      "were",
+      "had",
+      "does"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Ограничительное Little в начале предложения вызывает инверсию в Past Simple: did + подлежащее + инфинитив.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c2_08",
+    "source": "content_v2:ex_v2_culture_c2_08",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "literature"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2140,
+    "question": "Arrange the words: has / Rarely / prose / such / felt / luminous / spare",
+    "options": [
+      "has",
+      "Rarely",
+      "prose",
+      "such",
+      "felt",
+      "luminous",
+      "spare"
+    ],
+    "correct_answer": "Rarely has such spare prose felt luminous",
+    "acceptable_answers": [
+      "Rarely has such spare prose felt luminous",
+      "Rarely has such spare prose felt luminous."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Инверсия после Rarely: вспомогательный глагол has выносится перед подлежащим such spare prose.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c2_09",
+    "source": "content_v2:ex_v2_culture_c2_09",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2235,
+    "question": "Arrange the words: the / It / pacing / was / elevated / that / film / the",
+    "options": [
+      "the",
+      "It",
+      "pacing",
+      "was",
+      "elevated",
+      "that",
+      "film",
+      "the"
+    ],
+    "correct_answer": "It was the pacing that elevated the film",
+    "acceptable_answers": [
+      "It was the pacing that elevated the film",
+      "It was the pacing that elevated the film."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "It-cleft выделяет ключевой фактор (the pacing) с помощью рамки It was ... that.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c2_10",
+    "source": "content_v2:ex_v2_culture_c2_10",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "art_history"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2335,
+    "question": "Arrange the words: once / Not / did / abandon / the / painter / discipline / line",
+    "options": [
+      "once",
+      "Not",
+      "did",
+      "abandon",
+      "the",
+      "painter",
+      "discipline",
+      "line"
+    ],
+    "correct_answer": "Not once did the painter abandon line discipline",
+    "acceptable_answers": [
+      "Not once did the painter abandon line discipline",
+      "Not once did the painter abandon line discipline."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "После Not once в начале фразы обязательна инверсия did + подлежащее + базовый глагол.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c2_11",
+    "source": "content_v2:ex_v2_culture_c2_11",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "criticism"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2440,
+    "question": "Arrange the words: critics / What / divided / ambiguous / the / was / epilogue",
+    "options": [
+      "critics",
+      "What",
+      "divided",
+      "ambiguous",
+      "the",
+      "was",
+      "epilogue"
+    ],
+    "correct_answer": "What divided critics was the ambiguous epilogue",
+    "acceptable_answers": [
+      "What divided critics was the ambiguous epilogue",
+      "What divided critics was the ambiguous epilogue."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Wh-cleft выносит фокус в конец: What divided critics + was + смысловой центр.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c2_12",
+    "source": "content_v2:ex_v2_culture_c2_12",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "rhetoric",
+      "criticism"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C2",
+    "difficulty_elo": 2180,
+    "question": "Match the C2 critical theory terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "hermeneutics:герменевтика,iconography:иконография,verbiage:многословие",
+    "acceptable_answers": [
+      "hermeneutics:герменевтика,iconography:иконография,verbiage:многословие"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "hermeneutics",
+        "right": "герменевтика"
+      },
+      {
+        "left": "iconography",
+        "right": "иконография"
+      },
+      {
+        "left": "verbiage",
+        "right": "многословие"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Высокая критическая лексика: hermeneutics — герменевтика, iconography — иконография, verbiage — многословие.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c2_13",
+    "source": "content_v2:ex_v2_culture_c2_13",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "aesthetics",
+      "music"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C2",
+    "difficulty_elo": 2360,
+    "question": "Match the C2 aesthetic terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "polyphony:полифония,chiaroscuro:светотень,pastoral:пастораль",
+    "acceptable_answers": [
+      "polyphony:полифония,chiaroscuro:светотень,pastoral:пастораль"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "polyphony",
+        "right": "полифония"
+      },
+      {
+        "left": "chiaroscuro",
+        "right": "светотень"
+      },
+      {
+        "left": "pastoral",
+        "right": "пастораль"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Эстетические термины: polyphony — полифония, chiaroscuro — светотень, pastoral — пастораль.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c2_14",
+    "source": "content_v2:ex_v2_culture_c2_14",
+    "exercise_type": "translation",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "criticism",
+      "literature"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2195,
+    "question": "Translate into English: Ни разу критик не усомнился в подлинности дневников.",
+    "options": null,
+    "correct_answer": "Not once did the critic question the authenticity of the diaries.",
+    "acceptable_answers": [
+      "Not once did the critic question the authenticity of the diaries.",
+      "Never once did the critic doubt the authenticity of the diaries."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Вынос Not once в начало усиливает отрицание и требует инверсии (did the critic question).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c2_15",
+    "source": "content_v2:ex_v2_culture_c2_15",
+    "exercise_type": "translation",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "architecture",
+      "aesthetics"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2290,
+    "question": "Translate into English: Именно игра дневного света превращает этот строгий зал в живое пространство.",
+    "options": null,
+    "correct_answer": "It is the interplay of daylight that turns this austere hall into a living space.",
+    "acceptable_answers": [
+      "It is the interplay of daylight that turns this austere hall into a living space.",
+      "It is the play of daylight that transforms this austere hall into a living space."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Русское выделительное 'именно' естественно передаётся конструкцией It is ... that.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c2_16",
+    "source": "content_v2:ex_v2_culture_c2_16",
+    "exercise_type": "translation",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "philology",
+      "translation"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2430,
+    "question": "Translate into English: То, что восхищает читателей в этом переводе, — это его ритмическая точность.",
+    "options": null,
+    "correct_answer": "What captivates readers in this translation is its rhythmic precision.",
+    "acceptable_answers": [
+      "What captivates readers in this translation is its rhythmic precision.",
+      "What delights readers in this translation is its rhythmic accuracy."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Конструкция Wh-cleft (What ... is ...) точно соответствует русскому 'То, что ... — это ...'.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c2_17",
+    "source": "content_v2:ex_v2_culture_c2_17",
+    "exercise_type": "listening",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "music",
+      "aesthetics"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2165,
+    "question": "Type the lecture sentence you hear on baroque performance.",
+    "options": null,
+    "correct_answer": "Only after archival letters surfaced did scholars revise the concerto's chronology",
+    "acceptable_answers": [
+      "Only after archival letters surfaced did scholars revise the concerto's chronology",
+      "Only after archival letters surfaced did scholars revise the concerto's chronology."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Only after archival letters surfaced did scholars revise the concerto's chronology",
+    "required_morpheme_suffix": null,
+    "explanation": "После Only after + придаточное в главной части обязательна инверсия (did scholars revise).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c2_18",
+    "source": "content_v2:ex_v2_culture_c2_18",
+    "exercise_type": "listening",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema",
+      "criticism"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2275,
+    "question": "Type the symposium remark you hear on film editing.",
+    "options": null,
+    "correct_answer": "It was the lingering silence between cuts that gave the finale its weight",
+    "acceptable_answers": [
+      "It was the lingering silence between cuts that gave the finale its weight",
+      "It was the lingering silence between cuts that gave the finale its weight."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "It was the lingering silence between cuts that gave the finale its weight",
+    "required_morpheme_suffix": null,
+    "explanation": "Расщеплённое предложение It was ... that подчёркивает роль монтажной паузы.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c2_19",
+    "source": "content_v2:ex_v2_culture_c2_19",
+    "exercise_type": "listening",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "literature",
+      "rhetoric"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2395,
+    "question": "Type the seminar observation you hear on literary satire.",
+    "options": null,
+    "correct_answer": "Nowhere is the novelist's irony keener than in the opening preface",
+    "acceptable_answers": [
+      "Nowhere is the novelist's irony keener than in the opening preface",
+      "Nowhere is the novelist's irony keener than in the opening preface."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Nowhere is the novelist's irony keener than in the opening preface",
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие Nowhere в начальной позиции вызывает инверсию глагола-связки is перед подлежащим.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c2_20",
+    "source": "content_v2:ex_v2_culture_c2_20",
+    "exercise_type": "speaking",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "art_history",
+      "aesthetics"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2350,
+    "question": "Read aloud: What renders the triptych unforgettable is its restrained interplay of shadow and gold.",
+    "options": null,
+    "correct_answer": "What renders the triptych unforgettable is its restrained interplay of shadow and gold",
+    "acceptable_answers": [
+      "What renders the triptych unforgettable is its restrained interplay of shadow and gold",
+      "What renders the triptych unforgettable is its restrained interplay of shadow and gold."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "What renders the triptych unforgettable is its restrained interplay of shadow and gold",
+    "required_morpheme_suffix": null,
+    "explanation": "Wh-cleft (What renders ... is ...) создаёт выразительный акцент на ключевом художественном приёме.",
     "requires_passage": false,
     "requires_media": false
   }

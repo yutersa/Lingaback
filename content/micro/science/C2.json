@@ -143,7 +143,758 @@
     "matching_pairs": null,
     "audio_text": null,
     "required_morpheme_suffix": "ed",
-    "explanation": null,
+    "explanation": "Нереальное условие в прошлом в пассиве (Third Conditional Passive): would have been replicated ... had been retained.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c2_01",
+    "source": "content_v2:ex_v2_science_c2_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "physics",
+      "instrumentation"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2130,
+    "question": "Seldom ___ a single interferometry run yielded so tight a constraint on dark matter.",
+    "options": [
+      "has",
+      "did",
+      "was",
+      "having"
+    ],
+    "correct_answer": "has",
+    "acceptable_answers": [
+      "has"
+    ],
+    "distractors": [
+      "did",
+      "was",
+      "having"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Начальное Seldom требует инверсии вспомогательного глагола: has + подлежащее + V3 (yielded).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c2_02",
+    "source": "content_v2:ex_v2_science_c2_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "neuroscience",
+      "epistemology"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2240,
+    "question": "It is the nonlinear feedback between cortical layers, rather than firing rate alone, ___ sustains awareness.",
+    "options": [
+      "that",
+      "what",
+      "whom",
+      "where"
+    ],
+    "correct_answer": "that",
+    "acceptable_answers": [
+      "that"
+    ],
+    "distractors": [
+      "what",
+      "whom",
+      "where"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В конструкции It-cleft выделяемый субъект вводится союзом that.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c2_03",
+    "source": "content_v2:ex_v2_science_c2_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "chemistry",
+      "thermodynamics"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2370,
+    "question": "Only when the alloy surpasses its Curie point ___ spontaneous magnetization vanish abruptly.",
+    "options": [
+      "does",
+      "is",
+      "has",
+      "was"
+    ],
+    "correct_answer": "does",
+    "acceptable_answers": [
+      "does"
+    ],
+    "distractors": [
+      "is",
+      "has",
+      "was"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "После придаточного с Only when в главной части обязательна инверсия (does + подлежащее + V1).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c2_04",
+    "source": "content_v2:ex_v2_science_c2_04",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "astronomy",
+      "optics"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2165,
+    "question": "Not until the secondary mirror was recooled ___ the background drift subside.",
+    "options": [
+      "did",
+      "had",
+      "was",
+      "does"
+    ],
+    "correct_answer": "did",
+    "acceptable_answers": [
+      "did"
+    ],
+    "distractors": [
+      "had",
+      "was",
+      "does"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Ограничительный оборот Not until в начале фразы вызывает инверсию в главной части: did ... subside.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c2_05",
+    "source": "content_v2:ex_v2_science_c2_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "statistics",
+      "methodology"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2220,
+    "question": "___ invalidates the regression is not sample size, but unmodelled spatial autocorrelation.",
+    "options": [
+      "What",
+      "That",
+      "Which",
+      "Where"
+    ],
+    "correct_answer": "What",
+    "acceptable_answers": [
+      "What"
+    ],
+    "distractors": [
+      "That",
+      "Which",
+      "Where"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Псевдорасщеплённое предложение (Wh-cleft) начинается с What в значении 'то, что'.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c2_06",
+    "source": "content_v2:ex_v2_science_c2_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "genetics",
+      "research"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2315,
+    "question": "Under no circumstances ___ unblinded interim outcomes be disclosed to trial investigators.",
+    "options": [
+      "should",
+      "are",
+      "having",
+      "did"
+    ],
+    "correct_answer": "should",
+    "acceptable_answers": [
+      "should"
+    ],
+    "distractors": [
+      "are",
+      "having",
+      "did"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "После отрицательной фразы Under no circumstances модальный глагол should выносится перед подлежащим.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c2_07",
+    "source": "content_v2:ex_v2_science_c2_07",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "physics",
+      "epistemology"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2425,
+    "question": "It was precisely that anomalous spectral shift ___ prompted theorists to abandon the classical model.",
+    "options": [
+      "that",
+      "what",
+      "whom",
+      "whose"
+    ],
+    "correct_answer": "that",
+    "acceptable_answers": [
+      "that"
+    ],
+    "distractors": [
+      "what",
+      "whom",
+      "whose"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Расщеплённое предложение It was ... that фокусирует внимание на решающей причине.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c2_08",
+    "source": "content_v2:ex_v2_science_c2_08",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "physics"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2155,
+    "question": "Arrange the words: does / Rarely / theory / yield / a / such / clean / symmetry",
+    "options": [
+      "does",
+      "Rarely",
+      "theory",
+      "yield",
+      "a",
+      "such",
+      "clean",
+      "symmetry"
+    ],
+    "correct_answer": "Rarely does a theory yield such clean symmetry",
+    "acceptable_answers": [
+      "Rarely does a theory yield such clean symmetry",
+      "Rarely does a theory yield such clean symmetry."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "После Rarely в начале фразы ставится инверсия does + подлежащее + базовый глагол.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c2_09",
+    "source": "content_v2:ex_v2_science_c2_09",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "biology"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2285,
+    "question": "Arrange the words: the / It / enzyme / was / triggered / that / cascade / the",
+    "options": [
+      "the",
+      "It",
+      "enzyme",
+      "was",
+      "triggered",
+      "that",
+      "cascade",
+      "the"
+    ],
+    "correct_answer": "It was the enzyme that triggered the cascade",
+    "acceptable_answers": [
+      "It was the enzyme that triggered the cascade",
+      "It was the enzyme that triggered the cascade."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "It-cleft выделяет конкретного инициатора реакции (the enzyme) с помощью It was ... that.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c2_10",
+    "source": "content_v2:ex_v2_science_c2_10",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "methodology"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2405,
+    "question": "Arrange the words: reviewers / What / convinced / reproducible / the / was / protocol",
+    "options": [
+      "reviewers",
+      "What",
+      "convinced",
+      "reproducible",
+      "the",
+      "was",
+      "protocol"
+    ],
+    "correct_answer": "What convinced reviewers was the reproducible protocol",
+    "acceptable_answers": [
+      "What convinced reviewers was the reproducible protocol",
+      "What convinced reviewers was the reproducible protocol."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Wh-cleft выносит логическое ударение в конец: What convinced reviewers + was + ключевой аргумент.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c2_11",
+    "source": "content_v2:ex_v2_science_c2_11",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "statistics",
+      "methodology"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C2",
+    "difficulty_elo": 2145,
+    "question": "Match the C2 quantitative research terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "parsimony:бережливость модели,stochastic:стохастический,asymptotic:асимптотический",
+    "acceptable_answers": [
+      "parsimony:бережливость модели,stochastic:стохастический,asymptotic:асимптотический"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "parsimony",
+        "right": "бережливость модели"
+      },
+      {
+        "left": "stochastic",
+        "right": "стохастический"
+      },
+      {
+        "left": "asymptotic",
+        "right": "асимптотический"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Математическая наука: parsimony — бережливость модели, stochastic — стохастический, asymptotic — асимптотический.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c2_12",
+    "source": "content_v2:ex_v2_science_c2_12",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "physics",
+      "optics"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C2",
+    "difficulty_elo": 2295,
+    "question": "Match the C2 theoretical physics terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "coherence:когерентность,entropy:энтропия,anisotropy:анизотропия",
+    "acceptable_answers": [
+      "coherence:когерентность,entropy:энтропия,anisotropy:анизотропия"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "coherence",
+        "right": "когерентность"
+      },
+      {
+        "left": "entropy",
+        "right": "энтропия"
+      },
+      {
+        "left": "anisotropy",
+        "right": "анизотропия"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Теоретическая физика: coherence — когерентность, entropy — энтропия, anisotropy — анизотропия.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c2_13",
+    "source": "content_v2:ex_v2_science_c2_13",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "epistemology",
+      "research"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C2",
+    "difficulty_elo": 2440,
+    "question": "Match the C2 philosophy of science terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "falsifiability:фальсифицируемость,heuristic:эвристика,axiom:аксиома",
+    "acceptable_answers": [
+      "falsifiability:фальсифицируемость,heuristic:эвристика,axiom:аксиома"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "falsifiability",
+        "right": "фальсифицируемость"
+      },
+      {
+        "left": "heuristic",
+        "right": "эвристика"
+      },
+      {
+        "left": "axiom",
+        "right": "аксиома"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Философия науки: falsifiability — фальсифицируемость, heuristic — эвристика, axiom — аксиома.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c2_14",
+    "source": "content_v2:ex_v2_science_c2_14",
+    "exercise_type": "translation",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "research",
+      "methodology"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2205,
+    "question": "Translate into English: Ни при каких обстоятельствах нельзя отбрасывать нежелательные выбросы без обоснования.",
+    "options": null,
+    "correct_answer": "Under no circumstances should unwelcome outliers be discarded without justification.",
+    "acceptable_answers": [
+      "Under no circumstances should unwelcome outliers be discarded without justification.",
+      "Under no circumstances must inconvenient outliers be discarded without justification.",
+      "Under no circumstances may unwanted outliers be discarded without justification."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Фраза Under no circumstances в начале требует инверсии модального глагола перед подлежащим.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c2_15",
+    "source": "content_v2:ex_v2_science_c2_15",
+    "exercise_type": "translation",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "physics",
+      "optics"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2355,
+    "question": "Translate into English: Именно фазовый сдвиг волны позволяет измерить микроскопическое смещение зеркала.",
+    "options": null,
+    "correct_answer": "It is the phase shift of the wave that enables measuring the mirror's microscopic displacement.",
+    "acceptable_answers": [
+      "It is the phase shift of the wave that enables measuring the mirror's microscopic displacement.",
+      "It is the wave's phase shift that makes it possible to measure the microscopic displacement of the mirror.",
+      "It is the phase shift of the wave that allows us to measure the mirror's microscopic displacement."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Русское выделительное 'именно' передаётся конструкцией It is ... that.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c2_16",
+    "source": "content_v2:ex_v2_science_c2_16",
+    "exercise_type": "listening",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "astronomy",
+      "physics"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2190,
+    "question": "Type the colloquium sentence you hear on gravitational lensing.",
+    "options": null,
+    "correct_answer": "Hardly had the telescope locked onto the quasar when a faint lensing arc emerged",
+    "acceptable_answers": [
+      "Hardly had the telescope locked onto the quasar when a faint lensing arc emerged",
+      "Hardly had the telescope locked onto the quasar when a faint lensing arc emerged."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Hardly had the telescope locked onto the quasar when a faint lensing arc emerged",
+    "required_morpheme_suffix": null,
+    "explanation": "Конструкция Hardly had + подлежащее + V3 ... when требует инверсии и выражает мгновенную смену событий.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c2_17",
+    "source": "content_v2:ex_v2_science_c2_17",
+    "exercise_type": "listening",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "genetics",
+      "epistemology"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2330,
+    "question": "Type the keynote remark you hear on evolutionary biology.",
+    "options": null,
+    "correct_answer": "What sets epigenetic regulation apart is its capacity to respond rapidly without altering sequence",
+    "acceptable_answers": [
+      "What sets epigenetic regulation apart is its capacity to respond rapidly without altering sequence",
+      "What sets epigenetic regulation apart is its capacity to respond rapidly without altering sequence."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "What sets epigenetic regulation apart is its capacity to respond rapidly without altering sequence",
+    "required_morpheme_suffix": null,
+    "explanation": "Wh-cleft (What sets ... apart is ...) точно выделяет отличительное свойство механизма.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c2_18",
+    "source": "content_v2:ex_v2_science_c2_18",
+    "exercise_type": "speaking",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "thermodynamics",
+      "chemistry"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2260,
+    "question": "Read aloud: Not only does the membrane suppress thermal noise, but it also preserves quantum coherence.",
+    "options": null,
+    "correct_answer": "Not only does the membrane suppress thermal noise, but it also preserves quantum coherence",
+    "acceptable_answers": [
+      "Not only does the membrane suppress thermal noise, but it also preserves quantum coherence",
+      "Not only does the membrane suppress thermal noise, but it also preserves quantum coherence."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Not only does the membrane suppress thermal noise, but it also preserves quantum coherence",
+    "required_morpheme_suffix": null,
+    "explanation": "Начальное Not only вызывает инверсию (does the membrane suppress) и усиливает вторую часть с but also.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c2_19",
+    "source": "content_v2:ex_v2_science_c2_19",
+    "exercise_type": "speaking",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "neuroscience",
+      "data"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2385,
+    "question": "Read aloud: It was the cross-laboratory audit that exposed the subtle calibration bias.",
+    "options": null,
+    "correct_answer": "It was the cross-laboratory audit that exposed the subtle calibration bias",
+    "acceptable_answers": [
+      "It was the cross-laboratory audit that exposed the subtle calibration bias",
+      "It was the cross-laboratory audit that exposed the subtle calibration bias."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "It was the cross-laboratory audit that exposed the subtle calibration bias",
+    "required_morpheme_suffix": null,
+    "explanation": "It-cleft (It was ... that) делает чёткий акцент на причине выявления систематической ошибки.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c2_20",
+    "source": "content_v2:ex_v2_science_c2_20",
+    "exercise_type": "speaking",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "epistemology",
+      "research"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2445,
+    "question": "Read aloud: Little did early physicists anticipate how profoundly symmetry principles would unify forces.",
+    "options": null,
+    "correct_answer": "Little did early physicists anticipate how profoundly symmetry principles would unify forces",
+    "acceptable_answers": [
+      "Little did early physicists anticipate how profoundly symmetry principles would unify forces",
+      "Little did early physicists anticipate how profoundly symmetry principles would unify forces."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Little did early physicists anticipate how profoundly symmetry principles would unify forces",
+    "required_morpheme_suffix": null,
+    "explanation": "Ограничительное Little в начале фразы требует инверсии did + подлежащее + инфинитив.",
     "requires_passage": false,
     "requires_media": false
   }

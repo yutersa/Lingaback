@@ -147,5 +147,758 @@
     "explanation": "Пассивный залог в Present Continuous (are being digitized) описывает действие, выполняемое над объектом прямо сейчас.",
     "requires_passage": false,
     "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b2_01",
+    "source": "content_v2:ex_v2_culture_b2_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "museums",
+      "funding"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1515,
+    "question": "If the city ___ more funding to regional galleries, independent curators could host bolder shows.",
+    "options": [
+      "allocated",
+      "had allocated",
+      "will allocate",
+      "allocating"
+    ],
+    "correct_answer": "allocated",
+    "acceptable_answers": [
+      "allocated"
+    ],
+    "distractors": [
+      "had allocated",
+      "will allocate",
+      "allocating"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "В Second Conditional (воображаемая ситуация в настоящем) после if стоит Past Simple (allocated).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b2_02",
+    "source": "content_v2:ex_v2_culture_b2_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "architecture",
+      "preservation"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1585,
+    "question": "The medieval clock tower ___ carefully restored after the storm damaged its roof.",
+    "options": [
+      "was",
+      "has",
+      "did",
+      "being"
+    ],
+    "correct_answer": "was",
+    "acceptable_answers": [
+      "was"
+    ],
+    "distractors": [
+      "has",
+      "did",
+      "being"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Страдательный залог в прошедшем времени строится с was/were + третья форма (was restored).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b2_03",
+    "source": "content_v2:ex_v2_culture_b2_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema",
+      "festivals"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1670,
+    "question": "More viewers would discover independent European cinema if local theatres ___ wider subtitles.",
+    "options": [
+      "offered",
+      "offer",
+      "will offer",
+      "offering"
+    ],
+    "correct_answer": "offered",
+    "acceptable_answers": [
+      "offered"
+    ],
+    "distractors": [
+      "offer",
+      "will offer",
+      "offering"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Гипотетическое условие в Second Conditional требует Past Simple (offered) в придаточной части.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b2_04",
+    "source": "content_v2:ex_v2_culture_b2_04",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "literature",
+      "publishing"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1755,
+    "question": "Every finalist for the literary prize ___ anonymously by a panel of seven critics.",
+    "options": [
+      "is judged",
+      "judges",
+      "judging",
+      "to judge"
+    ],
+    "correct_answer": "is judged",
+    "acceptable_answers": [
+      "is judged"
+    ],
+    "distractors": [
+      "judges",
+      "judging",
+      "to judge"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Регулярный процесс, где фокус на объекте (Every finalist), передаётся через Present Simple Passive.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b2_05",
+    "source": "content_v2:ex_v2_culture_b2_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "music",
+      "opera"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1540,
+    "question": "The concert hall's wooden panels were ___ to improve acoustic clarity.",
+    "options": [
+      "redesigned",
+      "redesigning",
+      "to redesign",
+      "redesign"
+    ],
+    "correct_answer": "redesigned",
+    "acceptable_answers": [
+      "redesigned"
+    ],
+    "distractors": [
+      "redesigning",
+      "to redesign",
+      "redesign"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "После were в Past Simple Passive требуется третья форма глагола (redesigned).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b2_06",
+    "source": "content_v2:ex_v2_culture_b2_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "art",
+      "exhibitions"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1640,
+    "question": "If this rare tapestry ___ exhibited without glass, humidity would quickly ruin the dye.",
+    "options": [
+      "were",
+      "is",
+      "will be",
+      "being"
+    ],
+    "correct_answer": "were",
+    "acceptable_answers": [
+      "were"
+    ],
+    "distractors": [
+      "is",
+      "will be",
+      "being"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В Second Conditional в формальной речи с любым подлежащим используется сослагательная форма were.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b2_07",
+    "source": "content_v2:ex_v2_culture_b2_07",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "journalism",
+      "media"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1735,
+    "question": "Archival interviews are currently being ___ for the museum's online collection.",
+    "options": [
+      "digitized",
+      "digitizing",
+      "to digitize",
+      "will digitize"
+    ],
+    "correct_answer": "digitized",
+    "acceptable_answers": [
+      "digitized"
+    ],
+    "distractors": [
+      "digitizing",
+      "to digitize",
+      "will digitize"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Present Continuous Passive образуется по схеме am/is/are + being + Past Participle (digitized).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b2_08",
+    "source": "content_v2:ex_v2_culture_b2_08",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1530,
+    "question": "Arrange the words: shot / in / The / was / film / black / and / white",
+    "options": [
+      "shot",
+      "in",
+      "The",
+      "was",
+      "film",
+      "black",
+      "and",
+      "white"
+    ],
+    "correct_answer": "The film was shot in black and white",
+    "acceptable_answers": [
+      "The film was shot in black and white",
+      "The film was shot in black and white."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Пассивная конструкция в прошлом: подлежащее (The film) + was + третья форма (shot).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b2_09",
+    "source": "content_v2:ex_v2_culture_b2_09",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "theatre"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1620,
+    "question": "Arrange the words: would / shorter / If / play / were / the / stay / viewers",
+    "options": [
+      "would",
+      "shorter",
+      "If",
+      "play",
+      "were",
+      "the",
+      "stay",
+      "viewers"
+    ],
+    "correct_answer": "If the play were shorter viewers would stay",
+    "acceptable_answers": [
+      "If the play were shorter viewers would stay",
+      "If the play were shorter viewers would stay."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В Second Conditional условие вводится If + were, а результат строится через would + инфинитив.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b2_10",
+    "source": "content_v2:ex_v2_culture_b2_10",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "architecture"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1700,
+    "question": "Arrange the words: been / bridge / has / The / historic / by / protected / law",
+    "options": [
+      "been",
+      "bridge",
+      "has",
+      "The",
+      "historic",
+      "by",
+      "protected",
+      "law"
+    ],
+    "correct_answer": "The historic bridge has been protected by law",
+    "acceptable_answers": [
+      "The historic bridge has been protected by law",
+      "The historic bridge has been protected by law."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Present Perfect Passive строится как has been + причастие прошедшего времени (protected).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b2_11",
+    "source": "content_v2:ex_v2_culture_b2_11",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "literature"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1780,
+    "question": "Arrange the words: translated / more / If / she / poetry / would / readers / benefit",
+    "options": [
+      "translated",
+      "more",
+      "If",
+      "she",
+      "poetry",
+      "would",
+      "readers",
+      "benefit"
+    ],
+    "correct_answer": "If she translated poetry more readers would benefit",
+    "acceptable_answers": [
+      "If she translated poetry more readers would benefit",
+      "If she translated poetry more readers would benefit."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Нереальное условие в настоящем: Past Simple (translated) в условии и would + глагол в главной части.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b2_12",
+    "source": "content_v2:ex_v2_culture_b2_12",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "art_history",
+      "museums"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B2",
+    "difficulty_elo": 1560,
+    "question": "Match the museum curation terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "curator:куратор,provenance:происхождение,fresco:фреска,patron:меценат",
+    "acceptable_answers": [
+      "curator:куратор,provenance:происхождение,fresco:фреска,patron:меценат"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "curator",
+        "right": "куратор"
+      },
+      {
+        "left": "provenance",
+        "right": "происхождение"
+      },
+      {
+        "left": "fresco",
+        "right": "фреска"
+      },
+      {
+        "left": "patron",
+        "right": "меценат"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Музейные термины: curator — куратор, provenance — происхождение, fresco — фреска, patron — меценат.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b2_13",
+    "source": "content_v2:ex_v2_culture_b2_13",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "music",
+      "theatre"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B2",
+    "difficulty_elo": 1710,
+    "question": "Match the performance terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "acoustics:акустика,libretto:либретто,encore:бис,ensemble:ансамбль",
+    "acceptable_answers": [
+      "acoustics:акустика,libretto:либретто,encore:бис,ensemble:ансамбль"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "acoustics",
+        "right": "акустика"
+      },
+      {
+        "left": "libretto",
+        "right": "либретто"
+      },
+      {
+        "left": "encore",
+        "right": "бис"
+      },
+      {
+        "left": "ensemble",
+        "right": "ансамбль"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Сценическая лексика: acoustics — акустика, libretto — либретто, encore — бис, ensemble — ансамбль.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b2_14",
+    "source": "content_v2:ex_v2_culture_b2_14",
+    "exercise_type": "translation",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "museums"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1570,
+    "question": "Translate into English: Эта коллекция керамики была передана музею в прошлом году.",
+    "options": null,
+    "correct_answer": "This ceramics collection was donated to the museum last year.",
+    "acceptable_answers": [
+      "This ceramics collection was donated to the museum last year.",
+      "This collection of ceramics was donated to the museum last year."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Фокус на коллекции и конкретное время в прошлом требуют Past Simple Passive (was donated).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b2_15",
+    "source": "content_v2:ex_v2_culture_b2_15",
+    "exercise_type": "translation",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1660,
+    "question": "Translate into English: Если бы у режиссёра был больший бюджет, он снял бы фильм на плёнку.",
+    "options": null,
+    "correct_answer": "If the director had a larger budget, he would shoot the film on celluloid.",
+    "acceptable_answers": [
+      "If the director had a larger budget, he would shoot the film on celluloid.",
+      "If the director had a bigger budget, he would shoot the film on film.",
+      "If the director had a larger budget, he would shoot the movie on film."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Гипотетическая ситуация в настоящем выражается через Second Conditional: had ... would shoot.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b2_16",
+    "source": "content_v2:ex_v2_culture_b2_16",
+    "exercise_type": "translation",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "publishing"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1770,
+    "question": "Translate into English: Редкие письма сейчас переводятся для нового биографического тома.",
+    "options": null,
+    "correct_answer": "The rare letters are being translated for a new biographical volume.",
+    "acceptable_answers": [
+      "The rare letters are being translated for a new biographical volume.",
+      "Rare letters are currently being translated for a new biographical volume."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Процесс, идущий прямо сейчас в пассиве, передаётся через Present Continuous Passive (are being translated).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b2_17",
+    "source": "content_v2:ex_v2_culture_b2_17",
+    "exercise_type": "listening",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "preservation",
+      "architecture"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1605,
+    "question": "Type the heritage broadcast line you hear.",
+    "options": null,
+    "correct_answer": "Three baroque chapels were carefully rebuilt using archival drawings",
+    "acceptable_answers": [
+      "Three baroque chapels were carefully rebuilt using archival drawings",
+      "Three baroque chapels were carefully rebuilt using archival drawings."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Three baroque chapels were carefully rebuilt using archival drawings",
+    "required_morpheme_suffix": null,
+    "explanation": "Завершённое действие над объектом в прошлом выражено через Past Simple Passive (were rebuilt).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b2_18",
+    "source": "content_v2:ex_v2_culture_b2_18",
+    "exercise_type": "listening",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "music",
+      "festivals"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1745,
+    "question": "Type the critic's comment you hear about the festival.",
+    "options": null,
+    "correct_answer": "If ticket prices were lower, younger listeners would attend opera more often",
+    "acceptable_answers": [
+      "If ticket prices were lower, younger listeners would attend opera more often",
+      "If ticket prices were lower, younger listeners would attend opera more often."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If ticket prices were lower, younger listeners would attend opera more often",
+    "required_morpheme_suffix": null,
+    "explanation": "Second Conditional связывает воображаемое условие (were lower) с результатом (would attend).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b2_19",
+    "source": "content_v2:ex_v2_culture_b2_19",
+    "exercise_type": "speaking",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "literature"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1635,
+    "question": "Read aloud: Several forgotten essays were discovered in the playwright's attic.",
+    "options": null,
+    "correct_answer": "Several forgotten essays were discovered in the playwright's attic",
+    "acceptable_answers": [
+      "Several forgotten essays were discovered in the playwright's attic",
+      "Several forgotten essays were discovered in the playwright's attic."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Several forgotten essays were discovered in the playwright's attic",
+    "required_morpheme_suffix": null,
+    "explanation": "Пассивный залог (were discovered) смещает акцент на найденные эссе.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b2_20",
+    "source": "content_v2:ex_v2_culture_b2_20",
+    "exercise_type": "speaking",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "design",
+      "museums"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1765,
+    "question": "Read aloud: If the museum opened later on Thursdays, working adults would visit more.",
+    "options": null,
+    "correct_answer": "If the museum opened later on Thursdays, working adults would visit more",
+    "acceptable_answers": [
+      "If the museum opened later on Thursdays, working adults would visit more",
+      "If the museum opened later on Thursdays, working adults would visit more."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If the museum opened later on Thursdays, working adults would visit more",
+    "required_morpheme_suffix": null,
+    "explanation": "В Second Conditional после if используется Past Simple (opened), а в следствии — would visit.",
+    "requires_passage": false,
+    "requires_media": false
   }
 ]

@@ -137,7 +137,748 @@
     "matching_pairs": null,
     "audio_text": null,
     "required_morpheme_suffix": "ed",
-    "explanation": null,
+    "explanation": "Маркер Yesterday указывает на завершённое действие в прошлом — требуется Past Simple (visited).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a2_01",
+    "source": "content_v2:ex_v2_culture_a2_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1020,
+    "question": "Last night we ___ a documentary about Italian opera.",
+    "options": [
+      "watched",
+      "watch",
+      "watching",
+      "to watch"
+    ],
+    "correct_answer": "watched",
+    "acceptable_answers": [
+      "watched"
+    ],
+    "distractors": [
+      "watch",
+      "watching",
+      "to watch"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Маркер Last night требует Past Simple (watched).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a2_02",
+    "source": "content_v2:ex_v2_culture_a2_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "music",
+      "festivals"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1110,
+    "question": "When the rain began, the street band ___ an upbeat jazz tune.",
+    "options": [
+      "was playing",
+      "played",
+      "plays",
+      "to play"
+    ],
+    "correct_answer": "was playing",
+    "acceptable_answers": [
+      "was playing"
+    ],
+    "distractors": [
+      "played",
+      "plays",
+      "to play"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Фоновое длительное действие в момент прерывания (when the rain began) передаётся в Past Continuous.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a2_03",
+    "source": "content_v2:ex_v2_culture_a2_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "museums",
+      "art"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1210,
+    "question": "The sculptor ___ three wooden statues for the autumn fair.",
+    "options": [
+      "carved",
+      "carving",
+      "to carve",
+      "has carve"
+    ],
+    "correct_answer": "carved",
+    "acceptable_answers": [
+      "carved"
+    ],
+    "distractors": [
+      "carving",
+      "to carve",
+      "has carve"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Завершённое действие в прошлом оформляется через Past Simple (carved).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a2_04",
+    "source": "content_v2:ex_v2_culture_a2_04",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "theatre"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1030,
+    "question": "Everyone ___ loudly after the final scene of the play.",
+    "options": [
+      "clapped",
+      "clapping",
+      "to clap",
+      "clap"
+    ],
+    "correct_answer": "clapped",
+    "acceptable_answers": [
+      "clapped"
+    ],
+    "distractors": [
+      "clapping",
+      "to clap",
+      "clap"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Событие в прошлом после финала спектакля передаётся в Past Simple (clapped).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a2_05",
+    "source": "content_v2:ex_v2_culture_a2_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "photography"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1090,
+    "question": "I was ___ photos of the fountain when my camera battery died.",
+    "options": [
+      "taking",
+      "taken",
+      "to take",
+      "took"
+    ],
+    "correct_answer": "taking",
+    "acceptable_answers": [
+      "taking"
+    ],
+    "distractors": [
+      "taken",
+      "to take",
+      "took"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "После was для длительного действия в прошлом требуется форма с -ing (taking).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a2_06",
+    "source": "content_v2:ex_v2_culture_a2_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "books"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1160,
+    "question": "She ___ an antique postcard inside a second-hand novel.",
+    "options": [
+      "found",
+      "finding",
+      "to find",
+      "finds"
+    ],
+    "correct_answer": "found",
+    "acceptable_answers": [
+      "found"
+    ],
+    "distractors": [
+      "finding",
+      "to find",
+      "finds"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Неправильный глагол find в Past Simple имеет форму found.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a2_07",
+    "source": "content_v2:ex_v2_culture_a2_07",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture",
+      "travel"
+    ],
+    "subtopics": [
+      "architecture",
+      "travel"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1230,
+    "question": "While the guide ___ the cathedral dome, tourists listened quietly.",
+    "options": [
+      "was describing",
+      "described",
+      "is describing",
+      "to describe"
+    ],
+    "correct_answer": "was describing",
+    "acceptable_answers": [
+      "was describing"
+    ],
+    "distractors": [
+      "described",
+      "is describing",
+      "to describe"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Союз while обычно вводит длительный фон в Past Continuous (was describing).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a2_08",
+    "source": "content_v2:ex_v2_culture_a2_08",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "music"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1050,
+    "question": "Arrange the words: bought / vinyl / Yesterday / two / he / records",
+    "options": [
+      "bought",
+      "vinyl",
+      "Yesterday",
+      "two",
+      "he",
+      "records"
+    ],
+    "correct_answer": "Yesterday he bought two vinyl records",
+    "acceptable_answers": [
+      "Yesterday he bought two vinyl records",
+      "Yesterday he bought two vinyl records."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Обстоятельство времени Yesterday выносится в начало, далее подлежащее и глагол в Past Simple.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a2_09",
+    "source": "content_v2:ex_v2_culture_a2_09",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "art",
+      "museums"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1150,
+    "question": "Arrange the words: were / sketches / The / studying / old / visitors",
+    "options": [
+      "were",
+      "sketches",
+      "The",
+      "studying",
+      "old",
+      "visitors"
+    ],
+    "correct_answer": "The visitors were studying old sketches",
+    "acceptable_answers": [
+      "The visitors were studying old sketches",
+      "The visitors were studying old sketches."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Past Continuous строится по схеме подлежащее + were + глагол с -ing.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a2_10",
+    "source": "content_v2:ex_v2_culture_a2_10",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "theatre"
+    ],
+    "knowledge_node_codes": [
+      "past_simple",
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1220,
+    "question": "Arrange the words: arrived / was / she / When / the / starting / play",
+    "options": [
+      "arrived",
+      "was",
+      "she",
+      "When",
+      "the",
+      "starting",
+      "play"
+    ],
+    "correct_answer": "When she arrived the play was starting",
+    "acceptable_answers": [
+      "When she arrived the play was starting",
+      "When she arrived the play was starting."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Короткое событие (arrived) стоит в Past Simple, а фоновое действие (was starting) — в Past Continuous.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a2_11",
+    "source": "content_v2:ex_v2_culture_a2_11",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "theatre",
+      "cinema"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A2",
+    "difficulty_elo": 1010,
+    "question": "Match the stage and film words with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "audience:зрители,curtain:занавес,rehearsal:репетиция",
+    "acceptable_answers": [
+      "audience:зрители,curtain:занавес,rehearsal:репетиция"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "audience",
+        "right": "зрители"
+      },
+      {
+        "left": "curtain",
+        "right": "занавес"
+      },
+      {
+        "left": "rehearsal",
+        "right": "репетиция"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Театральная лексика: audience — зрители, curtain — занавес, rehearsal — репетиция.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a2_12",
+    "source": "content_v2:ex_v2_culture_a2_12",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "art",
+      "museums"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A2",
+    "difficulty_elo": 1100,
+    "question": "Match the gallery terms with their Russian translations.",
+    "options": null,
+    "correct_answer": "portrait:портрет,sculpture:скульптура,frame:рама",
+    "acceptable_answers": [
+      "portrait:портрет,sculpture:скульптура,frame:рама"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "portrait",
+        "right": "портрет"
+      },
+      {
+        "left": "sculpture",
+        "right": "скульптура"
+      },
+      {
+        "left": "frame",
+        "right": "рама"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Слова для похода в галерею: portrait — портрет, sculpture — скульптура, frame — рама.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a2_13",
+    "source": "content_v2:ex_v2_culture_a2_13",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "music"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A2",
+    "difficulty_elo": 1190,
+    "question": "Match the music words with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "choir:хор,melody:мелодия,composer:композитор",
+    "acceptable_answers": [
+      "choir:хор,melody:мелодия,composer:композитор"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "choir",
+        "right": "хор"
+      },
+      {
+        "left": "melody",
+        "right": "мелодия"
+      },
+      {
+        "left": "composer",
+        "right": "композитор"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Музыкальные термины: choir — хор, melody — мелодия, composer — композитор.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a2_14",
+    "source": "content_v2:ex_v2_culture_a2_14",
+    "exercise_type": "translation",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "museums"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1060,
+    "question": "Translate into English: В прошлую субботу мы посетили фотовыставку в центре города.",
+    "options": null,
+    "correct_answer": "Last Saturday we visited a photo exhibition in the city centre.",
+    "acceptable_answers": [
+      "Last Saturday we visited a photo exhibition in the city centre.",
+      "Last Saturday we visited a photo exhibition in the city center.",
+      "We visited a photo exhibition in the city center last Saturday."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Точное время в прошлом (Last Saturday) требует Past Simple (visited).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a2_15",
+    "source": "content_v2:ex_v2_culture_a2_15",
+    "exercise_type": "translation",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "music"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1140,
+    "question": "Translate into English: В восемь вечера пианист всё ещё играл сонату.",
+    "options": null,
+    "correct_answer": "At eight in the evening the pianist was still playing the sonata.",
+    "acceptable_answers": [
+      "At eight in the evening the pianist was still playing the sonata.",
+      "At eight o'clock in the evening, the pianist was still playing the sonata.",
+      "At 8 p.m. the pianist was still playing the sonata."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Действие в процессе в указанный момент прошлого выражается через Past Continuous.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a2_16",
+    "source": "content_v2:ex_v2_culture_a2_16",
+    "exercise_type": "translation",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "books"
+    ],
+    "knowledge_node_codes": [
+      "past_simple",
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1235,
+    "question": "Translate into English: Пока я читал газету, мой друг искал редкую книгу.",
+    "options": null,
+    "correct_answer": "While I was reading the newspaper, my friend was looking for a rare book.",
+    "acceptable_answers": [
+      "While I was reading the newspaper, my friend was looking for a rare book.",
+      "While I was reading the newspaper, my friend looked for a rare book."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Два параллельных длительных действия в прошлом связываются союзом while и Past Continuous.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a2_17",
+    "source": "content_v2:ex_v2_culture_a2_17",
+    "exercise_type": "listening",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture",
+      "travel"
+    ],
+    "subtopics": [
+      "festivals",
+      "travel"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1070,
+    "question": "Type the festival update you hear.",
+    "options": null,
+    "correct_answer": "Local musicians performed folk songs in the central park",
+    "acceptable_answers": [
+      "Local musicians performed folk songs in the central park",
+      "Local musicians performed folk songs in the central park."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Local musicians performed folk songs in the central park",
+    "required_morpheme_suffix": null,
+    "explanation": "Завершённое событие в прошлом передаётся формой Past Simple (performed).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a2_18",
+    "source": "content_v2:ex_v2_culture_a2_18",
+    "exercise_type": "listening",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "art"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1180,
+    "question": "Type the studio note you hear.",
+    "options": null,
+    "correct_answer": "The painter was mixing bright blue colours on the palette",
+    "acceptable_answers": [
+      "The painter was mixing bright blue colours on the palette",
+      "The painter was mixing bright blue colours on the palette."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The painter was mixing bright blue colours on the palette",
+    "required_morpheme_suffix": null,
+    "explanation": "Для процесса в прошлом используется конструкция was + глагол с -ing (was mixing).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a2_19",
+    "source": "content_v2:ex_v2_culture_a2_19",
+    "exercise_type": "speaking",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1080,
+    "question": "Read aloud: We met the film director outside the cinema yesterday.",
+    "options": null,
+    "correct_answer": "We met the film director outside the cinema yesterday",
+    "acceptable_answers": [
+      "We met the film director outside the cinema yesterday",
+      "We met the film director outside the cinema yesterday."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "We met the film director outside the cinema yesterday",
+    "required_morpheme_suffix": null,
+    "explanation": "Неправильный глагол meet в Past Simple имеет форму met.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_a2_20",
+    "source": "content_v2:ex_v2_culture_a2_20",
+    "exercise_type": "speaking",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "architecture"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1200,
+    "question": "Read aloud: Tourists were admiring the painted ceiling during the tour.",
+    "options": null,
+    "correct_answer": "Tourists were admiring the painted ceiling during the tour",
+    "acceptable_answers": [
+      "Tourists were admiring the painted ceiling during the tour",
+      "Tourists were admiring the painted ceiling during the tour."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Tourists were admiring the painted ceiling during the tour",
+    "required_morpheme_suffix": null,
+    "explanation": "Длительное действие на протяжении экскурсии передаётся через Past Continuous (were admiring).",
     "requires_passage": false,
     "requires_media": false
   }

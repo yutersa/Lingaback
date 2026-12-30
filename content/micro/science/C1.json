@@ -148,7 +148,751 @@
     "matching_pairs": null,
     "audio_text": null,
     "required_morpheme_suffix": "ed",
-    "explanation": null,
+    "explanation": "Пассивная конструкция was carefully evaluated показывает, что рукопись проверялась рецензентами.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c1_01",
+    "source": "content_v2:ex_v2_science_c1_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "climate",
+      "glaciology"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1815,
+    "question": "If polar observatories had standardized barometer records in 1900, climate models ___ far less uncertain today.",
+    "options": [
+      "would be",
+      "will be",
+      "were",
+      "had been"
+    ],
+    "correct_answer": "would be",
+    "acceptable_answers": [
+      "would be"
+    ],
+    "distractors": [
+      "will be",
+      "were",
+      "had been"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Mixed Conditional: прошлое условие (had standardized) определяет состояние в настоящем (would be today).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c1_02",
+    "source": "content_v2:ex_v2_science_c1_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "astronomy",
+      "optics"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1890,
+    "question": "___ above Earth's turbulent atmosphere, the infrared array captures faint exoplanet spectra.",
+    "options": [
+      "Positioned",
+      "Positioning",
+      "To position",
+      "Having position"
+    ],
+    "correct_answer": "Positioned",
+    "acceptable_answers": [
+      "Positioned"
+    ],
+    "distractors": [
+      "Positioning",
+      "To position",
+      "Having position"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Пассивный причастный оборот Positioned заменяет придаточное 'Because it is positioned'.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c1_03",
+    "source": "content_v2:ex_v2_science_c1_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "epidemiology",
+      "medicine"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1980,
+    "question": "Were that pathogen less prone to rapid mutation, a single lifetime dose ___ eliminated outbreaks years ago.",
+    "options": [
+      "would have",
+      "will have",
+      "had",
+      "has"
+    ],
+    "correct_answer": "would have",
+    "acceptable_answers": [
+      "would have"
+    ],
+    "distractors": [
+      "will have",
+      "had",
+      "has"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Mixed Conditional (постоянное свойство сейчас -> прошлый результат): Were ... would have eliminated.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c1_04",
+    "source": "content_v2:ex_v2_science_c1_04",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "materials",
+      "physics"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2065,
+    "question": "___ no measurable resistance below forty kelvin, the ceramic alloy drew immediate attention.",
+    "options": [
+      "Exhibiting",
+      "Exhibited",
+      "To exhibit",
+      "Have exhibited"
+    ],
+    "correct_answer": "Exhibiting",
+    "acceptable_answers": [
+      "Exhibiting"
+    ],
+    "distractors": [
+      "Exhibited",
+      "To exhibit",
+      "Have exhibited"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Активный причастный оборот Exhibiting описывает свойство самого подлежащего (the ceramic alloy).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c1_05",
+    "source": "content_v2:ex_v2_science_c1_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "genetics",
+      "research"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1865,
+    "question": "___ isolated the regulatory gene, the team tested its expression across three plant species.",
+    "options": [
+      "Having",
+      "Being",
+      "Been",
+      "Have"
+    ],
+    "correct_answer": "Having",
+    "acceptable_answers": [
+      "Having"
+    ],
+    "distractors": [
+      "Being",
+      "Been",
+      "Have"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Перфектный причастный оборот Having + V3 подчёркивает завершённость первого шага до второго.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c1_06",
+    "source": "content_v2:ex_v2_science_c1_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "oceanography",
+      "climate"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1995,
+    "question": "Had the buoy network not failed during the cyclone, oceanographers would still ___ tracking that eddy now.",
+    "options": [
+      "be",
+      "have",
+      "were",
+      "being"
+    ],
+    "correct_answer": "be",
+    "acceptable_answers": [
+      "be"
+    ],
+    "distractors": [
+      "have",
+      "were",
+      "being"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Настоящее длительное следствие прошлого условия строится через would still be + -ing.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c1_07",
+    "source": "content_v2:ex_v2_science_c1_07",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "physics"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1835,
+    "question": "Arrange the words: by / Shielded / lead / detector / blocks / the / noise / background",
+    "options": [
+      "by",
+      "Shielded",
+      "lead",
+      "detector",
+      "blocks",
+      "the",
+      "noise",
+      "background"
+    ],
+    "correct_answer": "Shielded by lead the detector blocks background noise",
+    "acceptable_answers": [
+      "Shielded by lead the detector blocks background noise",
+      "Shielded by lead the detector blocks background noise."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Пассивный причастный оборот Shielded by lead ставится в начале перед подлежащим the detector.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c1_08",
+    "source": "content_v2:ex_v2_science_c1_08",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "astronomy"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1920,
+    "question": "Arrange the words: Had / launched / on / probe / time / orbit / Mars / would / it / now / the",
+    "options": [
+      "Had",
+      "launched",
+      "on",
+      "probe",
+      "time",
+      "orbit",
+      "Mars",
+      "would",
+      "it",
+      "now",
+      "the"
+    ],
+    "correct_answer": "Had the probe launched on time it would orbit Mars now",
+    "acceptable_answers": [
+      "Had the probe launched on time it would orbit Mars now",
+      "Had the probe launched on time it would orbit Mars now."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Бессоюзное прошлое условие (Had the probe launched) + настоящее следствие (would orbit now).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c1_09",
+    "source": "content_v2:ex_v2_science_c1_09",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "neuroscience"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2010,
+    "question": "Arrange the words: the / Having / scans / aligned / measured / she / density / cortical",
+    "options": [
+      "the",
+      "Having",
+      "scans",
+      "aligned",
+      "measured",
+      "she",
+      "density",
+      "cortical"
+    ],
+    "correct_answer": "Having aligned the scans she measured cortical density",
+    "acceptable_answers": [
+      "Having aligned the scans she measured cortical density",
+      "Having aligned the scans she measured cortical density."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Перфектный причастный оборот Having aligned показывает предшествующий этап анализа.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c1_10",
+    "source": "content_v2:ex_v2_science_c1_10",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "chemistry"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2080,
+    "question": "Arrange the words: were / If / stable / reagent / the / have / would / not / it / degraded",
+    "options": [
+      "were",
+      "If",
+      "stable",
+      "reagent",
+      "the",
+      "have",
+      "would",
+      "not",
+      "it",
+      "degraded"
+    ],
+    "correct_answer": "If the reagent were stable it would not have degraded",
+    "acceptable_answers": [
+      "If the reagent were stable it would not have degraded",
+      "If the reagent were stable it would not have degraded."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Постоянное свойство (were stable) в смешанном условии объясняет прошлый исход (would not have degraded).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c1_11",
+    "source": "content_v2:ex_v2_science_c1_11",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "epistemology",
+      "methodology"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C1",
+    "difficulty_elo": 1840,
+    "question": "Match the C1 scientific methodology terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "confounder:искажающий фактор,artifact:артефакт,outlier:выброс",
+    "acceptable_answers": [
+      "confounder:искажающий фактор,artifact:артефакт,outlier:выброс"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "confounder",
+        "right": "искажающий фактор"
+      },
+      {
+        "left": "artifact",
+        "right": "артефакт"
+      },
+      {
+        "left": "outlier",
+        "right": "выброс"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Методология науки: confounder — искажающий фактор, artifact — артефакт, outlier — выброс.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c1_12",
+    "source": "content_v2:ex_v2_science_c1_12",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "physics",
+      "astronomy"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C1",
+    "difficulty_elo": 2030,
+    "question": "Match the C1 astrophysics terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "redshift:красное смещение,accretion:аккреция,nebula:туманность",
+    "acceptable_answers": [
+      "redshift:красное смещение,accretion:аккреция,nebula:туманность"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "redshift",
+        "right": "красное смещение"
+      },
+      {
+        "left": "accretion",
+        "right": "аккреция"
+      },
+      {
+        "left": "nebula",
+        "right": "туманность"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Астрофизика: redshift — красное смещение, accretion — аккреция, nebula — туманность.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c1_13",
+    "source": "content_v2:ex_v2_science_c1_13",
+    "exercise_type": "translation",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "climate"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1875,
+    "question": "Translate into English: Если бы электросеть модернизировали десять лет назад, мы бы сейчас теряли меньше энергии.",
+    "options": null,
+    "correct_answer": "If the power grid had been upgraded ten years ago, we would lose less energy now.",
+    "acceptable_answers": [
+      "If the power grid had been upgraded ten years ago, we would lose less energy now.",
+      "Had the power grid been upgraded ten years ago, we would be losing less energy now.",
+      "If the grid had been modernized ten years ago, we would lose less energy now."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Прошлое условие (Past Perfect Passive) + результат в настоящем (would lose now) образуют Mixed Conditional.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c1_14",
+    "source": "content_v2:ex_v2_science_c1_14",
+    "exercise_type": "translation",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "biology",
+      "research"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1955,
+    "question": "Translate into English: Проанализировав сотни геномов, биологи пересмотрели эволюционное древо.",
+    "options": null,
+    "correct_answer": "Having analysed hundreds of genomes, the biologists revised the evolutionary tree.",
+    "acceptable_answers": [
+      "Having analysed hundreds of genomes, the biologists revised the evolutionary tree.",
+      "Having analyzed hundreds of genomes, biologists revised the evolutionary tree."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Перфектное причастие Having analysed точно передаёт русское деепричастие совершенного вида.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c1_15",
+    "source": "content_v2:ex_v2_science_c1_15",
+    "exercise_type": "translation",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "optics",
+      "instrumentation"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2050,
+    "question": "Translate into English: Охлаждённый жидким гелием, сенсор регистрирует отдельные фотоны.",
+    "options": null,
+    "correct_answer": "Cooled with liquid helium, the sensor detects single photons.",
+    "acceptable_answers": [
+      "Cooled with liquid helium, the sensor detects single photons.",
+      "Cooled by liquid helium, the sensor registers single photons."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Пассивный причастный оборот Cooled with... лаконично описывает условие работы прибора.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c1_16",
+    "source": "content_v2:ex_v2_science_c1_16",
+    "exercise_type": "listening",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "geology",
+      "paleoclimate"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1905,
+    "question": "Type the paleoclimate lecture line you hear.",
+    "options": null,
+    "correct_answer": "Extracted from deep Antarctic ice, the air bubbles preserve ancient methane ratios",
+    "acceptable_answers": [
+      "Extracted from deep Antarctic ice, the air bubbles preserve ancient methane ratios",
+      "Extracted from deep Antarctic ice, the air bubbles preserve ancient methane ratios."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Extracted from deep Antarctic ice, the air bubbles preserve ancient methane ratios",
+    "required_morpheme_suffix": null,
+    "explanation": "Пассивное причастие Extracted относится к пузырькам воздуха, извлечённым из ледяного керна.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c1_17",
+    "source": "content_v2:ex_v2_science_c1_17",
+    "exercise_type": "listening",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "medicine",
+      "genetics"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1970,
+    "question": "Type the clinical seminar statement you hear.",
+    "options": null,
+    "correct_answer": "If the trial had enrolled older cohorts, clinicians would trust the dosage curve today",
+    "acceptable_answers": [
+      "If the trial had enrolled older cohorts, clinicians would trust the dosage curve today",
+      "If the trial had enrolled older cohorts, clinicians would trust the dosage curve today."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If the trial had enrolled older cohorts, clinicians would trust the dosage curve today",
+    "required_morpheme_suffix": null,
+    "explanation": "Смешанное условие: упущенное действие в прошлом (had enrolled) влияет на доверие сегодня (would trust today).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c1_18",
+    "source": "content_v2:ex_v2_science_c1_18",
+    "exercise_type": "listening",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "robotics",
+      "engineering"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2075,
+    "question": "Type the symposium summary line you hear.",
+    "options": null,
+    "correct_answer": "Operating under severe radiation, the actuator relies on redundant optical encoders",
+    "acceptable_answers": [
+      "Operating under severe radiation, the actuator relies on redundant optical encoders",
+      "Operating under severe radiation, the actuator relies on redundant optical encoders."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Operating under severe radiation, the actuator relies on redundant optical encoders",
+    "required_morpheme_suffix": null,
+    "explanation": "Активный причастный оборот Operating under... задаёт рабочий режим устройства.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c1_19",
+    "source": "content_v2:ex_v2_science_c1_19",
+    "exercise_type": "speaking",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "astronomy"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1945,
+    "question": "Read aloud: Comparing archival plates with satellite telemetry, astronomers refined the asteroid's orbit.",
+    "options": null,
+    "correct_answer": "Comparing archival plates with satellite telemetry, astronomers refined the asteroid's orbit",
+    "acceptable_answers": [
+      "Comparing archival plates with satellite telemetry, astronomers refined the asteroid's orbit",
+      "Comparing archival plates with satellite telemetry, astronomers refined the asteroid's orbit."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Comparing archival plates with satellite telemetry, astronomers refined the asteroid's orbit",
+    "required_morpheme_suffix": null,
+    "explanation": "Причастный оборот Comparing... указывает на метод, с помощью которого выполнен основной шаг.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_c1_20",
+    "source": "content_v2:ex_v2_science_c1_20",
+    "exercise_type": "speaking",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "ecology",
+      "climate"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2040,
+    "question": "Read aloud: Had coastal mangroves been spared in the eighties, storm surges would pose less risk today.",
+    "options": null,
+    "correct_answer": "Had coastal mangroves been spared in the eighties, storm surges would pose less risk today",
+    "acceptable_answers": [
+      "Had coastal mangroves been spared in the eighties, storm surges would pose less risk today",
+      "Had coastal mangroves been spared in the eighties, storm surges would pose less risk today."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Had coastal mangroves been spared in the eighties, storm surges would pose less risk today",
+    "required_morpheme_suffix": null,
+    "explanation": "Инвертированное прошлое условие (Had ... been spared) соединено с настоящим следствием (would pose today).",
     "requires_passage": false,
     "requires_media": false
   }

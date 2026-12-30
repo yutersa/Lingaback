@@ -112,5 +112,779 @@
     "explanation": "Пассивный залог в настоящем времени (are installed) применяется, когда важно само регулярное действие над объектом.",
     "requires_passage": false,
     "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b1_01",
+    "source": "content_v2:ex_v2_science_b1_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "climate",
+      "ecology"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1265,
+    "question": "Arctic ice cover ___ significantly over the past twenty years.",
+    "options": [
+      "has declined",
+      "declined",
+      "was declining",
+      "to decline"
+    ],
+    "correct_answer": "has declined",
+    "acceptable_answers": [
+      "has declined"
+    ],
+    "distractors": [
+      "declined",
+      "was declining",
+      "to decline"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Период over the past twenty years включает настоящий момент — требуется Present Perfect.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b1_02",
+    "source": "content_v2:ex_v2_science_b1_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "astronomy",
+      "space"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1335,
+    "question": "Before the lander touched down, engineers ___ every landing thruster twice.",
+    "options": [
+      "had checked",
+      "checked",
+      "have checked",
+      "are checking"
+    ],
+    "correct_answer": "had checked",
+    "acceptable_answers": [
+      "had checked"
+    ],
+    "distractors": [
+      "checked",
+      "have checked",
+      "are checking"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Предшествующее действие до посадки в прошлом (Before ... touched down) требует Past Perfect.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b1_03",
+    "source": "content_v2:ex_v2_science_b1_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "energy",
+      "engineering"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1415,
+    "question": "If battery prices drop further, home solar storage ___ much more common.",
+    "options": [
+      "will become",
+      "became",
+      "would become",
+      "becoming"
+    ],
+    "correct_answer": "will become",
+    "acceptable_answers": [
+      "will become"
+    ],
+    "distractors": [
+      "became",
+      "would become",
+      "becoming"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В First Conditional после if стоит Present Simple (drop), а результат — с will + инфинитив.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b1_04",
+    "source": "content_v2:ex_v2_science_b1_04",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "medicine",
+      "biology"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1480,
+    "question": "Biologists ___ a new enzyme that breaks down plastic bottles faster.",
+    "options": [
+      "have identified",
+      "identified",
+      "identifying",
+      "to identify"
+    ],
+    "correct_answer": "have identified",
+    "acceptable_answers": [
+      "have identified"
+    ],
+    "distractors": [
+      "identified",
+      "identifying",
+      "to identify"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Свежее открытие с актуальным результатом в настоящем выражается через Present Perfect.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b1_05",
+    "source": "content_v2:ex_v2_science_b1_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "chemistry",
+      "research"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1285,
+    "question": "Have the researchers already ___ the mineral content of the spring water?",
+    "options": [
+      "tested",
+      "testing",
+      "to test",
+      "tests"
+    ],
+    "correct_answer": "tested",
+    "acceptable_answers": [
+      "tested"
+    ],
+    "distractors": [
+      "testing",
+      "to test",
+      "tests"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "В вопросе Present Perfect после Have ... already нужна третья форма глагола (tested).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b1_06",
+    "source": "content_v2:ex_v2_science_b1_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "geology"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1375,
+    "question": "Seismographs showed that pressure had ___ beneath the ridge for months.",
+    "options": [
+      "built",
+      "building",
+      "to build",
+      "builds"
+    ],
+    "correct_answer": "built",
+    "acceptable_answers": [
+      "built"
+    ],
+    "distractors": [
+      "building",
+      "to build",
+      "builds"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В Past Perfect используется had + третья форма неправильного глагола build — built.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b1_07",
+    "source": "content_v2:ex_v2_science_b1_07",
+    "exercise_type": "fill_blank",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "ecology",
+      "oceanography"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1455,
+    "question": "If ocean temperatures ___ above that threshold, the coral will lose its colour.",
+    "options": [
+      "rise",
+      "will rise",
+      "rose",
+      "rising"
+    ],
+    "correct_answer": "rise",
+    "acceptable_answers": [
+      "rise"
+    ],
+    "distractors": [
+      "will rise",
+      "rose",
+      "rising"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В придаточном с if в First Conditional будущее время не ставится — нужен Present Simple (rise).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b1_08",
+    "source": "content_v2:ex_v2_science_b1_08",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "space"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1305,
+    "question": "Arrange the words: sent / has / The / images / probe / clear / hundreds / of",
+    "options": [
+      "sent",
+      "has",
+      "The",
+      "images",
+      "probe",
+      "clear",
+      "hundreds",
+      "of"
+    ],
+    "correct_answer": "The probe has sent hundreds of clear images",
+    "acceptable_answers": [
+      "The probe has sent hundreds of clear images",
+      "The probe has sent hundreds of clear images."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Present Perfect: подлежащее (The probe) + has + третья форма (sent) + дополнение.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b1_09",
+    "source": "content_v2:ex_v2_science_b1_09",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "medicine"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1355,
+    "question": "Arrange the words: before / had / stored / They / the / samples / freezing / them",
+    "options": [
+      "before",
+      "had",
+      "stored",
+      "They",
+      "the",
+      "samples",
+      "freezing",
+      "them"
+    ],
+    "correct_answer": "They had stored the samples before freezing them",
+    "acceptable_answers": [
+      "They had stored the samples before freezing them",
+      "They had stored the samples before freezing them."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Предшествующее действие (had stored) ставится в Past Perfect перед оборотом before freezing.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b1_10",
+    "source": "content_v2:ex_v2_science_b1_10",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "climate"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1425,
+    "question": "Arrange the words: melt / glaciers / If / will / rise / coastal / waters",
+    "options": [
+      "melt",
+      "glaciers",
+      "If",
+      "will",
+      "rise",
+      "coastal",
+      "waters"
+    ],
+    "correct_answer": "If glaciers melt coastal waters will rise",
+    "acceptable_answers": [
+      "If glaciers melt coastal waters will rise",
+      "If glaciers melt coastal waters will rise."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Реальное условие в будущем: If + Present Simple (melt), следствие — will + глагол (will rise).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b1_11",
+    "source": "content_v2:ex_v2_science_b1_11",
+    "exercise_type": "word_order",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "robotics"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1490,
+    "question": "Arrange the words: just / calibrated / The / has / robotic / team / the / arm",
+    "options": [
+      "just",
+      "calibrated",
+      "The",
+      "has",
+      "robotic",
+      "team",
+      "the",
+      "arm"
+    ],
+    "correct_answer": "The team has just calibrated the robotic arm",
+    "acceptable_answers": [
+      "The team has just calibrated the robotic arm",
+      "The team has just calibrated the robotic arm."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие just в Present Perfect ставится между has и причастием calibrated.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b1_12",
+    "source": "content_v2:ex_v2_science_b1_12",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "ecology",
+      "climate"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B1",
+    "difficulty_elo": 1275,
+    "question": "Match the environmental science terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "emissions:выбросы,drought:засуха,ecosystem:экосистема",
+    "acceptable_answers": [
+      "emissions:выбросы,drought:засуха,ecosystem:экосистема"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "emissions",
+        "right": "выбросы"
+      },
+      {
+        "left": "drought",
+        "right": "засуха"
+      },
+      {
+        "left": "ecosystem",
+        "right": "экосистема"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Экологическая лексика: emissions — выбросы, drought — засуха, ecosystem — экосистема.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b1_13",
+    "source": "content_v2:ex_v2_science_b1_13",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "biology",
+      "medicine"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B1",
+    "difficulty_elo": 1395,
+    "question": "Match the health science terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "vaccine:вакцина,immunity:иммунитет,tissue:ткань",
+    "acceptable_answers": [
+      "vaccine:вакцина,immunity:иммунитет,tissue:ткань"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "vaccine",
+        "right": "вакцина"
+      },
+      {
+        "left": "immunity",
+        "right": "иммунитет"
+      },
+      {
+        "left": "tissue",
+        "right": "ткань"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Медицинские термины: vaccine — вакцина, immunity — иммунитет, tissue — ткань.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b1_14",
+    "source": "content_v2:ex_v2_science_b1_14",
+    "exercise_type": "translation",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "energy"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1315,
+    "question": "Translate into English: Инженеры уже снизили вес этой солнечной панели на двадцать процентов.",
+    "options": null,
+    "correct_answer": "Engineers have already reduced the weight of this solar panel by twenty percent.",
+    "acceptable_answers": [
+      "Engineers have already reduced the weight of this solar panel by twenty percent.",
+      "The engineers have already reduced this solar panel's weight by 20 percent.",
+      "Engineers have already cut the weight of this solar panel by 20%."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Достигнутый к настоящему моменту результат с already требует Present Perfect (have reduced).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b1_15",
+    "source": "content_v2:ex_v2_science_b1_15",
+    "exercise_type": "translation",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "research",
+      "lab"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1385,
+    "question": "Translate into English: К тому времени как погас свет, прибор уже сохранил все измерения.",
+    "options": null,
+    "correct_answer": "By the time the lights went out, the device had already saved all the measurements.",
+    "acceptable_answers": [
+      "By the time the lights went out, the device had already saved all the measurements.",
+      "By the time the power went out, the instrument had already saved all measurements."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Действие, завершённое раньше другого события в прошлом (went out), требует Past Perfect (had saved).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b1_16",
+    "source": "content_v2:ex_v2_science_b1_16",
+    "exercise_type": "translation",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "chemistry"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1465,
+    "question": "Translate into English: Если ты нагреешь этот раствор, кристаллы быстро растворятся.",
+    "options": null,
+    "correct_answer": "If you heat this solution, the crystals will dissolve quickly.",
+    "acceptable_answers": [
+      "If you heat this solution, the crystals will dissolve quickly.",
+      "If you heat up this solution, the crystals will quickly dissolve."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В First Conditional после if используется Present Simple (heat), а результат — с will dissolve.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b1_17",
+    "source": "content_v2:ex_v2_science_b1_17",
+    "exercise_type": "listening",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "astronomy"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1325,
+    "question": "Type the observatory update you hear.",
+    "options": null,
+    "correct_answer": "Astronomers have tracked three bright asteroids near Mars this month",
+    "acceptable_answers": [
+      "Astronomers have tracked three bright asteroids near Mars this month",
+      "Astronomers have tracked three bright asteroids near Mars this month."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Astronomers have tracked three bright asteroids near Mars this month",
+    "required_morpheme_suffix": null,
+    "explanation": "Незавершённый период времени (this month) сочетается с Present Perfect (have tracked).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b1_18",
+    "source": "content_v2:ex_v2_science_b1_18",
+    "exercise_type": "listening",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "ecology"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1405,
+    "question": "Type the field biologist's report line you hear.",
+    "options": null,
+    "correct_answer": "The flock had left the wetland before the first frost arrived",
+    "acceptable_answers": [
+      "The flock had left the wetland before the first frost arrived",
+      "The flock had left the wetland before the first frost arrived."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The flock had left the wetland before the first frost arrived",
+    "required_morpheme_suffix": null,
+    "explanation": "Событие, произошедшее до наступления заморозков, передаётся через Past Perfect (had left).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b1_19",
+    "source": "content_v2:ex_v2_science_b1_19",
+    "exercise_type": "listening",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "physics",
+      "energy"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1475,
+    "question": "Type the lab safety instruction you hear.",
+    "options": null,
+    "correct_answer": "If the voltage rises too high, the circuit will shut down automatically",
+    "acceptable_answers": [
+      "If the voltage rises too high, the circuit will shut down automatically",
+      "If the voltage rises too high, the circuit will shut down automatically."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If the voltage rises too high, the circuit will shut down automatically",
+    "required_morpheme_suffix": null,
+    "explanation": "Условное предложение 1-го типа: Present Simple в условии (rises) и will shut down в следствии.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b1_20",
+    "source": "content_v2:ex_v2_science_b1_20",
+    "exercise_type": "speaking",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "oceanography"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1345,
+    "question": "Read aloud: Marine sensors have recorded warmer currents along the coast.",
+    "options": null,
+    "correct_answer": "Marine sensors have recorded warmer currents along the coast",
+    "acceptable_answers": [
+      "Marine sensors have recorded warmer currents along the coast",
+      "Marine sensors have recorded warmer currents along the coast."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Marine sensors have recorded warmer currents along the coast",
+    "required_morpheme_suffix": null,
+    "explanation": "Актуальный результат наблюдений оформляется в Present Perfect (have recorded).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_science_b1_21",
+    "source": "content_v2:ex_v2_science_b1_21",
+    "exercise_type": "speaking",
+    "primary_interest": "science",
+    "interest_codes": [
+      "science"
+    ],
+    "subtopics": [
+      "genetics",
+      "biology"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1440,
+    "question": "Read aloud: If the yeast receives enough sugar, fermentation will start within an hour.",
+    "options": null,
+    "correct_answer": "If the yeast receives enough sugar, fermentation will start within an hour",
+    "acceptable_answers": [
+      "If the yeast receives enough sugar, fermentation will start within an hour",
+      "If the yeast receives enough sugar, fermentation will start within an hour."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If the yeast receives enough sugar, fermentation will start within an hour",
+    "required_morpheme_suffix": null,
+    "explanation": "В First Conditional условие стоит в Present Simple (receives), а следствие — с will start.",
+    "requires_passage": false,
+    "requires_media": false
   }
 ]

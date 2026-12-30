@@ -142,7 +142,755 @@
     "matching_pairs": null,
     "audio_text": "Pigment layers were preserved despite centuries of humidity",
     "required_morpheme_suffix": "ed",
-    "explanation": null,
+    "explanation": "Страдательный залог в прошлом (were preserved) подчёркивает сохранность пигментных слоёв.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c1_01",
+    "source": "content_v2:ex_v2_culture_c1_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "architecture",
+      "preservation"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1820,
+    "question": "If nineteenth-century planners had preserved the riverfront guildhalls, the district ___ far more cohesive today.",
+    "options": [
+      "would look",
+      "will look",
+      "looked",
+      "had looked"
+    ],
+    "correct_answer": "would look",
+    "acceptable_answers": [
+      "would look"
+    ],
+    "distractors": [
+      "will look",
+      "looked",
+      "had looked"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Смешанное условие (Mixed Conditional): прошлое условие (had preserved) + следствие в настоящем (would look today).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c1_02",
+    "source": "content_v2:ex_v2_culture_c1_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema",
+      "criticism"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1910,
+    "question": "___ largely with natural light, the film achieves an unsettling documentary immediacy.",
+    "options": [
+      "Shot",
+      "Shooting",
+      "To shoot",
+      "Having shoot"
+    ],
+    "correct_answer": "Shot",
+    "acceptable_answers": [
+      "Shot"
+    ],
+    "distractors": [
+      "Shooting",
+      "To shoot",
+      "Having shoot"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Пассивный причастный оборот (Past Participle: Shot) заменяет придаточное 'Because it was shot'.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c1_03",
+    "source": "content_v2:ex_v2_culture_c1_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "art_history",
+      "museums"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2020,
+    "question": "Were the archive more transparent about provenance, that disputed bronze ___ returned decades ago.",
+    "options": [
+      "would have been",
+      "will be",
+      "was being",
+      "has been"
+    ],
+    "correct_answer": "would have been",
+    "acceptable_answers": [
+      "would have been"
+    ],
+    "distractors": [
+      "will be",
+      "was being",
+      "has been"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Mixed Conditional (настоящее состояние -> прошлый результат): Were ... would have been returned.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c1_04",
+    "source": "content_v2:ex_v2_culture_c1_04",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "literature",
+      "translation"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1845,
+    "question": "___ worked on the novel for a decade, the translator refused to rush the final chapter.",
+    "options": [
+      "Having",
+      "Being",
+      "Been",
+      "Have"
+    ],
+    "correct_answer": "Having",
+    "acceptable_answers": [
+      "Having"
+    ],
+    "distractors": [
+      "Being",
+      "Been",
+      "Have"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Перфектный причастный оборот (Having + V3) показывает действие, завершившееся до главного.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c1_05",
+    "source": "content_v2:ex_v2_culture_c1_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "theatre",
+      "history"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1895,
+    "question": "Had the troupe secured municipal patronage in 1924, its repertoire would still ___ staged here today.",
+    "options": [
+      "be",
+      "have",
+      "being",
+      "been"
+    ],
+    "correct_answer": "be",
+    "acceptable_answers": [
+      "be"
+    ],
+    "distractors": [
+      "have",
+      "being",
+      "been"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Настоящее пассивное следствие прошлого условия строится через would + be + V3 (would still be staged).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c1_06",
+    "source": "content_v2:ex_v2_culture_c1_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "music",
+      "archiving"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1975,
+    "question": "___ from deteriorating acetate discs, the 1930s field recordings sound remarkably crisp.",
+    "options": [
+      "Restored",
+      "Restoring",
+      "To restore",
+      "Been restored"
+    ],
+    "correct_answer": "Restored",
+    "acceptable_answers": [
+      "Restored"
+    ],
+    "distractors": [
+      "Restoring",
+      "To restore",
+      "Been restored"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Пассивное причастие Restored относится к записям, которые были отреставрированы.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c1_07",
+    "source": "content_v2:ex_v2_culture_c1_07",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "art_restoration"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2055,
+    "question": "If the frescoes had not been varnished poorly in 1890, conservators would not ___ removing darkened resin now.",
+    "options": [
+      "be",
+      "have",
+      "were",
+      "being"
+    ],
+    "correct_answer": "be",
+    "acceptable_answers": [
+      "be"
+    ],
+    "distractors": [
+      "have",
+      "were",
+      "being"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Смешанное условие с длительным настоящим результатом (now) использует would not be + -ing.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c1_08",
+    "source": "content_v2:ex_v2_culture_c1_08",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1865,
+    "question": "Arrange the words: the / Having / script / rewritten / filming / resumed / she",
+    "options": [
+      "the",
+      "Having",
+      "script",
+      "rewritten",
+      "filming",
+      "resumed",
+      "she"
+    ],
+    "correct_answer": "Having rewritten the script she resumed filming",
+    "acceptable_answers": [
+      "Having rewritten the script she resumed filming",
+      "Having rewritten the script she resumed filming."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Перфектный причастный оборот Having rewritten ставится в начале перед подлежащим she.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c1_09",
+    "source": "content_v2:ex_v2_culture_c1_09",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "museums"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1955,
+    "question": "Arrange the words: the / Had / survived / wing / open / would / it / today / be",
+    "options": [
+      "the",
+      "Had",
+      "survived",
+      "wing",
+      "open",
+      "would",
+      "it",
+      "today",
+      "be"
+    ],
+    "correct_answer": "Had the wing survived it would be open today",
+    "acceptable_answers": [
+      "Had the wing survived it would be open today",
+      "Had the wing survived it would be open today."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Бессоюзное прошлое условие (Had ... survived) сочетается с настоящим результатом (would be open today).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c1_10",
+    "source": "content_v2:ex_v2_culture_c1_10",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "literature"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2040,
+    "question": "Arrange the words: in / Published / 1912 / the / provoked / essay / debate / fierce",
+    "options": [
+      "in",
+      "Published",
+      "1912",
+      "the",
+      "provoked",
+      "essay",
+      "debate",
+      "fierce"
+    ],
+    "correct_answer": "Published in 1912 the essay provoked fierce debate",
+    "acceptable_answers": [
+      "Published in 1912 the essay provoked fierce debate",
+      "Published in 1912 the essay provoked fierce debate."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Пассивный причастный оборот Published in 1912 компактно задаёт контекст главного предложения.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c1_11",
+    "source": "content_v2:ex_v2_culture_c1_11",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "art_history",
+      "preservation"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C1",
+    "difficulty_elo": 1810,
+    "question": "Match the C1 art conservation terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "patina:патина,palimpsest:палимпсест,patronage:меценатство",
+    "acceptable_answers": [
+      "patina:патина,palimpsest:палимпсест,patronage:меценатство"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "patina",
+        "right": "патина"
+      },
+      {
+        "left": "palimpsest",
+        "right": "палимпсест"
+      },
+      {
+        "left": "patronage",
+        "right": "меценатство"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Термины искусствоведения: patina — патина, palimpsest — палимпсест, patronage — меценатство.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c1_12",
+    "source": "content_v2:ex_v2_culture_c1_12",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "literature",
+      "criticism"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C1",
+    "difficulty_elo": 1940,
+    "question": "Match the literary analysis terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "allegory:аллегория,subtext:подтекст,verisimilitude:правдоподобие",
+    "acceptable_answers": [
+      "allegory:аллегория,subtext:подтекст,verisimilitude:правдоподобие"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "allegory",
+        "right": "аллегория"
+      },
+      {
+        "left": "subtext",
+        "right": "подтекст"
+      },
+      {
+        "left": "verisimilitude",
+        "right": "правдоподобие"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Литературоведение: allegory — аллегория, subtext — подтекст, verisimilitude — правдоподобие.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c1_13",
+    "source": "content_v2:ex_v2_culture_c1_13",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "theatre",
+      "cinema"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C1",
+    "difficulty_elo": 2070,
+    "question": "Match the C1 dramaturgy terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "catharsis:катарсис,motif:мотив,denouement:развязка",
+    "acceptable_answers": [
+      "catharsis:катарсис,motif:мотив,denouement:развязка"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "catharsis",
+        "right": "катарсис"
+      },
+      {
+        "left": "motif",
+        "right": "мотив"
+      },
+      {
+        "left": "denouement",
+        "right": "развязка"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Драматургия: catharsis — катарсис, motif — мотив, denouement — развязка.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c1_14",
+    "source": "content_v2:ex_v2_culture_c1_14",
+    "exercise_type": "translation",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "architecture"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1880,
+    "question": "Translate into English: Если бы этот павильон не снесли в 1960 году, он до сих пор украшал бы набережную.",
+    "options": null,
+    "correct_answer": "If this pavilion had not been demolished in 1960, it would still adorn the embankment.",
+    "acceptable_answers": [
+      "If this pavilion had not been demolished in 1960, it would still adorn the embankment.",
+      "If this pavilion hadn't been demolished in 1960, it would still decorate the embankment.",
+      "Had this pavilion not been demolished in 1960, it would still adorn the embankment."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Прошлое условие (Past Perfect Passive) + результат в настоящем (would still adorn) = Mixed Conditional.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c1_15",
+    "source": "content_v2:ex_v2_culture_c1_15",
+    "exercise_type": "translation",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema",
+      "criticism"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2010,
+    "question": "Translate into English: Будучи вдохновлённым немым кино, режиссёр отказался от диалогов в первом акте.",
+    "options": null,
+    "correct_answer": "Inspired by silent cinema, the director abandoned dialogue in the first act.",
+    "acceptable_answers": [
+      "Inspired by silent cinema, the director abandoned dialogue in the first act.",
+      "Inspired by silent film, the director dropped dialogue in the first act."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Пассивный причастный оборот Inspired by... элегантно заменяет громоздкое придаточное причины.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c1_16",
+    "source": "content_v2:ex_v2_culture_c1_16",
+    "exercise_type": "listening",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "museums",
+      "archiving"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1905,
+    "question": "Type the archivist's remark you hear.",
+    "options": null,
+    "correct_answer": "Catalogued over three winters, the folios revealed unknown marginalia",
+    "acceptable_answers": [
+      "Catalogued over three winters, the folios revealed unknown marginalia",
+      "Catalogued over three winters, the folios revealed unknown marginalia."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Catalogued over three winters, the folios revealed unknown marginalia",
+    "required_morpheme_suffix": null,
+    "explanation": "Пассивное причастие Catalogued описывает действие, выполненное над фолиантами до главного открытия.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c1_17",
+    "source": "content_v2:ex_v2_culture_c1_17",
+    "exercise_type": "listening",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "music",
+      "history"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2030,
+    "question": "Type the musicologist's statement you hear.",
+    "options": null,
+    "correct_answer": "If the composer had completed the score, orchestras would perform it regularly today",
+    "acceptable_answers": [
+      "If the composer had completed the score, orchestras would perform it regularly today",
+      "If the composer had completed the score, orchestras would perform it regularly today."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If the composer had completed the score, orchestras would perform it regularly today",
+    "required_morpheme_suffix": null,
+    "explanation": "Смешанное условие: нереальное прошлое (had completed) определяет настоящее (would perform today).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c1_18",
+    "source": "content_v2:ex_v2_culture_c1_18",
+    "exercise_type": "speaking",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "literature",
+      "translation"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1855,
+    "question": "Read aloud: Drawing on oral chronicles, the novelist reshaped regional memory.",
+    "options": null,
+    "correct_answer": "Drawing on oral chronicles, the novelist reshaped regional memory",
+    "acceptable_answers": [
+      "Drawing on oral chronicles, the novelist reshaped regional memory",
+      "Drawing on oral chronicles, the novelist reshaped regional memory."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Drawing on oral chronicles, the novelist reshaped regional memory",
+    "required_morpheme_suffix": null,
+    "explanation": "Активный причастный оборот Drawing on... указывает на одновременный источник действия подлежащего.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c1_19",
+    "source": "content_v2:ex_v2_culture_c1_19",
+    "exercise_type": "speaking",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "theatre"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1965,
+    "question": "Read aloud: If the playwright were less cautious, she would have staged the satire earlier.",
+    "options": null,
+    "correct_answer": "If the playwright were less cautious, she would have staged the satire earlier",
+    "acceptable_answers": [
+      "If the playwright were less cautious, she would have staged the satire earlier",
+      "If the playwright were less cautious, she would have staged the satire earlier."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If the playwright were less cautious, she would have staged the satire earlier",
+    "required_morpheme_suffix": null,
+    "explanation": "Настоящая черта характера (were less cautious) объясняет нереализованное событие в прошлом (would have staged).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_c1_20",
+    "source": "content_v2:ex_v2_culture_c1_20",
+    "exercise_type": "speaking",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "architecture",
+      "preservation"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2080,
+    "question": "Read aloud: Having weathered two centuries of sea winds, the timber gallery required careful underpinning.",
+    "options": null,
+    "correct_answer": "Having weathered two centuries of sea winds, the timber gallery required careful underpinning",
+    "acceptable_answers": [
+      "Having weathered two centuries of sea winds, the timber gallery required careful underpinning",
+      "Having weathered two centuries of sea winds, the timber gallery required careful underpinning."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Having weathered two centuries of sea winds, the timber gallery required careful underpinning",
+    "required_morpheme_suffix": null,
+    "explanation": "Перфектный причастный оборот Having weathered подчёркивает длительность предшествующего воздействия.",
     "requires_passage": false,
     "requires_media": false
   }

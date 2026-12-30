@@ -100,7 +100,787 @@
     "matching_pairs": null,
     "audio_text": "The exhibition has attracted thousands of visitors since May",
     "required_morpheme_suffix": "ed",
-    "explanation": null,
+    "explanation": "Предлог since May связывает прошлое с настоящим — используется Present Perfect (has attracted).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b1_01",
+    "source": "content_v2:ex_v2_culture_b1_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema",
+      "literature"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1260,
+    "question": "The studio ___ three award-winning animated films since 2020.",
+    "options": [
+      "has produced",
+      "produced",
+      "was producing",
+      "to produce"
+    ],
+    "correct_answer": "has produced",
+    "acceptable_answers": [
+      "has produced"
+    ],
+    "distractors": [
+      "produced",
+      "was producing",
+      "to produce"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Предлог since 2020 связывает прошлое с настоящим — требуется Present Perfect (has produced).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b1_02",
+    "source": "content_v2:ex_v2_culture_b1_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "theatre"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1360,
+    "question": "By the time we reached the box office, all balcony seats ___.",
+    "options": [
+      "had sold out",
+      "sold out",
+      "have sold out",
+      "are selling out"
+    ],
+    "correct_answer": "had sold out",
+    "acceptable_answers": [
+      "had sold out"
+    ],
+    "distractors": [
+      "sold out",
+      "have sold out",
+      "are selling out"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Действие, завершившееся раньше другого момента в прошлом (By the time we reached), требует Past Perfect.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b1_03",
+    "source": "content_v2:ex_v2_culture_b1_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "festivals",
+      "music"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1450,
+    "question": "If the weather stays clear tonight, the quartet ___ in the courtyard.",
+    "options": [
+      "will perform",
+      "performed",
+      "would perform",
+      "performing"
+    ],
+    "correct_answer": "will perform",
+    "acceptable_answers": [
+      "will perform"
+    ],
+    "distractors": [
+      "performed",
+      "would perform",
+      "performing"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В First Conditional (реальное условие в будущем) в главной части используется will + инфинитив.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b1_04",
+    "source": "content_v2:ex_v2_culture_b1_04",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "museums"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1280,
+    "question": "Curators have already ___ the fragile manuscripts into climate-controlled cases.",
+    "options": [
+      "moved",
+      "moving",
+      "to move",
+      "have moved"
+    ],
+    "correct_answer": "moved",
+    "acceptable_answers": [
+      "moved"
+    ],
+    "distractors": [
+      "moving",
+      "to move",
+      "have moved"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "После have already требуется третья форма глагола (Past Participle — moved).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b1_05",
+    "source": "content_v2:ex_v2_culture_b1_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "architecture"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1330,
+    "question": "The builders realized that earlier restorers had ___ the original fresco beneath plaster.",
+    "options": [
+      "hidden",
+      "hiding",
+      "to hide",
+      "hides"
+    ],
+    "correct_answer": "hidden",
+    "acceptable_answers": [
+      "hidden"
+    ],
+    "distractors": [
+      "hiding",
+      "to hide",
+      "hides"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В Past Perfect используется had + третья форма неправильного глагола hide — hidden.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b1_06",
+    "source": "content_v2:ex_v2_culture_b1_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "books",
+      "publishing"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1400,
+    "question": "If you ___ the book club before Friday, you will receive a free reading guide.",
+    "options": [
+      "join",
+      "will join",
+      "joined",
+      "joining"
+    ],
+    "correct_answer": "join",
+    "acceptable_answers": [
+      "join"
+    ],
+    "distractors": [
+      "will join",
+      "joined",
+      "joining"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В придаточном условии с if в First Conditional употребляется Present Simple (join), а не will.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b1_07",
+    "source": "content_v2:ex_v2_culture_b1_07",
+    "exercise_type": "fill_blank",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "photography",
+      "exhibitions"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1470,
+    "question": "This travelling photo exhibition has never ___ in Eastern Europe before.",
+    "options": [
+      "appeared",
+      "appearing",
+      "to appear",
+      "appears"
+    ],
+    "correct_answer": "appeared",
+    "acceptable_answers": [
+      "appeared"
+    ],
+    "distractors": [
+      "appearing",
+      "to appear",
+      "appears"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Слова has never ... before описывают опыт до настоящего момента и требуют третью форму (appeared).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b1_08",
+    "source": "content_v2:ex_v2_culture_b1_08",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "music"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1290,
+    "question": "Arrange the words: recorded / has / Her / two / band / albums / acoustic",
+    "options": [
+      "recorded",
+      "has",
+      "Her",
+      "two",
+      "band",
+      "albums",
+      "acoustic"
+    ],
+    "correct_answer": "Her band has recorded two acoustic albums",
+    "acceptable_answers": [
+      "Her band has recorded two acoustic albums",
+      "Her band has recorded two acoustic albums."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В Present Perfect вспомогательный глагол has стоит перед третьей формой recorded.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b1_09",
+    "source": "content_v2:ex_v2_culture_b1_09",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1370,
+    "question": "Arrange the words: before / had / read / He / the / watching / novel / it",
+    "options": [
+      "before",
+      "had",
+      "read",
+      "He",
+      "the",
+      "watching",
+      "novel",
+      "it"
+    ],
+    "correct_answer": "He had read the novel before watching it",
+    "acceptable_answers": [
+      "He had read the novel before watching it",
+      "He had read the novel before watching it."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Предшествующее событие (had read) оформляется в Past Perfect перед оборотом before watching it.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b1_10",
+    "source": "content_v2:ex_v2_culture_b1_10",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "museums"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1420,
+    "question": "Arrange the words: early / we / arrive / If / avoid / will / queues / we",
+    "options": [
+      "early",
+      "we",
+      "arrive",
+      "If",
+      "avoid",
+      "will",
+      "queues",
+      "we"
+    ],
+    "correct_answer": "If we arrive early we will avoid queues",
+    "acceptable_answers": [
+      "If we arrive early we will avoid queues",
+      "If we arrive early we will avoid queues."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В условном предложении 1-го типа часть с If стоит в Present Simple, а результат — с will.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b1_11",
+    "source": "content_v2:ex_v2_culture_b1_11",
+    "exercise_type": "word_order",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "art"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1485,
+    "question": "Arrange the words: just / finished / The / has / mural / painter / her",
+    "options": [
+      "just",
+      "finished",
+      "The",
+      "has",
+      "mural",
+      "painter",
+      "her"
+    ],
+    "correct_answer": "The painter has just finished her mural",
+    "acceptable_answers": [
+      "The painter has just finished her mural",
+      "The painter has just finished her mural."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие just в Present Perfect ставится между has и причастием finished.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b1_12",
+    "source": "content_v2:ex_v2_culture_b1_12",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "literature",
+      "publishing"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B1",
+    "difficulty_elo": 1275,
+    "question": "Match the publishing words with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "manuscript:рукопись,plot:сюжет,edition:издание",
+    "acceptable_answers": [
+      "manuscript:рукопись,plot:сюжет,edition:издание"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "manuscript",
+        "right": "рукопись"
+      },
+      {
+        "left": "plot",
+        "right": "сюжет"
+      },
+      {
+        "left": "edition",
+        "right": "издание"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Издательская лексика: manuscript — рукопись, plot — сюжет, edition — издание.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b1_13",
+    "source": "content_v2:ex_v2_culture_b1_13",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "architecture",
+      "heritage"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B1",
+    "difficulty_elo": 1380,
+    "question": "Match the heritage terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "facade:фасад,restoration:реставрация,monument:памятник",
+    "acceptable_answers": [
+      "facade:фасад,restoration:реставрация,monument:памятник"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "facade",
+        "right": "фасад"
+      },
+      {
+        "left": "restoration",
+        "right": "реставрация"
+      },
+      {
+        "left": "monument",
+        "right": "памятник"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Архитектурные термины: facade — фасад, restoration — реставрация, monument — памятник.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b1_14",
+    "source": "content_v2:ex_v2_culture_b1_14",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "cinema"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B1",
+    "difficulty_elo": 1460,
+    "question": "Match the filmmaking terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "screenplay:сценарий,soundtrack:саундтрек,premiere:премьера",
+    "acceptable_answers": [
+      "screenplay:сценарий,soundtrack:саундтрек,premiere:премьера"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "screenplay",
+        "right": "сценарий"
+      },
+      {
+        "left": "soundtrack",
+        "right": "саундтрек"
+      },
+      {
+        "left": "premiere",
+        "right": "премьера"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Кинематографическая лексика: screenplay — сценарий, soundtrack — саундтрек, premiere — премьера.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b1_15",
+    "source": "content_v2:ex_v2_culture_b1_15",
+    "exercise_type": "translation",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "exhibitions"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1310,
+    "question": "Translate into English: Мы ещё не видели новую выставку керамики.",
+    "options": null,
+    "correct_answer": "We have not seen the new ceramics exhibition yet.",
+    "acceptable_answers": [
+      "We have not seen the new ceramics exhibition yet.",
+      "We haven't seen the new ceramics exhibition yet."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Отрицание с yet (ещё не) требует Present Perfect: have not + seen.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b1_16",
+    "source": "content_v2:ex_v2_culture_b1_16",
+    "exercise_type": "translation",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "theatre"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1430,
+    "question": "Translate into English: Если мы купим билеты сегодня, то получим лучшие места.",
+    "options": null,
+    "correct_answer": "If we buy tickets today, we will get better seats.",
+    "acceptable_answers": [
+      "If we buy tickets today, we will get better seats.",
+      "If we buy the tickets today, we'll get better seats.",
+      "If we buy tickets today, we will get the best seats."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В First Conditional после if ставится Present Simple (buy), а в главном предложении — will get.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b1_17",
+    "source": "content_v2:ex_v2_culture_b1_17",
+    "exercise_type": "listening",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "music"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1300,
+    "question": "Type the concert review line you hear.",
+    "options": null,
+    "correct_answer": "The conductor has led this chamber orchestra for ten years",
+    "acceptable_answers": [
+      "The conductor has led this chamber orchestra for ten years",
+      "The conductor has led this chamber orchestra for ten years."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The conductor has led this chamber orchestra for ten years",
+    "required_morpheme_suffix": null,
+    "explanation": "Для действия, начавшегося в прошлом и продолжающегося сейчас (for ten years), нужен Present Perfect.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b1_18",
+    "source": "content_v2:ex_v2_culture_b1_18",
+    "exercise_type": "listening",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "books"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1390,
+    "question": "Type the literary note you hear.",
+    "options": null,
+    "correct_answer": "The author had revised the ending twice before publication",
+    "acceptable_answers": [
+      "The author had revised the ending twice before publication",
+      "The author had revised the ending twice before publication."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The author had revised the ending twice before publication",
+    "required_morpheme_suffix": null,
+    "explanation": "Действие до момента публикации в прошлом выражается через Past Perfect (had revised).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b1_19",
+    "source": "content_v2:ex_v2_culture_b1_19",
+    "exercise_type": "listening",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture",
+      "travel"
+    ],
+    "subtopics": [
+      "museums",
+      "travel"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1480,
+    "question": "Type the museum announcement you hear.",
+    "options": null,
+    "correct_answer": "If you scan the audio code, you will hear the curator's notes",
+    "acceptable_answers": [
+      "If you scan the audio code, you will hear the curator's notes",
+      "If you scan the audio code, you will hear the curator's notes."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If you scan the audio code, you will hear the curator's notes",
+    "required_morpheme_suffix": null,
+    "explanation": "Реальное условие в будущем: Present Simple после if (scan) и will + глагол в главной части.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b1_20",
+    "source": "content_v2:ex_v2_culture_b1_20",
+    "exercise_type": "speaking",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "architecture"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1340,
+    "question": "Read aloud: Architects had designed the courtyard long before the bridge opened.",
+    "options": null,
+    "correct_answer": "Architects had designed the courtyard long before the bridge opened",
+    "acceptable_answers": [
+      "Architects had designed the courtyard long before the bridge opened",
+      "Architects had designed the courtyard long before the bridge opened."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Architects had designed the courtyard long before the bridge opened",
+    "required_morpheme_suffix": null,
+    "explanation": "Событие, случившееся до открытия моста, выражено через Past Perfect (had designed).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_culture_b1_21",
+    "source": "content_v2:ex_v2_culture_b1_21",
+    "exercise_type": "speaking",
+    "primary_interest": "culture",
+    "interest_codes": [
+      "culture"
+    ],
+    "subtopics": [
+      "festivals"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1445,
+    "question": "Read aloud: If the rain stops soon, the outdoor screening will begin at nine.",
+    "options": null,
+    "correct_answer": "If the rain stops soon, the outdoor screening will begin at nine",
+    "acceptable_answers": [
+      "If the rain stops soon, the outdoor screening will begin at nine",
+      "If the rain stops soon, the outdoor screening will begin at nine."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If the rain stops soon, the outdoor screening will begin at nine",
+    "required_morpheme_suffix": null,
+    "explanation": "После if глагол стоит в Present Simple (stops), а будущее следствие — с will (will begin).",
     "requires_passage": false,
     "requires_media": false
   }
