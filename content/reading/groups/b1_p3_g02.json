@@ -1,0 +1,62 @@
+{
+  "id": "b1_p3_g02",
+  "passage_id": "b1_p3",
+  "source_group_id": "16-18",
+  "question_range": "16-18",
+  "question_type": "short_answer",
+  "selection_mode": "single",
+  "instruction": "Answer each question using NO MORE THAN THREE WORDS from the text.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "b1_p3_q16",
+      "question_number": 16,
+      "text": "What material covers the restored seats inside the theater?",
+      "options": null,
+      "correct_answer": "red velvet",
+      "acceptable_answers": [
+        "red velvet",
+        "velvet"
+      ],
+      "explanation": "В абзаце A указано, что местные историки и волонтёры собрали средства на восстановление сводчатого потолка и кресел из красного бархата («red velvet seats»).",
+      "location_in_text": "Paragraph A",
+      "cefr_level": "B1",
+      "difficulty_elo": 1440
+    },
+    {
+      "id": "b1_p3_q17",
+      "question_number": 17,
+      "text": "What written screens appear between scenes in a silent film?",
+      "options": null,
+      "correct_answer": "title cards",
+      "acceptable_answers": [
+        "title cards",
+        "short title cards"
+      ],
+      "explanation": "В абзаце D говорится, что без устных диалогов зрители внимательнее следят за мимикой, жестами и короткими титрами между сценами («short title cards between scenes»).",
+      "location_in_text": "Paragraph D",
+      "cefr_level": "B1",
+      "difficulty_elo": 1450
+    },
+    {
+      "id": "b1_p3_q18",
+      "question_number": 18,
+      "text": "What topic do the Sunday afternoon documentaries focus on?",
+      "options": null,
+      "correct_answer": "Bristol's maritime past",
+      "acceptable_answers": [
+        "Bristol's maritime past",
+        "maritime past"
+      ],
+      "explanation": "В абзаце E сказано, что по воскресеньям днём в кинотеатре показывают короткие документальные фильмы о морском прошлом Бристоля («short documentaries about Bristol's maritime past»).",
+      "location_in_text": "Paragraph E",
+      "cefr_level": "B1",
+      "difficulty_elo": 1460
+    }
+  ]
+}

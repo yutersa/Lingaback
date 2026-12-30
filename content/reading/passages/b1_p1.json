@@ -1,0 +1,50 @@
+{
+  "id": "b1_p1",
+  "source_test_id": "adapted_b1",
+  "passage_number": 1,
+  "title": "The Four-Day Workweek Experiment",
+  "subtitle": "What companies learned when they trimmed meetings and protected deep focus",
+  "text": "Over the past few years, dozens of companies in Britain, Iceland, and New Zealand have tested a four-day workweek without reducing employee salaries. The core idea is straightforward: staff receive full pay for thirty-two hours of work, provided they maintain the same output they previously delivered in forty hours. Skeptics initially doubted that teams could finish the same workload in twenty percent less time.\n\nTo make the shorter schedule realistic, participating managers had to rethink daily office habits rather than simply ask people to rush. Many firms began by auditing their calendars and canceling routine status meetings that could easily become brief written updates. Remaining meetings were capped at twenty-five minutes with a clear written agenda shared beforehand.\n\nCompanies also introduced protected 'focus blocks' during the morning when employees silenced chat alerts and paused non-urgent emails. Software teams and marketing agencies noticed that two uninterrupted hours often achieved more than an entire afternoon broken into tiny fragments. Meanwhile, customer support teams rotated their day off so clients still received prompt replies from Monday through Friday.\n\nAt the end of six-month trials, independent researchers reported encouraging results. Revenue remained steady or grew slightly across most participating firms, while sick leave and staff turnover dropped noticeably. Employees reported lower stress levels and used their extra weekday for medical appointments, family care, or personal hobbies, returning to work more rested on Monday.\n\nHowever, organizers emphasize that a shorter week is not effortless. Businesses in logistics, healthcare, and hospitality often struggle to cover fixed service hours without hiring extra staff. Even in office-based firms, success depends on clear goals, mutual trust, and the discipline to keep unnecessary meetings from slowly creeping back onto the calendar.",
+  "paragraphs": [
+    {
+      "id": "A",
+      "text": "Over the past few years, dozens of companies in Britain, Iceland, and New Zealand have tested a four-day workweek without reducing employee salaries. The core idea is straightforward: staff receive full pay for thirty-two hours of work, provided they maintain the same output they previously delivered in forty hours. Skeptics initially doubted that teams could finish the same workload in twenty percent less time."
+    },
+    {
+      "id": "B",
+      "text": "To make the shorter schedule realistic, participating managers had to rethink daily office habits rather than simply ask people to rush. Many firms began by auditing their calendars and canceling routine status meetings that could easily become brief written updates. Remaining meetings were capped at twenty-five minutes with a clear written agenda shared beforehand."
+    },
+    {
+      "id": "C",
+      "text": "Companies also introduced protected 'focus blocks' during the morning when employees silenced chat alerts and paused non-urgent emails. Software teams and marketing agencies noticed that two uninterrupted hours often achieved more than an entire afternoon broken into tiny fragments. Meanwhile, customer support teams rotated their day off so clients still received prompt replies from Monday through Friday."
+    },
+    {
+      "id": "D",
+      "text": "At the end of six-month trials, independent researchers reported encouraging results. Revenue remained steady or grew slightly across most participating firms, while sick leave and staff turnover dropped noticeably. Employees reported lower stress levels and used their extra weekday for medical appointments, family care, or personal hobbies, returning to work more rested on Monday."
+    },
+    {
+      "id": "E",
+      "text": "However, organizers emphasize that a shorter week is not effortless. Businesses in logistics, healthcare, and hospitality often struggle to cover fixed service hours without hiring extra staff. Even in office-based firms, success depends on clear goals, mutual trust, and the discipline to keep unnecessary meetings from slowly creeping back onto the calendar."
+    }
+  ],
+  "word_count": 281,
+  "estimated_minutes": 6,
+  "primary_interest": "business",
+  "interest_codes": [
+    "business",
+    "daily"
+  ],
+  "subtopics": [
+    "workplace_trials",
+    "productivity"
+  ],
+  "cefr_level": "B1",
+  "difficulty_elo": 1340,
+  "group_ids": [
+    "b1_p1_g01",
+    "b1_p1_g02"
+  ],
+  "session_modes": [
+    "long_reading"
+  ]
+}

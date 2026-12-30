@@ -1,0 +1,50 @@
+{
+  "id": "b1_p3",
+  "source_test_id": "adapted_b1",
+  "passage_number": 3,
+  "title": "Inside a Restored Silent Cinema",
+  "subtitle": "How a century-old theater brings archival films and live piano music back to life",
+  "text": "Hidden behind a modest brick doorway in central Bristol stands the Regent Picture House, a 1922 theater that nearly vanished twenty years ago. After decades as a bingo hall and then an empty warehouse, the building was saved by a group of local historians and volunteers who raised funds to restore its arched plaster ceiling and red velvet seats.\n\nUnlike modern multiplexes that rely purely on digital files, the Regent specializes in silent films from the 1910s and 1920s. Its projection booth still holds two carefully maintained 35-millimeter film projectors alongside modern digital equipment. Because early film strips were fragile and often deteriorated in damp basements, archivists spend months cleaning scratches and stabilizing faded frames before a single screening takes place.\n\nA silent film was never meant to be watched in actual silence. Every Friday and Saturday evening, a resident pianist sits just below the screen and performs a live musical score while watching the actors' movements. Slight changes in tempo or volume instantly shift the mood of a chase scene or a quiet farewell, making each performance unique.\n\nVisitors often notice how strongly the shared atmosphere differs from streaming movies alone at home. Without spoken dialogue, viewers pay closer attention to facial expressions, gestures, and short title cards between scenes. When a classic comedy plays, laughter ripples naturally through the two-hundred-seat hall, turning strangers into an attentive community.\n\nToday, the restored cinema stays financially healthy by serving the neighborhood beyond evening screenings. On weekday mornings, local schools bring teenagers to learn how early camera tricks worked, while Sunday afternoons feature short documentaries about Bristol's maritime past. By linking film heritage with everyday community life, the Regent has proved that old theaters can thrive in the digital age.",
+  "paragraphs": [
+    {
+      "id": "A",
+      "text": "Hidden behind a modest brick doorway in central Bristol stands the Regent Picture House, a 1922 theater that nearly vanished twenty years ago. After decades as a bingo hall and then an empty warehouse, the building was saved by a group of local historians and volunteers who raised funds to restore its arched plaster ceiling and red velvet seats."
+    },
+    {
+      "id": "B",
+      "text": "Unlike modern multiplexes that rely purely on digital files, the Regent specializes in silent films from the 1910s and 1920s. Its projection booth still holds two carefully maintained 35-millimeter film projectors alongside modern digital equipment. Because early film strips were fragile and often deteriorated in damp basements, archivists spend months cleaning scratches and stabilizing faded frames before a single screening takes place."
+    },
+    {
+      "id": "C",
+      "text": "A silent film was never meant to be watched in actual silence. Every Friday and Saturday evening, a resident pianist sits just below the screen and performs a live musical score while watching the actors' movements. Slight changes in tempo or volume instantly shift the mood of a chase scene or a quiet farewell, making each performance unique."
+    },
+    {
+      "id": "D",
+      "text": "Visitors often notice how strongly the shared atmosphere differs from streaming movies alone at home. Without spoken dialogue, viewers pay closer attention to facial expressions, gestures, and short title cards between scenes. When a classic comedy plays, laughter ripples naturally through the two-hundred-seat hall, turning strangers into an attentive community."
+    },
+    {
+      "id": "E",
+      "text": "Today, the restored cinema stays financially healthy by serving the neighborhood beyond evening screenings. On weekday mornings, local schools bring teenagers to learn how early camera tricks worked, while Sunday afternoons feature short documentaries about Bristol's maritime past. By linking film heritage with everyday community life, the Regent has proved that old theaters can thrive in the digital age."
+    }
+  ],
+  "word_count": 288,
+  "estimated_minutes": 7,
+  "primary_interest": "culture",
+  "interest_codes": [
+    "culture",
+    "travel"
+  ],
+  "subtopics": [
+    "film_preservation",
+    "local_cinema"
+  ],
+  "cefr_level": "B1",
+  "difficulty_elo": 1450,
+  "group_ids": [
+    "b1_p3_g01",
+    "b1_p3_g02"
+  ],
+  "session_modes": [
+    "long_reading"
+  ]
+}

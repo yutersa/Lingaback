@@ -1,0 +1,50 @@
+{
+  "id": "b1_p2",
+  "source_test_id": "adapted_b1",
+  "passage_number": 2,
+  "title": "How Memory Changes While We Sleep",
+  "subtitle": "Why a good night of rest helps the brain organize new skills and facts",
+  "text": "For centuries, people assumed that the brain simply switched off during sleep to rest after a tiring day. Modern brain scans tell a very different story. While our muscles relax and our breathing slows down, networks of brain cells remain remarkably active, sorting through the facts, faces, and skills we encountered while awake.\n\nSleep moves in repeating cycles of roughly ninety minutes, shifting between deep slow-wave sleep and rapid eye movement, or REM, sleep. Each stage plays a distinct role in learning. During deep sleep early in the night, the brain strengthens factual memories such as vocabulary lists, names, and historical dates by replaying recent patterns of activity.\n\nScientists call this overnight transfer 'consolidation.' Fresh information first sits in a temporary storage area called the hippocampus, which can fill up quickly during a busy day. Through deep sleep, the brain gradually copies important memories into the outer cortex for long-term keeping, clearing space in the hippocampus for new learning the next morning.\n\nLater in the night, longer periods of REM sleep become more common, and this is when most vivid dreams occur. During REM sleep, the brain links fresh ideas with older knowledge, helping people spot hidden patterns and solve tricky problems. Musicians and athletes also show measurable gains in physical coordination after a full night of uninterrupted rest.\n\nThese findings explain why studying all night before an exam often backfires. Without enough sleep, the brain struggles both to absorb new material the next day and to lock in what was just studied. Reviewing notes calmly in the evening and sleeping seven to nine hours gives the mind the time it needs to turn short-term effort into lasting skill.",
+  "paragraphs": [
+    {
+      "id": "A",
+      "text": "For centuries, people assumed that the brain simply switched off during sleep to rest after a tiring day. Modern brain scans tell a very different story. While our muscles relax and our breathing slows down, networks of brain cells remain remarkably active, sorting through the facts, faces, and skills we encountered while awake."
+    },
+    {
+      "id": "B",
+      "text": "Sleep moves in repeating cycles of roughly ninety minutes, shifting between deep slow-wave sleep and rapid eye movement, or REM, sleep. Each stage plays a distinct role in learning. During deep sleep early in the night, the brain strengthens factual memories such as vocabulary lists, names, and historical dates by replaying recent patterns of activity."
+    },
+    {
+      "id": "C",
+      "text": "Scientists call this overnight transfer 'consolidation.' Fresh information first sits in a temporary storage area called the hippocampus, which can fill up quickly during a busy day. Through deep sleep, the brain gradually copies important memories into the outer cortex for long-term keeping, clearing space in the hippocampus for new learning the next morning."
+    },
+    {
+      "id": "D",
+      "text": "Later in the night, longer periods of REM sleep become more common, and this is when most vivid dreams occur. During REM sleep, the brain links fresh ideas with older knowledge, helping people spot hidden patterns and solve tricky problems. Musicians and athletes also show measurable gains in physical coordination after a full night of uninterrupted rest."
+    },
+    {
+      "id": "E",
+      "text": "These findings explain why studying all night before an exam often backfires. Without enough sleep, the brain struggles both to absorb new material the next day and to lock in what was just studied. Reviewing notes calmly in the evening and sleeping seven to nine hours gives the mind the time it needs to turn short-term effort into lasting skill."
+    }
+  ],
+  "word_count": 279,
+  "estimated_minutes": 7,
+  "primary_interest": "science",
+  "interest_codes": [
+    "science",
+    "culture"
+  ],
+  "subtopics": [
+    "sleep_science",
+    "memory_learning"
+  ],
+  "cefr_level": "B1",
+  "difficulty_elo": 1400,
+  "group_ids": [
+    "b1_p2_g01",
+    "b1_p2_g02"
+  ],
+  "session_modes": [
+    "long_reading"
+  ]
+}

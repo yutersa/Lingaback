@@ -1,0 +1,46 @@
+{
+  "id": "a1_p3",
+  "source_test_id": "adapted_a1",
+  "passage_number": 3,
+  "title": "Anna's First Day at the Cafe",
+  "subtitle": "Learning coffee orders, schedules, and teamwork at a neighborhood cafe",
+  "text": "Today is Anna's first day at Sunbeam Cafe, a small family business on Oak Street. Her shift starts at eight in the morning and finishes at two in the afternoon. She wears a clean black apron.\n\nThe cafe owner, Mr. Patel, introduces Anna to the small team. Leo works at the coffee machine, and Sara bakes fresh muffins in the back kitchen. Everyone speaks slowly and smiles at Anna.\n\nAnna's job is to greet customers, take simple orders, and bring drinks to the tables. At ten o'clock, the cafe becomes busy. Many office workers come in for black coffee and warm cheese sandwiches.\n\nAt first, Anna feels a little nervous when she uses the cash register. Leo shows her each button again, and soon she works with confidence. At two o'clock, Mr. Patel thanks her for a great start.",
+  "paragraphs": [
+    {
+      "id": "A",
+      "text": "Today is Anna's first day at Sunbeam Cafe, a small family business on Oak Street. Her shift starts at eight in the morning and finishes at two in the afternoon. She wears a clean black apron."
+    },
+    {
+      "id": "B",
+      "text": "The cafe owner, Mr. Patel, introduces Anna to the small team. Leo works at the coffee machine, and Sara bakes fresh muffins in the back kitchen. Everyone speaks slowly and smiles at Anna."
+    },
+    {
+      "id": "C",
+      "text": "Anna's job is to greet customers, take simple orders, and bring drinks to the tables. At ten o'clock, the cafe becomes busy. Many office workers come in for black coffee and warm cheese sandwiches."
+    },
+    {
+      "id": "D",
+      "text": "At first, Anna feels a little nervous when she uses the cash register. Leo shows her each button again, and soon she works with confidence. At two o'clock, Mr. Patel thanks her for a great start."
+    }
+  ],
+  "word_count": 139,
+  "estimated_minutes": 4,
+  "primary_interest": "business",
+  "interest_codes": [
+    "business",
+    "daily"
+  ],
+  "subtopics": [
+    "cafe_work",
+    "first_job"
+  ],
+  "cefr_level": "A1",
+  "difficulty_elo": 900,
+  "group_ids": [
+    "a1_p3_g01",
+    "a1_p3_g02"
+  ],
+  "session_modes": [
+    "long_reading"
+  ]
+}

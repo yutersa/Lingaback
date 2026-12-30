@@ -1,0 +1,63 @@
+{
+  "id": "a2_p3_g01",
+  "passage_id": "a2_p3",
+  "source_group_id": "13-15",
+  "question_range": "13-15",
+  "question_type": "true_false_not_given",
+  "selection_mode": "single",
+  "instruction": "Read the statements below and decide if each one is TRUE (agrees with the text), FALSE (contradicts the text), or NOT GIVEN (not mentioned in the text).",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "a2_p3_q13",
+      "question_number": 13,
+      "text": "Airlines always charge lower ticket prices for passengers with a carry-on bag.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": "В абзаце A говорится, что ручная кладь экономит время в аэропорту, так как не нужно ждать у ленты выдачи багажа, но цены на авиабилеты в тексте не упоминаются.",
+      "location_in_text": "Paragraph A",
+      "cefr_level": "A2",
+      "difficulty_elo": 1190
+    },
+    {
+      "id": "a2_p3_q14",
+      "question_number": 14,
+      "text": "Rolling clothes tightly helps save space inside a bag.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": "В абзаце C сказано, что опытные путешественники плотно скручивают одежду вместо того, чтобы складывать её стопкой, и это экономит место («saves space and prevents deep wrinkles»).",
+      "location_in_text": "Paragraph C",
+      "cefr_level": "A2",
+      "difficulty_elo": 1180
+    },
+    {
+      "id": "a2_p3_q15",
+      "question_number": 15,
+      "text": "The writer recommends packing one very thick coat instead of light layers.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": "В абзаце B автор советует обратное: вместо одного толстого пальто лучше взять несколько лёгких слоёв одежды («Instead of packing one thick coat... bring light layers»).",
+      "location_in_text": "Paragraph B",
+      "cefr_level": "A2",
+      "difficulty_elo": 1180
+    }
+  ]
+}

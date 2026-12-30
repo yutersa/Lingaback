@@ -1,0 +1,46 @@
+{
+  "id": "a2_p3",
+  "source_test_id": "adapted_a2",
+  "passage_number": 3,
+  "title": "Packing Light for a Week",
+  "subtitle": "Practical ways to fit seven days of clothes into one small carry-on bag",
+  "text": "Many people believe a seven-day trip requires a giant suitcase on wheels. However, carrying heavy luggage up hotel stairs or through crowded train stations quickly becomes tiring. Traveling with just one small carry-on bag saves time at the airport because you never have to wait at the baggage belt.\n\nSmart packing begins with checking the local weather forecast three days before you leave. Instead of packing one thick coat for cold weather, bring light layers such as a cotton shirt, a warm sweater, and a thin rain jacket. Layers adapt easily when mornings feel chilly and afternoons turn sunny.\n\nChoosing clothes in two or three matching colors makes a huge difference. When every shirt fits with every pair of trousers, you can create many outfits from just a few items. Experienced travelers also roll their clothes tightly rather than folding them flat, which saves space and prevents deep wrinkles.\n\nBefore zipping your bag, write a short checklist and remove anything you only pack 'just in case.' Travel-sized toiletries, one pair of comfortable walking shoes, and a small phone charger usually cover your daily needs. If you forget a toothbrush or an extra pair of socks, you can easily buy them anywhere.",
+  "paragraphs": [
+    {
+      "id": "A",
+      "text": "Many people believe a seven-day trip requires a giant suitcase on wheels. However, carrying heavy luggage up hotel stairs or through crowded train stations quickly becomes tiring. Traveling with just one small carry-on bag saves time at the airport because you never have to wait at the baggage belt."
+    },
+    {
+      "id": "B",
+      "text": "Smart packing begins with checking the local weather forecast three days before you leave. Instead of packing one thick coat for cold weather, bring light layers such as a cotton shirt, a warm sweater, and a thin rain jacket. Layers adapt easily when mornings feel chilly and afternoons turn sunny."
+    },
+    {
+      "id": "C",
+      "text": "Choosing clothes in two or three matching colors makes a huge difference. When every shirt fits with every pair of trousers, you can create many outfits from just a few items. Experienced travelers also roll their clothes tightly rather than folding them flat, which saves space and prevents deep wrinkles."
+    },
+    {
+      "id": "D",
+      "text": "Before zipping your bag, write a short checklist and remove anything you only pack 'just in case.' Travel-sized toiletries, one pair of comfortable walking shoes, and a small phone charger usually cover your daily needs. If you forget a toothbrush or an extra pair of socks, you can easily buy them anywhere."
+    }
+  ],
+  "word_count": 201,
+  "estimated_minutes": 5,
+  "primary_interest": "travel",
+  "interest_codes": [
+    "travel",
+    "daily"
+  ],
+  "subtopics": [
+    "packing_tips",
+    "short_trips"
+  ],
+  "cefr_level": "A2",
+  "difficulty_elo": 1190,
+  "group_ids": [
+    "a2_p3_g01",
+    "a2_p3_g02"
+  ],
+  "session_modes": [
+    "long_reading"
+  ]
+}

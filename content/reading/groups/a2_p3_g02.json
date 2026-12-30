@@ -1,0 +1,74 @@
+{
+  "id": "a2_p3_g02",
+  "passage_id": "a2_p3",
+  "source_group_id": "16-18",
+  "question_range": "16-18",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the best answer for each question based on the text.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "a2_p3_q16",
+      "question_number": 16,
+      "text": "When does the writer suggest checking the local weather forecast?",
+      "options": [
+        "One month before booking the flight",
+        "On the morning you arrive at the airport",
+        "Three days before you leave",
+        "Only after reaching your hotel"
+      ],
+      "correct_answer": "Three days before you leave",
+      "acceptable_answers": [
+        "Three days before you leave"
+      ],
+      "explanation": "В абзаце B указано, что разумные сборы начинаются с проверки прогноза погоды за три дня до отъезда («checking the local weather forecast three days before you leave»).",
+      "location_in_text": "Paragraph B",
+      "cefr_level": "A2",
+      "difficulty_elo": 1180
+    },
+    {
+      "id": "a2_p3_q17",
+      "question_number": 17,
+      "text": "Why is it helpful to pack clothes in two or three matching colors?",
+      "options": [
+        "Matching colors dry much faster after washing.",
+        "You can combine a few pieces into many outfits.",
+        "Dark and light colors cannot be rolled together.",
+        "Airport staff inspect matching bags more quickly."
+      ],
+      "correct_answer": "You can combine a few pieces into many outfits.",
+      "acceptable_answers": [
+        "You can combine a few pieces into many outfits."
+      ],
+      "explanation": "В абзаце C объясняется, что если каждая рубашка подходит к любым брюкам, из небольшого числа вещей можно собрать множество образов («create many outfits from just a few items»).",
+      "location_in_text": "Paragraph C",
+      "cefr_level": "A2",
+      "difficulty_elo": 1190
+    },
+    {
+      "id": "a2_p3_q18",
+      "question_number": 18,
+      "text": "What should you do with 'just in case' items before zipping your bag?",
+      "options": [
+        "Put them in a separate plastic pocket.",
+        "Place them at the bottom under your shoes.",
+        "Share them with another traveler.",
+        "Take them out of your bag."
+      ],
+      "correct_answer": "Take them out of your bag.",
+      "acceptable_answers": [
+        "Take them out of your bag."
+      ],
+      "explanation": "В абзаце D автор советует составить короткий список и убрать всё, что вы положили просто «на всякий случай» («remove anything you only pack 'just in case.'»).",
+      "location_in_text": "Paragraph D",
+      "cefr_level": "A2",
+      "difficulty_elo": 1200
+    }
+  ]
+}

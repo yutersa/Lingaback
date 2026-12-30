@@ -1,0 +1,45 @@
+{
+  "id": "a1_p1",
+  "source_test_id": "adapted_a1",
+  "passage_number": 1,
+  "title": "A Quiet Sunday Morning",
+  "subtitle": "How Maya enjoys a slow start to her weekend in the city",
+  "text": "Maya works in a busy office from Monday to Friday. On Sunday morning, she does not set an alarm. She wakes up at eight o'clock and opens the window to hear the birds.\n\nFirst, Maya goes to the kitchen and makes a cup of hot tea. She eats warm toast with honey and a sliced apple at the small wooden table. While she eats, she reads a short book.\n\nAt half past nine, Maya puts on her green jacket and walks to Riverside Park. The park is only ten minutes from her flat. She likes to watch people walking their dogs near the duck pond.\n\nOn her way home, she stops at a corner bakery to buy fresh bread for lunch. Sunday mornings help Maya feel calm and ready for the new week.",
+  "paragraphs": [
+    {
+      "id": "A",
+      "text": "Maya works in a busy office from Monday to Friday. On Sunday morning, she does not set an alarm. She wakes up at eight o'clock and opens the window to hear the birds."
+    },
+    {
+      "id": "B",
+      "text": "First, Maya goes to the kitchen and makes a cup of hot tea. She eats warm toast with honey and a sliced apple at the small wooden table. While she eats, she reads a short book."
+    },
+    {
+      "id": "C",
+      "text": "At half past nine, Maya puts on her green jacket and walks to Riverside Park. The park is only ten minutes from her flat. She likes to watch people walking their dogs near the duck pond."
+    },
+    {
+      "id": "D",
+      "text": "On her way home, she stops at a corner bakery to buy fresh bread for lunch. Sunday mornings help Maya feel calm and ready for the new week."
+    }
+  ],
+  "word_count": 133,
+  "estimated_minutes": 3,
+  "primary_interest": "daily",
+  "interest_codes": [
+    "daily"
+  ],
+  "subtopics": [
+    "morning_routine",
+    "park_walk"
+  ],
+  "cefr_level": "A1",
+  "difficulty_elo": 780,
+  "group_ids": [
+    "a1_p1_g01",
+    "a1_p1_g02"
+  ],
+  "session_modes": [
+    "long_reading"
+  ]
+}

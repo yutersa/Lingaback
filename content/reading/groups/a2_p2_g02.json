@@ -1,0 +1,61 @@
+{
+  "id": "a2_p2_g02",
+  "passage_id": "a2_p2",
+  "source_group_id": "10-12",
+  "question_range": "10-12",
+  "question_type": "short_answer",
+  "selection_mode": "single",
+  "instruction": "Answer each question using NO MORE THAN TWO WORDS from the text.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "a2_p2_q10",
+      "question_number": 10,
+      "text": "What objects are wide leafy branches compared to?",
+      "options": null,
+      "correct_answer": "natural umbrellas",
+      "acceptable_answers": [
+        "natural umbrellas",
+        "umbrellas"
+      ],
+      "explanation": "В абзаце B широкие ветви с листьями сравниваются с природными зонтами («Wide leafy branches act like natural umbrellas»).",
+      "location_in_text": "Paragraph B",
+      "cefr_level": "A2",
+      "difficulty_elo": 1140
+    },
+    {
+      "id": "a2_p2_q11",
+      "question_number": 11,
+      "text": "Where do tree roots pull water from?",
+      "options": null,
+      "correct_answer": "the soil",
+      "acceptable_answers": [
+        "the soil",
+        "soil"
+      ],
+      "explanation": "В абзаце C указано, что корни вытягивают воду из почвы («Roots pull water up from the soil»).",
+      "location_in_text": "Paragraph C",
+      "cefr_level": "A2",
+      "difficulty_elo": 1140
+    },
+    {
+      "id": "a2_p2_q12",
+      "question_number": 12,
+      "text": "What do nearby homes and shops need less of during summer heatwaves?",
+      "options": null,
+      "correct_answer": "air conditioning",
+      "acceptable_answers": [
+        "air conditioning"
+      ],
+      "explanation": "В абзаце D говорится, что благодаря прохладе на затенённых улицах ближайшим магазинам и домам требуется меньше кондиционирования воздуха («need less air conditioning»).",
+      "location_in_text": "Paragraph D",
+      "cefr_level": "A2",
+      "difficulty_elo": 1150
+    }
+  ]
+}

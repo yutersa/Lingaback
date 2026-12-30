@@ -1,0 +1,46 @@
+{
+  "id": "a2_p2",
+  "source_test_id": "adapted_a2",
+  "passage_number": 2,
+  "title": "Why Urban Trees Cool Down Streets",
+  "subtitle": "How shade and leafy parks lower summer temperatures in busy cities",
+  "text": "On a hot July afternoon, a busy city street often feels much warmer than a nearby country road. Dark asphalt roads and concrete walls absorb heat from the sun all day long. Even after sunset, these hard surfaces slowly release warmth back into the evening air, keeping apartments uncomfortably hot.\n\nPlanting trees along sidewalks is one of the simplest ways to cool down urban neighborhoods. Wide leafy branches act like natural umbrellas, blocking direct sunlight before it reaches the pavement. Measurements from city parks show that shaded streets can be up to four degrees cooler than open roads nearby.\n\nTrees also cool the air through a quiet natural process inside their leaves. Roots pull water up from the soil, and tiny openings on each leaf release moisture into the air as invisible vapor. Just like sweat cools human skin, this evaporation takes heat away from the surrounding street.\n\nBecause shaded streets stay cooler, nearby shops and homes need less air conditioning during summer heatwaves. Lower electricity use saves residents money and reduces strain on city power grids. In addition, green parks give people comfortable places to walk, rest, and meet neighbors even on the hottest days.",
+  "paragraphs": [
+    {
+      "id": "A",
+      "text": "On a hot July afternoon, a busy city street often feels much warmer than a nearby country road. Dark asphalt roads and concrete walls absorb heat from the sun all day long. Even after sunset, these hard surfaces slowly release warmth back into the evening air, keeping apartments uncomfortably hot."
+    },
+    {
+      "id": "B",
+      "text": "Planting trees along sidewalks is one of the simplest ways to cool down urban neighborhoods. Wide leafy branches act like natural umbrellas, blocking direct sunlight before it reaches the pavement. Measurements from city parks show that shaded streets can be up to four degrees cooler than open roads nearby."
+    },
+    {
+      "id": "C",
+      "text": "Trees also cool the air through a quiet natural process inside their leaves. Roots pull water up from the soil, and tiny openings on each leaf release moisture into the air as invisible vapor. Just like sweat cools human skin, this evaporation takes heat away from the surrounding street."
+    },
+    {
+      "id": "D",
+      "text": "Because shaded streets stay cooler, nearby shops and homes need less air conditioning during summer heatwaves. Lower electricity use saves residents money and reduces strain on city power grids. In addition, green parks give people comfortable places to walk, rest, and meet neighbors even on the hottest days."
+    }
+  ],
+  "word_count": 196,
+  "estimated_minutes": 5,
+  "primary_interest": "science",
+  "interest_codes": [
+    "science",
+    "daily"
+  ],
+  "subtopics": [
+    "urban_climate",
+    "city_parks"
+  ],
+  "cefr_level": "A2",
+  "difficulty_elo": 1140,
+  "group_ids": [
+    "a2_p2_g01",
+    "a2_p2_g02"
+  ],
+  "session_modes": [
+    "long_reading"
+  ]
+}

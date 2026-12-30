@@ -1,0 +1,63 @@
+{
+  "id": "b1_p1_g01",
+  "passage_id": "b1_p1",
+  "source_group_id": "1-3",
+  "question_range": "1-3",
+  "question_type": "true_false_not_given",
+  "selection_mode": "single",
+  "instruction": "Read the statements below and decide if each one is TRUE (agrees with the text), FALSE (contradicts the text), or NOT GIVEN (not mentioned in the text).",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "b1_p1_q01",
+      "question_number": 1,
+      "text": "Employees in the four-day workweek trials received a twenty percent pay cut.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": "В абзаце A указано, что компании тестировали четырёхдневную неделю без снижения зарплат: сотрудники получали полную оплату за тридцать два часа работы («without reducing employee salaries», «full pay»).",
+      "location_in_text": "Paragraph A",
+      "cefr_level": "B1",
+      "difficulty_elo": 1330
+    },
+    {
+      "id": "b1_p1_q02",
+      "question_number": 2,
+      "text": "Customer support teams took different days off so that clients could still get help all week.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": "В абзаце C говорится, что сотрудники службы поддержки чередовали выходной день, чтобы клиенты по-прежнему получали быстрые ответы с понедельника по пятницу («rotated their day off so clients still received prompt replies»).",
+      "location_in_text": "Paragraph C",
+      "cefr_level": "B1",
+      "difficulty_elo": 1340
+    },
+    {
+      "id": "b1_p1_q03",
+      "question_number": 3,
+      "text": "Most participating companies continued using the four-day schedule for more than five years.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": "В абзаце D описываются итоги шестимесячных испытаний, но в тексте нет данных о том, сколько компаний сохранили четырёхдневный график дольше пяти лет.",
+      "location_in_text": "Paragraph D",
+      "cefr_level": "B1",
+      "difficulty_elo": 1360
+    }
+  ]
+}

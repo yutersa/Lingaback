@@ -1,0 +1,63 @@
+{
+  "id": "b1_p3_g01",
+  "passage_id": "b1_p3",
+  "source_group_id": "13-15",
+  "question_range": "13-15",
+  "question_type": "true_false_not_given",
+  "selection_mode": "single",
+  "instruction": "Read the statements below and decide if each one is TRUE (agrees with the text), FALSE (contradicts the text), or NOT GIVEN (not mentioned in the text).",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "b1_p3_q13",
+      "question_number": 13,
+      "text": "The Regent Picture House was used as a bingo hall before it stood empty.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": "В абзаце A сказано, что здание десятилетиями служило залом для игры в бинго, а затем пустовало как склад («After decades as a bingo hall and then an empty warehouse»).",
+      "location_in_text": "Paragraph A",
+      "cefr_level": "B1",
+      "difficulty_elo": 1440
+    },
+    {
+      "id": "b1_p3_q14",
+      "question_number": 14,
+      "text": "The cinema refuses to keep any modern digital equipment in its projection booth.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": "В абзаце B прямо говорится, что в киноаппаратной наряду с двумя 35-миллиметровыми проекторами установлено современное цифровое оборудование («alongside modern digital equipment»).",
+      "location_in_text": "Paragraph B",
+      "cefr_level": "B1",
+      "difficulty_elo": 1440
+    },
+    {
+      "id": "b1_p3_q15",
+      "question_number": 15,
+      "text": "The resident pianist writes brand-new music for every single film shown at the Regent.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": "В абзаце C говорится, что пианист исполняет живой аккомпанемент и меняет темп и громкость по ходу сцены, но не уточняется, сочиняет ли он совершенно новую музыку к каждому фильму.",
+      "location_in_text": "Paragraph C",
+      "cefr_level": "B1",
+      "difficulty_elo": 1460
+    }
+  ]
+}

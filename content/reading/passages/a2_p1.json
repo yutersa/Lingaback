@@ -1,0 +1,46 @@
+{
+  "id": "a2_p1",
+  "source_test_id": "adapted_a2",
+  "passage_number": 1,
+  "title": "Night Markets of Lisbon",
+  "subtitle": "Street food, hand-painted tiles, and acoustic music after sunset",
+  "text": "During the warm summer months, several old squares in Lisbon come alive after sunset. Around seven in the evening, local makers set up wooden stalls under rows of yellow lights. Both residents and travelers walk slowly along the stone paths to enjoy the cool ocean breeze.\n\nFood is one of the main reasons people visit these evening markets. Cooks grill fresh sardines over hot charcoal and serve warm custard tarts dusted with cinnamon. Visitors often share long wooden benches while trying sweet figs, salty olives, and homemade lemonade from small family stalls. Most dishes are simple, affordable, and cooked right in front of the crowd.\n\nNear the center of the square, craft tables display hand-painted blue and white ceramic tiles, woven baskets, and linen scarves. Many artists gladly explain how they shape and paint each piece in small workshops outside the city. Buying directly from them supports traditional Portuguese skills.\n\nAs the sky turns dark, acoustic guitarists begin playing gentle folk melodies near the fountain. Children dance beside their parents, and older neighbors sit together to talk until almost midnight. For many visitors, a Lisbon night market is the warmest way to feel the rhythm of the city.",
+  "paragraphs": [
+    {
+      "id": "A",
+      "text": "During the warm summer months, several old squares in Lisbon come alive after sunset. Around seven in the evening, local makers set up wooden stalls under rows of yellow lights. Both residents and travelers walk slowly along the stone paths to enjoy the cool ocean breeze."
+    },
+    {
+      "id": "B",
+      "text": "Food is one of the main reasons people visit these evening markets. Cooks grill fresh sardines over hot charcoal and serve warm custard tarts dusted with cinnamon. Visitors often share long wooden benches while trying sweet figs, salty olives, and homemade lemonade from small family stalls. Most dishes are simple, affordable, and cooked right in front of the crowd."
+    },
+    {
+      "id": "C",
+      "text": "Near the center of the square, craft tables display hand-painted blue and white ceramic tiles, woven baskets, and linen scarves. Many artists gladly explain how they shape and paint each piece in small workshops outside the city. Buying directly from them supports traditional Portuguese skills."
+    },
+    {
+      "id": "D",
+      "text": "As the sky turns dark, acoustic guitarists begin playing gentle folk melodies near the fountain. Children dance beside their parents, and older neighbors sit together to talk until almost midnight. For many visitors, a Lisbon night market is the warmest way to feel the rhythm of the city."
+    }
+  ],
+  "word_count": 198,
+  "estimated_minutes": 4,
+  "primary_interest": "culture",
+  "interest_codes": [
+    "culture",
+    "travel"
+  ],
+  "subtopics": [
+    "street_markets",
+    "local_traditions"
+  ],
+  "cefr_level": "A2",
+  "difficulty_elo": 1080,
+  "group_ids": [
+    "a2_p1_g01",
+    "a2_p1_g02"
+  ],
+  "session_modes": [
+    "long_reading"
+  ]
+}

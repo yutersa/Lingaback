@@ -1,0 +1,63 @@
+{
+  "id": "a2_p2_g01",
+  "passage_id": "a2_p2",
+  "source_group_id": "7-9",
+  "question_range": "7-9",
+  "question_type": "true_false_not_given",
+  "selection_mode": "single",
+  "instruction": "Read the statements below and decide if each one is TRUE (agrees with the text), FALSE (contradicts the text), or NOT GIVEN (not mentioned in the text).",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "a2_p2_q07",
+      "question_number": 7,
+      "text": "Concrete walls and asphalt roads continue to give off heat after the sun goes down.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": "В абзаце A объясняется, что даже после заката твёрдые поверхности медленно отдают накопленное тепло обратно в вечерний воздух («Even after sunset, these hard surfaces slowly release warmth»).",
+      "location_in_text": "Paragraph A",
+      "cefr_level": "A2",
+      "difficulty_elo": 1130
+    },
+    {
+      "id": "a2_p2_q08",
+      "question_number": 8,
+      "text": "Shaded streets are usually warmer than open roads without trees.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": "В абзаце B говорится противоположное: измерения показывают, что затенённые улицы могут быть на четыре градуса прохладнее открытых дорог («up to four degrees cooler than open roads nearby»).",
+      "location_in_text": "Paragraph B",
+      "cefr_level": "A2",
+      "difficulty_elo": 1130
+    },
+    {
+      "id": "a2_p2_q09",
+      "question_number": 9,
+      "text": "Oak trees cool city air faster than pine trees.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": "В абзацах B и C описывается охлаждающий эффект городских деревьев в целом, но отдельные породы, такие как дуб и сосна, в тексте не сравниваются.",
+      "location_in_text": "Paragraph C",
+      "cefr_level": "A2",
+      "difficulty_elo": 1150
+    }
+  ]
+}

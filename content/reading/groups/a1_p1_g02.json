@@ -1,0 +1,74 @@
+{
+  "id": "a1_p1_g02",
+  "passage_id": "a1_p1",
+  "source_group_id": "4-6",
+  "question_range": "4-6",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the best answer for each question based on the text.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "a1_p1_q04",
+      "question_number": 4,
+      "text": "What does Maya drink with her breakfast?",
+      "options": [
+        "Cold orange juice",
+        "A cup of hot tea",
+        "Black coffee with milk",
+        "Warm lemon water"
+      ],
+      "correct_answer": "A cup of hot tea",
+      "acceptable_answers": [
+        "A cup of hot tea"
+      ],
+      "explanation": "В абзаце B указано, что первым делом Майя идёт на кухню и заваривает чашку горячего чая («makes a cup of hot tea»).",
+      "location_in_text": "Paragraph B",
+      "cefr_level": "A1",
+      "difficulty_elo": 770
+    },
+    {
+      "id": "a1_p1_q05",
+      "question_number": 5,
+      "text": "What does Maya do while she eats breakfast?",
+      "options": [
+        "She listens to the radio.",
+        "She calls her sister.",
+        "She reads a short book.",
+        "She checks her work emails."
+      ],
+      "correct_answer": "She reads a short book.",
+      "acceptable_answers": [
+        "She reads a short book."
+      ],
+      "explanation": "В конце абзаца B сказано, что во время завтрака Майя читает небольшую книгу («While she eats, she reads a short book»).",
+      "location_in_text": "Paragraph B",
+      "cefr_level": "A1",
+      "difficulty_elo": 780
+    },
+    {
+      "id": "a1_p1_q06",
+      "question_number": 6,
+      "text": "Why does Maya stop at the corner bakery?",
+      "options": [
+        "To buy fresh bread for lunch",
+        "To meet a friend from her office",
+        "To order a birthday cake",
+        "To drink another cup of tea"
+      ],
+      "correct_answer": "To buy fresh bread for lunch",
+      "acceptable_answers": [
+        "To buy fresh bread for lunch"
+      ],
+      "explanation": "В абзаце D говорится, что по дороге домой она заходит в пекарню на углу, чтобы купить свежий хлеб к обеду («to buy fresh bread for lunch»).",
+      "location_in_text": "Paragraph D",
+      "cefr_level": "A1",
+      "difficulty_elo": 790
+    }
+  ]
+}

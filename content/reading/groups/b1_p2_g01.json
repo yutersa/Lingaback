@@ -1,0 +1,63 @@
+{
+  "id": "b1_p2_g01",
+  "passage_id": "b1_p2",
+  "source_group_id": "7-9",
+  "question_range": "7-9",
+  "question_type": "true_false_not_given",
+  "selection_mode": "single",
+  "instruction": "Read the statements below and decide if each one is TRUE (agrees with the text), FALSE (contradicts the text), or NOT GIVEN (not mentioned in the text).",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "b1_p2_q07",
+      "question_number": 7,
+      "text": "A single sleep cycle lasts for about ninety minutes.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": "В абзаце B прямо сказано, что сон проходит повторяющимися циклами длительностью примерно девяносто минут («repeating cycles of roughly ninety minutes»).",
+      "location_in_text": "Paragraph B",
+      "cefr_level": "B1",
+      "difficulty_elo": 1390
+    },
+    {
+      "id": "b1_p2_q08",
+      "question_number": 8,
+      "text": "People remember their dreams better when they sleep in a completely dark room.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": "В абзаце D упоминается, что самые яркие сны снятся в фазе быстрого сна, но о темноте в комнате и запоминании снов в тексте ничего не сказано.",
+      "location_in_text": "Paragraph D",
+      "cefr_level": "B1",
+      "difficulty_elo": 1410
+    },
+    {
+      "id": "b1_p2_q09",
+      "question_number": 9,
+      "text": "Staying awake all night to study helps the brain store new facts more reliably.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": "В абзаце E утверждается обратное: ночная зубрёжка перед экзаменом часто вредит, потому что без сна мозгу сложнее закрепить изученное («studying all night before an exam often backfires», «struggles... to lock in what was just studied»).",
+      "location_in_text": "Paragraph E",
+      "cefr_level": "B1",
+      "difficulty_elo": 1390
+    }
+  ]
+}

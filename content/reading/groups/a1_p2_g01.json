@@ -1,0 +1,63 @@
+{
+  "id": "a1_p2_g01",
+  "passage_id": "a1_p2",
+  "source_group_id": "7-9",
+  "question_range": "7-9",
+  "question_type": "true_false_not_given",
+  "selection_mode": "single",
+  "instruction": "Read the statements below and decide if each one is TRUE (agrees with the text), FALSE (contradicts the text), or NOT GIVEN (not mentioned in the text).",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "a1_p2_q07",
+      "question_number": 7,
+      "text": "Tom travels with two heavy suitcases.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": "В абзаце A сказано, что у Тома с собой только один синий рюкзак и небольшое пальто («one blue backpack and a small coat»), а не два тяжёлых чемодана.",
+      "location_in_text": "Paragraph A",
+      "cefr_level": "A1",
+      "difficulty_elo": 830
+    },
+    {
+      "id": "a1_p2_q08",
+      "question_number": 8,
+      "text": "The train leaves York at eight o'clock.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": "В абзаце C указано, что поезд медленно отправляется со станции в восемь часов («At eight o'clock, the train leaves the station slowly»).",
+      "location_in_text": "Paragraph C",
+      "cefr_level": "A1",
+      "difficulty_elo": 840
+    },
+    {
+      "id": "a1_p2_q09",
+      "question_number": 9,
+      "text": "Tom is going to Edinburgh to visit his grandparents.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": "В абзаце A говорится лишь о том, что Том впервые едет на поезде в Эдинбург, но цель поездки и родственники в тексте не упоминаются.",
+      "location_in_text": "Paragraph A",
+      "cefr_level": "A1",
+      "difficulty_elo": 860
+    }
+  ]
+}

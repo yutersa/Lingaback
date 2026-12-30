@@ -1,0 +1,66 @@
+{
+  "id": "b1_p2_g02",
+  "passage_id": "b1_p2",
+  "source_group_id": "10-12",
+  "question_range": "10-12",
+  "question_type": "summary_completion",
+  "selection_mode": "single",
+  "instruction": "Complete the summary below using words from the word bank. Not all words will be used.",
+  "context_title": "Overnight Memory Processing",
+  "context_text": "During deep sleep, the brain moves key facts out of temporary storage in the ... (10) ... and secures them in the outer cortex for long-term keeping. Later in the night, REM sleep connects new information with older ... (11) ... , supporting creative problem-solving. Adequate rest also improves physical ... (12) ... for learners such as musicians and athletes.",
+  "has_word_bank": true,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "hippocampus",
+    "breathing",
+    "knowledge",
+    "muscles",
+    "coordination",
+    "vocabulary"
+  ],
+  "questions": [
+    {
+      "id": "b1_p2_q10",
+      "question_number": 10,
+      "text": "The brain moves key facts out of temporary storage in the ... (10) ... .",
+      "options": null,
+      "correct_answer": "hippocampus",
+      "acceptable_answers": [
+        "hippocampus"
+      ],
+      "explanation": "В абзаце C объясняется, что свежая информация сначала попадает во временное хранилище — гиппокамп («temporary storage area called the hippocampus»), откуда во время глубокого сна переносится в кору.",
+      "location_in_text": "Paragraph C",
+      "cefr_level": "B1",
+      "difficulty_elo": 1400
+    },
+    {
+      "id": "b1_p2_q11",
+      "question_number": 11,
+      "text": "Later in the night, REM sleep connects new information with older ... (11) ... .",
+      "options": null,
+      "correct_answer": "knowledge",
+      "acceptable_answers": [
+        "knowledge"
+      ],
+      "explanation": "В абзаце D сказано, что в фазе быстрого сна мозг связывает новые идеи с прежними знаниями («links fresh ideas with older knowledge»).",
+      "location_in_text": "Paragraph D",
+      "cefr_level": "B1",
+      "difficulty_elo": 1400
+    },
+    {
+      "id": "b1_p2_q12",
+      "question_number": 12,
+      "text": "Adequate rest also improves physical ... (12) ... for musicians and athletes.",
+      "options": null,
+      "correct_answer": "coordination",
+      "acceptable_answers": [
+        "coordination"
+      ],
+      "explanation": "В конце абзаца D говорится, что у музыкантов и спортсменов после полноценного ночного сна заметно улучшается физическая координация («measurable gains in physical coordination»).",
+      "location_in_text": "Paragraph D",
+      "cefr_level": "B1",
+      "difficulty_elo": 1410
+    }
+  ]
+}

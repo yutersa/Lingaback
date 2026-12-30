@@ -1,0 +1,74 @@
+{
+  "id": "b1_p1_g02",
+  "passage_id": "b1_p1",
+  "source_group_id": "4-6",
+  "question_range": "4-6",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the best answer for each question based on the text.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "b1_p1_q04",
+      "question_number": 4,
+      "text": "How did many managers change office meetings during the trial?",
+      "options": [
+        "They replaced routine status meetings with short written updates.",
+        "They moved all team meetings to late Friday afternoons.",
+        "They invited every department to join longer weekly calls.",
+        "They stopped sharing written agendas before discussions."
+      ],
+      "correct_answer": "They replaced routine status meetings with short written updates.",
+      "acceptable_answers": [
+        "They replaced routine status meetings with short written updates."
+      ],
+      "explanation": "В абзаце B сказано, что многие компании начали с пересмотра календарей и отменили рутинные планёрки, которые легко заменить короткими письменными сводками («canceling routine status meetings that could easily become brief written updates»).",
+      "location_in_text": "Paragraph B",
+      "cefr_level": "B1",
+      "difficulty_elo": 1330
+    },
+    {
+      "id": "b1_p1_q05",
+      "question_number": 5,
+      "text": "What happened during the morning 'focus blocks'?",
+      "options": [
+        "Managers checked employee calendars every half hour.",
+        "Teams handled urgent phone calls from new clients.",
+        "Staff muted chat alerts and paused non-urgent emails.",
+        "Workers spent two hours planning personal errands."
+      ],
+      "correct_answer": "Staff muted chat alerts and paused non-urgent emails.",
+      "acceptable_answers": [
+        "Staff muted chat alerts and paused non-urgent emails."
+      ],
+      "explanation": "В абзаце C объясняется, что во время утренних блоков глубокой работы сотрудники отключали уведомления в чатах и откладывали несрочные письма («silenced chat alerts and paused non-urgent emails»).",
+      "location_in_text": "Paragraph C",
+      "cefr_level": "B1",
+      "difficulty_elo": 1340
+    },
+    {
+      "id": "b1_p1_q06",
+      "question_number": 6,
+      "text": "Why is a four-day week harder to adopt in healthcare or hospitality?",
+      "options": [
+        "Employees in those sectors prefer working forty hours.",
+        "Covering fixed service hours often requires hiring more people.",
+        "Independent researchers have never studied those industries.",
+        "Their customers do not want replies between Monday and Friday."
+      ],
+      "correct_answer": "Covering fixed service hours often requires hiring more people.",
+      "acceptable_answers": [
+        "Covering fixed service hours often requires hiring more people."
+      ],
+      "explanation": "В абзаце E отмечается, что компаниям в логистике, здравоохранении и сфере гостеприимства трудно закрывать фиксированные часы обслуживания без найма дополнительного персонала («struggle to cover fixed service hours without hiring extra staff»).",
+      "location_in_text": "Paragraph E",
+      "cefr_level": "B1",
+      "difficulty_elo": 1350
+    }
+  ]
+}

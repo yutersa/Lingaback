@@ -1,0 +1,45 @@
+{
+  "id": "a1_p2",
+  "source_test_id": "adapted_a1",
+  "passage_number": 2,
+  "title": "First Train to Edinburgh",
+  "subtitle": "Tom buys a ticket and takes his first morning train north",
+  "text": "Tom lives in York, and today he is taking his first train to Edinburgh. He arrives at the railway station at seven thirty in the morning. He carries one blue backpack and a small coat.\n\nTom buys a return ticket at the ticket machine near the main door. A kind station worker helps him find Platform 4. The silver train is already waiting on the track.\n\nInside the train, Tom finds seat 14 next to a big window. He puts his backpack on the shelf above his head. At eight o'clock, the train leaves the station slowly and begins to go faster.\n\nDuring the ride, Tom looks out at green hills, old stone bridges, and the blue sea. He drinks a bottle of water and takes photos with his phone. Two and a half hours later, he arrives in Edinburgh with a big smile.",
+  "paragraphs": [
+    {
+      "id": "A",
+      "text": "Tom lives in York, and today he is taking his first train to Edinburgh. He arrives at the railway station at seven thirty in the morning. He carries one blue backpack and a small coat."
+    },
+    {
+      "id": "B",
+      "text": "Tom buys a return ticket at the ticket machine near the main door. A kind station worker helps him find Platform 4. The silver train is already waiting on the track."
+    },
+    {
+      "id": "C",
+      "text": "Inside the train, Tom finds seat 14 next to a big window. He puts his backpack on the shelf above his head. At eight o'clock, the train leaves the station slowly and begins to go faster."
+    },
+    {
+      "id": "D",
+      "text": "During the ride, Tom looks out at green hills, old stone bridges, and the blue sea. He drinks a bottle of water and takes photos with his phone. Two and a half hours later, he arrives in Edinburgh with a big smile."
+    }
+  ],
+  "word_count": 144,
+  "estimated_minutes": 3,
+  "primary_interest": "travel",
+  "interest_codes": [
+    "travel"
+  ],
+  "subtopics": [
+    "train_travel",
+    "railway_station"
+  ],
+  "cefr_level": "A1",
+  "difficulty_elo": 840,
+  "group_ids": [
+    "a1_p2_g01",
+    "a1_p2_g02"
+  ],
+  "session_modes": [
+    "long_reading"
+  ]
+}

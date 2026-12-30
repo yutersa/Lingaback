@@ -1,0 +1,66 @@
+{
+  "id": "a1_p3_g02",
+  "passage_id": "a1_p3",
+  "source_group_id": "16-18",
+  "question_range": "16-18",
+  "question_type": "summary_completion",
+  "selection_mode": "single",
+  "instruction": "Complete the summary below using words from the word bank. Not all words will be used.",
+  "context_title": "Anna's First Shift",
+  "context_text": "On her first day at Sunbeam Cafe, Anna greets guests and carries ... (16) ... to their tables. The shop gets busy at ten o'clock when local ... (17) ... arrive for coffee and sandwiches. With Leo's help at the cash register, Anna quickly gains ... (18) ... .",
+  "has_word_bank": true,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "drinks",
+    "muffins",
+    "workers",
+    "tickets",
+    "confidence",
+    "students"
+  ],
+  "questions": [
+    {
+      "id": "a1_p3_q16",
+      "question_number": 16,
+      "text": "Anna greets guests and carries ... (16) ... to their tables.",
+      "options": null,
+      "correct_answer": "drinks",
+      "acceptable_answers": [
+        "drinks"
+      ],
+      "explanation": "В абзаце C перечислены обязанности Анны: приветствовать гостей, принимать простые заказы и приносить напитки к столикам («bring drinks to the tables»).",
+      "location_in_text": "Paragraph C",
+      "cefr_level": "A1",
+      "difficulty_elo": 890
+    },
+    {
+      "id": "a1_p3_q17",
+      "question_number": 17,
+      "text": "The shop gets busy at ten o'clock when local ... (17) ... arrive for coffee and sandwiches.",
+      "options": null,
+      "correct_answer": "workers",
+      "acceptable_answers": [
+        "workers"
+      ],
+      "explanation": "В абзаце C говорится, что в десять часов приходит много офисных работников за чёрным кофе и тёплыми сэндвичами с сыром («Many office workers come in»).",
+      "location_in_text": "Paragraph C",
+      "cefr_level": "A1",
+      "difficulty_elo": 900
+    },
+    {
+      "id": "a1_p3_q18",
+      "question_number": 18,
+      "text": "With Leo's help at the cash register, Anna quickly gains ... (18) ... .",
+      "options": null,
+      "correct_answer": "confidence",
+      "acceptable_answers": [
+        "confidence"
+      ],
+      "explanation": "В абзаце D сказано, что Лео снова показывает ей кнопки кассы, и вскоре Анна начинает работать уверенно («soon she works with confidence»).",
+      "location_in_text": "Paragraph D",
+      "cefr_level": "A1",
+      "difficulty_elo": 910
+    }
+  ]
+}

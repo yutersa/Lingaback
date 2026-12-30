@@ -1,0 +1,74 @@
+{
+  "id": "a1_p2_g02",
+  "passage_id": "a1_p2",
+  "source_group_id": "10-12",
+  "question_range": "10-12",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the best answer for each question based on the text.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "a1_p2_q10",
+      "question_number": 10,
+      "text": "Where does Tom buy his train ticket?",
+      "options": [
+        "From a website on his phone",
+        "At a small shop near Platform 4",
+        "From the conductor on the train",
+        "At the ticket machine near the main door"
+      ],
+      "correct_answer": "At the ticket machine near the main door",
+      "acceptable_answers": [
+        "At the ticket machine near the main door"
+      ],
+      "explanation": "В абзаце B говорится, что Том покупает билет туда и обратно в билетном автомате у главного входа («at the ticket machine near the main door»).",
+      "location_in_text": "Paragraph B",
+      "cefr_level": "A1",
+      "difficulty_elo": 830
+    },
+    {
+      "id": "a1_p2_q11",
+      "question_number": 11,
+      "text": "Where does Tom put his blue backpack on the train?",
+      "options": [
+        "Under the table in front of him",
+        "On the shelf above his head",
+        "On the empty seat next to him",
+        "Near the door of the carriage"
+      ],
+      "correct_answer": "On the shelf above his head",
+      "acceptable_answers": [
+        "On the shelf above his head"
+      ],
+      "explanation": "В абзаце C написано, что Том кладёт рюкзак на полку над головой («on the shelf above his head»).",
+      "location_in_text": "Paragraph C",
+      "cefr_level": "A1",
+      "difficulty_elo": 840
+    },
+    {
+      "id": "a1_p2_q12",
+      "question_number": 12,
+      "text": "How long is the train journey to Edinburgh?",
+      "options": [
+        "About one hour",
+        "Two and a half hours",
+        "Four hours",
+        "Half an hour"
+      ],
+      "correct_answer": "Two and a half hours",
+      "acceptable_answers": [
+        "Two and a half hours"
+      ],
+      "explanation": "В абзаце D сказано, что через два с половиной часа Том прибывает в Эдинбург («Two and a half hours later, he arrives in Edinburgh»).",
+      "location_in_text": "Paragraph D",
+      "cefr_level": "A1",
+      "difficulty_elo": 850
+    }
+  ]
+}

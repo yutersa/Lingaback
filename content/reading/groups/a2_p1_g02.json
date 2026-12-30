@@ -1,0 +1,74 @@
+{
+  "id": "a2_p1_g02",
+  "passage_id": "a2_p1",
+  "source_group_id": "4-6",
+  "question_range": "4-6",
+  "question_type": "multiple_choice",
+  "selection_mode": "single",
+  "instruction": "Choose the best answer for each question based on the text.",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": null,
+  "questions": [
+    {
+      "id": "a2_p1_q04",
+      "question_number": 4,
+      "text": "Which foods are served warm at the market stalls?",
+      "options": [
+        "Grilled sardines and custard tarts",
+        "Baked potatoes and spicy soup",
+        "Fried chicken and apple pie",
+        "Roasted chestnuts and cheese bread"
+      ],
+      "correct_answer": "Grilled sardines and custard tarts",
+      "acceptable_answers": [
+        "Grilled sardines and custard tarts"
+      ],
+      "explanation": "В абзаце B сказано, что повара жарят свежие сардины на углях и подают тёплые тарталетки с заварным кремом и корицей («grill fresh sardines over hot charcoal and serve warm custard tarts»).",
+      "location_in_text": "Paragraph B",
+      "cefr_level": "A2",
+      "difficulty_elo": 1070
+    },
+    {
+      "id": "a2_p1_q05",
+      "question_number": 5,
+      "text": "Why is buying crafts directly from the artists important?",
+      "options": [
+        "It lets visitors paint their own tiles at home.",
+        "It helps support traditional Portuguese skills.",
+        "It is the only way to get a discount on food.",
+        "It pays for the yellow lights above the square."
+      ],
+      "correct_answer": "It helps support traditional Portuguese skills.",
+      "acceptable_answers": [
+        "It helps support traditional Portuguese skills."
+      ],
+      "explanation": "В конце абзаца C подчёркивается, что покупка изделий напрямую у мастеров поддерживает традиционные португальские ремёсла («supports traditional Portuguese skills»).",
+      "location_in_text": "Paragraph C",
+      "cefr_level": "A2",
+      "difficulty_elo": 1090
+    },
+    {
+      "id": "a2_p1_q06",
+      "question_number": 6,
+      "text": "What happens near the fountain after the sky turns dark?",
+      "options": [
+        "Local cooks close their charcoal grills.",
+        "Tour guides lead groups to the ocean.",
+        "Acoustic guitarists play gentle folk melodies.",
+        "City officials give speeches about history."
+      ],
+      "correct_answer": "Acoustic guitarists play gentle folk melodies.",
+      "acceptable_answers": [
+        "Acoustic guitarists play gentle folk melodies."
+      ],
+      "explanation": "В абзаце D говорится, что с наступлением темноты возле фонтана гитаристы начинают играть мягкие народные мелодии («acoustic guitarists begin playing gentle folk melodies near the fountain»).",
+      "location_in_text": "Paragraph D",
+      "cefr_level": "A2",
+      "difficulty_elo": 1080
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "a1_p1_g01",
+  "passage_id": "a1_p1",
+  "source_group_id": "1-3",
+  "question_range": "1-3",
+  "question_type": "true_false_not_given",
+  "selection_mode": "single",
+  "instruction": "Read the statements below and decide if each one is TRUE (agrees with the text), FALSE (contradicts the text), or NOT GIVEN (not mentioned in the text).",
+  "context_title": null,
+  "context_text": null,
+  "has_word_bank": false,
+  "requires_media": false,
+  "media_status": "not_required",
+  "options": [
+    "TRUE",
+    "FALSE",
+    "NOT GIVEN"
+  ],
+  "questions": [
+    {
+      "id": "a1_p1_q01",
+      "question_number": 1,
+      "text": "Maya uses an alarm clock on Sunday mornings.",
+      "options": null,
+      "correct_answer": "FALSE",
+      "acceptable_answers": [
+        "FALSE"
+      ],
+      "explanation": "В абзаце A прямо сказано, что в воскресенье утром Майя не ставит будильник («she does not set an alarm»).",
+      "location_in_text": "Paragraph A",
+      "cefr_level": "A1",
+      "difficulty_elo": 770
+    },
+    {
+      "id": "a1_p1_q02",
+      "question_number": 2,
+      "text": "Maya walks to a park that is close to her home.",
+      "options": null,
+      "correct_answer": "TRUE",
+      "acceptable_answers": [
+        "TRUE"
+      ],
+      "explanation": "В абзаце C говорится, что Майя идёт пешком в парк Риверсайд, который находится всего в десяти минутах от её квартиры.",
+      "location_in_text": "Paragraph C",
+      "cefr_level": "A1",
+      "difficulty_elo": 780
+    },
+    {
+      "id": "a1_p1_q03",
+      "question_number": 3,
+      "text": "Maya takes her own dog to Riverside Park.",
+      "options": null,
+      "correct_answer": "NOT GIVEN",
+      "acceptable_answers": [
+        "NOT GIVEN"
+      ],
+      "explanation": "В абзаце C упоминается, что Майя любит смотреть, как другие люди выгуливают собак, но в тексте ничего не сказано о том, есть ли собака у неё самой.",
+      "location_in_text": "Paragraph C",
+      "cefr_level": "A1",
+      "difficulty_elo": 800
+    }
+  ]
+}
