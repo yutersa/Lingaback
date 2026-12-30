@@ -105,5 +105,698 @@
     "explanation": "Present Perfect (has steadily eroded) показывает накопительный эффект прошлого процесса на текущее состояние бизнеса.",
     "requires_passage": false,
     "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c1_01",
+    "source": "content_v2:ex_v2_business_c1_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "ma",
+      "finance"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1815,
+    "question": "If we had hedged our currency exposure last autumn, our European margin ___ under pressure today.",
+    "options": [
+      "would not be",
+      "will not be",
+      "had not been",
+      "was not being"
+    ],
+    "correct_answer": "would not be",
+    "acceptable_answers": [
+      "would not be"
+    ],
+    "distractors": [
+      "will not be",
+      "had not been",
+      "was not being"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Смешанное условие (прошлая причина к текущему итогу): после If + Past Perfect ставится would + инфинитив.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c1_02",
+    "source": "content_v2:ex_v2_business_c1_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "due_diligence",
+      "ma"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1855,
+    "question": "___ the target's patent portfolio thoroughly, legal counsel cleared the acquisition.",
+    "options": [
+      "Having audited",
+      "Audited",
+      "To audit",
+      "Been auditing"
+    ],
+    "correct_answer": "Having audited",
+    "acceptable_answers": [
+      "Having audited"
+    ],
+    "distractors": [
+      "Audited",
+      "To audit",
+      "Been auditing"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Перфектное причастие Having audited показывает, что проверка завершилась до одобрения сделки.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c1_03",
+    "source": "content_v2:ex_v2_business_c1_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "governance",
+      "risk"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1920,
+    "question": "If the board were less risk-averse, it ___ the distressed rival two years ago.",
+    "options": [
+      "would have acquired",
+      "would acquire",
+      "will acquire",
+      "had acquired"
+    ],
+    "correct_answer": "would have acquired",
+    "acceptable_answers": [
+      "would have acquired"
+    ],
+    "distractors": [
+      "would acquire",
+      "will acquire",
+      "had acquired"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Постоянная черта в настоящем (were) повлияла на прошлое решение (two years ago) — нужен would have + V3.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c1_04",
+    "source": "content_v2:ex_v2_business_c1_04",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "esg",
+      "compliance"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1990,
+    "question": "___ with stricter ESG disclosures, several mid-tier manufacturers overhauled their supply chains.",
+    "options": [
+      "Faced",
+      "Were facing",
+      "To be faced",
+      "Having facing"
+    ],
+    "correct_answer": "Faced",
+    "acceptable_answers": [
+      "Faced"
+    ],
+    "distractors": [
+      "Were facing",
+      "To be faced",
+      "Having facing"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Пассивный причастный оборот Faced with заменяет придаточное причины («столкнувшись с требованиями»).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c1_05",
+    "source": "content_v2:ex_v2_business_c1_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "saas",
+      "retention"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1885,
+    "question": "Had product leadership listened to early churn signals, enterprise renewal rates ___ far stronger now.",
+    "options": [
+      "would be",
+      "will be",
+      "were being",
+      "had been"
+    ],
+    "correct_answer": "would be",
+    "acceptable_answers": [
+      "would be"
+    ],
+    "distractors": [
+      "will be",
+      "were being",
+      "had been"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Инвертированное условие в прошлом (Had ... listened) с маркером now требует результата в настоящем: would be.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c1_06",
+    "source": "content_v2:ex_v2_business_c1_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "finance",
+      "liquidity"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2015,
+    "question": "Complete the participle clause with one word: ___ secured a revolving credit line, the CFO paused the bond issue.",
+    "options": null,
+    "correct_answer": "Having",
+    "acceptable_answers": [
+      "Having",
+      "having"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Конструкция Having + третья форма (Having secured) кратко передаёт действие, завершённое до основного решения.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c1_07",
+    "source": "content_v2:ex_v2_business_c1_07",
+    "exercise_type": "word_order",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "venture",
+      "strategy"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1860,
+    "question": "Arrange the words: dominate / if / had / firm / earlier / Our / today / pivoted / would / founders",
+    "options": [
+      "dominate",
+      "if",
+      "had",
+      "firm",
+      "earlier",
+      "Our",
+      "today",
+      "pivoted",
+      "would",
+      "founders"
+    ],
+    "correct_answer": "Our firm would dominate today if founders had pivoted earlier",
+    "acceptable_answers": [
+      "Our firm would dominate today if founders had pivoted earlier",
+      "Our firm would dominate today if founders had pivoted earlier."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Смешанное условие связывает нынешний результат (would dominate today) с упущенным шагом в прошлом (had pivoted).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c1_08",
+    "source": "content_v2:ex_v2_business_c1_08",
+    "exercise_type": "word_order",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "reporting",
+      "audit"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1945,
+    "question": "Arrange the words: filings / steady / reviewed / revenue / Analysts / regulatory / showing / growth",
+    "options": [
+      "filings",
+      "steady",
+      "reviewed",
+      "revenue",
+      "Analysts",
+      "regulatory",
+      "showing",
+      "growth"
+    ],
+    "correct_answer": "Analysts reviewed regulatory filings showing steady revenue growth",
+    "acceptable_answers": [
+      "Analysts reviewed regulatory filings showing steady revenue growth",
+      "Analysts reviewed regulatory filings showing steady revenue growth."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Причастный оборот showing steady revenue growth лаконично заменяет придаточное which showed.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c1_09",
+    "source": "content_v2:ex_v2_business_c1_09",
+    "exercise_type": "word_order",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "tariffs",
+      "supply_chain"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2045,
+    "question": "Arrange the words: operate / tariffs / plant / had / still / if / low / Our / locally / would / stayed",
+    "options": [
+      "operate",
+      "tariffs",
+      "plant",
+      "had",
+      "still",
+      "if",
+      "low",
+      "Our",
+      "locally",
+      "would",
+      "stayed"
+    ],
+    "correct_answer": "Our plant would still operate locally if tariffs had stayed low",
+    "acceptable_answers": [
+      "Our plant would still operate locally if tariffs had stayed low",
+      "Our plant would still operate locally if tariffs had stayed low."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Нынешнее состояние (would still operate) зависит от нереализованного прошлого условия (had stayed).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c1_10",
+    "source": "content_v2:ex_v2_business_c1_10",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "ma",
+      "finance"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C1",
+    "difficulty_elo": 1830,
+    "question": "Match the capital markets and finance terms with their Russian translations.",
+    "options": null,
+    "correct_answer": "due diligence:комплексная проверка,liquidity:ликвидность,synergy:синергия,valuation:оценка стоимости",
+    "acceptable_answers": [
+      "due diligence:комплексная проверка,liquidity:ликвидность,synergy:синергия,valuation:оценка стоимости"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "due diligence",
+        "right": "комплексная проверка"
+      },
+      {
+        "left": "liquidity",
+        "right": "ликвидность"
+      },
+      {
+        "left": "synergy",
+        "right": "синергия"
+      },
+      {
+        "left": "valuation",
+        "right": "оценка стоимости"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Сделки M&A: due diligence — проверка актива, liquidity — ликвидность, synergy — синергия, valuation — оценка.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c1_11",
+    "source": "content_v2:ex_v2_business_c1_11",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "governance",
+      "compliance"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C1",
+    "difficulty_elo": 1935,
+    "question": "Match the corporate governance terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "oversight:надзор,disclosure:раскрытие информации,antitrust:антимонопольный,indemnity:возмещение убытков",
+    "acceptable_answers": [
+      "oversight:надзор,disclosure:раскрытие информации,antitrust:антимонопольный,indemnity:возмещение убытков"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "oversight",
+        "right": "надзор"
+      },
+      {
+        "left": "disclosure",
+        "right": "раскрытие информации"
+      },
+      {
+        "left": "antitrust",
+        "right": "антимонопольный"
+      },
+      {
+        "left": "indemnity",
+        "right": "возмещение убытков"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Управление C1: oversight — надзор, disclosure — раскрытие, antitrust — антимонопольный, indemnity — возмещение.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c1_12",
+    "source": "content_v2:ex_v2_business_c1_12",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "saas",
+      "metrics"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C1",
+    "difficulty_elo": 2060,
+    "question": "Match the strategic business metrics with their Russian meanings.",
+    "options": null,
+    "correct_answer": "churn:отток клиентов,retention:удержание клиентов,runway:запас ликвидности,headwind:сдерживающий фактор",
+    "acceptable_answers": [
+      "churn:отток клиентов,retention:удержание клиентов,runway:запас ликвидности,headwind:сдерживающий фактор"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "churn",
+        "right": "отток клиентов"
+      },
+      {
+        "left": "retention",
+        "right": "удержание клиентов"
+      },
+      {
+        "left": "runway",
+        "right": "запас ликвидности"
+      },
+      {
+        "left": "headwind",
+        "right": "сдерживающий фактор"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Метрики C1: churn — отток, retention — удержание, runway — запас средств, headwind — встречный фактор.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c1_13",
+    "source": "content_v2:ex_v2_business_c1_13",
+    "exercise_type": "translation",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "strategy",
+      "supply_chain"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1900,
+    "question": "Translate into English: Если бы мы диверсифицировали поставщиков в прошлом году, сейчас мы бы не сталкивались с дефицитом.",
+    "options": null,
+    "correct_answer": "If we had diversified our suppliers last year, we would not be facing shortages now.",
+    "acceptable_answers": [
+      "If we had diversified our suppliers last year, we would not be facing shortages now.",
+      "If we had diversified suppliers last year, we would not face shortages now.",
+      "Had we diversified our suppliers last year, we would not be facing shortages now."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Прошлое условие (had diversified) сочетается с настоящим результатом (would not be facing now).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c1_14",
+    "source": "content_v2:ex_v2_business_c1_14",
+    "exercise_type": "translation",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "licensing",
+      "legal"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1975,
+    "question": "Translate into English: Завершив переговоры по лицензированию, стороны опубликовали совместное заявление.",
+    "options": null,
+    "correct_answer": "Having completed the licensing talks, the parties issued a joint statement.",
+    "acceptable_answers": [
+      "Having completed the licensing talks, the parties issued a joint statement.",
+      "Having concluded the licensing negotiations, the parties released a joint statement.",
+      "Having finished the licensing negotiations, the parties issued a joint statement."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Деепричастный оборот предшествования («завершив») на уровне C1 передаётся конструкцией Having + V3.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c1_15",
+    "source": "content_v2:ex_v2_business_c1_15",
+    "exercise_type": "translation",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "supply_chain",
+      "tariffs"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2075,
+    "question": "Translate into English: Столкнувшись с ростом тарифов, компания перенесла сборку в другой регион.",
+    "options": null,
+    "correct_answer": "Faced with rising tariffs, the company relocated assembly to another region.",
+    "acceptable_answers": [
+      "Faced with rising tariffs, the company relocated assembly to another region.",
+      "Facing rising tariffs, the company moved assembly to another region.",
+      "Confronted with higher tariffs, the company relocated assembly to another region."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Причастный оборот Faced with rising tariffs лаконично задаёт причину стратегического решения.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c1_16",
+    "source": "content_v2:ex_v2_business_c1_16",
+    "exercise_type": "listening",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "venture",
+      "finance"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1960,
+    "question": "Type the investor commentary you hear.",
+    "options": null,
+    "correct_answer": "If the founders were more disciplined on burn rate, they would have closed Series B last spring",
+    "acceptable_answers": [
+      "If the founders were more disciplined on burn rate, they would have closed Series B last spring",
+      "If the founders were more disciplined on burn rate, they would have closed Series B last spring."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If the founders were more disciplined on burn rate, they would have closed Series B last spring",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Постоянная черта в настоящем (were) объясняет прошлый исход (would have closed last spring).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c1_17",
+    "source": "content_v2:ex_v2_business_c1_17",
+    "exercise_type": "listening",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "governance",
+      "leadership"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2030,
+    "question": "Type the boardroom briefing excerpt you hear.",
+    "options": null,
+    "correct_answer": "Backed by institutional shareholders, the new CEO accelerated the restructuring",
+    "acceptable_answers": [
+      "Backed by institutional shareholders, the new CEO accelerated the restructuring",
+      "Backed by institutional shareholders, the new CEO accelerated the restructuring."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Backed by institutional shareholders, the new CEO accelerated the restructuring",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Пассивный причастный оборот Backed by описывает поддержку акционеров, ускорившую реструктуризацию.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c1_18",
+    "source": "content_v2:ex_v2_business_c1_18",
+    "exercise_type": "speaking",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "compliance",
+      "reporting"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2080,
+    "question": "Read aloud: Having reconciled the subsidiary ledgers, finance submitted the consolidated filing.",
+    "options": null,
+    "correct_answer": "Having reconciled the subsidiary ledgers, finance submitted the consolidated filing",
+    "acceptable_answers": [
+      "Having reconciled the subsidiary ledgers, finance submitted the consolidated filing",
+      "Having reconciled the subsidiary ledgers, finance submitted the consolidated filing."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Having reconciled the subsidiary ledgers, finance submitted the consolidated filing",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Оборот Having reconciled чётко задаёт порядок: сначала сверка отчётности, затем подача документа.",
+    "requires_passage": false,
+    "requires_media": false
   }
 ]

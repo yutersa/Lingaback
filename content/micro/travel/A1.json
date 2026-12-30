@@ -105,7 +105,7 @@
     "matching_pairs": null,
     "audio_text": null,
     "required_morpheme_suffix": null,
-    "explanation": null,
+    "explanation": "Наречие частоты always ставится перед основным глаголом: подлежащее + always + глагол.",
     "requires_passage": false,
     "requires_media": false
   },
@@ -144,7 +144,7 @@
     "matching_pairs": null,
     "audio_text": null,
     "required_morpheme_suffix": "ing",
-    "explanation": null,
+    "explanation": "Слова right now указывают на действие прямо сейчас: после is нужен глагол с окончанием -ing.",
     "requires_passage": false,
     "requires_media": false
   },
@@ -179,7 +179,7 @@
     "matching_pairs": null,
     "audio_text": null,
     "required_morpheme_suffix": null,
-    "explanation": null,
+    "explanation": "Для вопроса о местоположении одного объекта используется форма Where is + существительное с the.",
     "requires_passage": false,
     "requires_media": false
   },
@@ -220,7 +220,563 @@
     ],
     "audio_text": null,
     "required_morpheme_suffix": null,
-    "explanation": null,
+    "explanation": "Базовые слова в аэропорту: boarding pass — посадочный талон, luggage — багаж, departure — вылет.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a1_01",
+    "source": "content_v2:ex_v2_travel_a1_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "hotel",
+      "check_in"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 620,
+    "question": "The hotel desk ___ at seven every morning.",
+    "options": [
+      "opens",
+      "opening",
+      "opened",
+      "to open"
+    ],
+    "correct_answer": "opens",
+    "acceptable_answers": [
+      "opens"
+    ],
+    "distractors": [
+      "opening",
+      "opened",
+      "to open"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "Для регулярного расписания с подлежащим в третьем лице (the hotel desk) добавляется окончание -s.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a1_02",
+    "source": "content_v2:ex_v2_travel_a1_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "packing",
+      "airport"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 660,
+    "question": "My sister ___ checks her passport before a flight.",
+    "options": [
+      "always",
+      "yesterday",
+      "tomorrow",
+      "at noon"
+    ],
+    "correct_answer": "always",
+    "acceptable_answers": [
+      "always"
+    ],
+    "distractors": [
+      "yesterday",
+      "tomorrow",
+      "at noon"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие частоты always ставится перед смысловым глаголом checks, показывая регулярную привычку.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a1_03",
+    "source": "content_v2:ex_v2_travel_a1_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "taxi",
+      "city_transport"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 710,
+    "question": "Look, our taxi ___ outside the museum right now.",
+    "options": [
+      "is waiting",
+      "waits",
+      "waited",
+      "will wait"
+    ],
+    "correct_answer": "is waiting",
+    "acceptable_answers": [
+      "is waiting"
+    ],
+    "distractors": [
+      "waits",
+      "waited",
+      "will wait"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Слова Look и right now указывают на действие в момент речи, поэтому нужна форма is waiting.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a1_04",
+    "source": "content_v2:ex_v2_travel_a1_04",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel",
+      "daily"
+    ],
+    "subtopics": [
+      "cafe",
+      "food"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 750,
+    "question": "This small cafe ___ fresh coffee near the harbor.",
+    "options": [
+      "serves",
+      "serving",
+      "was serving",
+      "to serve"
+    ],
+    "correct_answer": "serves",
+    "acceptable_answers": [
+      "serves"
+    ],
+    "distractors": [
+      "serving",
+      "was serving",
+      "to serve"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "Постоянный факт о месте описывается в настоящем времени: с единственным числом нужен глагол serves.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a1_05",
+    "source": "content_v2:ex_v2_travel_a1_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "ferry",
+      "schedule"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 780,
+    "question": "The island ferry ___ (leave) the port at nine every day.",
+    "options": null,
+    "correct_answer": "leaves",
+    "acceptable_answers": [
+      "leaves"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "Расписание транспорта описывается в Present Simple; с подлежащим ferry глагол получает -s (leaves).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a1_06",
+    "source": "content_v2:ex_v2_travel_a1_06",
+    "exercise_type": "word_order",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "hotel",
+      "breakfast"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 730,
+    "question": "Arrange the words: never / misses / hotel / breakfast / Tom",
+    "options": [
+      "never",
+      "misses",
+      "hotel",
+      "breakfast",
+      "Tom"
+    ],
+    "correct_answer": "Tom never misses hotel breakfast",
+    "acceptable_answers": [
+      "Tom never misses hotel breakfast",
+      "Tom never misses hotel breakfast."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие частоты never ставится между подлежащим Tom и глаголом misses без дополнительного отрицания.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a1_07",
+    "source": "content_v2:ex_v2_travel_a1_07",
+    "exercise_type": "word_order",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "bus",
+      "city_transport"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 840,
+    "question": "Arrange the words: waiting / We / our / are / bus / for",
+    "options": [
+      "waiting",
+      "We",
+      "our",
+      "are",
+      "bus",
+      "for"
+    ],
+    "correct_answer": "We are waiting for our bus",
+    "acceptable_answers": [
+      "We are waiting for our bus",
+      "We are waiting for our bus."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В Present Continuous после подлежащего идут глагол are и форма с -ing, а wait требует предлога for.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a1_08",
+    "source": "content_v2:ex_v2_travel_a1_08",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "hotel",
+      "accommodation"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A1",
+    "difficulty_elo": 640,
+    "question": "Match the hotel words with their Russian meanings.",
+    "options": null,
+    "correct_answer": "key card:ключ-карта,reception:стойка регистрации,elevator:лифт,towel:полотенце",
+    "acceptable_answers": [
+      "key card:ключ-карта,reception:стойка регистрации,elevator:лифт,towel:полотенце"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "key card",
+        "right": "ключ-карта"
+      },
+      {
+        "left": "reception",
+        "right": "стойка регистрации"
+      },
+      {
+        "left": "elevator",
+        "right": "лифт"
+      },
+      {
+        "left": "towel",
+        "right": "полотенце"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Основные слова в отеле: key card — ключ-карта, reception — стойка регистрации, elevator — лифт.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a1_09",
+    "source": "content_v2:ex_v2_travel_a1_09",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "transport",
+      "city_transport"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A1",
+    "difficulty_elo": 880,
+    "question": "Match the city transport words with their Russian meanings.",
+    "options": null,
+    "correct_answer": "platform:платформа,ticket:билет,bus stop:автобусная остановка,timetable:расписание",
+    "acceptable_answers": [
+      "platform:платформа,ticket:билет,bus stop:автобусная остановка,timetable:расписание"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "platform",
+        "right": "платформа"
+      },
+      {
+        "left": "ticket",
+        "right": "билет"
+      },
+      {
+        "left": "bus stop",
+        "right": "автобусная остановка"
+      },
+      {
+        "left": "timetable",
+        "right": "расписание"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Полезная лексика для поездок по городу: platform — платформа, ticket — билет, timetable — расписание.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a1_10",
+    "source": "content_v2:ex_v2_travel_a1_10",
+    "exercise_type": "translation",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "hotel",
+      "planning"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 810,
+    "question": "Translate into English: Мы часто останавливаемся в этом отеле.",
+    "options": null,
+    "correct_answer": "We often stay at this hotel.",
+    "acceptable_answers": [
+      "We often stay at this hotel.",
+      "We often stay in this hotel.",
+      "We frequently stay at this hotel."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие часто (often) ставится перед глаголом stay, а с отелем обычно используют предлог at.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a1_11",
+    "source": "content_v2:ex_v2_travel_a1_11",
+    "exercise_type": "translation",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "airport",
+      "boarding"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 930,
+    "question": "Translate into English: Они сейчас ждут свой рейс у выхода.",
+    "options": null,
+    "correct_answer": "They are waiting for their flight at the gate now.",
+    "acceptable_answers": [
+      "They are waiting for their flight at the gate now.",
+      "They are waiting for their flight at the gate.",
+      "They're waiting for their flight at the gate now."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Для действия в данный момент используется are waiting; после wait ставится предлог for.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a1_12",
+    "source": "content_v2:ex_v2_travel_a1_12",
+    "exercise_type": "listening",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel",
+      "culture"
+    ],
+    "subtopics": [
+      "museum",
+      "tickets"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 690,
+    "question": "Type the sentence you hear at the museum entrance.",
+    "options": null,
+    "correct_answer": "The city museum opens at ten every morning",
+    "acceptable_answers": [
+      "The city museum opens at ten every morning",
+      "The city museum opens at ten every morning."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The city museum opens at ten every morning",
+    "required_morpheme_suffix": null,
+    "explanation": "В расписании музеев используется Present Simple: с подлежащим museum глагол получает -s (opens).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a1_13",
+    "source": "content_v2:ex_v2_travel_a1_13",
+    "exercise_type": "listening",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "luggage",
+      "hotel"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 860,
+    "question": "Type the sentence you hear in the hotel lobby.",
+    "options": null,
+    "correct_answer": "The driver is carrying our bags to the van",
+    "acceptable_answers": [
+      "The driver is carrying our bags to the van",
+      "The driver is carrying our bags to the van."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The driver is carrying our bags to the van",
+    "required_morpheme_suffix": null,
+    "explanation": "Форма is carrying показывает, что действие происходит прямо сейчас на глазах говорящего.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a1_14",
+    "source": "content_v2:ex_v2_travel_a1_14",
+    "exercise_type": "listening",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "packing",
+      "planning"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 950,
+    "question": "Type the travel habit you hear.",
+    "options": null,
+    "correct_answer": "I usually pack a light jacket for mountain trips",
+    "acceptable_answers": [
+      "I usually pack a light jacket for mountain trips",
+      "I usually pack a light jacket for mountain trips."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "I usually pack a light jacket for mountain trips",
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие usually стоит перед основным глаголом pack и описывает привычное действие перед поездкой.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a1_15",
+    "source": "content_v2:ex_v2_travel_a1_15",
+    "exercise_type": "speaking",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "beach",
+      "transport"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 970,
+    "question": "Read aloud: This direct train goes to the sunny coast.",
+    "options": null,
+    "correct_answer": "This direct train goes to the sunny coast",
+    "acceptable_answers": [
+      "This direct train goes to the sunny coast",
+      "This direct train goes to the sunny coast."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "This direct train goes to the sunny coast",
+    "required_morpheme_suffix": null,
+    "explanation": "Для постоянного маршрута используется настоящее время: глагол go с train принимает форму goes.",
     "requires_passage": false,
     "requires_media": false
   }

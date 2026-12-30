@@ -114,5 +114,687 @@
     "explanation": "В официальном стиле прогнозы передаются через страдательный залог и пассивный инфинитив: are expected to be released.",
     "requires_passage": false,
     "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c2_01",
+    "source": "content_v2:ex_v2_business_c2_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "governance",
+      "compliance"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2120,
+    "question": "Under no circumstances ___ confidential audit drafts to be circulated externally.",
+    "options": [
+      "are",
+      "they are",
+      "have been",
+      "is being"
+    ],
+    "correct_answer": "are",
+    "acceptable_answers": [
+      "are"
+    ],
+    "distractors": [
+      "they are",
+      "have been",
+      "is being"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Начальный оборот Under no circumstances требует инверсии: глагол are ставится перед подлежащим.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c2_02",
+    "source": "content_v2:ex_v2_business_c2_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "ma",
+      "antitrust"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2175,
+    "question": "It was the unexpected antitrust injunction ___ derailed the cross-border merger.",
+    "options": [
+      "that",
+      "what",
+      "whom",
+      "whereby"
+    ],
+    "correct_answer": "that",
+    "acceptable_answers": [
+      "that"
+    ],
+    "distractors": [
+      "what",
+      "whom",
+      "whereby"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В расщеплённом предложении It was + существительное смысловой фокус вводится союзом that, а не what.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c2_03",
+    "source": "content_v2:ex_v2_business_c2_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "macroeconomics",
+      "banking"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2260,
+    "question": "Seldom ___ central banks tightened monetary policy so rapidly across major economies.",
+    "options": [
+      "have",
+      "did",
+      "were",
+      "having"
+    ],
+    "correct_answer": "have",
+    "acceptable_answers": [
+      "have"
+    ],
+    "distractors": [
+      "did",
+      "were",
+      "having"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие Seldom в начале фразы запускает инверсию: вспомогательный глагол have выходит перед подлежащим.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c2_04",
+    "source": "content_v2:ex_v2_business_c2_04",
+    "exercise_type": "fill_blank",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "strategy",
+      "capital"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2150,
+    "question": "___ institutional investors ultimately demanded was transparent capital allocation.",
+    "options": [
+      "What",
+      "That",
+      "Which",
+      "Where"
+    ],
+    "correct_answer": "What",
+    "acceptable_answers": [
+      "What"
+    ],
+    "distractors": [
+      "That",
+      "Which",
+      "Where"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Конструкция What ... was выделяет ключевое требование инвесторов, усиливая логический акцент.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c2_05",
+    "source": "content_v2:ex_v2_business_c2_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "regulation",
+      "disclosure"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2290,
+    "question": "Only after the forensic audit concluded ___ the full extent of the shortfall emerge.",
+    "options": [
+      "did",
+      "had",
+      "was",
+      "would be"
+    ],
+    "correct_answer": "did",
+    "acceptable_answers": [
+      "did"
+    ],
+    "distractors": [
+      "had",
+      "was",
+      "would be"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "После начального Only after + придаточное в главной части обязательна инверсия с глаголом did.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c2_06",
+    "source": "content_v2:ex_v2_business_c2_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "macroeconomics",
+      "capital"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2345,
+    "question": "Complete the emphatic cleft sentence with one word: ___ rattled bond markets was the sudden downgrade of sovereign debt.",
+    "options": null,
+    "correct_answer": "What",
+    "acceptable_answers": [
+      "What",
+      "what"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Псевдорасщеплённый оборот What ... was выносит причину рыночной реакции в смысловой фокус.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c2_07",
+    "source": "content_v2:ex_v2_business_c2_07",
+    "exercise_type": "word_order",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "shareholders",
+      "governance"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2215,
+    "question": "Arrange the words: before / authority / had / openly / activist / challenged / Never / board / so / shareholders",
+    "options": [
+      "before",
+      "authority",
+      "had",
+      "openly",
+      "activist",
+      "challenged",
+      "Never",
+      "board",
+      "so",
+      "shareholders"
+    ],
+    "correct_answer": "Never before had activist shareholders challenged board authority so openly",
+    "acceptable_answers": [
+      "Never before had activist shareholders challenged board authority so openly",
+      "Never before had activist shareholders challenged board authority so openly."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Начальное Never before требует инверсии: had ставится перед подлежащим (activist shareholders).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c2_08",
+    "source": "content_v2:ex_v2_business_c2_08",
+    "exercise_type": "word_order",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "insolvency",
+      "macroeconomics"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2375,
+    "question": "Arrange the words: stabilized / It / debt / that / markets / sovereign / was / credit / restructuring / regional",
+    "options": [
+      "stabilized",
+      "It",
+      "debt",
+      "that",
+      "markets",
+      "sovereign",
+      "was",
+      "credit",
+      "restructuring",
+      "regional"
+    ],
+    "correct_answer": "It was sovereign debt restructuring that stabilized regional credit markets",
+    "acceptable_answers": [
+      "It was sovereign debt restructuring that stabilized regional credit markets",
+      "It was sovereign debt restructuring that stabilized regional credit markets."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Расщеплённая структура It was ... that выносит ключевой макроэкономический фактор в смысловой фокус.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c2_09",
+    "source": "content_v2:ex_v2_business_c2_09",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "law",
+      "governance"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C2",
+    "difficulty_elo": 2140,
+    "question": "Match the advanced corporate law terms with their Russian translations.",
+    "options": null,
+    "correct_answer": "fiduciary:фидуциарный,injunction:судебный запрет,arbitration:арбитраж,insolvency:неплатёжеспособность",
+    "acceptable_answers": [
+      "fiduciary:фидуциарный,injunction:судебный запрет,arbitration:арбитраж,insolvency:неплатёжеспособность"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "fiduciary",
+        "right": "фидуциарный"
+      },
+      {
+        "left": "injunction",
+        "right": "судебный запрет"
+      },
+      {
+        "left": "arbitration",
+        "right": "арбитраж"
+      },
+      {
+        "left": "insolvency",
+        "right": "неплатёжеспособность"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Право C2: fiduciary — фидуциарный, injunction — запрет, arbitration — арбитраж, insolvency — банкротство.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c2_10",
+    "source": "content_v2:ex_v2_business_c2_10",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "macroeconomics",
+      "finance"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C2",
+    "difficulty_elo": 2275,
+    "question": "Match the macroeconomic and capital-market terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "stagflation:стагфляция,solvency:платёжеспособность,arbitrage:арбитраж цен,contagion:финансовое заражение",
+    "acceptable_answers": [
+      "stagflation:стагфляция,solvency:платёжеспособность,arbitrage:арбитраж цен,contagion:финансовое заражение"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "stagflation",
+        "right": "стагфляция"
+      },
+      {
+        "left": "solvency",
+        "right": "платёжеспособность"
+      },
+      {
+        "left": "arbitrage",
+        "right": "арбитраж цен"
+      },
+      {
+        "left": "contagion",
+        "right": "финансовое заражение"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Макроэкономика C2: stagflation — стагфляция, solvency — платёжеспособность, arbitrage — арбитраж, contagion — заражение.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c2_11",
+    "source": "content_v2:ex_v2_business_c2_11",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "ma",
+      "strategy"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C2",
+    "difficulty_elo": 2410,
+    "question": "Match the executive strategy terms with their Russian meanings.",
+    "options": null,
+    "correct_answer": "divestiture:отчуждение активов,accretive:повышающий прибыль,covenant:кредитное условие,ring-fencing:изоляция активов",
+    "acceptable_answers": [
+      "divestiture:отчуждение активов,accretive:повышающий прибыль,covenant:кредитное условие,ring-fencing:изоляция активов"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "divestiture",
+        "right": "отчуждение активов"
+      },
+      {
+        "left": "accretive",
+        "right": "повышающий прибыль"
+      },
+      {
+        "left": "covenant",
+        "right": "кредитное условие"
+      },
+      {
+        "left": "ring-fencing",
+        "right": "изоляция активов"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Стратегия C2: divestiture — продажа актива, accretive — доходный, covenant — ковенант, ring-fencing — изоляция.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c2_12",
+    "source": "content_v2:ex_v2_business_c2_12",
+    "exercise_type": "translation",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "crisis",
+      "risk"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2240,
+    "question": "Translate into English: Ни в коем случае совет директоров не должен игнорировать фидуциарные риски.",
+    "options": null,
+    "correct_answer": "Under no circumstances should the board ignore fiduciary risks.",
+    "acceptable_answers": [
+      "Under no circumstances should the board ignore fiduciary risks.",
+      "In no way should the board of directors ignore fiduciary risks.",
+      "Under no circumstances should the board of directors overlook fiduciary risks."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Категоричный запрет в деловом стиле строится через Under no circumstances + инверсия should the board.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c2_13",
+    "source": "content_v2:ex_v2_business_c2_13",
+    "exercise_type": "translation",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "regulation",
+      "liquidity"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2390,
+    "question": "Translate into English: Именно нехватка ликвидности, а не слабый спрос, вынудила кредиторов пересмотреть условия.",
+    "options": null,
+    "correct_answer": "It was a liquidity shortage, rather than weak demand, that forced lenders to revise the terms.",
+    "acceptable_answers": [
+      "It was a liquidity shortage, rather than weak demand, that forced lenders to revise the terms.",
+      "It was a lack of liquidity, not weak demand, that forced creditors to revise the terms.",
+      "It was the liquidity crunch, rather than weak demand, that forced lenders to renegotiate the terms."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Контраст «именно ..., а не ...» точно передаётся расщеплённой конструкцией It was ... rather than ... that.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c2_14",
+    "source": "content_v2:ex_v2_business_c2_14",
+    "exercise_type": "listening",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "takeovers",
+      "ma"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2310,
+    "question": "Type the financial analyst statement you hear.",
+    "options": null,
+    "correct_answer": "Not only did the hostile bid fail, but it also triggered regulatory scrutiny",
+    "acceptable_answers": [
+      "Not only did the hostile bid fail, but it also triggered regulatory scrutiny",
+      "Not only did the hostile bid fail, but it also triggered regulatory scrutiny."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Not only did the hostile bid fail, but it also triggered regulatory scrutiny",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Начальное Not only требует инверсии (did the hostile bid fail) и парного усиления через but ... also.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c2_15",
+    "source": "content_v2:ex_v2_business_c2_15",
+    "exercise_type": "listening",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "compliance",
+      "governance"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2435,
+    "question": "Type the executive committee summary you hear.",
+    "options": null,
+    "correct_answer": "What ultimately restored market confidence was the independent audit committee",
+    "acceptable_answers": [
+      "What ultimately restored market confidence was the independent audit committee",
+      "What ultimately restored market confidence was the independent audit committee."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "What ultimately restored market confidence was the independent audit committee",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Псевдорасщеплённая фраза What ... was удерживает акцент и выделяет главный фактор доверия рынка.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c2_16",
+    "source": "content_v2:ex_v2_business_c2_16",
+    "exercise_type": "speaking",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "compliance",
+      "liquidity"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2195,
+    "question": "Read aloud: Little did regulators realize how rapidly the liquidity shock would spread.",
+    "options": null,
+    "correct_answer": "Little did regulators realize how rapidly the liquidity shock would spread",
+    "acceptable_answers": [
+      "Little did regulators realize how rapidly the liquidity shock would spread",
+      "Little did regulators realize how rapidly the liquidity shock would spread."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Little did regulators realize how rapidly the liquidity shock would spread",
+    "required_morpheme_suffix": null,
+    "explanation": "Ограничительное наречие Little в начале фразы требует инверсии did regulators realize для усиления эффекта.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c2_17",
+    "source": "content_v2:ex_v2_business_c2_17",
+    "exercise_type": "speaking",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "strategy",
+      "capital"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2330,
+    "question": "Read aloud: All that activist funds sought was a disciplined divestiture of non-core units.",
+    "options": null,
+    "correct_answer": "All that activist funds sought was a disciplined divestiture of non-core units",
+    "acceptable_answers": [
+      "All that activist funds sought was a disciplined divestiture of non-core units",
+      "All that activist funds sought was a disciplined divestiture of non-core units."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "All that activist funds sought was a disciplined divestiture of non-core units",
+    "required_morpheme_suffix": null,
+    "explanation": "Конструкция All that ... was сужает фокус высказывания до единственного требования акционеров.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_c2_18",
+    "source": "content_v2:ex_v2_business_c2_18",
+    "exercise_type": "speaking",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "macroeconomics",
+      "policy"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2440,
+    "question": "Read aloud: No sooner had yields peaked than corporate bond issuance rebounded sharply.",
+    "options": null,
+    "correct_answer": "No sooner had yields peaked than corporate bond issuance rebounded sharply",
+    "acceptable_answers": [
+      "No sooner had yields peaked than corporate bond issuance rebounded sharply",
+      "No sooner had yields peaked than corporate bond issuance rebounded sharply."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "No sooner had yields peaked than corporate bond issuance rebounded sharply",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Оборот No sooner had ... than с инверсией подчёркивает мгновенную реакцию долгового рынка.",
+    "requires_passage": false,
+    "requires_media": false
   }
 ]

@@ -115,5 +115,678 @@
     "explanation": "Конструкция If ... were в придаточном задаёт нереальное настоящее, поэтому в главной части нужен would + инфинитив без to.",
     "requires_passage": false,
     "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b2_01",
+    "source": "content_v2:ex_v2_daily_b2_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "home",
+      "gardening"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1515,
+    "question": "If my flat had a sunny terrace, I ___ fresh herbs all summer.",
+    "options": [
+      "would grow",
+      "grew",
+      "am planting",
+      "will pick"
+    ],
+    "correct_answer": "would grow",
+    "acceptable_answers": [
+      "would grow"
+    ],
+    "distractors": [
+      "grew",
+      "am planting",
+      "will pick"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Воображаемая ситуация в настоящем (If ... had) требует would + начальная форма глагола в главной части.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b2_02",
+    "source": "content_v2:ex_v2_daily_b2_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "housing",
+      "money"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1595,
+    "question": "What ___ if your landlord suddenly doubled the monthly rent?",
+    "options": [
+      "would you do",
+      "will you say",
+      "did you pay",
+      "have you done"
+    ],
+    "correct_answer": "would you do",
+    "acceptable_answers": [
+      "would you do"
+    ],
+    "distractors": [
+      "will you say",
+      "did you pay",
+      "have you done"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Вопрос о гипотетической реакции строится по схеме What would + подлежащее + глагол с условием в Past Simple.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b2_03",
+    "source": "content_v2:ex_v2_daily_b2_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "recycling",
+      "neighborhood"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1560,
+    "question": "All organic waste in our district ___ every Wednesday morning.",
+    "options": [
+      "is collected",
+      "collects",
+      "was burning",
+      "has sorted"
+    ],
+    "correct_answer": "is collected",
+    "acceptable_answers": [
+      "is collected"
+    ],
+    "distractors": [
+      "collects",
+      "was burning",
+      "has sorted"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Регулярное действие над объектом (organic waste — неисчисляемое) передаётся страдательным залогом Present Simple: is collected.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b2_04",
+    "source": "content_v2:ex_v2_daily_b2_04",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "home",
+      "repairs"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1715,
+    "question": "The hallway radiator is still leaking because it ___ properly last winter.",
+    "options": [
+      "was not fixed",
+      "did not break",
+      "has not run",
+      "is not fixing"
+    ],
+    "correct_answer": "was not fixed",
+    "acceptable_answers": [
+      "was not fixed"
+    ],
+    "distractors": [
+      "did not break",
+      "has not run",
+      "is not fixing"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Отрицательный страдательный залог в Past Simple (last winter) строится через was not + третья форма: was not fixed.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b2_05",
+    "source": "content_v2:ex_v2_daily_b2_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "neighborhood",
+      "renovation"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1680,
+    "question": "The neighborhood library is currently ___ to add quiet study booths.",
+    "options": [
+      "being renovated",
+      "renovating",
+      "rebuilt",
+      "to paint"
+    ],
+    "correct_answer": "being renovated",
+    "acceptable_answers": [
+      "being renovated"
+    ],
+    "distractors": [
+      "renovating",
+      "rebuilt",
+      "to paint"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Процесс ремонта прямо сейчас в страдательном залоге (Present Continuous Passive) передаётся через is being + третья форма.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b2_06",
+    "source": "content_v2:ex_v2_daily_b2_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "clothing",
+      "hobbies"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1610,
+    "question": "If I ___ (know) how to sew, I would mend my own winter coat.",
+    "options": null,
+    "correct_answer": "knew",
+    "acceptable_answers": [
+      "knew"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Во втором типе условных предложений после if ставится Past Simple: для глагола know это форма knew.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b2_07",
+    "source": "content_v2:ex_v2_daily_b2_07",
+    "exercise_type": "word_order",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "commute",
+      "cycling"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1540,
+    "question": "Arrange the words: daily / hills / I / if / were / would / the / cycle / flatter",
+    "options": [
+      "daily",
+      "hills",
+      "I",
+      "if",
+      "were",
+      "would",
+      "the",
+      "cycle",
+      "flatter"
+    ],
+    "correct_answer": "I would cycle daily if the hills were flatter",
+    "acceptable_answers": [
+      "I would cycle daily if the hills were flatter",
+      "I would cycle daily if the hills were flatter."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Главная часть с would cycle может идти перед условием if + Past Simple (were flatter) без запятой.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b2_08",
+    "source": "content_v2:ex_v2_daily_b2_08",
+    "exercise_type": "word_order",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "home",
+      "chores"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1650,
+    "question": "Arrange the words: swept / shared / is / week / The / courtyard / a / twice",
+    "options": [
+      "swept",
+      "shared",
+      "is",
+      "week",
+      "The",
+      "courtyard",
+      "a",
+      "twice"
+    ],
+    "correct_answer": "The shared courtyard is swept twice a week",
+    "acceptable_answers": [
+      "The shared courtyard is swept twice a week",
+      "The shared courtyard is swept twice a week."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Пассив Present Simple: подлежащее (The shared courtyard) + is + третья форма sweep (swept) + регулярность.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b2_09",
+    "source": "content_v2:ex_v2_daily_b2_09",
+    "exercise_type": "word_order",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "furniture",
+      "community"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1735,
+    "question": "Arrange the words: sofa / charity / donated / was / local / Our / a / old / to",
+    "options": [
+      "sofa",
+      "charity",
+      "donated",
+      "was",
+      "local",
+      "Our",
+      "a",
+      "old",
+      "to"
+    ],
+    "correct_answer": "Our old sofa was donated to a local charity",
+    "acceptable_answers": [
+      "Our old sofa was donated to a local charity",
+      "Our old sofa was donated to a local charity."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "В страдательном залоге Past Simple (was donated) получатель вводится предлогом to.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b2_10",
+    "source": "content_v2:ex_v2_daily_b2_10",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "renovation",
+      "utilities"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B2",
+    "difficulty_elo": 1575,
+    "question": "Match the home maintenance terms with their Russian meanings.",
+    "options": null,
+    "correct_answer": "insulation:теплоизоляция,thermostat:термостат,plumbing:сантехника,faucet:смеситель",
+    "acceptable_answers": [
+      "insulation:теплоизоляция,thermostat:термостат,plumbing:сантехника,faucet:смеситель"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "insulation",
+        "right": "теплоизоляция"
+      },
+      {
+        "left": "thermostat",
+        "right": "термостат"
+      },
+      {
+        "left": "plumbing",
+        "right": "сантехника"
+      },
+      {
+        "left": "faucet",
+        "right": "смеситель"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Термины ремонта и ЖКХ: insulation — теплоизоляция, plumbing — сантехника, faucet — водопроводный кран.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b2_11",
+    "source": "content_v2:ex_v2_daily_b2_11",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "wellbeing",
+      "stress"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B2",
+    "difficulty_elo": 1700,
+    "question": "Match the wellbeing concepts with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "burnout:выгорание,mindfulness:осознанность,resilience:стойкость,leisure:досуг",
+    "acceptable_answers": [
+      "burnout:выгорание,mindfulness:осознанность,resilience:стойкость,leisure:досуг"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "burnout",
+        "right": "выгорание"
+      },
+      {
+        "left": "mindfulness",
+        "right": "осознанность"
+      },
+      {
+        "left": "resilience",
+        "right": "стойкость"
+      },
+      {
+        "left": "leisure",
+        "right": "досуг"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Лексика о балансе и отдыхе: burnout — выгорание, mindfulness — осознанность, resilience — психологическая стойкость.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b2_12",
+    "source": "content_v2:ex_v2_daily_b2_12",
+    "exercise_type": "translation",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "cycling",
+      "home"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1530,
+    "question": "Translate into English: Наши велосипеды хранятся в закрытом подвале под лестницей.",
+    "options": null,
+    "correct_answer": "Our bicycles are stored in a locked basement under the stairs.",
+    "acceptable_answers": [
+      "Our bicycles are stored in a locked basement under the stairs.",
+      "Our bikes are kept in a locked basement under the stairs."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Постоянное состояние «хранятся» переводится страдательным залогом Present Simple: are stored или are kept.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b2_13",
+    "source": "content_v2:ex_v2_daily_b2_13",
+    "exercise_type": "translation",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "chores",
+      "planning"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1765,
+    "question": "Translate into English: Если бы у меня была свободная пятница, я бы разобрал вещи на балконе.",
+    "options": null,
+    "correct_answer": "If I had a free Friday, I would sort out the things on the balcony.",
+    "acceptable_answers": [
+      "If I had a free Friday, I would sort out the things on the balcony.",
+      "If I had a free Friday, I'd tidy up the balcony."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Нереальное условие строится по модели If + Past Simple (had), в главной части — would + глагол.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b2_14",
+    "source": "content_v2:ex_v2_daily_b2_14",
+    "exercise_type": "listening",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "utilities",
+      "housing"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1665,
+    "question": "Type the building notice you hear about water maintenance.",
+    "options": null,
+    "correct_answer": "The water supply will be turned off until three for pipe maintenance",
+    "acceptable_answers": [
+      "The water supply will be turned off until three for pipe maintenance",
+      "The water supply will be turned off until three for pipe maintenance.",
+      "The water supply will be turned off until 3 for pipe maintenance."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The water supply will be turned off until three for pipe maintenance",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Будущий страдательный залог (will be turned off) используется в объявлениях, когда важен сам факт отключения.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b2_15",
+    "source": "content_v2:ex_v2_daily_b2_15",
+    "exercise_type": "listening",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "fitness",
+      "city"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1750,
+    "question": "Type the comment you hear about morning running routes.",
+    "options": null,
+    "correct_answer": "If I lived closer to the river I would jog along the embankment",
+    "acceptable_answers": [
+      "If I lived closer to the river I would jog along the embankment",
+      "If I lived closer to the river, I would jog along the embankment."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If I lived closer to the river I would jog along the embankment",
+    "required_morpheme_suffix": null,
+    "explanation": "Второй тип условия (If I lived ... I would jog) описывает желаемую, но сейчас недоступную привычку.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b2_16",
+    "source": "content_v2:ex_v2_daily_b2_16",
+    "exercise_type": "speaking",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "services",
+      "home"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1585,
+    "question": "Read aloud: Fresh bed linen is delivered to the building every other Friday.",
+    "options": null,
+    "correct_answer": "Fresh bed linen is delivered to the building every other Friday",
+    "acceptable_answers": [
+      "Fresh bed linen is delivered to the building every other Friday",
+      "Fresh bed linen is delivered to the building every other Friday."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Fresh bed linen is delivered to the building every other Friday",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Сочетание every other Friday означает «через пятницу», а is delivered — регулярный страдательный залог.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b2_17",
+    "source": "content_v2:ex_v2_daily_b2_17",
+    "exercise_type": "speaking",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "commute",
+      "cooking"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1725,
+    "question": "Read aloud: I would cook at home more often if my commute were shorter.",
+    "options": null,
+    "correct_answer": "I would cook at home more often if my commute were shorter",
+    "acceptable_answers": [
+      "I would cook at home more often if my commute were shorter",
+      "I would cook at home more often if my commute were shorter."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "I would cook at home more often if my commute were shorter",
+    "required_morpheme_suffix": null,
+    "explanation": "Форма were после if с единственным числом (my commute) придаёт гипотетическому высказыванию нейтрально-книжную точность.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b2_18",
+    "source": "content_v2:ex_v2_daily_b2_18",
+    "exercise_type": "speaking",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "community",
+      "gardening"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1785,
+    "question": "Read aloud: The community garden was created by residents on an empty lot.",
+    "options": null,
+    "correct_answer": "The community garden was created by residents on an empty lot",
+    "acceptable_answers": [
+      "The community garden was created by residents on an empty lot",
+      "The community garden was created by residents on an empty lot."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The community garden was created by residents on an empty lot",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Пассивная форма was created ставит в фокус сам сад, а исполнитель действия вводится предлогом by.",
+    "requires_passage": false,
+    "requires_media": false
   }
 ]

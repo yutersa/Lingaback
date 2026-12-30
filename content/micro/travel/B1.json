@@ -146,7 +146,649 @@
     "matching_pairs": null,
     "audio_text": "Flight forty two now boards at gate seven",
     "required_morpheme_suffix": null,
-    "explanation": null,
+    "explanation": "В объявлениях о расписании и посадке используется настоящее время: глагол boards с окончанием -s.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b1_01",
+    "source": "content_v2:ex_v2_travel_b1_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "visa",
+      "documents"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1260,
+    "question": "The embassy ___ just approved my tourist visa application.",
+    "options": [
+      "has",
+      "did",
+      "was",
+      "will"
+    ],
+    "correct_answer": "has",
+    "acceptable_answers": [
+      "has"
+    ],
+    "distractors": [
+      "did",
+      "was",
+      "will"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие just с результатом в настоящем требует Present Perfect: для embassy нужна форма has.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b1_02",
+    "source": "content_v2:ex_v2_travel_b1_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "hotel",
+      "booking"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1330,
+    "question": "We realized we ___ our passports in the hotel safe.",
+    "options": [
+      "had left",
+      "are leaving",
+      "will leave",
+      "leave"
+    ],
+    "correct_answer": "had left",
+    "acceptable_answers": [
+      "had left"
+    ],
+    "distractors": [
+      "are leaving",
+      "will leave",
+      "leave"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Паспорта оставили раньше, чем это заметили (realized), поэтому нужен Past Perfect — had left.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b1_03",
+    "source": "content_v2:ex_v2_travel_b1_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "rail",
+      "tickets"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1370,
+    "question": "If you book the rail pass early, you ___ half the fare.",
+    "options": [
+      "will save",
+      "saved",
+      "are saving",
+      "had saved"
+    ],
+    "correct_answer": "will save",
+    "acceptable_answers": [
+      "will save"
+    ],
+    "distractors": [
+      "saved",
+      "are saving",
+      "had saved"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В реальном условии будущего после if стоит Present Simple, а в главной части — will + глагол.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b1_04",
+    "source": "content_v2:ex_v2_travel_b1_04",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "weather",
+      "hiking"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1440,
+    "question": "We will postpone the mountain trek if the storm ___ closer.",
+    "options": [
+      "moves",
+      "will move",
+      "had moved",
+      "moving"
+    ],
+    "correct_answer": "moves",
+    "acceptable_answers": [
+      "moves"
+    ],
+    "distractors": [
+      "will move",
+      "had moved",
+      "moving"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "В условной части после if будущее время will не ставится: для реального прогноза нужен Present Simple.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b1_05",
+    "source": "content_v2:ex_v2_travel_b1_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "itinerary",
+      "sightseeing"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1290,
+    "question": "I have already ___ three different islands on this ferry route.",
+    "options": [
+      "explored",
+      "exploring",
+      "to explore",
+      "will explore"
+    ],
+    "correct_answer": "explored",
+    "acceptable_answers": [
+      "explored"
+    ],
+    "distractors": [
+      "exploring",
+      "to explore",
+      "will explore"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "После have already в Present Perfect ставится третья форма глагола — explored.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b1_06",
+    "source": "content_v2:ex_v2_travel_b1_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "airport",
+      "delays"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1410,
+    "question": "If our flight arrives late, we ___ (miss) the last shuttle bus.",
+    "options": null,
+    "correct_answer": "will miss",
+    "acceptable_answers": [
+      "will miss",
+      "'ll miss"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Реальное последствие в будущем в условном предложении передаётся через will + начальная форма глагола.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b1_07",
+    "source": "content_v2:ex_v2_travel_b1_07",
+    "exercise_type": "word_order",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "camping",
+      "nature"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1280,
+    "question": "Arrange the words: never / have / camped / They / canyon / this / in",
+    "options": [
+      "never",
+      "have",
+      "camped",
+      "They",
+      "canyon",
+      "this",
+      "in"
+    ],
+    "correct_answer": "They have never camped in this canyon",
+    "acceptable_answers": [
+      "They have never camped in this canyon",
+      "They have never camped in this canyon."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие never в Present Perfect стоит между вспомогательным have и третьей формой глагола camped.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b1_08",
+    "source": "content_v2:ex_v2_travel_b1_08",
+    "exercise_type": "word_order",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "check_in",
+      "hotel"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1380,
+    "question": "Arrange the words: closed / desk / had / already / The / reception",
+    "options": [
+      "closed",
+      "desk",
+      "had",
+      "already",
+      "The",
+      "reception"
+    ],
+    "correct_answer": "The reception desk had already closed",
+    "acceptable_answers": [
+      "The reception desk had already closed",
+      "The reception desk had already closed."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В Past Perfect наречие already ставится между had и третьей формой глагола closed.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b1_09",
+    "source": "content_v2:ex_v2_travel_b1_09",
+    "exercise_type": "word_order",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "bus",
+      "schedule"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1460,
+    "question": "Arrange the words: arrive / Our / if / will / bus / clears / early / traffic",
+    "options": [
+      "arrive",
+      "Our",
+      "if",
+      "will",
+      "bus",
+      "clears",
+      "early",
+      "traffic"
+    ],
+    "correct_answer": "Our bus will arrive early if traffic clears",
+    "acceptable_answers": [
+      "Our bus will arrive early if traffic clears",
+      "Our bus will arrive early if traffic clears."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Когда главная часть с will стоит первой, придаточное условие с if присоединяется без запятой и без will.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b1_10",
+    "source": "content_v2:ex_v2_travel_b1_10",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "insurance",
+      "documents"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B1",
+    "difficulty_elo": 1310,
+    "question": "Match the travel paperwork terms with their Russian meanings.",
+    "options": null,
+    "correct_answer": "travel insurance:туристическая страховка,embassy:посольство,currency exchange:обмен валюты,refund:возврат средств",
+    "acceptable_answers": [
+      "travel insurance:туристическая страховка,embassy:посольство,currency exchange:обмен валюты,refund:возврат средств"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "travel insurance",
+        "right": "туристическая страховка"
+      },
+      {
+        "left": "embassy",
+        "right": "посольство"
+      },
+      {
+        "left": "currency exchange",
+        "right": "обмен валюты"
+      },
+      {
+        "left": "refund",
+        "right": "возврат средств"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Термины для оформления поездки: travel insurance — страховка, embassy — посольство, refund — возврат.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b1_11",
+    "source": "content_v2:ex_v2_travel_b1_11",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "hiking",
+      "nature"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B1",
+    "difficulty_elo": 1450,
+    "question": "Match the outdoor travel terms with their Russian meanings.",
+    "options": null,
+    "correct_answer": "trailhead:начало тропы,campsite:кемпинг,backpack:рюкзак,viewpoint:смотровая площадка",
+    "acceptable_answers": [
+      "trailhead:начало тропы,campsite:кемпинг,backpack:рюкзак,viewpoint:смотровая площадка"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "trailhead",
+        "right": "начало тропы"
+      },
+      {
+        "left": "campsite",
+        "right": "кемпинг"
+      },
+      {
+        "left": "backpack",
+        "right": "рюкзак"
+      },
+      {
+        "left": "viewpoint",
+        "right": "смотровая площадка"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Слова для походов: trailhead — начало тропы, campsite — кемпинг, viewpoint — смотровая площадка.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b1_12",
+    "source": "content_v2:ex_v2_travel_b1_12",
+    "exercise_type": "translation",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "rail",
+      "station"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1360,
+    "question": "Translate into English: К тому времени, как мы пришли на вокзал, поезд уже ушёл.",
+    "options": null,
+    "correct_answer": "By the time we got to the station, the train had already left.",
+    "acceptable_answers": [
+      "By the time we got to the station, the train had already left.",
+      "By the time we arrived at the station, the train had already left.",
+      "When we got to the station, the train had already departed."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Оборот by the time с прошедшим временем показывает, что отъезд случился раньше, поэтому нужно had left.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b1_13",
+    "source": "content_v2:ex_v2_travel_b1_13",
+    "exercise_type": "translation",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "booking",
+      "tickets"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1470,
+    "question": "Translate into English: Если мы забронируем билеты сегодня, мы получим скидку.",
+    "options": null,
+    "correct_answer": "If we book the tickets today, we will get a discount.",
+    "acceptable_answers": [
+      "If we book the tickets today, we will get a discount.",
+      "If we book tickets today, we will get a discount.",
+      "If we reserve the tickets today, we'll get a discount."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В условной части после if используется Present Simple (book), а в результате — will get.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b1_14",
+    "source": "content_v2:ex_v2_travel_b1_14",
+    "exercise_type": "listening",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "flight",
+      "airport"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1340,
+    "question": "Type the update you hear at the airline desk.",
+    "options": null,
+    "correct_answer": "The airline has moved our departure to terminal two",
+    "acceptable_answers": [
+      "The airline has moved our departure to terminal two",
+      "The airline has moved our departure to terminal two.",
+      "The airline has moved our departure to terminal 2"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The airline has moved our departure to terminal two",
+    "required_morpheme_suffix": null,
+    "explanation": "Present Perfect (has moved) сообщает о свежем изменении, результат которого важен прямо сейчас.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b1_15",
+    "source": "content_v2:ex_v2_travel_b1_15",
+    "exercise_type": "listening",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "hotel",
+      "booking"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1420,
+    "question": "Type the receptionist's explanation you hear.",
+    "options": null,
+    "correct_answer": "Someone had booked the last balcony room before noon",
+    "acceptable_answers": [
+      "Someone had booked the last balcony room before noon",
+      "Someone had booked the last balcony room before noon."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Someone had booked the last balcony room before noon",
+    "required_morpheme_suffix": null,
+    "explanation": "Past Perfect (had booked) подчёркивает, что номер забронировали ещё до наступления полудня.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b1_16",
+    "source": "content_v2:ex_v2_travel_b1_16",
+    "exercise_type": "speaking",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel",
+      "culture"
+    ],
+    "subtopics": [
+      "sightseeing",
+      "rail"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1300,
+    "question": "Read aloud: We have travelled across four regions by regional train.",
+    "options": null,
+    "correct_answer": "We have travelled across four regions by regional train",
+    "acceptable_answers": [
+      "We have travelled across four regions by regional train",
+      "We have travelled across four regions by regional train.",
+      "We have traveled across four regions by regional train"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "We have travelled across four regions by regional train",
+    "required_morpheme_suffix": null,
+    "explanation": "Для подведения итогов поездок без точной даты используется Present Perfect (have travelled).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b1_17",
+    "source": "content_v2:ex_v2_travel_b1_17",
+    "exercise_type": "speaking",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "passport",
+      "border"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1480,
+    "question": "Read aloud: If you carry a paper copy, border control will go smoothly.",
+    "options": null,
+    "correct_answer": "If you carry a paper copy, border control will go smoothly",
+    "acceptable_answers": [
+      "If you carry a paper copy, border control will go smoothly",
+      "If you carry a paper copy, border control will go smoothly.",
+      "If you carry a paper copy border control will go smoothly"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If you carry a paper copy, border control will go smoothly",
+    "required_morpheme_suffix": null,
+    "explanation": "Реальный совет на будущее строится по модели First Conditional: if + Present Simple, затем will + глагол.",
     "requires_passage": false,
     "requires_media": false
   }

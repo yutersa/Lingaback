@@ -148,7 +148,7 @@
     "matching_pairs": null,
     "audio_text": null,
     "required_morpheme_suffix": "ing",
-    "explanation": null,
+    "explanation": "В Past Continuous ставится подлежащее (They), затем were + глагол с -ing (reviewing), потом дополнение.",
     "requires_passage": false,
     "requires_media": false
   },
@@ -187,7 +187,594 @@
     "matching_pairs": null,
     "audio_text": null,
     "required_morpheme_suffix": null,
-    "explanation": null,
+    "explanation": "После has already нужна третья форма глагола send — неправильная форма sent.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a2_01",
+    "source": "content_v2:ex_v2_business_a2_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "hiring",
+      "hr"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1015,
+    "question": "Last week our department ___ two junior designers.",
+    "options": [
+      "hired",
+      "is hiring",
+      "will hire",
+      "to hire"
+    ],
+    "correct_answer": "hired",
+    "acceptable_answers": [
+      "hired"
+    ],
+    "distractors": [
+      "is hiring",
+      "will hire",
+      "to hire"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Указатель времени Last week требует Past Simple — правильный глагол hire получает окончание -ed.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a2_02",
+    "source": "content_v2:ex_v2_business_a2_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "travel",
+      "clients"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1065,
+    "question": "Elena ___ the supplier in Warsaw two days ago.",
+    "options": [
+      "visited",
+      "is visiting",
+      "visits",
+      "will visit"
+    ],
+    "correct_answer": "visited",
+    "acceptable_answers": [
+      "visited"
+    ],
+    "distractors": [
+      "is visiting",
+      "visits",
+      "will visit"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Оборот two days ago задаёт завершённое событие в прошлом, поэтому нужна форма Past Simple — visited.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a2_03",
+    "source": "content_v2:ex_v2_business_a2_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "it_support",
+      "office"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1120,
+    "question": "I ___ the client database when the office Wi-Fi stopped.",
+    "options": [
+      "was updating",
+      "have updated",
+      "will update",
+      "to update"
+    ],
+    "correct_answer": "was updating",
+    "acceptable_answers": [
+      "was updating"
+    ],
+    "distractors": [
+      "have updated",
+      "will update",
+      "to update"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Длительное действие в прошлом, которое прервал сбой сети (stopped), передаётся через was updating.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a2_04",
+    "source": "content_v2:ex_v2_business_a2_04",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "meetings",
+      "notes"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1190,
+    "question": "At three o'clock yesterday, the interns ___ notes in the briefing.",
+    "options": [
+      "were taking",
+      "have taken",
+      "will take",
+      "are taking"
+    ],
+    "correct_answer": "were taking",
+    "acceptable_answers": [
+      "were taking"
+    ],
+    "distractors": [
+      "have taken",
+      "will take",
+      "are taking"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Точный момент в прошлом (at three o'clock yesterday) описывает процесс в Past Continuous: were taking.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a2_05",
+    "source": "content_v2:ex_v2_business_a2_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "email",
+      "clients"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1085,
+    "question": "Complete with the Past Simple of 'send': She ___ the price list to the buyer yesterday.",
+    "options": null,
+    "correct_answer": "sent",
+    "acceptable_answers": [
+      "sent"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Маркер yesterday требует Past Simple; неправильный глагол send имеет форму прошедшего времени sent.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a2_06",
+    "source": "content_v2:ex_v2_business_a2_06",
+    "exercise_type": "word_order",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "office",
+      "meetings"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1040,
+    "question": "Arrange the words: booked / conference / We / room / larger / a",
+    "options": [
+      "booked",
+      "conference",
+      "We",
+      "room",
+      "larger",
+      "a"
+    ],
+    "correct_answer": "We booked a larger conference room",
+    "acceptable_answers": [
+      "We booked a larger conference room",
+      "We booked a larger conference room."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "В утверждении Past Simple после подлежащего (We) идёт глагол с -ed (booked), затем дополнение.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a2_07",
+    "source": "content_v2:ex_v2_business_a2_07",
+    "exercise_type": "word_order",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "presentations",
+      "sales"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1165,
+    "question": "Arrange the words: slides / testing / was / He / new / the",
+    "options": [
+      "slides",
+      "testing",
+      "was",
+      "He",
+      "new",
+      "the"
+    ],
+    "correct_answer": "He was testing the new slides",
+    "acceptable_answers": [
+      "He was testing the new slides",
+      "He was testing the new slides."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Past Continuous строится по схеме: подлежащее (He) + was + глагол с -ing (testing) + дополнение.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a2_08",
+    "source": "content_v2:ex_v2_business_a2_08",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "hiring",
+      "hr"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A2",
+    "difficulty_elo": 1030,
+    "question": "Match the job search terms with their Russian translations.",
+    "options": null,
+    "correct_answer": "resume:резюме,interview:собеседование,contract:договор,vacancy:вакансия",
+    "acceptable_answers": [
+      "resume:резюме,interview:собеседование,contract:договор,vacancy:вакансия"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "resume",
+        "right": "резюме"
+      },
+      {
+        "left": "interview",
+        "right": "собеседование"
+      },
+      {
+        "left": "contract",
+        "right": "договор"
+      },
+      {
+        "left": "vacancy",
+        "right": "вакансия"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Лексика найма A2: resume — резюме, interview — собеседование, contract — договор, vacancy — вакансия.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a2_09",
+    "source": "content_v2:ex_v2_business_a2_09",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "finance",
+      "sales"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A2",
+    "difficulty_elo": 1140,
+    "question": "Match the business terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "budget:бюджет,discount:скидка,delivery:доставка,receipt:квитанция",
+    "acceptable_answers": [
+      "budget:бюджет,discount:скидка,delivery:доставка,receipt:квитанция"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "budget",
+        "right": "бюджет"
+      },
+      {
+        "left": "discount",
+        "right": "скидка"
+      },
+      {
+        "left": "delivery",
+        "right": "доставка"
+      },
+      {
+        "left": "receipt",
+        "right": "квитанция"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Деловая лексика A2: budget — бюджет, discount — скидка, delivery — доставка, receipt — квитанция.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a2_10",
+    "source": "content_v2:ex_v2_business_a2_10",
+    "exercise_type": "translation",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "orders",
+      "finance"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1100,
+    "question": "Translate into English: Клиент оплатил счёт в прошлую пятницу.",
+    "options": null,
+    "correct_answer": "The client paid the invoice last Friday.",
+    "acceptable_answers": [
+      "The client paid the invoice last Friday.",
+      "The customer paid the invoice last Friday.",
+      "The client paid the bill last Friday."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Точная дата в прошлом (last Friday) требует Past Simple; прошедшая форма глагола pay — paid.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a2_11",
+    "source": "content_v2:ex_v2_business_a2_11",
+    "exercise_type": "translation",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "calls",
+      "reporting"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1215,
+    "question": "Translate into English: Мы готовили отчёт, когда позвонил директор.",
+    "options": null,
+    "correct_answer": "We were preparing the report when the director called.",
+    "acceptable_answers": [
+      "We were preparing the report when the director called.",
+      "We were preparing the report when the manager called.",
+      "We were working on the report when the director called."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Фоновый процесс в прошлом (were preparing) прерывается коротким действием в Past Simple (called).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a2_12",
+    "source": "content_v2:ex_v2_business_a2_12",
+    "exercise_type": "listening",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "travel",
+      "sales"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1055,
+    "question": "Type the business trip update you hear.",
+    "options": null,
+    "correct_answer": "Our sales lead flew to Berlin on Monday morning",
+    "acceptable_answers": [
+      "Our sales lead flew to Berlin on Monday morning",
+      "Our sales lead flew to Berlin on Monday morning."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Our sales lead flew to Berlin on Monday morning",
+    "required_morpheme_suffix": null,
+    "explanation": "Неправильный глагол fly в Past Simple имеет форму flew для завершённой поездки в понедельник.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a2_13",
+    "source": "content_v2:ex_v2_business_a2_13",
+    "exercise_type": "listening",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "logistics",
+      "office"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1205,
+    "question": "Type the office status message you hear.",
+    "options": null,
+    "correct_answer": "The courier was waiting downstairs while we signed the papers",
+    "acceptable_answers": [
+      "The courier was waiting downstairs while we signed the papers",
+      "The courier was waiting downstairs while we signed the papers."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The courier was waiting downstairs while we signed the papers",
+    "required_morpheme_suffix": "ing",
+    "explanation": "Связка was waiting передаёт длительное ожидание в прошлом на фоне другого действия (signed).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a2_14",
+    "source": "content_v2:ex_v2_business_a2_14",
+    "exercise_type": "speaking",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "presentations",
+      "clients"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1075,
+    "question": "Read aloud: We finished the client demo before lunch.",
+    "options": null,
+    "correct_answer": "We finished the client demo before lunch",
+    "acceptable_answers": [
+      "We finished the client demo before lunch",
+      "We finished the client demo before lunch."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "We finished the client demo before lunch",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Завершённое событие в прошлом выражено формой Past Simple с окончанием -ed (finished).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a2_15",
+    "source": "content_v2:ex_v2_business_a2_15",
+    "exercise_type": "speaking",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "finance",
+      "reporting"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1155,
+    "question": "Read aloud: She was checking the invoices all afternoon.",
+    "options": null,
+    "correct_answer": "She was checking the invoices all afternoon",
+    "acceptable_answers": [
+      "She was checking the invoices all afternoon",
+      "She was checking the invoices all afternoon."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "She was checking the invoices all afternoon",
+    "required_morpheme_suffix": "ing",
+    "explanation": "Выражение all afternoon подчёркивает длительность процесса в прошлом, поэтому нужно was checking.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a2_16",
+    "source": "content_v2:ex_v2_business_a2_16",
+    "exercise_type": "speaking",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "teamwork",
+      "meetings"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1230,
+    "question": "Read aloud: They were discussing the new schedule when I arrived.",
+    "options": null,
+    "correct_answer": "They were discussing the new schedule when I arrived",
+    "acceptable_answers": [
+      "They were discussing the new schedule when I arrived",
+      "They were discussing the new schedule when I arrived."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "They were discussing the new schedule when I arrived",
+    "required_morpheme_suffix": "ing",
+    "explanation": "Сочетание were discussing + when I arrived показывает процесс, шедший в момент другого события.",
     "requires_passage": false,
     "requires_media": false
   }

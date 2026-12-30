@@ -70,5 +70,719 @@
     "explanation": "Наречие already в утвердительном предложении с результатом к настоящему моменту требует Present Perfect (have finished).",
     "requires_passage": false,
     "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a2_01",
+    "source": "content_v2:ex_v2_daily_a2_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "cooking",
+      "friends"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1010,
+    "question": "Yesterday evening I ___ a warm vegetable soup for my friends.",
+    "options": [
+      "cooked",
+      "baking",
+      "boils",
+      "to eat"
+    ],
+    "correct_answer": "cooked",
+    "acceptable_answers": [
+      "cooked"
+    ],
+    "distractors": [
+      "baking",
+      "boils",
+      "to eat"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Указатель времени Yesterday evening требует завершённого прошедшего времени Past Simple (cooked).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a2_02",
+    "source": "content_v2:ex_v2_daily_a2_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "bills",
+      "home"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1045,
+    "question": "Did you ___ the electricity bill before the weekend?",
+    "options": [
+      "pay",
+      "bought",
+      "paying",
+      "spent"
+    ],
+    "correct_answer": "pay",
+    "acceptable_answers": [
+      "pay"
+    ],
+    "distractors": [
+      "bought",
+      "paying",
+      "spent"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В вопросах с Did смысловой глагол всегда стоит в начальной форме без окончаний: Did you pay.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a2_03",
+    "source": "content_v2:ex_v2_daily_a2_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "family",
+      "evening_routine"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1110,
+    "question": "At eight o'clock last night, my parents ___ a movie in the living room.",
+    "options": [
+      "were watching",
+      "watched",
+      "are seeing",
+      "will look"
+    ],
+    "correct_answer": "were watching",
+    "acceptable_answers": [
+      "were watching"
+    ],
+    "distractors": [
+      "watched",
+      "are seeing",
+      "will look"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Точный момент в прошлом (At eight o'clock last night) для длительного действия требует Past Continuous (were watching).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a2_04",
+    "source": "content_v2:ex_v2_daily_a2_04",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "chores",
+      "kitchen"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous",
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1185,
+    "question": "He dropped his favorite mug while he ___ the kitchen shelf.",
+    "options": [
+      "was cleaning",
+      "cleaned",
+      "wipes",
+      "to wash"
+    ],
+    "correct_answer": "was cleaning",
+    "acceptable_answers": [
+      "was cleaning"
+    ],
+    "distractors": [
+      "cleaned",
+      "wipes",
+      "to wash"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Фоновый процесс в прошлом после while передаётся через Past Continuous (was cleaning).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a2_05",
+    "source": "content_v2:ex_v2_daily_a2_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "shopping",
+      "weekend"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1030,
+    "question": "Last Sunday we ___ to the farmers' market by bike.",
+    "options": [
+      "went",
+      "going",
+      "rides",
+      "to walk"
+    ],
+    "correct_answer": "went",
+    "acceptable_answers": [
+      "went"
+    ],
+    "distractors": [
+      "going",
+      "rides",
+      "to walk"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Неправильный глагол go в Past Simple имеет форму went, которая используется с маркером Last Sunday.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a2_06",
+    "source": "content_v2:ex_v2_daily_a2_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "shopping",
+      "food"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1130,
+    "question": "She ___ (buy) fresh rye bread at the corner bakery an hour ago.",
+    "options": null,
+    "correct_answer": "bought",
+    "acceptable_answers": [
+      "bought"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Выражение an hour ago указывает на Past Simple; прошедшая форма неправильного глагола buy — bought.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a2_07",
+    "source": "content_v2:ex_v2_daily_a2_07",
+    "exercise_type": "word_order",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "home",
+      "keys"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1060,
+    "question": "Arrange the words: forgot / keys / his / Tom / table / the / on",
+    "options": [
+      "forgot",
+      "keys",
+      "his",
+      "Tom",
+      "table",
+      "the",
+      "on"
+    ],
+    "correct_answer": "Tom forgot his keys on the table",
+    "acceptable_answers": [
+      "Tom forgot his keys on the table",
+      "Tom forgot his keys on the table."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Утверждение в Past Simple: подлежащее (Tom) + глагол во второй форме (forgot) + дополнение + место.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a2_08",
+    "source": "content_v2:ex_v2_daily_a2_08",
+    "exercise_type": "word_order",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "weekend",
+      "friends"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1140,
+    "question": "Arrange the words: meet / you / Did / cafe / the / at / Lena",
+    "options": [
+      "meet",
+      "you",
+      "Did",
+      "cafe",
+      "the",
+      "at",
+      "Lena"
+    ],
+    "correct_answer": "Did you meet Lena at the cafe",
+    "acceptable_answers": [
+      "Did you meet Lena at the cafe",
+      "Did you meet Lena at the cafe?"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Общий вопрос в Past Simple начинается с Did, затем идут подлежащее (you) и начальная форма глагола (meet).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a2_09",
+    "source": "content_v2:ex_v2_daily_a2_09",
+    "exercise_type": "word_order",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "weather",
+      "commute"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1205,
+    "question": "Arrange the words: waiting / We / bus / the / for / were / rain / the / in",
+    "options": [
+      "waiting",
+      "We",
+      "bus",
+      "the",
+      "for",
+      "were",
+      "rain",
+      "the",
+      "in"
+    ],
+    "correct_answer": "We were waiting for the bus in the rain",
+    "acceptable_answers": [
+      "We were waiting for the bus in the rain",
+      "We were waiting for the bus in the rain."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Глагол wait требует предлога for (waiting for the bus); were waiting передаёт длительный процесс в прошлом.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a2_10",
+    "source": "content_v2:ex_v2_daily_a2_10",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "shopping",
+      "groceries"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A2",
+    "difficulty_elo": 1020,
+    "question": "Match the grocery store words with their Russian meanings.",
+    "options": null,
+    "correct_answer": "receipt:чек,trolley:тележка,discount:скидка,cashier:кассир",
+    "acceptable_answers": [
+      "receipt:чек,trolley:тележка,discount:скидка,cashier:кассир"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "receipt",
+        "right": "чек"
+      },
+      {
+        "left": "trolley",
+        "right": "тележка"
+      },
+      {
+        "left": "discount",
+        "right": "скидка"
+      },
+      {
+        "left": "cashier",
+        "right": "кассир"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Лексика для покупок: receipt — чек, trolley — тележка, discount — скидка, cashier — кассир.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a2_11",
+    "source": "content_v2:ex_v2_daily_a2_11",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "appliances",
+      "home"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A2",
+    "difficulty_elo": 1120,
+    "question": "Match the household appliances with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "blender:блендер,dishwasher:посудомоечная машина,toaster:тостер,vacuum cleaner:пылесос",
+    "acceptable_answers": [
+      "blender:блендер,dishwasher:посудомоечная машина,toaster:тостер,vacuum cleaner:пылесос"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "blender",
+        "right": "блендер"
+      },
+      {
+        "left": "dishwasher",
+        "right": "посудомоечная машина"
+      },
+      {
+        "left": "toaster",
+        "right": "тостер"
+      },
+      {
+        "left": "vacuum cleaner",
+        "right": "пылесос"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Бытовая техника: dishwasher — посудомоечная машина, vacuum cleaner — пылесос.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a2_12",
+    "source": "content_v2:ex_v2_daily_a2_12",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "hobbies",
+      "weekend"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A2",
+    "difficulty_elo": 1220,
+    "question": "Match the weekend activities with their Russian translations.",
+    "options": null,
+    "correct_answer": "gardening:садоводство,jogging:пробежка,board game:настольная игра",
+    "acceptable_answers": [
+      "gardening:садоводство,jogging:пробежка,board game:настольная игра"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "gardening",
+        "right": "садоводство"
+      },
+      {
+        "left": "jogging",
+        "right": "пробежка"
+      },
+      {
+        "left": "board game",
+        "right": "настольная игра"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Повседневные хобби: gardening — уход за садом, jogging — бег трусцой, board game — настольная игра.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a2_13",
+    "source": "content_v2:ex_v2_daily_a2_13",
+    "exercise_type": "translation",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "home",
+      "repairs"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1085,
+    "question": "Translate into English: Вчера мой сосед починил сломанный замок.",
+    "options": null,
+    "correct_answer": "Yesterday my neighbor fixed the broken lock.",
+    "acceptable_answers": [
+      "Yesterday my neighbor fixed the broken lock.",
+      "My neighbour fixed the broken lock yesterday.",
+      "My neighbor repaired the broken lock yesterday."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Слово «вчера» (yesterday) задаёт Past Simple: правильный глагол fix/repair принимает окончание -ed.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a2_14",
+    "source": "content_v2:ex_v2_daily_a2_14",
+    "exercise_type": "translation",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "evening_routine",
+      "sleep"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1165,
+    "question": "Translate into English: Я не слышал будильник сегодня утром.",
+    "options": null,
+    "correct_answer": "I did not hear the alarm clock this morning.",
+    "acceptable_answers": [
+      "I did not hear the alarm clock this morning.",
+      "I didn't hear the alarm clock this morning.",
+      "I didn't hear the alarm this morning."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Отрицание в Past Simple строится через didn't + начальная форма глагола: didn't hear.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a2_15",
+    "source": "content_v2:ex_v2_daily_a2_15",
+    "exercise_type": "translation",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "family",
+      "chores"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1235,
+    "question": "Translate into English: Дети играли во дворе, когда начался дождь.",
+    "options": null,
+    "correct_answer": "The children were playing in the yard when it started to rain.",
+    "acceptable_answers": [
+      "The children were playing in the yard when it started to rain.",
+      "The kids were playing in the yard when the rain started."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Длительное действие (were playing) в Past Continuous прерывается коротким событием в Past Simple (started).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a2_16",
+    "source": "content_v2:ex_v2_daily_a2_16",
+    "exercise_type": "listening",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "delivery",
+      "home"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1100,
+    "question": "Type the voice message you hear about a home delivery.",
+    "options": null,
+    "correct_answer": "The courier left your parcel with the front desk",
+    "acceptable_answers": [
+      "The courier left your parcel with the front desk",
+      "The courier left your parcel with the front desk."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The courier left your parcel with the front desk",
+    "required_morpheme_suffix": null,
+    "explanation": "Форма left — прошедшее время неправильного глагола leave («оставить»).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a2_17",
+    "source": "content_v2:ex_v2_daily_a2_17",
+    "exercise_type": "listening",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "cooking",
+      "friends"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1195,
+    "question": "Type the sentence you hear about yesterday's dinner.",
+    "options": null,
+    "correct_answer": "She was slicing tomatoes while I boiled the pasta",
+    "acceptable_answers": [
+      "She was slicing tomatoes while I boiled the pasta",
+      "She was slicing tomatoes while I boiled the pasta."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "She was slicing tomatoes while I boiled the pasta",
+    "required_morpheme_suffix": "ing",
+    "explanation": "Past Continuous (was slicing) передаёт процесс, происходивший одновременно с другим действием в прошлом.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a2_18",
+    "source": "content_v2:ex_v2_daily_a2_18",
+    "exercise_type": "speaking",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "pets",
+      "park"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1070,
+    "question": "Read aloud: We took our puppy to the vet on Tuesday morning.",
+    "options": null,
+    "correct_answer": "We took our puppy to the vet on Tuesday morning",
+    "acceptable_answers": [
+      "We took our puppy to the vet on Tuesday morning",
+      "We took our puppy to the vet on Tuesday morning."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "We took our puppy to the vet on Tuesday morning",
+    "required_morpheme_suffix": null,
+    "explanation": "Глагол took — прошедшая форма take; с конкретным днём недели используется предлог on.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a2_19",
+    "source": "content_v2:ex_v2_daily_a2_19",
+    "exercise_type": "speaking",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "home",
+      "evening_routine"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1240,
+    "question": "Read aloud: I was reading on the sofa when the power went out.",
+    "options": null,
+    "correct_answer": "I was reading on the sofa when the power went out",
+    "acceptable_answers": [
+      "I was reading on the sofa when the power went out",
+      "I was reading on the sofa when the power went out."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "I was reading on the sofa when the power went out",
+    "required_morpheme_suffix": "ing",
+    "explanation": "Фразовый глагол go out означает «погаснуть / отключиться»; was reading задаёт фоновый процесс.",
+    "requires_passage": false,
+    "requires_media": false
   }
 ]

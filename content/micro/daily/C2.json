@@ -74,5 +74,720 @@
     "explanation": "Высокоточная лексика C2: candid — прямой и откровенный, tenuous — шаткий или слабо обоснованный, pragmatic — практичный.",
     "requires_passage": false,
     "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_c2_01",
+    "source": "content_v2:ex_v2_daily_c2_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "community",
+      "neighbors"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2130,
+    "question": "Seldom ___ such genuine neighborliness in a high-rise apartment complex.",
+    "options": [
+      "have I encountered",
+      "I encountered",
+      "did I seeing",
+      "was I finding"
+    ],
+    "correct_answer": "have I encountered",
+    "acceptable_answers": [
+      "have I encountered"
+    ],
+    "distractors": [
+      "I encountered",
+      "did I seeing",
+      "was I finding"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Ограничительное наречие Seldom в начале фразы требует инверсии: вспомогательный глагол have ставится перед I.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_c2_02",
+    "source": "content_v2:ex_v2_daily_c2_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "home",
+      "safety"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2210,
+    "question": "Under no circumstances ___ the breaker panel while the basement floor remains wet.",
+    "options": [
+      "should you touch",
+      "you may open",
+      "will one inspect",
+      "must they close"
+    ],
+    "correct_answer": "should you touch",
+    "acceptable_answers": [
+      "should you touch"
+    ],
+    "distractors": [
+      "you may open",
+      "will one inspect",
+      "must they close"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "После категоричного запрета Under no circumstances обязателен обратный порядок слов: модальный глагол should + you + touch.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_c2_03",
+    "source": "content_v2:ex_v2_daily_c2_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "habits",
+      "family"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2165,
+    "question": "___ truly transformed our evening routine was banishing phones from the dining table.",
+    "options": [
+      "What",
+      "Which",
+      "Whose",
+      "Since"
+    ],
+    "correct_answer": "What",
+    "acceptable_answers": [
+      "What"
+    ],
+    "distractors": [
+      "Which",
+      "Whose",
+      "Since"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Псевдорасщеплённое предложение (wh-cleft) начинается с What и фокусирует внимание на ключевом действии после was.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_c2_04",
+    "source": "content_v2:ex_v2_daily_c2_04",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "sleep",
+      "housing"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2295,
+    "question": "It was the low hum of the ventilation shaft, not street traffic, ___ kept us awake.",
+    "options": [
+      "that",
+      "whom",
+      "whose",
+      "where"
+    ],
+    "correct_answer": "that",
+    "acceptable_answers": [
+      "that"
+    ],
+    "distractors": [
+      "whom",
+      "whose",
+      "where"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В расщеплённом предложении It was X that ... союз that вводит выделяемое неодушевлённое явление.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_c2_05",
+    "source": "content_v2:ex_v2_daily_c2_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "renovation",
+      "home"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2245,
+    "question": "Not only ___ the leaky window frames, but he also repainted the entire stairwell.",
+    "options": [
+      "did he seal",
+      "he sealed",
+      "was he fixing",
+      "has he bought"
+    ],
+    "correct_answer": "did he seal",
+    "acceptable_answers": [
+      "did he seal"
+    ],
+    "distractors": [
+      "he sealed",
+      "was he fixing",
+      "has he bought"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Союз Not only в начале предложения требует инверсии в Past Simple: did + подлежащее + начальная форма (did he seal).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_c2_06",
+    "source": "content_v2:ex_v2_daily_c2_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "wellbeing",
+      "evening_routine"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2340,
+    "question": "All ___ after a grueling twelve-hour shift is a hot shower and total silence.",
+    "options": [
+      "she craves",
+      "does she want",
+      "did she need",
+      "is she hoping"
+    ],
+    "correct_answer": "she craves",
+    "acceptable_answers": [
+      "she craves"
+    ],
+    "distractors": [
+      "does she want",
+      "did she need",
+      "is she hoping"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "Расщеплённая конструкция All (that) + подлежащее + глагол + is сохраняет прямой порядок слов: All she craves is...",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_c2_07",
+    "source": "content_v2:ex_v2_daily_c2_07",
+    "exercise_type": "fill_blank",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "home",
+      "organization"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2410,
+    "question": "Little ___ (they / realize) how much calmer the flat would feel without clutter.",
+    "options": null,
+    "correct_answer": "did they realize",
+    "acceptable_answers": [
+      "did they realize",
+      "did they realise"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Начальное Little со значением «они и не подозревали» требует инверсии в прошедшем времени: did they realize.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_c2_08",
+    "source": "content_v2:ex_v2_daily_c2_08",
+    "exercise_type": "word_order",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "neighborhood",
+      "home"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2180,
+    "question": "Arrange the words: peaceful / before / courtyard / had / Never / seemed / the / so",
+    "options": [
+      "peaceful",
+      "before",
+      "courtyard",
+      "had",
+      "Never",
+      "seemed",
+      "the",
+      "so"
+    ],
+    "correct_answer": "Never before had the courtyard seemed so peaceful",
+    "acceptable_answers": [
+      "Never before had the courtyard seemed so peaceful",
+      "Never before had the courtyard seemed so peaceful."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "После Never before вспомогательный глагол had выносится перед подлежащим the courtyard для усиления смысла.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_c2_09",
+    "source": "content_v2:ex_v2_daily_c2_09",
+    "exercise_type": "word_order",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "neighborhood",
+      "reflection"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2315,
+    "question": "Arrange the words: away / did / Only / miss / moving / after / the / I / market",
+    "options": [
+      "away",
+      "did",
+      "Only",
+      "miss",
+      "moving",
+      "after",
+      "the",
+      "I",
+      "market"
+    ],
+    "correct_answer": "Only after moving away did I miss the market",
+    "acceptable_answers": [
+      "Only after moving away did I miss the market",
+      "Only after moving away did I miss the market."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Оборот Only after + герундий вызывает инверсию в главной части предложения: did I miss.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_c2_10",
+    "source": "content_v2:ex_v2_daily_c2_10",
+    "exercise_type": "word_order",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "family",
+      "skills"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2230,
+    "question": "Arrange the words: taught / who / was / grandmother / It / clothes / me / my / mend / to",
+    "options": [
+      "taught",
+      "who",
+      "was",
+      "grandmother",
+      "It",
+      "clothes",
+      "me",
+      "my",
+      "mend",
+      "to"
+    ],
+    "correct_answer": "It was my grandmother who taught me to mend clothes",
+    "acceptable_answers": [
+      "It was my grandmother who taught me to mend clothes",
+      "It was my grandmother who taught me to mend clothes."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Расщеплённое предложение It was ... who акцентирует конкретного человека, совершившего действие.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_c2_11",
+    "source": "content_v2:ex_v2_daily_c2_11",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "psychology",
+      "ethics"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C2",
+    "difficulty_elo": 2195,
+    "question": "Match the C2 character nouns with their Russian meanings.",
+    "options": null,
+    "correct_answer": "frugality:бережливость,forbearance:снисходительность,complacency:самоуспокоенность,equanimity:невозмутимость",
+    "acceptable_answers": [
+      "frugality:бережливость,forbearance:снисходительность,complacency:самоуспокоенность,equanimity:невозмутимость"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "frugality",
+        "right": "бережливость"
+      },
+      {
+        "left": "forbearance",
+        "right": "снисходительность"
+      },
+      {
+        "left": "complacency",
+        "right": "самоуспокоенность"
+      },
+      {
+        "left": "equanimity",
+        "right": "невозмутимость"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Точные существительные C2: frugality — разумная бережливость, forbearance — терпимость, equanimity — душевное равновесие.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_c2_12",
+    "source": "content_v2:ex_v2_daily_c2_12",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "aesthetics",
+      "discourse"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C2",
+    "difficulty_elo": 2380,
+    "question": "Match the refined descriptive adjectives with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "ephemeral:мимолётный,spartan:аскетичный,unwieldy:громоздкий,conducive:способствующий",
+    "acceptable_answers": [
+      "ephemeral:мимолётный,spartan:аскетичный,unwieldy:громоздкий,conducive:способствующий"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "ephemeral",
+        "right": "мимолётный"
+      },
+      {
+        "left": "spartan",
+        "right": "аскетичный"
+      },
+      {
+        "left": "unwieldy",
+        "right": "громоздкий"
+      },
+      {
+        "left": "conducive",
+        "right": "способствующий"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Выразительные прилагательные C2: spartan — предельно скромный в быту, unwieldy — неудобный и громоздкий.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_c2_13",
+    "source": "content_v2:ex_v2_daily_c2_13",
+    "exercise_type": "translation",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "utilities",
+      "reflection"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2360,
+    "question": "Translate into English: Лишь оставшись без электричества, мы поняли, насколько зависим от привычек.",
+    "options": null,
+    "correct_answer": "Only when left without electricity did we realize how much we rely on habits.",
+    "acceptable_answers": [
+      "Only when left without electricity did we realize how much we rely on habits.",
+      "Only when we were left without power did we realise how reliant we are on habits."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Начальный оборот Only when переносит логический фокус на условие и вызывает инверсию did we realize в главной части.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_c2_14",
+    "source": "content_v2:ex_v2_daily_c2_14",
+    "exercise_type": "translation",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "shopping",
+      "sustainability"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2440,
+    "question": "Translate into English: Именно привычка составлять список покупок помогла нам вдвое сократить пищевые отходы.",
+    "options": null,
+    "correct_answer": "It was the habit of making a shopping list that helped us halve our food waste.",
+    "acceptable_answers": [
+      "It was the habit of making a shopping list that helped us halve our food waste.",
+      "It was keeping a grocery list that helped us cut food waste in half."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Русское выделительное «Именно ...» точнее всего передаётся расщеплённым предложением It was ... that.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_c2_15",
+    "source": "content_v2:ex_v2_daily_c2_15",
+    "exercise_type": "listening",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "utilities",
+      "lifestyle"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2270,
+    "question": "Type the commentary you hear about rising household energy costs.",
+    "options": null,
+    "correct_answer": "Rarely have utility bills forced households to rethink every daily habit",
+    "acceptable_answers": [
+      "Rarely have utility bills forced households to rethink every daily habit",
+      "Rarely have utility bills forced households to rethink every daily habit."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Rarely have utility bills forced households to rethink every daily habit",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Наречие Rarely в начале высказывания требует вынести вспомогательный глагол have перед подлежащим utility bills.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_c2_16",
+    "source": "content_v2:ex_v2_daily_c2_16",
+    "exercise_type": "listening",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "friends",
+      "psychology"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2395,
+    "question": "Type the reflection you hear about lasting friendships.",
+    "options": null,
+    "correct_answer": "What keeps a long friendship alive is candor paired with patience",
+    "acceptable_answers": [
+      "What keeps a long friendship alive is candor paired with patience",
+      "What keeps a long friendship alive is candor paired with patience.",
+      "What keeps a long friendship alive is candour paired with patience."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "What keeps a long friendship alive is candor paired with patience",
+    "required_morpheme_suffix": null,
+    "explanation": "Конструкция What + глагол ... is акцентирует суть высказывания в конце предложения.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_c2_17",
+    "source": "content_v2:ex_v2_daily_c2_17",
+    "exercise_type": "speaking",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "neighbors",
+      "renovation"
+    ],
+    "knowledge_node_codes": [
+      "inversion_emphasis"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2150,
+    "question": "Read aloud: Not once did our elderly neighbor complain about the renovation noise.",
+    "options": null,
+    "correct_answer": "Not once did our elderly neighbor complain about the renovation noise",
+    "acceptable_answers": [
+      "Not once did our elderly neighbor complain about the renovation noise",
+      "Not once did our elderly neighbor complain about the renovation noise."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Not once did our elderly neighbor complain about the renovation noise",
+    "required_morpheme_suffix": null,
+    "explanation": "Отрицательное обстоятельство Not once в начале предложения требует инверсии: did + подлежащее + complain.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_c2_18",
+    "source": "content_v2:ex_v2_daily_c2_18",
+    "exercise_type": "speaking",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "wellbeing",
+      "routine"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2330,
+    "question": "Read aloud: It is the small unhurried rituals that anchor an otherwise hectic week.",
+    "options": null,
+    "correct_answer": "It is the small unhurried rituals that anchor an otherwise hectic week",
+    "acceptable_answers": [
+      "It is the small unhurried rituals that anchor an otherwise hectic week",
+      "It is the small unhurried rituals that anchor an otherwise hectic week."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "It is the small unhurried rituals that anchor an otherwise hectic week",
+    "required_morpheme_suffix": null,
+    "explanation": "Даже при множественном числе выделяемого объекта (rituals) расщеплённое предложение начинается с единственного It is.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_c2_19",
+    "source": "content_v2:ex_v2_daily_c2_19",
+    "exercise_type": "speaking",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "housing",
+      "repairs"
+    ],
+    "knowledge_node_codes": [
+      "cleft_sentences"
+    ],
+    "cefr_level": "C2",
+    "difficulty_elo": 2445,
+    "question": "Read aloud: All we asked of the management office was timely notice before repairs.",
+    "options": null,
+    "correct_answer": "All we asked of the management office was timely notice before repairs",
+    "acceptable_answers": [
+      "All we asked of the management office was timely notice before repairs",
+      "All we asked of the management office was timely notice before repairs."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "All we asked of the management office was timely notice before repairs",
+    "required_morpheme_suffix": null,
+    "explanation": "Выделительная конструкция All we asked ... was подчёркивает скромность требования; ask something of someone — книжная норма.",
+    "requires_passage": false,
+    "requires_media": false
   }
 ]

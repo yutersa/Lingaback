@@ -104,5 +104,695 @@
     "explanation": "Предлог since указывает на точку отсчёта в прошлом и сочетается с Present Perfect (have visited).",
     "requires_passage": false,
     "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b2_01",
+    "source": "content_v2:ex_v2_travel_b2_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "rail",
+      "itinerary"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1520,
+    "question": "If we ___ an extra week, we would take the sleeper train north.",
+    "options": [
+      "had",
+      "have",
+      "will have",
+      "are having"
+    ],
+    "correct_answer": "had",
+    "acceptable_answers": [
+      "had"
+    ],
+    "distractors": [
+      "have",
+      "will have",
+      "are having"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Для воображаемой ситуации в настоящем (Second Conditional) после if используется Past Simple — had.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b2_02",
+    "source": "content_v2:ex_v2_travel_b2_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "airport",
+      "luggage"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1560,
+    "question": "All oversized suitcases must be ___ at the special baggage counter.",
+    "options": [
+      "dropped off",
+      "dropping off",
+      "to drop off",
+      "will drop off"
+    ],
+    "correct_answer": "dropped off",
+    "acceptable_answers": [
+      "dropped off"
+    ],
+    "distractors": [
+      "dropping off",
+      "to drop off",
+      "will drop off"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "После модального must be в страдательном залоге требуется третья форма глагола — dropped off.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b2_03",
+    "source": "content_v2:ex_v2_travel_b2_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "eco_tourism",
+      "island"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1630,
+    "question": "If I ___ in charge of the harbor, I would limit cruise ships.",
+    "options": [
+      "were",
+      "am",
+      "will be",
+      "have been"
+    ],
+    "correct_answer": "were",
+    "acceptable_answers": [
+      "were"
+    ],
+    "distractors": [
+      "am",
+      "will be",
+      "have been"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В нереальном условии второго типа для всех лиц, включая I, в литературной норме используется форма were.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b2_04",
+    "source": "content_v2:ex_v2_travel_b2_04",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "aviation",
+      "delays"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1710,
+    "question": "Passengers ___ complimentary hotel vouchers after the flight cancellation.",
+    "options": [
+      "were offered",
+      "are offering",
+      "had offered",
+      "will offer"
+    ],
+    "correct_answer": "were offered",
+    "acceptable_answers": [
+      "were offered"
+    ],
+    "distractors": [
+      "are offering",
+      "had offered",
+      "will offer"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Пассажирам предложили ваучеры (действие направлено на них), поэтому нужен пассив were offered.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b2_05",
+    "source": "content_v2:ex_v2_travel_b2_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "budget",
+      "accommodation"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1590,
+    "question": "We ___ stay in a boutique eco-lodge if the seasonal rates dropped.",
+    "options": [
+      "would",
+      "will",
+      "are",
+      "have"
+    ],
+    "correct_answer": "would",
+    "acceptable_answers": [
+      "would"
+    ],
+    "distractors": [
+      "will",
+      "are",
+      "have"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Воображаемый результат при условии в Past Simple (dropped) выражается с помощью would + инфинитив.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b2_06",
+    "source": "content_v2:ex_v2_travel_b2_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel",
+      "culture"
+    ],
+    "subtopics": [
+      "heritage",
+      "tourism"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1670,
+    "question": "The medieval stone bridge is currently being ___ for visitors.",
+    "options": [
+      "restored",
+      "restoring",
+      "to restore",
+      "will restore"
+    ],
+    "correct_answer": "restored",
+    "acceptable_answers": [
+      "restored"
+    ],
+    "distractors": [
+      "restoring",
+      "to restore",
+      "will restore"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Процесс в страдательном залоге (is being + V3) описывает идущую сейчас реставрацию — is being restored.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b2_07",
+    "source": "content_v2:ex_v2_travel_b2_07",
+    "exercise_type": "fill_blank",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "customs",
+      "border"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1740,
+    "question": "Electronic boarding passes are ___ (scan) automatically at every transfer gate.",
+    "options": null,
+    "correct_answer": "scanned",
+    "acceptable_answers": [
+      "scanned"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "В страдательном залоге настоящего времени (are + V3) краткий глагол scan удваивает согласную: scanned.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b2_08",
+    "source": "content_v2:ex_v2_travel_b2_08",
+    "exercise_type": "word_order",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "cycling",
+      "weather"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1550,
+    "question": "Arrange the words: rent / cleared / We / bicycles / if / would / the / weather",
+    "options": [
+      "rent",
+      "cleared",
+      "We",
+      "bicycles",
+      "if",
+      "would",
+      "the",
+      "weather"
+    ],
+    "correct_answer": "We would rent bicycles if the weather cleared",
+    "acceptable_answers": [
+      "We would rent bicycles if the weather cleared",
+      "We would rent bicycles if the weather cleared."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В Second Conditional главная часть строится с would + глагол, а условие после if стоит в Past Simple.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b2_09",
+    "source": "content_v2:ex_v2_travel_b2_09",
+    "exercise_type": "word_order",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "flight",
+      "compensation"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1690,
+    "question": "Arrange the words: meal / given / delayed / vouchers / were / passengers / All",
+    "options": [
+      "meal",
+      "given",
+      "delayed",
+      "vouchers",
+      "were",
+      "passengers",
+      "All"
+    ],
+    "correct_answer": "All delayed passengers were given meal vouchers",
+    "acceptable_answers": [
+      "All delayed passengers were given meal vouchers",
+      "All delayed passengers were given meal vouchers."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Страдательный залог в прошедшем времени строится по схеме: подлежащее + were + третья форма given.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b2_10",
+    "source": "content_v2:ex_v2_travel_b2_10",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "aviation",
+      "delays"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B2",
+    "difficulty_elo": 1530,
+    "question": "Match the flight disruption terms with their Russian meanings.",
+    "options": null,
+    "correct_answer": "overbooking:избыточная продажа билетов,rebooking:переоформление рейса,connecting flight:стыковочный рейс,compensation:компенсация",
+    "acceptable_answers": [
+      "overbooking:избыточная продажа билетов,rebooking:переоформление рейса,connecting flight:стыковочный рейс,compensation:компенсация"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "overbooking",
+        "right": "избыточная продажа билетов"
+      },
+      {
+        "left": "rebooking",
+        "right": "переоформление рейса"
+      },
+      {
+        "left": "connecting flight",
+        "right": "стыковочный рейс"
+      },
+      {
+        "left": "compensation",
+        "right": "компенсация"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Термины при сбоях перелётов: overbooking — овербукинг, rebooking — переоформление, connecting flight — стыковка.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b2_11",
+    "source": "content_v2:ex_v2_travel_b2_11",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "eco_tourism",
+      "conservation"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B2",
+    "difficulty_elo": 1650,
+    "question": "Match the sustainable travel terms with their Russian meanings.",
+    "options": null,
+    "correct_answer": "off-season:низкий сезон,carbon footprint:углеродный след,eco-lodge:эко-отель,local guide:местный гид",
+    "acceptable_answers": [
+      "off-season:низкий сезон,carbon footprint:углеродный след,eco-lodge:эко-отель,local guide:местный гид"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "off-season",
+        "right": "низкий сезон"
+      },
+      {
+        "left": "carbon footprint",
+        "right": "углеродный след"
+      },
+      {
+        "left": "eco-lodge",
+        "right": "эко-отель"
+      },
+      {
+        "left": "local guide",
+        "right": "местный гид"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Лексика осознанных путешествий: off-season — низкий сезон, carbon footprint — углеродный след.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b2_12",
+    "source": "content_v2:ex_v2_travel_b2_12",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "border",
+      "customs"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B2",
+    "difficulty_elo": 1760,
+    "question": "Match the border and transit terms with their Russian meanings.",
+    "options": null,
+    "correct_answer": "customs declaration:таможенная декларация,transit lounge:транзитная зона,entry stamp:штамп о въезде,duty-free:беспошлинный",
+    "acceptable_answers": [
+      "customs declaration:таможенная декларация,transit lounge:транзитная зона,entry stamp:штамп о въезде,duty-free:беспошлинный"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "customs declaration",
+        "right": "таможенная декларация"
+      },
+      {
+        "left": "transit lounge",
+        "right": "транзитная зона"
+      },
+      {
+        "left": "entry stamp",
+        "right": "штамп о въезде"
+      },
+      {
+        "left": "duty-free",
+        "right": "беспошлинный"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Слова на границе: customs declaration — декларация, transit lounge — транзитная зона, entry stamp — штамп.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b2_13",
+    "source": "content_v2:ex_v2_travel_b2_13",
+    "exercise_type": "translation",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "rail",
+      "planning"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1580,
+    "question": "Translate into English: Если бы поезд шёл быстрее, мы бы поехали по железной дороге.",
+    "options": null,
+    "correct_answer": "If the train were faster, we would travel by rail.",
+    "acceptable_answers": [
+      "If the train were faster, we would travel by rail.",
+      "If the train was faster, we would go by train.",
+      "If the train were faster, we would go by train."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Нереальное условие настоящего передаётся через Second Conditional: if + were/was, затем would + глагол.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b2_14",
+    "source": "content_v2:ex_v2_travel_b2_14",
+    "exercise_type": "translation",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel",
+      "culture"
+    ],
+    "subtopics": [
+      "heritage",
+      "museum"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1680,
+    "question": "Translate into English: Входные билеты должны быть забронированы заранее.",
+    "options": null,
+    "correct_answer": "Entry tickets must be booked in advance.",
+    "acceptable_answers": [
+      "Entry tickets must be booked in advance.",
+      "Entrance tickets must be booked in advance.",
+      "Admission tickets have to be booked in advance."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Обязательность действия над объектом выражается пассивной конструкцией с модальным глаголом: must be booked.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b2_15",
+    "source": "content_v2:ex_v2_travel_b2_15",
+    "exercise_type": "translation",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "itinerary",
+      "advice"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1770,
+    "question": "Translate into English: На твоём месте я бы выбрал ночной паром.",
+    "options": null,
+    "correct_answer": "If I were you, I would choose the overnight ferry.",
+    "acceptable_answers": [
+      "If I were you, I would choose the overnight ferry.",
+      "If I were you, I would take the night ferry.",
+      "If I were in your place, I would choose the night ferry."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Для вежливого совета используется устойчивый оборот Second Conditional: If I were you, I would + глагол.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b2_16",
+    "source": "content_v2:ex_v2_travel_b2_16",
+    "exercise_type": "listening",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "airport",
+      "luggage"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1720,
+    "question": "Type the baggage notice you hear at the terminal.",
+    "options": null,
+    "correct_answer": "Delayed bags are delivered to local hotels within twelve hours",
+    "acceptable_answers": [
+      "Delayed bags are delivered to local hotels within twelve hours",
+      "Delayed bags are delivered to local hotels within twelve hours.",
+      "Delayed bags are delivered to local hotels within 12 hours"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Delayed bags are delivered to local hotels within twelve hours",
+    "required_morpheme_suffix": null,
+    "explanation": "Регулярная процедура описывается в Present Simple Passive (are delivered), когда исполнитель не важен.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b2_17",
+    "source": "content_v2:ex_v2_travel_b2_17",
+    "exercise_type": "speaking",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "hiking",
+      "mountains"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1610,
+    "question": "Read aloud: If the mountain pass stayed open, we would cross by bike.",
+    "options": null,
+    "correct_answer": "If the mountain pass stayed open, we would cross by bike",
+    "acceptable_answers": [
+      "If the mountain pass stayed open, we would cross by bike",
+      "If the mountain pass stayed open, we would cross by bike.",
+      "If the mountain pass stayed open we would cross by bike"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If the mountain pass stayed open, we would cross by bike",
+    "required_morpheme_suffix": null,
+    "explanation": "Конструкция if + Past Simple (stayed) и would cross описывает гипотетический вариант маршрута.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_b2_18",
+    "source": "content_v2:ex_v2_travel_b2_18",
+    "exercise_type": "speaking",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel",
+      "culture"
+    ],
+    "subtopics": [
+      "heritage",
+      "conservation"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1780,
+    "question": "Read aloud: Historic alpine huts are maintained by regional hiking clubs.",
+    "options": null,
+    "correct_answer": "Historic alpine huts are maintained by regional hiking clubs",
+    "acceptable_answers": [
+      "Historic alpine huts are maintained by regional hiking clubs",
+      "Historic alpine huts are maintained by regional hiking clubs."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Historic alpine huts are maintained by regional hiking clubs",
+    "required_morpheme_suffix": null,
+    "explanation": "Страдательный залог (are maintained) выносит объект на первый план, а предлог by вводит исполнителя.",
+    "requires_passage": false,
+    "requires_media": false
   }
 ]

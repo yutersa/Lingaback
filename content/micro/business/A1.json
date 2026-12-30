@@ -75,5 +75,711 @@
     "explanation": "Маркер every Friday указывает на повторяющееся действие, поэтому с he используется форма sends.",
     "requires_passage": false,
     "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a1_01",
+    "source": "content_v2:ex_v2_business_a1_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "schedule",
+      "office"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 620,
+    "question": "Our reception desk ___ at eight every morning.",
+    "options": [
+      "opens",
+      "opening",
+      "opened",
+      "to open"
+    ],
+    "correct_answer": "opens",
+    "acceptable_answers": [
+      "opens"
+    ],
+    "distractors": [
+      "opening",
+      "opened",
+      "to open"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "Маркер every morning указывает на регулярное действие; с подлежащим в ед. ч. нужен глагол с -s.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a1_02",
+    "source": "content_v2:ex_v2_business_a1_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "meetings",
+      "schedule"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 690,
+    "question": "Our team ___ holds a quick stand-up on Mondays.",
+    "options": [
+      "always",
+      "yesterday",
+      "tomorrow",
+      "right now"
+    ],
+    "correct_answer": "always",
+    "acceptable_answers": [
+      "always"
+    ],
+    "distractors": [
+      "yesterday",
+      "tomorrow",
+      "right now"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие частоты always ставится перед основным глаголом и обозначает регулярные встречи.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a1_03",
+    "source": "content_v2:ex_v2_business_a1_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "calls",
+      "office"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 760,
+    "question": "Please wait a minute; Anna ___ to a client on the phone.",
+    "options": [
+      "is talking",
+      "talks",
+      "talked",
+      "will talk"
+    ],
+    "correct_answer": "is talking",
+    "acceptable_answers": [
+      "is talking"
+    ],
+    "distractors": [
+      "talks",
+      "talked",
+      "will talk"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Просьба подождать указывает на действие прямо сейчас, поэтому нужен Present Continuous: is talking.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a1_04",
+    "source": "content_v2:ex_v2_business_a1_04",
+    "exercise_type": "fill_blank",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "teamwork",
+      "office"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 650,
+    "question": "My colleagues ___ coffee in the break room at ten.",
+    "options": [
+      "drink",
+      "is drinking",
+      "has drunk",
+      "to drink"
+    ],
+    "correct_answer": "drink",
+    "acceptable_answers": [
+      "drink"
+    ],
+    "distractors": [
+      "is drinking",
+      "has drunk",
+      "to drink"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "С подлежащим во множественном числе (My colleagues) в Present Simple берётся начальная форма drink.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a1_05",
+    "source": "content_v2:ex_v2_business_a1_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "presentations",
+      "office"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 790,
+    "question": "Look at the screen: Mark ___ the sales slides right now.",
+    "options": [
+      "is showing",
+      "shows",
+      "showed",
+      "to show"
+    ],
+    "correct_answer": "is showing",
+    "acceptable_answers": [
+      "is showing"
+    ],
+    "distractors": [
+      "shows",
+      "showed",
+      "to show"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Слова Look и right now указывают на действие в момент речи — выбираем форму is showing.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a1_06",
+    "source": "content_v2:ex_v2_business_a1_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "remote_work",
+      "schedule"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 830,
+    "question": "Complete with an adverb of frequency (0%): I ___ miss a client meeting.",
+    "options": null,
+    "correct_answer": "never",
+    "acceptable_answers": [
+      "never"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Для значения «никогда» ставится наречие never перед глаголом без дополнительной частицы not.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a1_07",
+    "source": "content_v2:ex_v2_business_a1_07",
+    "exercise_type": "word_order",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "email",
+      "routine"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 740,
+    "question": "Arrange the words: checks / always / inbox / his / Tom / early",
+    "options": [
+      "checks",
+      "always",
+      "inbox",
+      "his",
+      "Tom",
+      "early"
+    ],
+    "correct_answer": "Tom always checks his inbox early",
+    "acceptable_answers": [
+      "Tom always checks his inbox early",
+      "Tom always checks his inbox early."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "Наречие частоты always ставится между подлежащим (Tom) и основным глаголом (checks).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a1_08",
+    "source": "content_v2:ex_v2_business_a1_08",
+    "exercise_type": "word_order",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "meetings",
+      "office"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 880,
+    "question": "Arrange the words: preparing / are / We / room / the / meeting",
+    "options": [
+      "preparing",
+      "are",
+      "We",
+      "room",
+      "the",
+      "meeting"
+    ],
+    "correct_answer": "We are preparing the meeting room",
+    "acceptable_answers": [
+      "We are preparing the meeting room",
+      "We are preparing the meeting room."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "В Present Continuous порядок прямой: подлежащее (We) + are + глагол с -ing (preparing) + дополнение.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a1_09",
+    "source": "content_v2:ex_v2_business_a1_09",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "office",
+      "equipment"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A1",
+    "difficulty_elo": 610,
+    "question": "Match the basic office items with their Russian translations.",
+    "options": null,
+    "correct_answer": "desk:письменный стол,laptop:ноутбук,printer:принтер,badge:пропуск",
+    "acceptable_answers": [
+      "desk:письменный стол,laptop:ноутбук,printer:принтер,badge:пропуск"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "desk",
+        "right": "письменный стол"
+      },
+      {
+        "left": "laptop",
+        "right": "ноутбук"
+      },
+      {
+        "left": "printer",
+        "right": "принтер"
+      },
+      {
+        "left": "badge",
+        "right": "пропуск"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Офисная лексика A1: desk — стол, laptop — ноутбук, printer — принтер, badge — пропуск.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a1_10",
+    "source": "content_v2:ex_v2_business_a1_10",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "people",
+      "office"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A1",
+    "difficulty_elo": 720,
+    "question": "Match the workplace roles with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "manager:руководитель,client:клиент,assistant:ассистент,team:команда",
+    "acceptable_answers": [
+      "manager:руководитель,client:клиент,assistant:ассистент,team:команда"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "manager",
+        "right": "руководитель"
+      },
+      {
+        "left": "client",
+        "right": "клиент"
+      },
+      {
+        "left": "assistant",
+        "right": "ассистент"
+      },
+      {
+        "left": "team",
+        "right": "команда"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Роли на работе: manager — руководитель, client — клиент, assistant — ассистент, team — команда.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a1_11",
+    "source": "content_v2:ex_v2_business_a1_11",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "communication",
+      "schedule"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A1",
+    "difficulty_elo": 850,
+    "question": "Match the everyday work words with their Russian meanings.",
+    "options": null,
+    "correct_answer": "salary:зарплата,schedule:расписание,message:сообщение,meeting:встреча",
+    "acceptable_answers": [
+      "salary:зарплата,schedule:расписание,message:сообщение,meeting:встреча"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "salary",
+        "right": "зарплата"
+      },
+      {
+        "left": "schedule",
+        "right": "расписание"
+      },
+      {
+        "left": "message",
+        "right": "сообщение"
+      },
+      {
+        "left": "meeting",
+        "right": "встреча"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Рабочие слова A1: salary — зарплата, schedule — расписание, message — сообщение, meeting — встреча.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a1_12",
+    "source": "content_v2:ex_v2_business_a1_12",
+    "exercise_type": "translation",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "office",
+      "routine"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 680,
+    "question": "Translate into English: Она работает в маленьком офисе в центре.",
+    "options": null,
+    "correct_answer": "She works in a small office downtown.",
+    "acceptable_answers": [
+      "She works in a small office downtown.",
+      "She works in a small office in the center.",
+      "She works in a small office in the city center."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "Постоянное место работы передаётся в Present Simple; с местоимением she к work добавляется -s.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a1_13",
+    "source": "content_v2:ex_v2_business_a1_13",
+    "exercise_type": "translation",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "routine",
+      "office"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 810,
+    "question": "Translate into English: Мы обычно обедаем в час дня.",
+    "options": null,
+    "correct_answer": "We usually have lunch at one o'clock.",
+    "acceptable_answers": [
+      "We usually have lunch at one o'clock.",
+      "We usually have lunch at 1 p.m.",
+      "We usually eat lunch at one o'clock."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие usually ставится перед глаголом have/eat, а точное время вводится предлогом at.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a1_14",
+    "source": "content_v2:ex_v2_business_a1_14",
+    "exercise_type": "translation",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "email",
+      "tasks"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 930,
+    "question": "Translate into English: Я сейчас пишу короткое письмо начальнику.",
+    "options": null,
+    "correct_answer": "I am writing a short email to my boss now.",
+    "acceptable_answers": [
+      "I am writing a short email to my boss now.",
+      "I'm writing a short email to my boss now.",
+      "I am writing a short email to my manager now."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Действие в момент речи («сейчас пишу») строится через am + глагол с -ing: I am writing.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a1_15",
+    "source": "content_v2:ex_v2_business_a1_15",
+    "exercise_type": "listening",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "schedule",
+      "meetings"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 670,
+    "question": "Type the office schedule update you hear.",
+    "options": null,
+    "correct_answer": "Our weekly call starts at ten on Tuesday",
+    "acceptable_answers": [
+      "Our weekly call starts at ten on Tuesday",
+      "Our weekly call starts at ten on Tuesday."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Our weekly call starts at ten on Tuesday",
+    "required_morpheme_suffix": "s",
+    "explanation": "Регулярное расписание передаётся в Present Simple (starts); с часами идёт at, а с днём недели — on.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a1_16",
+    "source": "content_v2:ex_v2_business_a1_16",
+    "exercise_type": "listening",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "remote_work",
+      "routine"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 840,
+    "question": "Type the workplace routine you hear.",
+    "options": null,
+    "correct_answer": "David sometimes works from home on Fridays",
+    "acceptable_answers": [
+      "David sometimes works from home on Fridays",
+      "David sometimes works from home on Fridays."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "David sometimes works from home on Fridays",
+    "required_morpheme_suffix": "s",
+    "explanation": "Наречие sometimes стоит перед глаголом works, а on Fridays означает регулярное действие по пятницам.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a1_17",
+    "source": "content_v2:ex_v2_business_a1_17",
+    "exercise_type": "listening",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "office",
+      "tasks"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 960,
+    "question": "Type the short office message you hear.",
+    "options": null,
+    "correct_answer": "Sara is printing the guest list for today",
+    "acceptable_answers": [
+      "Sara is printing the guest list for today",
+      "Sara is printing the guest list for today."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Sara is printing the guest list for today",
+    "required_morpheme_suffix": "ing",
+    "explanation": "Форма is printing описывает текущее действие, которое происходит прямо сейчас в офисе.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a1_18",
+    "source": "content_v2:ex_v2_business_a1_18",
+    "exercise_type": "speaking",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "email",
+      "routine"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 770,
+    "question": "Read aloud: I answer client emails every morning.",
+    "options": null,
+    "correct_answer": "I answer client emails every morning",
+    "acceptable_answers": [
+      "I answer client emails every morning",
+      "I answer client emails every morning."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "I answer client emails every morning",
+    "required_morpheme_suffix": null,
+    "explanation": "В Present Simple с местоимением I используется базовая форма глагола answer без окончания.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_a1_19",
+    "source": "content_v2:ex_v2_business_a1_19",
+    "exercise_type": "speaking",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "meetings",
+      "calls"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 950,
+    "question": "Read aloud: We are joining the video call right now.",
+    "options": null,
+    "correct_answer": "We are joining the video call right now",
+    "acceptable_answers": [
+      "We are joining the video call right now",
+      "We are joining the video call right now."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "We are joining the video call right now",
+    "required_morpheme_suffix": "ing",
+    "explanation": "Связка are joining с маркером right now описывает действие, которое идёт в данную секунду.",
+    "requires_passage": false,
+    "requires_media": false
   }
 ]

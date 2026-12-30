@@ -190,7 +190,596 @@
     "matching_pairs": null,
     "audio_text": null,
     "required_morpheme_suffix": null,
-    "explanation": null,
+    "explanation": "Во втором типе условия в главной части стоит would + глагол, а после if — Past Simple (had).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b2_01",
+    "source": "content_v2:ex_v2_business_b2_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "strategy",
+      "operations"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1520,
+    "question": "If we ___ automated invoicing, our finance staff would save ten hours weekly.",
+    "options": [
+      "adopted",
+      "will adopt",
+      "are adopting",
+      "to adopt"
+    ],
+    "correct_answer": "adopted",
+    "acceptable_answers": [
+      "adopted"
+    ],
+    "distractors": [
+      "will adopt",
+      "are adopting",
+      "to adopt"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Часть с would save задаёт гипотетическое условие в настоящем, поэтому после if нужен Past Simple (adopted).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b2_02",
+    "source": "content_v2:ex_v2_business_b2_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "compliance",
+      "finance"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1595,
+    "question": "Under the new policy, every expense claim must ___ by two directors.",
+    "options": [
+      "be approved",
+      "approved",
+      "be approving",
+      "to approve"
+    ],
+    "correct_answer": "be approved",
+    "acceptable_answers": [
+      "be approved"
+    ],
+    "distractors": [
+      "approved",
+      "be approving",
+      "to approve"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "После модального глагола must пассивный залог строится через be + третья форма глагола (be approved).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b2_03",
+    "source": "content_v2:ex_v2_business_b2_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "negotiation",
+      "contracts"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1670,
+    "question": "If I ___ in charge of vendor procurement, I would renegotiate that clause.",
+    "options": [
+      "were",
+      "will be",
+      "have been",
+      "am being"
+    ],
+    "correct_answer": "were",
+    "acceptable_answers": [
+      "were"
+    ],
+    "distractors": [
+      "will be",
+      "have been",
+      "am being"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В деловом стиле для гипотетического условия во втором типе с местоимением I используется форма were.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b2_04",
+    "source": "content_v2:ex_v2_business_b2_04",
+    "exercise_type": "fill_blank",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "supply_chain",
+      "logistics"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1550,
+    "question": "Right now, the regional warehouse ___ redesigned to handle cold storage.",
+    "options": [
+      "is being",
+      "will be",
+      "has been",
+      "would be"
+    ],
+    "correct_answer": "is being",
+    "acceptable_answers": [
+      "is being"
+    ],
+    "distractors": [
+      "will be",
+      "has been",
+      "would be"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Маркер Right now требует пассивного залога в Present Continuous: is being + третья форма (redesigned).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b2_05",
+    "source": "content_v2:ex_v2_business_b2_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "expansion",
+      "sales"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1630,
+    "question": "Our brand ___ faster in Asia if we partnered with a local distributor.",
+    "options": [
+      "would scale",
+      "will scale",
+      "scaled",
+      "is scaling"
+    ],
+    "correct_answer": "would scale",
+    "acceptable_answers": [
+      "would scale"
+    ],
+    "distractors": [
+      "will scale",
+      "scaled",
+      "is scaling"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Придаточное с if + Past Simple (partnered) требует в главной части would + инфинитив (would scale).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b2_06",
+    "source": "content_v2:ex_v2_business_b2_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "audit",
+      "reporting"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1720,
+    "question": "Complete with the past participle of 'issue': A revised forecast will be ___ before the board call.",
+    "options": null,
+    "correct_answer": "issued",
+    "acceptable_answers": [
+      "issued"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "В будущем пассиве (will be + третья форма) глагол issue принимает форму issued.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b2_07",
+    "source": "content_v2:ex_v2_business_b2_07",
+    "exercise_type": "word_order",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "governance",
+      "compliance"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1615,
+    "question": "Arrange the words: updated / been / compliance / has / handbook / Our",
+    "options": [
+      "updated",
+      "been",
+      "compliance",
+      "has",
+      "handbook",
+      "Our"
+    ],
+    "correct_answer": "Our compliance handbook has been updated",
+    "acceptable_answers": [
+      "Our compliance handbook has been updated",
+      "Our compliance handbook has been updated."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Пассив в Present Perfect строится так: объект (Our compliance handbook) + has been + третья форма.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b2_08",
+    "source": "content_v2:ex_v2_business_b2_08",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "finance",
+      "strategy"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B2",
+    "difficulty_elo": 1535,
+    "question": "Match the corporate finance terms with their Russian translations.",
+    "options": null,
+    "correct_answer": "margin:маржа,liability:обязательство,equity:собственный капитал,turnover:оборот",
+    "acceptable_answers": [
+      "margin:маржа,liability:обязательство,equity:собственный капитал,turnover:оборот"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "margin",
+        "right": "маржа"
+      },
+      {
+        "left": "liability",
+        "right": "обязательство"
+      },
+      {
+        "left": "equity",
+        "right": "собственный капитал"
+      },
+      {
+        "left": "turnover",
+        "right": "оборот"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Финансовые термины B2: margin — маржа, liability — обязательство, equity — капитал, turnover — оборот.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b2_09",
+    "source": "content_v2:ex_v2_business_b2_09",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "operations",
+      "supply_chain"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B2",
+    "difficulty_elo": 1700,
+    "question": "Match the operations terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "bottleneck:узкое место,outsource:передать на аутсорсинг,benchmark:ориентир качества,stakeholder:заинтересованная сторона",
+    "acceptable_answers": [
+      "bottleneck:узкое место,outsource:передать на аутсорсинг,benchmark:ориентир качества,stakeholder:заинтересованная сторона"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "bottleneck",
+        "right": "узкое место"
+      },
+      {
+        "left": "outsource",
+        "right": "передать на аутсорсинг"
+      },
+      {
+        "left": "benchmark",
+        "right": "ориентир качества"
+      },
+      {
+        "left": "stakeholder",
+        "right": "заинтересованная сторона"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Операции B2: bottleneck — узкое место, outsource — аутсорсинг, benchmark — эталон, stakeholder — стейкхолдер.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b2_10",
+    "source": "content_v2:ex_v2_business_b2_10",
+    "exercise_type": "translation",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "pricing",
+      "sales"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1580,
+    "question": "Translate into English: Если бы мы предложили годовую подписку, отток клиентов снизился бы.",
+    "options": null,
+    "correct_answer": "If we offered an annual subscription, customer churn would decrease.",
+    "acceptable_answers": [
+      "If we offered an annual subscription, customer churn would decrease.",
+      "If we offered an annual plan, client churn would drop.",
+      "If we offered a yearly subscription, customer churn would decline."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Гипотетический сценарий передаётся вторым типом условия: If + Past Simple (offered), далее would + глагол.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b2_11",
+    "source": "content_v2:ex_v2_business_b2_11",
+    "exercise_type": "translation",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "hiring",
+      "hr"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1755,
+    "question": "Translate into English: Заявки кандидатов сейчас рассматриваются руководителем отдела.",
+    "options": null,
+    "correct_answer": "Candidate applications are currently being reviewed by the department head.",
+    "acceptable_answers": [
+      "Candidate applications are currently being reviewed by the department head.",
+      "The candidate applications are being reviewed by the head of department.",
+      "Applicants' submissions are currently being reviewed by the department manager."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Текущий пассивный процесс («сейчас рассматриваются») переводится через are being + третья форма (reviewed).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b2_12",
+    "source": "content_v2:ex_v2_business_b2_12",
+    "exercise_type": "listening",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "strategy",
+      "logistics"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1645,
+    "question": "Type the consultant recommendation you hear.",
+    "options": null,
+    "correct_answer": "We could cut turnaround times in half if logistics were centralized",
+    "acceptable_answers": [
+      "We could cut turnaround times in half if logistics were centralized",
+      "We could cut turnaround times in half if logistics were centralized."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "We could cut turnaround times in half if logistics were centralized",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Во втором типе условия вместо would можно использовать could для выражения потенциальной возможности.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b2_13",
+    "source": "content_v2:ex_v2_business_b2_13",
+    "exercise_type": "listening",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "security",
+      "compliance"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1775,
+    "question": "Type the security briefing excerpt you hear.",
+    "options": null,
+    "correct_answer": "Access credentials are rotated automatically every ninety days",
+    "acceptable_answers": [
+      "Access credentials are rotated automatically every ninety days",
+      "Access credentials are rotated automatically every ninety days.",
+      "Access credentials are rotated automatically every 90 days"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Access credentials are rotated automatically every ninety days",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Регулярный регламентный процесс без указания исполнителя выражен пассивом Present Simple (are rotated).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b2_14",
+    "source": "content_v2:ex_v2_business_b2_14",
+    "exercise_type": "speaking",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "product",
+      "risk"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1560,
+    "question": "Read aloud: If the pilot failed, we would pause the regional rollout.",
+    "options": null,
+    "correct_answer": "If the pilot failed, we would pause the regional rollout",
+    "acceptable_answers": [
+      "If the pilot failed, we would pause the regional rollout",
+      "If the pilot failed, we would pause the regional rollout."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If the pilot failed, we would pause the regional rollout",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Второе условие (failed ... would pause) описывает гипотетический риск и ответный план действий.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b2_15",
+    "source": "content_v2:ex_v2_business_b2_15",
+    "exercise_type": "speaking",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "investors",
+      "reporting"
+    ],
+    "knowledge_node_codes": [
+      "passive_voice"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1690,
+    "question": "Read aloud: The quarterly earnings deck will be distributed ahead of the call.",
+    "options": null,
+    "correct_answer": "The quarterly earnings deck will be distributed ahead of the call",
+    "acceptable_answers": [
+      "The quarterly earnings deck will be distributed ahead of the call",
+      "The quarterly earnings deck will be distributed ahead of the call."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The quarterly earnings deck will be distributed ahead of the call",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Пассив в будущем времени (will be distributed) фокусирует внимание на документе, а не на отправителе.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b2_16",
+    "source": "content_v2:ex_v2_business_b2_16",
+    "exercise_type": "speaking",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "negotiation",
+      "partnerships"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_second"
+    ],
+    "cefr_level": "B2",
+    "difficulty_elo": 1745,
+    "question": "Read aloud: We would sign a multi-year lease if the landlord covered renovations.",
+    "options": null,
+    "correct_answer": "We would sign a multi-year lease if the landlord covered renovations",
+    "acceptable_answers": [
+      "We would sign a multi-year lease if the landlord covered renovations",
+      "We would sign a multi-year lease if the landlord covered renovations."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "We would sign a multi-year lease if the landlord covered renovations",
+    "required_morpheme_suffix": "ed",
+    "explanation": "В переговорах конструкция would sign ... if + Past Simple (covered) вежливо формулирует встречное условие.",
     "requires_passage": false,
     "requires_media": false
   }

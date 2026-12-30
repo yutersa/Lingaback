@@ -114,5 +114,689 @@
     "explanation": "Точные прилагательные для описания мест: remote — труднодоступный/отдалённый, scenic — живописный, bustling — шумный и оживлённый.",
     "requires_passage": false,
     "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_c1_01",
+    "source": "content_v2:ex_v2_travel_c1_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "visa",
+      "planning"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1820,
+    "question": "If we had renewed our visas in March, we ___ boarding the train to Kyoto today.",
+    "options": [
+      "would be",
+      "would have been",
+      "will be",
+      "were"
+    ],
+    "correct_answer": "would be",
+    "acceptable_answers": [
+      "would be"
+    ],
+    "distractors": [
+      "would have been",
+      "will be",
+      "were"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Смешанное условие связывает прошлое действие (had renewed) с настоящим результатом (today) через would be.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_c1_02",
+    "source": "content_v2:ex_v2_travel_c1_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "expedition",
+      "mountains"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1860,
+    "question": "___ the ridge before dawn, the trekkers caught the first light over the glacier.",
+    "options": [
+      "Having reached",
+      "Reached",
+      "To reach",
+      "Having been reached"
+    ],
+    "correct_answer": "Having reached",
+    "acceptable_answers": [
+      "Having reached"
+    ],
+    "distractors": [
+      "Reached",
+      "To reach",
+      "Having been reached"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Перфектный причастный оборот Having reached показывает, что подъём завершился раньше главного действия.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_c1_03",
+    "source": "content_v2:ex_v2_travel_c1_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "maritime",
+      "logistics"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1940,
+    "question": "If the ferry operator were more reliable, we ___ missed our coastal connection yesterday.",
+    "options": [
+      "would not have",
+      "will not have",
+      "did not",
+      "would not"
+    ],
+    "correct_answer": "would not have",
+    "acceptable_answers": [
+      "would not have"
+    ],
+    "distractors": [
+      "will not have",
+      "did not",
+      "would not"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Постоянное свойство (were) влияет на прошлый исход (yesterday): в главной части нужно would not have + V3.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_c1_04",
+    "source": "content_v2:ex_v2_travel_c1_04",
+    "exercise_type": "fill_blank",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "rail",
+      "itinerary"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1890,
+    "question": "Had they booked the night cabin earlier, they ___ resting in Vienna right now.",
+    "options": [
+      "would be",
+      "would have been",
+      "will be",
+      "had been"
+    ],
+    "correct_answer": "would be",
+    "acceptable_answers": [
+      "would be"
+    ],
+    "distractors": [
+      "would have been",
+      "will be",
+      "had been"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Бессоюзное условие в прошлом (Had they booked) сочетается с настоящим моментом (right now) через would be.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_c1_05",
+    "source": "content_v2:ex_v2_travel_c1_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "aviation",
+      "delays"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1960,
+    "question": "___ by dense coastal fog, the regional charter remained grounded until midday.",
+    "options": [
+      "Delayed",
+      "Delaying",
+      "Having delayed",
+      "To delay"
+    ],
+    "correct_answer": "Delayed",
+    "acceptable_answers": [
+      "Delayed"
+    ],
+    "distractors": [
+      "Delaying",
+      "Having delayed",
+      "To delay"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Страдательное причастие Delayed заменяет придаточное причины: рейс был задержан туманом.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_c1_06",
+    "source": "content_v2:ex_v2_travel_c1_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "border",
+      "customs"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2020,
+    "question": "___ (check) every transit stamp, the officer handed the passport back without a word.",
+    "options": null,
+    "correct_answer": "Having checked",
+    "acceptable_answers": [
+      "Having checked",
+      "Checking"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Причастный оборот Having checked кратко передаёт действие, завершившееся непосредственно перед следующим.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_c1_07",
+    "source": "content_v2:ex_v2_travel_c1_07",
+    "exercise_type": "word_order",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "aviation",
+      "luggage"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1850,
+    "question": "Arrange the words: flown / Our / here / would / if / luggage / direct / had / be / we",
+    "options": [
+      "flown",
+      "Our",
+      "here",
+      "would",
+      "if",
+      "luggage",
+      "direct",
+      "had",
+      "be",
+      "we"
+    ],
+    "correct_answer": "Our luggage would be here if we had flown direct",
+    "acceptable_answers": [
+      "Our luggage would be here if we had flown direct",
+      "Our luggage would be here if we had flown direct."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Смешанное условие: текущий результат (would be here) зависит от нереализованного действия в прошлом (had flown).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_c1_08",
+    "source": "content_v2:ex_v2_travel_c1_08",
+    "exercise_type": "word_order",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "hiking",
+      "expedition"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1920,
+    "question": "Arrange the words: followed / alpine / We / carrying / ridge / packs / the / light",
+    "options": [
+      "followed",
+      "alpine",
+      "We",
+      "carrying",
+      "ridge",
+      "packs",
+      "the",
+      "light"
+    ],
+    "correct_answer": "We followed the ridge carrying light alpine packs",
+    "acceptable_answers": [
+      "We followed the ridge carrying light alpine packs",
+      "We followed the ridge carrying light alpine packs.",
+      "We followed the ridge, carrying light alpine packs."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Причастный оборот carrying light alpine packs лаконично описывает сопутствующее обстоятельство движения.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_c1_09",
+    "source": "content_v2:ex_v2_travel_c1_09",
+    "exercise_type": "word_order",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "maritime",
+      "permits"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2040,
+    "question": "Arrange the words: permits / Travelers / first / holding / ferries / board / valid / coastal",
+    "options": [
+      "permits",
+      "Travelers",
+      "first",
+      "holding",
+      "ferries",
+      "board",
+      "valid",
+      "coastal"
+    ],
+    "correct_answer": "Travelers holding valid permits board coastal ferries first",
+    "acceptable_answers": [
+      "Travelers holding valid permits board coastal ferries first",
+      "Travelers holding valid permits board coastal ferries first."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Причастный оборот holding valid permits заменяет определительное придаточное who hold и не требует запятой.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_c1_10",
+    "source": "content_v2:ex_v2_travel_c1_10",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "maritime",
+      "logistics"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C1",
+    "difficulty_elo": 1880,
+    "question": "Match the maritime and rail logistics terms with their Russian meanings.",
+    "options": null,
+    "correct_answer": "berth:причал или спальное место,embarkation:посадка на судно,freight:грузоперевозки,disembark:сходить на берег",
+    "acceptable_answers": [
+      "berth:причал или спальное место,embarkation:посадка на судно,freight:грузоперевозки,disembark:сходить на берег"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "berth",
+        "right": "причал или спальное место"
+      },
+      {
+        "left": "embarkation",
+        "right": "посадка на судно"
+      },
+      {
+        "left": "freight",
+        "right": "грузоперевозки"
+      },
+      {
+        "left": "disembark",
+        "right": "сходить на берег"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Морская и транспортная лексика: berth — причал или полка, embarkation — посадка, disembark — высадка.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_c1_11",
+    "source": "content_v2:ex_v2_travel_c1_11",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel",
+      "culture"
+    ],
+    "subtopics": [
+      "conservation",
+      "tourism"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "C1",
+    "difficulty_elo": 2010,
+    "question": "Match the sustainable tourism concepts with their Russian meanings.",
+    "options": null,
+    "correct_answer": "overtourism:чрезмерный туризм,carrying capacity:предельная нагрузка,heritage site:объект наследия,repatriation:возвращение на родину",
+    "acceptable_answers": [
+      "overtourism:чрезмерный туризм,carrying capacity:предельная нагрузка,heritage site:объект наследия,repatriation:возвращение на родину"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "overtourism",
+        "right": "чрезмерный туризм"
+      },
+      {
+        "left": "carrying capacity",
+        "right": "предельная нагрузка"
+      },
+      {
+        "left": "heritage site",
+        "right": "объект наследия"
+      },
+      {
+        "left": "repatriation",
+        "right": "возвращение на родину"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Понятия устойчивого туризма: overtourism — переизбыток туристов, carrying capacity — допустимая нагрузка.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_c1_12",
+    "source": "content_v2:ex_v2_travel_c1_12",
+    "exercise_type": "translation",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "booking",
+      "accommodation"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1910,
+    "question": "Translate into English: Если бы мы не упустили ранний тариф, мы бы сейчас жили у моря.",
+    "options": null,
+    "correct_answer": "If we had not missed the early fare, we would be staying by the sea now.",
+    "acceptable_answers": [
+      "If we had not missed the early fare, we would be staying by the sea now.",
+      "If we hadn't missed the early fare, we would be staying by the sea now.",
+      "Had we not missed the early rate, we would be staying by the sea now."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Прошлое условие (had not missed) соединяется с настоящей ситуацией (would be staying ... now).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_c1_13",
+    "source": "content_v2:ex_v2_travel_c1_13",
+    "exercise_type": "translation",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "weather",
+      "hiking"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2050,
+    "question": "Translate into English: Предупреждённые о тумане, туристы сменили маршрут до заката.",
+    "options": null,
+    "correct_answer": "Warned about the fog, the hikers changed their route before sunset.",
+    "acceptable_answers": [
+      "Warned about the fog, the hikers changed their route before sunset.",
+      "Having been warned about the fog, the hikers changed their route before sunset.",
+      "Warned of the fog, the tourists changed their route before sunset."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Пассивный причастный оборот Warned about the fog кратко передаёт причину, относясь к подлежащему hikers.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_c1_14",
+    "source": "content_v2:ex_v2_travel_c1_14",
+    "exercise_type": "listening",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "aviation",
+      "connections"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1840,
+    "question": "Type the travel briefing sentence you hear.",
+    "options": null,
+    "correct_answer": "If the airline had rerouted us sooner we would be in Lisbon now",
+    "acceptable_answers": [
+      "If the airline had rerouted us sooner we would be in Lisbon now",
+      "If the airline had rerouted us sooner, we would be in Lisbon now.",
+      "If the airline had rerouted us sooner, we would be in Lisbon now"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If the airline had rerouted us sooner we would be in Lisbon now",
+    "required_morpheme_suffix": null,
+    "explanation": "Смешанное условие: упущенное действие в прошлом (had rerouted) определяет положение сейчас (would be).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_c1_15",
+    "source": "content_v2:ex_v2_travel_c1_15",
+    "exercise_type": "listening",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "rail",
+      "scenery"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1970,
+    "question": "Type the audio guide line you hear on the scenic train.",
+    "options": null,
+    "correct_answer": "Winding along the steep fjord the railway links twelve remote villages",
+    "acceptable_answers": [
+      "Winding along the steep fjord the railway links twelve remote villages",
+      "Winding along the steep fjord, the railway links twelve remote villages.",
+      "Winding along the steep fjord, the railway links 12 remote villages."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Winding along the steep fjord the railway links twelve remote villages",
+    "required_morpheme_suffix": null,
+    "explanation": "Активный причастный оборот Winding along описывает сопутствующую характеристику подлежащего railway.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_c1_16",
+    "source": "content_v2:ex_v2_travel_c1_16",
+    "exercise_type": "listening",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel",
+      "culture"
+    ],
+    "subtopics": [
+      "etiquette",
+      "culture"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2070,
+    "question": "Type the commentator's remark you hear about local etiquette.",
+    "options": null,
+    "correct_answer": "If he spoke basic Japanese he would have avoided that hotel mix-up",
+    "acceptable_answers": [
+      "If he spoke basic Japanese he would have avoided that hotel mix-up",
+      "If he spoke basic Japanese, he would have avoided that hotel mix-up.",
+      "If he spoke basic Japanese, he would have avoided that hotel mixup."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If he spoke basic Japanese he would have avoided that hotel mix-up",
+    "required_morpheme_suffix": null,
+    "explanation": "Постоянное условие настоящего (If he spoke) объясняет несостоявшийся результат в прошлом (would have avoided).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_c1_17",
+    "source": "content_v2:ex_v2_travel_c1_17",
+    "exercise_type": "speaking",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "visa",
+      "policy"
+    ],
+    "knowledge_node_codes": [
+      "mixed_conditionals"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 1990,
+    "question": "Read aloud: Had we applied for reciprocity clearance earlier, we would be crossing today.",
+    "options": null,
+    "correct_answer": "Had we applied for reciprocity clearance earlier, we would be crossing today",
+    "acceptable_answers": [
+      "Had we applied for reciprocity clearance earlier, we would be crossing today",
+      "Had we applied for reciprocity clearance earlier, we would be crossing today.",
+      "Had we applied for reciprocity clearance earlier we would be crossing today"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Had we applied for reciprocity clearance earlier, we would be crossing today",
+    "required_morpheme_suffix": null,
+    "explanation": "Инвертированное условие Had we applied соединяется с результатом в настоящем (would be crossing today).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_c1_18",
+    "source": "content_v2:ex_v2_travel_c1_18",
+    "exercise_type": "speaking",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel",
+      "science"
+    ],
+    "subtopics": [
+      "expedition",
+      "maritime"
+    ],
+    "knowledge_node_codes": [
+      "participle_clauses"
+    ],
+    "cefr_level": "C1",
+    "difficulty_elo": 2080,
+    "question": "Read aloud: Stranded by shifting pack ice, the research vessel awaited an escort.",
+    "options": null,
+    "correct_answer": "Stranded by shifting pack ice, the research vessel awaited an escort",
+    "acceptable_answers": [
+      "Stranded by shifting pack ice, the research vessel awaited an escort",
+      "Stranded by shifting pack ice, the research vessel awaited an escort.",
+      "Stranded by shifting pack ice the research vessel awaited an escort"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "Stranded by shifting pack ice, the research vessel awaited an escort",
+    "required_morpheme_suffix": null,
+    "explanation": "Начальное причастие Stranded вводит обстоятельство состояния, относящееся к подлежащему research vessel.",
+    "requires_passage": false,
+    "requires_media": false
   }
 ]

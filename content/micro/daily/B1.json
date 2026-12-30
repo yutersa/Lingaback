@@ -113,5 +113,677 @@
     "explanation": "В придаточном условия с if будущее время will не ставится: для реальной ситуации используется Present Simple (finishes).",
     "requires_passage": false,
     "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b1_01",
+    "source": "content_v2:ex_v2_daily_b1_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "housing",
+      "neighborhood"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1260,
+    "question": "I ___ in this quiet neighborhood since I started university.",
+    "options": [
+      "have lived",
+      "was living",
+      "lived",
+      "will stay"
+    ],
+    "correct_answer": "have lived",
+    "acceptable_answers": [
+      "have lived"
+    ],
+    "distractors": [
+      "was living",
+      "lived",
+      "will stay"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Союз since показывает точку старта в прошлом и связь с настоящим — требуется Present Perfect (have lived).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b1_02",
+    "source": "content_v2:ex_v2_daily_b1_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "neighbors",
+      "delivery"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1350,
+    "question": "By the time we got home, the neighbor ___ our parcel inside.",
+    "options": [
+      "had brought",
+      "was taking",
+      "brings",
+      "to leave"
+    ],
+    "correct_answer": "had brought",
+    "acceptable_answers": [
+      "had brought"
+    ],
+    "distractors": [
+      "was taking",
+      "brings",
+      "to leave"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Оборот By the time + Past Simple (got) указывает на действие, завершившееся раньше: нужен Past Perfect (had brought).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b1_03",
+    "source": "content_v2:ex_v2_daily_b1_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "kitchen",
+      "food"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1410,
+    "question": "If you leave the milk out overnight, it ___ sour by morning.",
+    "options": [
+      "will turn",
+      "turned",
+      "is going",
+      "would taste"
+    ],
+    "correct_answer": "will turn",
+    "acceptable_answers": [
+      "will turn"
+    ],
+    "distractors": [
+      "turned",
+      "is going",
+      "would taste"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В главной части реального условного предложения первого типа используется will + начальная форма глагола.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b1_04",
+    "source": "content_v2:ex_v2_daily_b1_04",
+    "exercise_type": "fill_blank",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "cooking",
+      "hobbies"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1280,
+    "question": "Have you ever ___ your own sourdough bread at home?",
+    "options": [
+      "baked",
+      "cooking",
+      "roasts",
+      "to fry"
+    ],
+    "correct_answer": "baked",
+    "acceptable_answers": [
+      "baked"
+    ],
+    "distractors": [
+      "cooking",
+      "roasts",
+      "to fry"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "В вопросе о жизненном опыте Have you ever требуется третья форма глагола — baked.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b1_05",
+    "source": "content_v2:ex_v2_daily_b1_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "shopping",
+      "money"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1440,
+    "question": "She realized at the checkout that she had ___ her wallet at home.",
+    "options": [
+      "forgotten",
+      "leaving",
+      "loses",
+      "to carry"
+    ],
+    "correct_answer": "forgotten",
+    "acceptable_answers": [
+      "forgotten"
+    ],
+    "distractors": [
+      "leaving",
+      "loses",
+      "to carry"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "После had в Past Perfect нужна третья форма неправильного глагола forget — forgotten.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b1_06",
+    "source": "content_v2:ex_v2_daily_b1_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "sleep",
+      "morning_routine"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1475,
+    "question": "Unless you ___ (set) an alarm tonight, you will oversleep tomorrow.",
+    "options": null,
+    "correct_answer": "set",
+    "acceptable_answers": [
+      "set"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Союз unless («если не») вводит условие в Present Simple без отрицания: unless you set.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b1_07",
+    "source": "content_v2:ex_v2_daily_b1_07",
+    "exercise_type": "word_order",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "health",
+      "habits"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1315,
+    "question": "Arrange the words: three / has / this / He / week / times / cycled",
+    "options": [
+      "three",
+      "has",
+      "this",
+      "He",
+      "week",
+      "times",
+      "cycled"
+    ],
+    "correct_answer": "He has cycled three times this week",
+    "acceptable_answers": [
+      "He has cycled three times this week",
+      "He has cycled three times this week."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Незавершённый период this week требует Present Perfect (has cycled); частота идёт перед периодом времени.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b1_08",
+    "source": "content_v2:ex_v2_daily_b1_08",
+    "exercise_type": "word_order",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "family",
+      "meals"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1455,
+    "question": "Arrange the words: already / guests / had / We / cooked / before / arrived / the",
+    "options": [
+      "already",
+      "guests",
+      "had",
+      "We",
+      "cooked",
+      "before",
+      "arrived",
+      "the"
+    ],
+    "correct_answer": "We had already cooked before the guests arrived",
+    "acceptable_answers": [
+      "We had already cooked before the guests arrived",
+      "We had already cooked before the guests arrived."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Наречие already ставится между had и третьей формой глагола (had already cooked) для предшествующего события.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b1_09",
+    "source": "content_v2:ex_v2_daily_b1_09",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "health",
+      "fitness"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B1",
+    "difficulty_elo": 1270,
+    "question": "Match the health and fitness words with their Russian meanings.",
+    "options": null,
+    "correct_answer": "workout:тренировка,nutrition:питание,posture:осанка,stretching:растяжка",
+    "acceptable_answers": [
+      "workout:тренировка,nutrition:питание,posture:осанка,stretching:растяжка"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "workout",
+        "right": "тренировка"
+      },
+      {
+        "left": "nutrition",
+        "right": "питание"
+      },
+      {
+        "left": "posture",
+        "right": "осанка"
+      },
+      {
+        "left": "stretching",
+        "right": "растяжка"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Слова про здоровье: workout — тренировка, nutrition — питание, posture — осанка, stretching — растяжка.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b1_10",
+    "source": "content_v2:ex_v2_daily_b1_10",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "money",
+      "budgeting"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B1",
+    "difficulty_elo": 1340,
+    "question": "Match the personal finance terms with their Russian translations.",
+    "options": null,
+    "correct_answer": "savings:сбережения,expense:расход,subscription:подписка,refund:возврат средств",
+    "acceptable_answers": [
+      "savings:сбережения,expense:расход,subscription:подписка,refund:возврат средств"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "savings",
+        "right": "сбережения"
+      },
+      {
+        "left": "expense",
+        "right": "расход"
+      },
+      {
+        "left": "subscription",
+        "right": "подписка"
+      },
+      {
+        "left": "refund",
+        "right": "возврат средств"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Личные финансы: savings — сбережения, expense — расход, subscription — подписка, refund — возврат денег.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b1_11",
+    "source": "content_v2:ex_v2_daily_b1_11",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "neighborhood",
+      "services"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B1",
+    "difficulty_elo": 1425,
+    "question": "Match the neighborhood services with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "dry cleaner:химчистка,pharmacy:аптека,hardware store:хозяйственный магазин",
+    "acceptable_answers": [
+      "dry cleaner:химчистка,pharmacy:аптека,hardware store:хозяйственный магазин"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "dry cleaner",
+        "right": "химчистка"
+      },
+      {
+        "left": "pharmacy",
+        "right": "аптека"
+      },
+      {
+        "left": "hardware store",
+        "right": "хозяйственный магазин"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Городские сервисы: dry cleaner — химчистка, pharmacy — аптека, hardware store — хозяйственный магазин.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b1_12",
+    "source": "content_v2:ex_v2_daily_b1_12",
+    "exercise_type": "translation",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "chores",
+      "home"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1295,
+    "question": "Translate into English: Я только что оплатил счета за квартиру.",
+    "options": null,
+    "correct_answer": "I have just paid the apartment bills.",
+    "acceptable_answers": [
+      "I have just paid the apartment bills.",
+      "I've just paid the flat bills.",
+      "I've just paid the apartment bills."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие just («только что») в британском и нейтральном английском сочетается с Present Perfect: have just paid.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b1_13",
+    "source": "content_v2:ex_v2_daily_b1_13",
+    "exercise_type": "translation",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "planning",
+      "weekend"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1370,
+    "question": "Translate into English: Если ты позвонишь в клинику утром, врач примет тебя сегодня.",
+    "options": null,
+    "correct_answer": "If you call the clinic in the morning, the doctor will see you today.",
+    "acceptable_answers": [
+      "If you call the clinic in the morning, the doctor will see you today.",
+      "If you phone the clinic in the morning, the doctor will see you today."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В реальном условии будущего после if ставится Present Simple (call), а результат передаётся через will see.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b1_14",
+    "source": "content_v2:ex_v2_daily_b1_14",
+    "exercise_type": "translation",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "shopping",
+      "food"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1485,
+    "question": "Translate into English: Когда мы пришли в пекарню, они уже продали весь хлеб.",
+    "options": null,
+    "correct_answer": "When we arrived at the bakery, they had already sold all the bread.",
+    "acceptable_answers": [
+      "When we arrived at the bakery, they had already sold all the bread.",
+      "When we got to the bakery, they had already sold all the bread."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Продажа произошла до прихода в пекарню, поэтому для более раннего действия нужен Past Perfect (had already sold).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b1_15",
+    "source": "content_v2:ex_v2_daily_b1_15",
+    "exercise_type": "listening",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "home",
+      "repairs"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1330,
+    "question": "Type the update you hear from a roommate about the apartment.",
+    "options": null,
+    "correct_answer": "The plumber has finally repaired the leaking kitchen tap",
+    "acceptable_answers": [
+      "The plumber has finally repaired the leaking kitchen tap",
+      "The plumber has finally repaired the leaking kitchen tap."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The plumber has finally repaired the leaking kitchen tap",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Present Perfect (has finally repaired) подчёркивает важный результат сейчас: кран больше не течёт.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b1_16",
+    "source": "content_v2:ex_v2_daily_b1_16",
+    "exercise_type": "listening",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "planning",
+      "shopping"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1465,
+    "question": "Type the reminder you hear about a weekend picnic.",
+    "options": null,
+    "correct_answer": "If the forecast stays sunny we will pack lunch for the park",
+    "acceptable_answers": [
+      "If the forecast stays sunny we will pack lunch for the park",
+      "If the forecast stays sunny, we will pack lunch for the park."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If the forecast stays sunny we will pack lunch for the park",
+    "required_morpheme_suffix": null,
+    "explanation": "После if используется Present Simple (stays), а в главной части плана — will pack.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b1_17",
+    "source": "content_v2:ex_v2_daily_b1_17",
+    "exercise_type": "speaking",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "habits",
+      "health"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1360,
+    "question": "Read aloud: I have not drunk any sugary soda since January.",
+    "options": null,
+    "correct_answer": "I have not drunk any sugary soda since January",
+    "acceptable_answers": [
+      "I have not drunk any sugary soda since January",
+      "I have not drunk any sugary soda since January.",
+      "I haven't drunk any sugary soda since January."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "I have not drunk any sugary soda since January",
+    "required_morpheme_suffix": null,
+    "explanation": "Для отрицательного опыта с since используется Present Perfect с третьей формой глагола drink — drunk.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_b1_18",
+    "source": "content_v2:ex_v2_daily_b1_18",
+    "exercise_type": "speaking",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "evening_routine",
+      "family"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1490,
+    "question": "Read aloud: She had tidied the whole apartment before her parents called.",
+    "options": null,
+    "correct_answer": "She had tidied the whole apartment before her parents called",
+    "acceptable_answers": [
+      "She had tidied the whole apartment before her parents called",
+      "She had tidied the whole apartment before her parents called."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "She had tidied the whole apartment before her parents called",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Уборка завершилась до звонка родителей, поэтому используется Past Perfect (had tidied) перед Past Simple (called).",
+    "requires_passage": false,
+    "requires_media": false
   }
 ]

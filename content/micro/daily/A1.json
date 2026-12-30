@@ -152,7 +152,7 @@
     ],
     "audio_text": null,
     "required_morpheme_suffix": null,
-    "explanation": null,
+    "explanation": "Утренняя лексика: wake up — просыпаться, breakfast — завтрак, commute — дорога на работу.",
     "requires_passage": false,
     "requires_media": false
   },
@@ -191,7 +191,7 @@
     "matching_pairs": null,
     "audio_text": null,
     "required_morpheme_suffix": "s",
-    "explanation": null,
+    "explanation": "С местоимением she в Present Simple к глаголу добавляется окончание -s: drinks.",
     "requires_passage": false,
     "requires_media": false
   },
@@ -224,7 +224,7 @@
     "matching_pairs": null,
     "audio_text": "Two fresh croissants please",
     "required_morpheme_suffix": null,
-    "explanation": null,
+    "explanation": "Вежливый заказ в пекарне: числительное + прилагательное + существительное во множественном числе и please.",
     "requires_passage": false,
     "requires_media": false
   },
@@ -256,7 +256,527 @@
     "matching_pairs": null,
     "audio_text": "I usually walk to the library after lunch",
     "required_morpheme_suffix": null,
-    "explanation": null,
+    "explanation": "Наречие usually ставится перед смысловым глаголом walk для описания обычного распорядка дня.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a1_01",
+    "source": "content_v2:ex_v2_daily_a1_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "commute",
+      "routine"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency",
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 620,
+    "question": "She ___ takes the subway to work because it is fast.",
+    "options": [
+      "usually",
+      "yesterday",
+      "tomorrow",
+      "quickly"
+    ],
+    "correct_answer": "usually",
+    "acceptable_answers": [
+      "usually"
+    ],
+    "distractors": [
+      "yesterday",
+      "tomorrow",
+      "quickly"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие частоты usually («обычно») ставится перед смысловым глаголом и сочетается с Present Simple.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a1_02",
+    "source": "content_v2:ex_v2_daily_a1_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "kitchen",
+      "home"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 730,
+    "question": "Listen! The kettle ___ in the kitchen right now.",
+    "options": [
+      "is boiling",
+      "boils",
+      "was hot",
+      "will burn"
+    ],
+    "correct_answer": "is boiling",
+    "acceptable_answers": [
+      "is boiling"
+    ],
+    "distractors": [
+      "boils",
+      "was hot",
+      "will burn"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Слова Listen! и right now указывают на процесс в момент речи — нужен Present Continuous (is boiling).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a1_03",
+    "source": "content_v2:ex_v2_daily_a1_03",
+    "exercise_type": "fill_blank",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "chores",
+      "evening_routine"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 680,
+    "question": "My brother ___ the dishes after dinner every evening.",
+    "options": [
+      "washes",
+      "cleaned",
+      "eating",
+      "to dry"
+    ],
+    "correct_answer": "washes",
+    "acceptable_answers": [
+      "washes"
+    ],
+    "distractors": [
+      "cleaned",
+      "eating",
+      "to dry"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "es",
+    "explanation": "После шипящего -sh в третьем лице единственного числа Present Simple добавляется -es: washes.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a1_04",
+    "source": "content_v2:ex_v2_daily_a1_04",
+    "exercise_type": "fill_blank",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "family",
+      "home"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 810,
+    "question": "Be quiet, please — the baby ___ in the bedroom.",
+    "options": [
+      "is sleeping",
+      "sleeps",
+      "woke up",
+      "to rest"
+    ],
+    "correct_answer": "is sleeping",
+    "acceptable_answers": [
+      "is sleeping"
+    ],
+    "distractors": [
+      "sleeps",
+      "woke up",
+      "to rest"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Просьба Be quiet относится к текущему моменту, поэтому используется Present Continuous: is sleeping.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a1_05",
+    "source": "content_v2:ex_v2_daily_a1_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "meals",
+      "weather"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 750,
+    "question": "We ___ eat warm soup on cold winter evenings. (всегда)",
+    "options": null,
+    "correct_answer": "always",
+    "acceptable_answers": [
+      "always"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Наречие always («всегда») ставится между подлежащим we и смысловым глаголом eat.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a1_06",
+    "source": "content_v2:ex_v2_daily_a1_06",
+    "exercise_type": "word_order",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "pets",
+      "morning_routine"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 650,
+    "question": "Arrange the words: walks / park / the / He / dog / his / in",
+    "options": [
+      "walks",
+      "park",
+      "the",
+      "He",
+      "dog",
+      "his",
+      "in"
+    ],
+    "correct_answer": "He walks his dog in the park",
+    "acceptable_answers": [
+      "He walks his dog in the park",
+      "He walks his dog in the park."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "Прямой порядок слов в английском: подлежащее (He) + глагол (walks) + дополнение (his dog) + место (in the park).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a1_07",
+    "source": "content_v2:ex_v2_daily_a1_07",
+    "exercise_type": "word_order",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "meals",
+      "routine"
+    ],
+    "knowledge_node_codes": [
+      "adverbs_of_frequency"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 770,
+    "question": "Arrange the words: late / is / never / Anna / for / dinner",
+    "options": [
+      "late",
+      "is",
+      "never",
+      "Anna",
+      "for",
+      "dinner"
+    ],
+    "correct_answer": "Anna is never late for dinner",
+    "acceptable_answers": [
+      "Anna is never late for dinner",
+      "Anna is never late for dinner."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "С глаголом to be (is) наречие частоты never ставится после него: Anna is never late.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a1_08",
+    "source": "content_v2:ex_v2_daily_a1_08",
+    "exercise_type": "word_order",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "shopping",
+      "food"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 860,
+    "question": "Arrange the words: buying / apples / are / fresh / They / now",
+    "options": [
+      "buying",
+      "apples",
+      "are",
+      "fresh",
+      "They",
+      "now"
+    ],
+    "correct_answer": "They are buying fresh apples now",
+    "acceptable_answers": [
+      "They are buying fresh apples now",
+      "They are buying fresh apples now."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "В Present Continuous после подлежащего идёт вспомогательный глагол are, затем смысловой глагол с -ing (buying).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a1_09",
+    "source": "content_v2:ex_v2_daily_a1_09",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "home",
+      "furniture"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A1",
+    "difficulty_elo": 710,
+    "question": "Match the home objects with their Russian meanings.",
+    "options": null,
+    "correct_answer": "pillow:подушка,towel:полотенце,curtain:штора,mirror:зеркало",
+    "acceptable_answers": [
+      "pillow:подушка,towel:полотенце,curtain:штора,mirror:зеркало"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "pillow",
+        "right": "подушка"
+      },
+      {
+        "left": "towel",
+        "right": "полотенце"
+      },
+      {
+        "left": "curtain",
+        "right": "штора"
+      },
+      {
+        "left": "mirror",
+        "right": "зеркало"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Базовые домашние предметы: pillow — подушка, towel — полотенце, curtain — штора, mirror — зеркало.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a1_10",
+    "source": "content_v2:ex_v2_daily_a1_10",
+    "exercise_type": "translation",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "family",
+      "home"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 880,
+    "question": "Translate into English: Моя мама сейчас готовит завтрак.",
+    "options": null,
+    "correct_answer": "My mom is making breakfast now.",
+    "acceptable_answers": [
+      "My mom is making breakfast now.",
+      "My mum is cooking breakfast now.",
+      "My mother is making breakfast right now."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Действие происходит прямо сейчас, поэтому нужен Present Continuous: is making или is cooking.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a1_11",
+    "source": "content_v2:ex_v2_daily_a1_11",
+    "exercise_type": "translation",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "free_time",
+      "routine"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 910,
+    "question": "Translate into English: По воскресеньям мы не работаем.",
+    "options": null,
+    "correct_answer": "We do not work on Sundays.",
+    "acceptable_answers": [
+      "We do not work on Sundays.",
+      "We don't work on Sundays.",
+      "On Sundays we don't work."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Отрицание в Present Simple с we строится через do not (don't); с днями недели используется предлог on.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a1_12",
+    "source": "content_v2:ex_v2_daily_a1_12",
+    "exercise_type": "listening",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "shopping",
+      "meals"
+    ],
+    "knowledge_node_codes": [
+      "present_simple"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 840,
+    "question": "Type the short note you hear about grocery shopping.",
+    "options": null,
+    "correct_answer": "We need milk bread and six eggs",
+    "acceptable_answers": [
+      "We need milk bread and six eggs",
+      "We need milk, bread, and six eggs.",
+      "We need milk, bread and six eggs."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "We need milk bread and six eggs",
+    "required_morpheme_suffix": null,
+    "explanation": "Глагол need («нуждаться») в Present Simple используется без вспомогательных слов в утверждении.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a1_13",
+    "source": "content_v2:ex_v2_daily_a1_13",
+    "exercise_type": "listening",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "weather",
+      "morning_routine"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 940,
+    "question": "Type the sentence you hear about the weather outside.",
+    "options": null,
+    "correct_answer": "It is snowing lightly outside our window",
+    "acceptable_answers": [
+      "It is snowing lightly outside our window",
+      "It is snowing lightly outside our window.",
+      "It's snowing lightly outside our window."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "It is snowing lightly outside our window",
+    "required_morpheme_suffix": "ing",
+    "explanation": "Погодные явления в данный момент описываются безличной конструкцией It is + глагол с -ing.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_daily_a1_14",
+    "source": "content_v2:ex_v2_daily_a1_14",
+    "exercise_type": "speaking",
+    "primary_interest": "daily",
+    "interest_codes": [
+      "daily"
+    ],
+    "subtopics": [
+      "evening_routine",
+      "free_time"
+    ],
+    "knowledge_node_codes": [
+      "present_continuous"
+    ],
+    "cefr_level": "A1",
+    "difficulty_elo": 980,
+    "question": "Read aloud: I am watering the plants on the balcony right now.",
+    "options": null,
+    "correct_answer": "I am watering the plants on the balcony right now",
+    "acceptable_answers": [
+      "I am watering the plants on the balcony right now",
+      "I am watering the plants on the balcony right now."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "I am watering the plants on the balcony right now",
+    "required_morpheme_suffix": "ing",
+    "explanation": "I am watering выражает текущее действие; глагол to water означает «поливать растения».",
     "requires_passage": false,
     "requires_media": false
   }

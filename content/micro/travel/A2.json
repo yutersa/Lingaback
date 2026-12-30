@@ -108,5 +108,684 @@
     "explanation": "Для жизненного опыта в Present Perfect (have never) требуется третья форма глагола — visited.",
     "requires_passage": false,
     "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a2_01",
+    "source": "content_v2:ex_v2_travel_a2_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "rail",
+      "tickets"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1020,
+    "question": "We ___ our night train because of heavy traffic.",
+    "options": [
+      "missed",
+      "missing",
+      "to miss",
+      "will miss"
+    ],
+    "correct_answer": "missed",
+    "acceptable_answers": [
+      "missed"
+    ],
+    "distractors": [
+      "missing",
+      "to miss",
+      "will miss"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Завершённое событие в прошлом выражается через Past Simple: правильный глагол miss принимает -ed.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a2_02",
+    "source": "content_v2:ex_v2_travel_a2_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "sightseeing",
+      "weather"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1080,
+    "question": "At six yesterday, we ___ along the old river canal.",
+    "options": [
+      "were walking",
+      "walked",
+      "are walking",
+      "will walk"
+    ],
+    "correct_answer": "were walking",
+    "acceptable_answers": [
+      "were walking"
+    ],
+    "distractors": [
+      "walked",
+      "are walking",
+      "will walk"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Точное время в прошлом (at six yesterday) указывает на процесс: с we нужно were walking.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a2_03",
+    "source": "content_v2:ex_v2_travel_a2_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "car_rental",
+      "road_trip"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1140,
+    "question": "Last summer they ___ a small car near the station.",
+    "options": [
+      "rented",
+      "renting",
+      "will rent",
+      "to rent"
+    ],
+    "correct_answer": "rented",
+    "acceptable_answers": [
+      "rented"
+    ],
+    "distractors": [
+      "renting",
+      "will rent",
+      "to rent"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Маркер last summer требует Past Simple для законченного действия в прошлом — rented.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a2_04",
+    "source": "content_v2:ex_v2_travel_a2_04",
+    "exercise_type": "fill_blank",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "airport",
+      "boarding"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1050,
+    "question": "The passengers were ___ in line when the gate opened.",
+    "options": [
+      "standing",
+      "stood",
+      "to stand",
+      "will stand"
+    ],
+    "correct_answer": "standing",
+    "acceptable_answers": [
+      "standing"
+    ],
+    "distractors": [
+      "stood",
+      "to stand",
+      "will stand"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ing",
+    "explanation": "Фоновый процесс в момент другого события (when the gate opened) строится как were + глагол с -ing.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a2_05",
+    "source": "content_v2:ex_v2_travel_a2_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel",
+      "culture"
+    ],
+    "subtopics": [
+      "food",
+      "market"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1110,
+    "question": "During the trip, we ___ fresh figs at the street market.",
+    "options": [
+      "bought",
+      "buying",
+      "to buy",
+      "will buy"
+    ],
+    "correct_answer": "bought",
+    "acceptable_answers": [
+      "bought"
+    ],
+    "distractors": [
+      "buying",
+      "to buy",
+      "will buy"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Неправильный глагол buy в прошедшем времени (Past Simple) имеет особую форму bought.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a2_06",
+    "source": "content_v2:ex_v2_travel_a2_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "hostel",
+      "check_in"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1180,
+    "question": "Yesterday evening we ___ (check) into a cozy hostel near the square.",
+    "options": null,
+    "correct_answer": "checked",
+    "acceptable_answers": [
+      "checked"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Указатель времени yesterday evening требует Past Simple: к глаголу check добавляется окончание -ed.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a2_07",
+    "source": "content_v2:ex_v2_travel_a2_07",
+    "exercise_type": "word_order",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "ferry",
+      "island"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1040,
+    "question": "Arrange the words: took / We / ferry / the / to / Capri",
+    "options": [
+      "took",
+      "We",
+      "ferry",
+      "the",
+      "to",
+      "Capri"
+    ],
+    "correct_answer": "We took the ferry to Capri",
+    "acceptable_answers": [
+      "We took the ferry to Capri",
+      "We took the ferry to Capri."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Обычный порядок в прошедшем времени: подлежащее We + глагол took + дополнение + направление to Capri.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a2_08",
+    "source": "content_v2:ex_v2_travel_a2_08",
+    "exercise_type": "word_order",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "hiking",
+      "mountains"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1150,
+    "question": "Arrange the words: map / checking / trail / He / was / the",
+    "options": [
+      "map",
+      "checking",
+      "trail",
+      "He",
+      "was",
+      "the"
+    ],
+    "correct_answer": "He was checking the trail map",
+    "acceptable_answers": [
+      "He was checking the trail map",
+      "He was checking the trail map."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В Past Continuous вспомогательный глагол was стоит сразу после He, а за ним идёт глагол с -ing.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a2_09",
+    "source": "content_v2:ex_v2_travel_a2_09",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "airport",
+      "security"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A2",
+    "difficulty_elo": 1010,
+    "question": "Match the airport checkpoint words with their Russian meanings.",
+    "options": null,
+    "correct_answer": "baggage claim:выдача багажа,carry-on:ручная кладь,security check:досмотр,window seat:место у окна",
+    "acceptable_answers": [
+      "baggage claim:выдача багажа,carry-on:ручная кладь,security check:досмотр,window seat:место у окна"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "baggage claim",
+        "right": "выдача багажа"
+      },
+      {
+        "left": "carry-on",
+        "right": "ручная кладь"
+      },
+      {
+        "left": "security check",
+        "right": "досмотр"
+      },
+      {
+        "left": "window seat",
+        "right": "место у окна"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Слова для перелёта: baggage claim — выдача багажа, carry-on — ручная кладь, security check — досмотр.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a2_10",
+    "source": "content_v2:ex_v2_travel_a2_10",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "accommodation",
+      "booking"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A2",
+    "difficulty_elo": 1120,
+    "question": "Match the accommodation terms with their Russian meanings.",
+    "options": null,
+    "correct_answer": "check-out:выезд из отеля,double room:двухместный номер,guest house:гостевой дом,booking:бронирование",
+    "acceptable_answers": [
+      "check-out:выезд из отеля,double room:двухместный номер,guest house:гостевой дом,booking:бронирование"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "check-out",
+        "right": "выезд из отеля"
+      },
+      {
+        "left": "double room",
+        "right": "двухместный номер"
+      },
+      {
+        "left": "guest house",
+        "right": "гостевой дом"
+      },
+      {
+        "left": "booking",
+        "right": "бронирование"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Полезные слова при заселении: check-out — выезд, double room — двухместный номер, booking — бронь.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a2_11",
+    "source": "content_v2:ex_v2_travel_a2_11",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "navigation",
+      "road_trip"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "A2",
+    "difficulty_elo": 1210,
+    "question": "Match the road trip terms with their Russian meanings.",
+    "options": null,
+    "correct_answer": "highway:шоссе,petrol station:заправка,crossroads:перекрёсток,detour:объезд",
+    "acceptable_answers": [
+      "highway:шоссе,petrol station:заправка,crossroads:перекрёсток,detour:объезд"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "highway",
+        "right": "шоссе"
+      },
+      {
+        "left": "petrol station",
+        "right": "заправка"
+      },
+      {
+        "left": "crossroads",
+        "right": "перекрёсток"
+      },
+      {
+        "left": "detour",
+        "right": "объезд"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Дорожная лексика: highway — шоссе, petrol station — заправка, crossroads — перекрёсток, detour — объезд.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a2_12",
+    "source": "content_v2:ex_v2_travel_a2_12",
+    "exercise_type": "translation",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "luggage",
+      "airport"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1070,
+    "question": "Translate into English: Мы потеряли чемодан в аэропорту вчера.",
+    "options": null,
+    "correct_answer": "We lost our suitcase at the airport yesterday.",
+    "acceptable_answers": [
+      "We lost our suitcase at the airport yesterday.",
+      "Yesterday we lost our suitcase at the airport.",
+      "We lost a suitcase at the airport yesterday."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Слово yesterday требует прошедшего времени: неправильный глагол lose переходит в форму lost.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a2_13",
+    "source": "content_v2:ex_v2_travel_a2_13",
+    "exercise_type": "translation",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "weather",
+      "sightseeing"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1160,
+    "question": "Translate into English: Шёл сильный дождь, когда мы гуляли по парку.",
+    "options": null,
+    "correct_answer": "It was raining heavily while we were walking in the park.",
+    "acceptable_answers": [
+      "It was raining heavily while we were walking in the park.",
+      "It was raining hard while we were walking in the park.",
+      "It was raining heavily when we were walking through the park."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Два параллельных процесса в прошлом передаются через Past Continuous: was raining и were walking.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a2_14",
+    "source": "content_v2:ex_v2_travel_a2_14",
+    "exercise_type": "translation",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "rail",
+      "station"
+    ],
+    "knowledge_node_codes": [
+      "past_simple",
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1230,
+    "question": "Translate into English: Я покупал кофе, когда прибыл наш поезд.",
+    "options": null,
+    "correct_answer": "I was buying coffee when our train arrived.",
+    "acceptable_answers": [
+      "I was buying coffee when our train arrived.",
+      "I was buying some coffee when our train arrived.",
+      "When our train arrived, I was buying coffee."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Длительный фон (was buying) прерывается коротким действием в Past Simple (arrived).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a2_15",
+    "source": "content_v2:ex_v2_travel_a2_15",
+    "exercise_type": "listening",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "boat",
+      "harbor"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1190,
+    "question": "Type the travel memory you hear.",
+    "options": null,
+    "correct_answer": "We were watching the sunset from the wooden pier",
+    "acceptable_answers": [
+      "We were watching the sunset from the wooden pier",
+      "We were watching the sunset from the wooden pier."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "We were watching the sunset from the wooden pier",
+    "required_morpheme_suffix": null,
+    "explanation": "Форма were watching описывает продолжительное действие в прошлом — наблюдение за закатом.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a2_16",
+    "source": "content_v2:ex_v2_travel_a2_16",
+    "exercise_type": "speaking",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel",
+      "culture"
+    ],
+    "subtopics": [
+      "museum",
+      "sightseeing"
+    ],
+    "knowledge_node_codes": [
+      "past_simple"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1030,
+    "question": "Read aloud: We visited two historic castles on the coast.",
+    "options": null,
+    "correct_answer": "We visited two historic castles on the coast",
+    "acceptable_answers": [
+      "We visited two historic castles on the coast",
+      "We visited two historic castles on the coast."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "We visited two historic castles on the coast",
+    "required_morpheme_suffix": null,
+    "explanation": "Рассказ о завершённом визите в прошлом строится в Past Simple с помощью окончания -ed (visited).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a2_17",
+    "source": "content_v2:ex_v2_travel_a2_17",
+    "exercise_type": "speaking",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "hotel",
+      "planning"
+    ],
+    "knowledge_node_codes": [
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1130,
+    "question": "Read aloud: The guide was explaining the walking route to us.",
+    "options": null,
+    "correct_answer": "The guide was explaining the walking route to us",
+    "acceptable_answers": [
+      "The guide was explaining the walking route to us",
+      "The guide was explaining the walking route to us."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The guide was explaining the walking route to us",
+    "required_morpheme_suffix": null,
+    "explanation": "Past Continuous (was explaining) передаёт процесс объяснения маршрута в определённый момент.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_travel_a2_18",
+    "source": "content_v2:ex_v2_travel_a2_18",
+    "exercise_type": "speaking",
+    "primary_interest": "travel",
+    "interest_codes": [
+      "travel"
+    ],
+    "subtopics": [
+      "taxi",
+      "rain"
+    ],
+    "knowledge_node_codes": [
+      "past_simple",
+      "past_continuous"
+    ],
+    "cefr_level": "A2",
+    "difficulty_elo": 1220,
+    "question": "Read aloud: While we were waiting for a cab, a bus stopped.",
+    "options": null,
+    "correct_answer": "While we were waiting for a cab, a bus stopped",
+    "acceptable_answers": [
+      "While we were waiting for a cab, a bus stopped",
+      "While we were waiting for a cab, a bus stopped.",
+      "While we were waiting for a cab a bus stopped"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "While we were waiting for a cab, a bus stopped",
+    "required_morpheme_suffix": null,
+    "explanation": "После while ставится длительный процесс (were waiting), а внезапное событие идёт в Past Simple (stopped).",
+    "requires_passage": false,
+    "requires_media": false
   }
 ]

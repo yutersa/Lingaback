@@ -94,7 +94,702 @@
     "matching_pairs": null,
     "audio_text": null,
     "required_morpheme_suffix": "s",
-    "explanation": null,
+    "explanation": "В условии после if используется Present Simple (improves), а в главной части — will + глагол.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b1_01",
+    "source": "content_v2:ex_v2_business_b1_01",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "projects",
+      "milestones"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1265,
+    "question": "Our product team ___ three major updates since January.",
+    "options": [
+      "has launched",
+      "launched",
+      "is launching",
+      "will launch"
+    ],
+    "correct_answer": "has launched",
+    "acceptable_answers": [
+      "has launched"
+    ],
+    "distractors": [
+      "launched",
+      "is launching",
+      "will launch"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Предлог since January связывает прошлое с настоящим, поэтому требуется Present Perfect — has launched.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b1_02",
+    "source": "content_v2:ex_v2_business_b1_02",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "hiring",
+      "onboarding"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1345,
+    "question": "By the time the new analyst joined, HR ___ her workstation.",
+    "options": [
+      "had prepared",
+      "prepares",
+      "is preparing",
+      "will prepare"
+    ],
+    "correct_answer": "had prepared",
+    "acceptable_answers": [
+      "had prepared"
+    ],
+    "distractors": [
+      "prepares",
+      "is preparing",
+      "will prepare"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "By the time с прошедшим временем задаёт предпрошедшее действие, поэтому нужен Past Perfect (had prepared).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b1_03",
+    "source": "content_v2:ex_v2_business_b1_03",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "sales",
+      "proposals"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1390,
+    "question": "If the vendor ___ the quote today, we will confirm the order.",
+    "options": [
+      "approves",
+      "had approved",
+      "to approve",
+      "will approve"
+    ],
+    "correct_answer": "approves",
+    "acceptable_answers": [
+      "approves"
+    ],
+    "distractors": [
+      "had approved",
+      "to approve",
+      "will approve"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "s",
+    "explanation": "В реальном условии будущего времени после if ставится Present Simple (approves), без will.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b1_04",
+    "source": "content_v2:ex_v2_business_b1_04",
+    "exercise_type": "multiple_choice",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "kpi",
+      "sales"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1440,
+    "question": "Have you ___ the quarterly feedback from the enterprise accounts yet?",
+    "options": [
+      "collected",
+      "collecting",
+      "collects",
+      "to collect"
+    ],
+    "correct_answer": "collected",
+    "acceptable_answers": [
+      "collected"
+    ],
+    "distractors": [
+      "collecting",
+      "collects",
+      "to collect"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "В вопросе Present Perfect (Have you ... yet?) ставится третья форма глагола — collected.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b1_05",
+    "source": "content_v2:ex_v2_business_b1_05",
+    "exercise_type": "fill_blank",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "meetings",
+      "reporting"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1315,
+    "question": "The CFO already knew the figures because we ___ the summary earlier.",
+    "options": [
+      "had shared",
+      "are sharing",
+      "will share",
+      "share"
+    ],
+    "correct_answer": "had shared",
+    "acceptable_answers": [
+      "had shared"
+    ],
+    "distractors": [
+      "are sharing",
+      "will share",
+      "share"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Отправка сводки произошла раньше момента knew, поэтому используется Past Perfect (had shared).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b1_06",
+    "source": "content_v2:ex_v2_business_b1_06",
+    "exercise_type": "fill_blank",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "budget",
+      "travel"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1410,
+    "question": "Unless we cut travel expenses, the department ___ its quarterly limit.",
+    "options": [
+      "will exceed",
+      "exceeded",
+      "has exceeded",
+      "to exceed"
+    ],
+    "correct_answer": "will exceed",
+    "acceptable_answers": [
+      "will exceed"
+    ],
+    "distractors": [
+      "exceeded",
+      "has exceeded",
+      "to exceed"
+    ],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Союз unless («если не») с Present Simple вводит реальное условие, а в главной части нужно will exceed.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b1_07",
+    "source": "content_v2:ex_v2_business_b1_07",
+    "exercise_type": "fill_blank",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "contracts",
+      "clients"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1365,
+    "question": "Complete with the past participle of 'sign': Both partners have already ___ the service agreement.",
+    "options": null,
+    "correct_answer": "signed",
+    "acceptable_answers": [
+      "signed"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "После have already в Present Perfect ставится третья форма глагола sign — signed.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b1_08",
+    "source": "content_v2:ex_v2_business_b1_08",
+    "exercise_type": "word_order",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "onboarding",
+      "hr"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1290,
+    "question": "Arrange the words: completed / has / training / safety / her / Nina",
+    "options": [
+      "completed",
+      "has",
+      "training",
+      "safety",
+      "her",
+      "Nina"
+    ],
+    "correct_answer": "Nina has completed her safety training",
+    "acceptable_answers": [
+      "Nina has completed her safety training",
+      "Nina has completed her safety training."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "В Present Perfect порядок прямой: подлежащее (Nina) + has + третья форма глагола (completed) + дополнение.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b1_09",
+    "source": "content_v2:ex_v2_business_b1_09",
+    "exercise_type": "word_order",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "projects",
+      "deadlines"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1375,
+    "question": "Arrange the words: fixed / before / had / engineers / Friday / every / bug / Our",
+    "options": [
+      "fixed",
+      "before",
+      "had",
+      "engineers",
+      "Friday",
+      "every",
+      "bug",
+      "Our"
+    ],
+    "correct_answer": "Our engineers had fixed every bug before Friday",
+    "acceptable_answers": [
+      "Our engineers had fixed every bug before Friday",
+      "Our engineers had fixed every bug before Friday."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Конструкция had fixed подчёркивает, что исправление завершилось до указанного срока в прошлом.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b1_10",
+    "source": "content_v2:ex_v2_business_b1_10",
+    "exercise_type": "word_order",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "contracts",
+      "kpi"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1465,
+    "question": "Arrange the words: renew / if / targets / We / this / improve / will / quarterly / contract",
+    "options": [
+      "renew",
+      "if",
+      "targets",
+      "We",
+      "this",
+      "improve",
+      "will",
+      "quarterly",
+      "contract"
+    ],
+    "correct_answer": "We will renew this contract if quarterly targets improve",
+    "acceptable_answers": [
+      "We will renew this contract if quarterly targets improve",
+      "We will renew this contract if quarterly targets improve.",
+      "If quarterly targets improve, we will renew this contract."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "В условии первого типа главная часть с will renew может стоять перед придаточной частью с if.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b1_11",
+    "source": "content_v2:ex_v2_business_b1_11",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "projects",
+      "management"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B1",
+    "difficulty_elo": 1270,
+    "question": "Match the project management terms with their Russian translations.",
+    "options": null,
+    "correct_answer": "milestone:веха проекта,deliverable:результат работы,feedback:обратная связь,workflow:рабочий процесс",
+    "acceptable_answers": [
+      "milestone:веха проекта,deliverable:результат работы,feedback:обратная связь,workflow:рабочий процесс"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "milestone",
+        "right": "веха проекта"
+      },
+      {
+        "left": "deliverable",
+        "right": "результат работы"
+      },
+      {
+        "left": "feedback",
+        "right": "обратная связь"
+      },
+      {
+        "left": "workflow",
+        "right": "рабочий процесс"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Термины проектов B1: milestone — веха, deliverable — результат, feedback — отклик, workflow — процесс.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b1_12",
+    "source": "content_v2:ex_v2_business_b1_12",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "finance",
+      "sales"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B1",
+    "difficulty_elo": 1355,
+    "question": "Match the commercial terms with their Russian equivalents.",
+    "options": null,
+    "correct_answer": "revenue:выручка,expense:расход,supplier:поставщик,proposal:коммерческое предложение",
+    "acceptable_answers": [
+      "revenue:выручка,expense:расход,supplier:поставщик,proposal:коммерческое предложение"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "revenue",
+        "right": "выручка"
+      },
+      {
+        "left": "expense",
+        "right": "расход"
+      },
+      {
+        "left": "supplier",
+        "right": "поставщик"
+      },
+      {
+        "left": "proposal",
+        "right": "коммерческое предложение"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Коммерческая лексика B1: revenue — выручка, expense — расход, supplier — поставщик, proposal — оферта.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b1_13",
+    "source": "content_v2:ex_v2_business_b1_13",
+    "exercise_type": "matching_pairs",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "hr",
+      "teamwork"
+    ],
+    "knowledge_node_codes": [],
+    "cefr_level": "B1",
+    "difficulty_elo": 1450,
+    "question": "Match the HR and workplace terms with their Russian meanings.",
+    "options": null,
+    "correct_answer": "onboarding:адаптация сотрудника,promotion:повышение,overtime:сверхурочная работа,payroll:расчёт зарплаты",
+    "acceptable_answers": [
+      "onboarding:адаптация сотрудника,promotion:повышение,overtime:сверхурочная работа,payroll:расчёт зарплаты"
+    ],
+    "distractors": [],
+    "matching_pairs": [
+      {
+        "left": "onboarding",
+        "right": "адаптация сотрудника"
+      },
+      {
+        "left": "promotion",
+        "right": "повышение"
+      },
+      {
+        "left": "overtime",
+        "right": "сверхурочная работа"
+      },
+      {
+        "left": "payroll",
+        "right": "расчёт зарплаты"
+      }
+    ],
+    "audio_text": null,
+    "required_morpheme_suffix": null,
+    "explanation": "Кадровая лексика B1: onboarding — адаптация, promotion — повышение, overtime — переработка, payroll — выплаты.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b1_14",
+    "source": "content_v2:ex_v2_business_b1_14",
+    "exercise_type": "translation",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "clients",
+      "partnerships"
+    ],
+    "knowledge_node_codes": [
+      "present_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1330,
+    "question": "Translate into English: Мы работаем с этим поставщиком уже пять лет.",
+    "options": null,
+    "correct_answer": "We have worked with this supplier for five years.",
+    "acceptable_answers": [
+      "We have worked with this supplier for five years.",
+      "We have been working with this supplier for five years.",
+      "We have worked with this vendor for five years."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Действие, начавшееся в прошлом и идущее до сих пор (for five years), требует Present Perfect.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b1_15",
+    "source": "content_v2:ex_v2_business_b1_15",
+    "exercise_type": "translation",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "meetings",
+      "contracts"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1475,
+    "question": "Translate into English: До начала встречи юристы уже проверили все условия.",
+    "options": null,
+    "correct_answer": "Before the meeting started, the lawyers had already checked all the terms.",
+    "acceptable_answers": [
+      "Before the meeting started, the lawyers had already checked all the terms.",
+      "The lawyers had already checked all the terms before the meeting started.",
+      "Before the meeting began, the lawyers had already reviewed all the terms."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": null,
+    "required_morpheme_suffix": "ed",
+    "explanation": "Проверка завершилась до начала встречи (started), поэтому используется Past Perfect (had already checked).",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b1_16",
+    "source": "content_v2:ex_v2_business_b1_16",
+    "exercise_type": "listening",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "it_support",
+      "operations"
+    ],
+    "knowledge_node_codes": [
+      "past_perfect"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1425,
+    "question": "Type the IT incident update you hear.",
+    "options": null,
+    "correct_answer": "The team had backed up the files before the server crashed",
+    "acceptable_answers": [
+      "The team had backed up the files before the server crashed",
+      "The team had backed up the files before the server crashed."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "The team had backed up the files before the server crashed",
+    "required_morpheme_suffix": "ed",
+    "explanation": "Резервное копирование (had backed up) произошло до сбоя (crashed), поэтому нужен Past Perfect.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b1_17",
+    "source": "content_v2:ex_v2_business_b1_17",
+    "exercise_type": "listening",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "sales",
+      "kpi"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1485,
+    "question": "Type the sales manager announcement you hear.",
+    "options": null,
+    "correct_answer": "If we hit our monthly target, everyone will receive a bonus",
+    "acceptable_answers": [
+      "If we hit our monthly target, everyone will receive a bonus",
+      "If we hit our monthly target, everyone will receive a bonus.",
+      "If we hit our monthly target everyone will receive a bonus"
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If we hit our monthly target, everyone will receive a bonus",
+    "required_morpheme_suffix": null,
+    "explanation": "Реальное условие в будущем строится по схеме: If + Present Simple (hit), главная часть с will receive.",
+    "requires_passage": false,
+    "requires_media": false
+  },
+  {
+    "id": "ex_v2_business_b1_18",
+    "source": "content_v2:ex_v2_business_b1_18",
+    "exercise_type": "speaking",
+    "primary_interest": "business",
+    "interest_codes": [
+      "business"
+    ],
+    "subtopics": [
+      "clients",
+      "calls"
+    ],
+    "knowledge_node_codes": [
+      "conditionals_first"
+    ],
+    "cefr_level": "B1",
+    "difficulty_elo": 1300,
+    "question": "Read aloud: If the client calls back, I will transfer them to billing.",
+    "options": null,
+    "correct_answer": "If the client calls back, I will transfer them to billing",
+    "acceptable_answers": [
+      "If the client calls back, I will transfer them to billing",
+      "If the client calls back, I will transfer them to billing."
+    ],
+    "distractors": [],
+    "matching_pairs": null,
+    "audio_text": "If the client calls back, I will transfer them to billing",
+    "required_morpheme_suffix": "s",
+    "explanation": "В условной части после if ставится Present Simple с окончанием -s (calls), а в главной — will transfer.",
     "requires_passage": false,
     "requires_media": false
   }
