@@ -2,7 +2,7 @@ import asyncpg
 from alembic import op
 from sqlalchemy.engine import AdaptedConnection
 
-revision = "0009_perf_indexes_and_c1_c2_grammar"
+revision = "0009_perf_indexes_c1_c2"
 down_revision: str | None = "0008_vocab_lookup_cache"
 branch_labels: tuple[str, ...] | None = None
 depends_on: tuple[str, ...] | None = None

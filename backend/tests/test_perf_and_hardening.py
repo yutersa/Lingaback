@@ -64,9 +64,10 @@ def _make_settings(*, app_env: str = "test") -> Settings:
 
 def test_migration_0009_schema_and_dockerfile_hardening() -> None:
     migration_mod = importlib.import_module(
-        "app.migrations.versions.0009_perf_indexes_and_c1_c2_grammar"
+        "app.migrations.versions.0009_perf_indexes_c1_c2"
     )
-    assert migration_mod.revision == "0009_perf_indexes_and_c1_c2_grammar"
+    assert migration_mod.revision == "0009_perf_indexes_c1_c2"
+    assert len(migration_mod.revision) <= 32
     assert migration_mod.down_revision == "0008_vocab_lookup_cache"
 
     ddl = str(vars(migration_mod)["_IDEMPOTENT_DDL"])
