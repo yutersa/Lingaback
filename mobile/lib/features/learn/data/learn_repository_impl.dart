@@ -30,7 +30,12 @@ final class LearnRepositoryImpl(
     required String regenIdempotencyKey,
   }) async {
     final nowUtc = _nowUtcProvider().toUtc();
-    final profileResult = await _remote.fetchProfileWithSessionMode();
+    final (profileResult, grammarResult, presetsResult) = await (
+      _remote.fetchProfileWithSessionMode(),
+      _remote.fetchGrammarGraph(),
+      _remote.fetchPresets(),
+    ).wait;
+
     var isFromCache = false;
     late UserDomainModel user;
     var preferredSessionMode = UserSessionMode.microLesson;
@@ -61,7 +66,6 @@ final class LearnRepositoryImpl(
         isFromCache = true;
     }
 
-    final grammarResult = await _remote.fetchGrammarGraph();
     late final GrammarGraphSnapshot grammar;
     switch (grammarResult) {
       case Ok(:final value):
@@ -81,7 +85,6 @@ final class LearnRepositoryImpl(
         }
     }
 
-    final presetsResult = await _remote.fetchPresets();
     var presets = const <SessionPreset>[];
     switch (presetsResult) {
       case Ok(:final value):
@@ -137,11 +140,10 @@ final class LearnRepositoryImpl(
       }
     }
 
-    final weeklyActivity = await _local.readWeeklyActivityMask(
-      user.id,
-      _nowUtcProvider().toLocal(),
-    );
-    final recentLessons = await _local.readRecentCompletedLessons(user.id);
+    final (weeklyActivity, recentLessons) = await (
+      _local.readWeeklyActivityMask(user.id, _nowUtcProvider().toLocal()),
+      _local.readRecentCompletedLessons(user.id),
+    ).wait;
 
     return Ok(
       LearnDashboardData(

@@ -11952,6 +11952,26 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_cached_reading_questions_group',
     'CREATE INDEX IF NOT EXISTS idx_cached_reading_questions_group ON cached_reading_questions (group_id, question_number)',
   );
+  late final Index idxLocalVocabUserLowerWord = Index(
+    'idx_local_vocab_user_lower_word',
+    'CREATE UNIQUE INDEX IF NOT EXISTS idx_local_vocab_user_lower_word ON local_vocab_items (user_id, LOWER(word))',
+  );
+  late final Index idxLocalVocabSyncStatus = Index(
+    'idx_local_vocab_sync_status',
+    'CREATE INDEX IF NOT EXISTS idx_local_vocab_sync_status ON local_vocab_items (user_id, sync_status)',
+  );
+  late final Index idxLocalLessonsUserStarted = Index(
+    'idx_local_lessons_user_started',
+    'CREATE INDEX IF NOT EXISTS idx_local_lessons_user_started ON local_lesson_sessions (user_id, started_at_ms DESC)',
+  );
+  late final Index idxCachedQuestsUserExpires = Index(
+    'idx_cached_quests_user_expires',
+    'CREATE INDEX IF NOT EXISTS idx_cached_quests_user_expires ON cached_quests (user_id, expires_at_ms)',
+  );
+  late final Index idxCachedReadingPassagesLevel = Index(
+    'idx_cached_reading_passages_level',
+    'CREATE INDEX IF NOT EXISTS idx_cached_reading_passages_level ON cached_reading_passages (cefr_level, primary_interest)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -11981,6 +12001,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxOutboxPendingSchedule,
     idxCachedReadingGroupsPassage,
     idxCachedReadingQuestionsGroup,
+    idxLocalVocabUserLowerWord,
+    idxLocalVocabSyncStatus,
+    idxLocalLessonsUserStarted,
+    idxCachedQuestsUserExpires,
+    idxCachedReadingPassagesLevel,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([

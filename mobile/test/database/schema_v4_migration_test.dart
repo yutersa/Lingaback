@@ -359,7 +359,7 @@ void main() {
       final versionRow = await db
           .customSelect('PRAGMA user_version;')
           .getSingle();
-      expect(versionRow.read<int>('user_version'), 4);
+      expect(versionRow.read<int>('user_version'), 5);
 
       final fkRow = await db.customSelect('PRAGMA foreign_keys;').getSingle();
       expect(fkRow.read<int>('foreign_keys'), 1);

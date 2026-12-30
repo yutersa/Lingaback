@@ -330,17 +330,27 @@ void main() {
         expect(initialState.user.hearts, 3);
         expect(initialState.grammar.nodes.length, 2);
         expect(initialState.nextHeartRemaining, const Duration(seconds: 3));
+        expect(
+          cubit.nextHeartRemainingListenable.value,
+          const Duration(seconds: 3),
+        );
+
+        final emittedDuringTicks = <LearnState>[];
+        final subscription = cubit.stream.listen(emittedDuringTicks.add);
+        addTearDown(subscription.cancel);
 
         nowUtc = nowUtc.add(const Duration(seconds: 1));
         await tester.pump(const Duration(seconds: 1));
         expect(
-          (cubit.state as LearnReady).nextHeartRemaining,
+          cubit.nextHeartRemainingListenable.value,
           const Duration(seconds: 2),
         );
+        expect(emittedDuringTicks, isEmpty);
 
         nowUtc = nowUtc.add(const Duration(seconds: 2));
         await tester.pump(const Duration(seconds: 2));
-        expect((cubit.state as LearnReady).nextHeartRemaining, Duration.zero);
+        expect(cubit.nextHeartRemainingListenable.value, Duration.zero);
+        expect(emittedDuringTicks, isEmpty);
         expect(learnRepo.regenKeys.length, 1);
 
         nowUtc = nowUtc.add(const Duration(seconds: 2));
@@ -361,6 +371,10 @@ void main() {
         final afterRegen = cubit.state as LearnReady;
         expect(afterRegen.user.hearts, 4);
         expect(afterRegen.nextHeartRemaining, const Duration(seconds: 600));
+        expect(
+          cubit.nextHeartRemainingListenable.value,
+          const Duration(seconds: 600),
+        );
 
         await cubit.close();
         nowUtc = nowUtc.add(const Duration(seconds: 10));

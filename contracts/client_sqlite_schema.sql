@@ -254,3 +254,8 @@ CREATE INDEX IF NOT EXISTS idx_local_lessons_user_state ON local_lesson_sessions
 CREATE INDEX IF NOT EXISTS idx_outbox_pending_schedule ON offline_mutation_outbox (status, next_retry_at_ms, outbox_id);
 CREATE INDEX IF NOT EXISTS idx_cached_reading_groups_passage ON cached_reading_groups (passage_id, sort_order);
 CREATE INDEX IF NOT EXISTS idx_cached_reading_questions_group ON cached_reading_questions (group_id, question_number);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_local_vocab_user_lower_word ON local_vocab_items (user_id, LOWER(word));
+CREATE INDEX IF NOT EXISTS idx_local_vocab_sync_status ON local_vocab_items (user_id, sync_status);
+CREATE INDEX IF NOT EXISTS idx_local_lessons_user_started ON local_lesson_sessions (user_id, started_at_ms DESC);
+CREATE INDEX IF NOT EXISTS idx_cached_quests_user_expires ON cached_quests (user_id, expires_at_ms);
+CREATE INDEX IF NOT EXISTS idx_cached_reading_passages_level ON cached_reading_passages (cefr_level, primary_interest);

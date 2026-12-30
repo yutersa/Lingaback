@@ -23,14 +23,18 @@ final class const SemanticGlyph({
   required final SemanticGlyphShape shape,
   final double size = 64,
   final String? label,
+  final double opacity = 1.0,
   super.key,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final glyph = RepaintBoundary(
-      child: CustomPaint(
-        size: Size.square(size),
-        painter: _SemanticGlyphPainter(cluster: cluster, shape: shape),
+    final clampedOpacity = opacity.clamp(0.0, 1.0);
+    final glyph = CustomPaint(
+      size: Size.square(size),
+      painter: _SemanticGlyphPainter(
+        cluster: cluster,
+        shape: shape,
+        opacity: clampedOpacity,
       ),
     );
     final resolvedLabel = label;
@@ -38,6 +42,13 @@ final class const SemanticGlyph({
     if (!hasLabel) {
       return SizedBox.square(dimension: size, child: glyph);
     }
+    final labelStyle = clampedOpacity < 1.0
+        ? AppTypography.glyphLabel.copyWith(
+            color: AppTypography.glyphLabel.color?.withValues(
+              alpha: clampedOpacity,
+            ),
+          )
+        : AppTypography.glyphLabel;
     return SizedBox.square(
       dimension: size,
       child: Stack(
@@ -51,7 +62,7 @@ final class const SemanticGlyph({
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: AppTypography.glyphLabel,
+              style: labelStyle,
             ),
           ),
         ],
@@ -63,12 +74,20 @@ final class const SemanticGlyph({
 final class const _SemanticGlyphPainter({
   required final SemanticCluster cluster,
   required final SemanticGlyphShape shape,
+  final double opacity = 1.0,
 }) extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
+    final clampedOpacity = opacity.clamp(0.0, 1.0);
+    if (clampedOpacity <= 0) {
+      return;
+    }
     final rect = Offset.zero & size;
     final paint = Paint()
       ..shader = AppGradients.cluster(cluster).createShader(rect);
+    if (clampedOpacity < 1.0) {
+      paint.color = const Color(0xFFFFFFFF).withValues(alpha: clampedOpacity);
+    }
     final path = switch (shape) {
       SemanticGlyphShape.crown => _crownPath(size),
       SemanticGlyphShape.zigzag => _zigzagPath(size),
@@ -86,7 +105,9 @@ final class const _SemanticGlyphPainter({
 
   @override
   bool shouldRepaint(covariant _SemanticGlyphPainter oldDelegate) =>
-      oldDelegate.cluster != cluster || oldDelegate.shape != shape;
+      oldDelegate.cluster != cluster ||
+      oldDelegate.shape != shape ||
+      oldDelegate.opacity != opacity;
 
   static Path _crownPath(Size size) {
     final w = size.width;

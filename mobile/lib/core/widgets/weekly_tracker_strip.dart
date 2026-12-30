@@ -31,16 +31,18 @@ final class const StickyWeeklyTracker({
   Widget build(BuildContext context) {
     final tapCallback = onDayTap;
 
-    return Row(
-      children: [
-        for (var index = 0; index < days.length; index++)
-          Expanded(
-            child: _WeeklyDayColumn(
-              day: days[index],
-              onTap: tapCallback != null ? () => tapCallback(index) : null,
+    return BackdropGroup(
+      child: Row(
+        children: [
+          for (var index = 0; index < days.length; index++)
+            Expanded(
+              child: _WeeklyDayColumn(
+                day: days[index],
+                onTap: tapCallback != null ? () => tapCallback(index) : null,
+              ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -58,16 +60,16 @@ final class const _WeeklyDayColumn({
         : AppColors.inkPrimary;
 
     final Widget slotContent = switch (day.status) {
-      WeeklySlotStatus.pastEmpty || WeeklySlotStatus.todayEmpty =>
-        const DecoratedBox(
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppColors.surfaceWeeklyPast,
-          ),
-          child: Center(
-            child: Icon(AppIcons.plus, size: 14, color: AppColors.inkWeeklyPlus),
-          ),
+      WeeklySlotStatus.pastEmpty ||
+      WeeklySlotStatus.todayEmpty => const DecoratedBox(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: AppColors.surfaceWeeklyPast,
         ),
+        child: Center(
+          child: Icon(AppIcons.plus, size: 14, color: AppColors.inkWeeklyPlus),
+        ),
+      ),
       WeeklySlotStatus.filled => DecoratedBox(
         decoration: const BoxDecoration(
           shape: BoxShape.circle,
@@ -124,7 +126,7 @@ final class const _WeeklyDayColumn({
             child: SizedBox.square(
               dimension: 42,
               child: ClipOval(
-                child: BackdropFilter(
+                child: BackdropFilter.grouped(
                   filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
                   child: slotContent,
                 ),

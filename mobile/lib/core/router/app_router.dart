@@ -380,13 +380,34 @@ final class AppRouter({
   }
 }
 
+final class const ShellTabScope({
+  required final int activeIndex,
+  required super.child,
+  super.key,
+}) extends InheritedWidget {
+  static int? maybeActiveIndexOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<ShellTabScope>()?.activeIndex;
+
+  static bool isTabActive(BuildContext context, int branchIndex) {
+    final activeIndex = maybeActiveIndexOf(context);
+    return activeIndex == null || activeIndex == branchIndex;
+  }
+
+  @override
+  bool updateShouldNotify(covariant ShellTabScope oldWidget) =>
+      oldWidget.activeIndex != activeIndex;
+}
+
 final class const _MainShellScaffold({
   required final StatefulNavigationShell navigationShell,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     extendBody: true,
-    body: navigationShell,
+    body: ShellTabScope(
+      activeIndex: navigationShell.currentIndex,
+      child: navigationShell,
+    ),
     bottomNavigationBar: AppBottomNavBar(
       currentIndex: navigationShell.currentIndex,
       onTap: (index) => navigationShell.goBranch(

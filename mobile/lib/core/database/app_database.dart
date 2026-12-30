@@ -8,7 +8,7 @@ final class AppDatabase(super.executor) extends _$AppDatabase {
   factory production() => AppDatabase(driftDatabase(name: 'yazykoved_local'));
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -229,6 +229,39 @@ final class AppDatabase(super.executor) extends _$AppDatabase {
           'ALTER TABLE cached_reading_questions ADD COLUMN explanation TEXT;',
         );
       }
+      if (from < 5) {
+        await customStatement('''
+          DELETE FROM local_vocab_items
+          WHERE EXISTS (
+            SELECT 1
+            FROM local_vocab_items AS newer
+            WHERE newer.user_id = local_vocab_items.user_id
+              AND LOWER(newer.word) = LOWER(local_vocab_items.word)
+              AND (
+                newer.updated_at_ms > local_vocab_items.updated_at_ms
+                OR (
+                  newer.updated_at_ms = local_vocab_items.updated_at_ms
+                  AND newer.rowid > local_vocab_items.rowid
+                )
+              )
+          );
+        ''');
+        await customStatement(
+          'CREATE UNIQUE INDEX IF NOT EXISTS idx_local_vocab_user_lower_word ON local_vocab_items (user_id, LOWER(word));',
+        );
+        await customStatement(
+          'CREATE INDEX IF NOT EXISTS idx_local_vocab_sync_status ON local_vocab_items (user_id, sync_status);',
+        );
+        await customStatement(
+          'CREATE INDEX IF NOT EXISTS idx_local_lessons_user_started ON local_lesson_sessions (user_id, started_at_ms DESC);',
+        );
+        await customStatement(
+          'CREATE INDEX IF NOT EXISTS idx_cached_quests_user_expires ON cached_quests (user_id, expires_at_ms);',
+        );
+        await customStatement(
+          'CREATE INDEX IF NOT EXISTS idx_cached_reading_passages_level ON cached_reading_passages (cefr_level, primary_interest);',
+        );
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON;');
@@ -236,6 +269,7 @@ final class AppDatabase(super.executor) extends _$AppDatabase {
       await customStatement('PRAGMA synchronous = NORMAL;');
       await customStatement('PRAGMA busy_timeout = 5000;');
       await customStatement('PRAGMA temp_store = MEMORY;');
+      await customStatement('PRAGMA cache_size = -8000;');
     },
   );
 }

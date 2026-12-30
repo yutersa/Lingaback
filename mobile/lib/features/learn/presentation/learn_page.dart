@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -9,6 +10,7 @@ import 'package:yazykoved_mobile/core/error/error_banner_presenter.dart';
 import 'package:yazykoved_mobile/core/error/result.dart';
 import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/l10n/l10n_extension.dart';
+import 'package:yazykoved_mobile/core/router/app_router.dart';
 import 'package:yazykoved_mobile/core/router/app_routes.dart';
 import 'package:yazykoved_mobile/core/theme/design_system.dart';
 import 'package:yazykoved_mobile/core/utils/ru_formatters.dart';
@@ -17,10 +19,68 @@ import 'package:yazykoved_mobile/features/learn/presentation/learn_cubit.dart';
 import 'package:yazykoved_mobile/features/learn/presentation/learn_state.dart';
 import 'package:yazykoved_mobile/features/sync/presentation/sync_status_banner.dart';
 
-final class const LearnPage({super.key}) extends StatelessWidget {
+final class const LearnPage({super.key}) extends StatefulWidget {
+  @override
+  State<LearnPage> createState() => _LearnPageState();
+}
+
+final class _LearnPageState()
+    extends State<LearnPage>
+    with WidgetsBindingObserver {
+  bool _isTabActive = true;
+  bool _isAppResumed = true;
+  LearnCubit? _observedCubit;
+  bool? _lastTickerActive;
+
+  @override
+  void initState() {
+    super.initState();
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    _isAppResumed = lifecycle == null || lifecycle == AppLifecycleState.resumed;
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _isTabActive = ShellTabScope.isTabActive(context, 0);
+    _syncTickerActive();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final resumed = state == AppLifecycleState.resumed;
+    if (_isAppResumed != resumed) {
+      _isAppResumed = resumed;
+      _syncTickerActive();
+    }
+  }
+
+  void _syncTickerActive() {
+    if (!mounted) {
+      return;
+    }
+    final cubit = context.read<LearnCubit>();
+    final active = _isTabActive && _isAppResumed;
+    if (!identical(_observedCubit, cubit) || _lastTickerActive != active) {
+      _observedCubit = cubit;
+      _lastTickerActive = active;
+      cubit.setTickerActive(active);
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final disableAnimations = MediaQuery.disableAnimationsOf(context);
+    final heartCountdownListenable = context
+        .read<LearnCubit>()
+        .nextHeartRemainingListenable;
     return Scaffold(
       backgroundColor: AppColors.canvas,
       body: BlocBuilder<LearnCubit, LearnState>(
@@ -43,6 +103,7 @@ final class const LearnPage({super.key}) extends StatelessWidget {
             LearnReady() => _LearnReadyView(
               key: const ValueKey<String>('learn-ready'),
               state: state,
+              heartCountdownListenable: heartCountdownListenable,
               onRefresh: () => context.read<LearnCubit>().load(silent: true),
               onStartLesson: ({presetId, focusInterest, grammarTopicCode}) =>
                   _handleStartLesson(
@@ -132,6 +193,7 @@ final class const LearnPage({super.key}) extends StatelessWidget {
 
 final class const _LearnReadyView({
   required final LearnReady state,
+  required final ValueListenable<Duration?> heartCountdownListenable,
   required final Future<void> Function() onRefresh,
   required final Future<void> Function({
     String? presetId,
@@ -198,6 +260,7 @@ final class const _LearnReadyView({
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: _LearnHeroSection(
                       state: state,
+                      heartCountdownListenable: heartCountdownListenable,
                       onStartLesson: onStartLesson,
                       onRefillHearts: onRefillHearts,
                       onPracticeVocabForHeart: onPracticeVocabForHeart,
@@ -522,8 +585,21 @@ final class const _RecentLessonItem({
 }
 
 final class _RecentLessonItemState() extends State<_RecentLessonItem> {
+  static const Set<String> _validInterestCodes = <String>{
+    'daily',
+    'travel',
+    'business',
+    'culture',
+    'science',
+  };
+
   Timer? _copiedResetTimer;
   bool _isCopied = false;
+
+  static String? _resolveFocusInterest(String rawTopic) {
+    final normalized = rawTopic.trim().toLowerCase();
+    return _validInterestCodes.contains(normalized) ? normalized : null;
+  }
 
   @override
   void dispose() {
@@ -566,8 +642,19 @@ final class _RecentLessonItemState() extends State<_RecentLessonItem> {
       ),
       lesson.xpEarned,
     );
-    final hasLessonId = lesson.id.isNotEmpty;
-    final canRetry = hasLessonId || widget.canStartLesson;
+    final shouldResumeExisting = !lesson.isCompleted && lesson.id.isNotEmpty;
+    final canLaunch = shouldResumeExisting || widget.canStartLesson;
+    void launchLesson() {
+      if (shouldResumeExisting) {
+        widget.onOpenLesson(lesson.id);
+      } else {
+        unawaited(
+          widget.onStartLesson(
+            focusInterest: _resolveFocusInterest(lesson.topicTitle),
+          ),
+        );
+      }
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -577,7 +664,7 @@ final class _RecentLessonItemState() extends State<_RecentLessonItem> {
           timestamp: meta,
           cluster: widget.cluster,
           glyphShape: widget.glyphShape,
-          onTap: hasLessonId ? () => widget.onOpenLesson(lesson.id) : null,
+          onTap: canLaunch ? launchLesson : null,
         ),
         const SizedBox(height: 8),
         Row(
@@ -586,15 +673,7 @@ final class _RecentLessonItemState() extends State<_RecentLessonItem> {
               child: AmbientGlassButton(
                 label: l10n.actionRetry,
                 height: 44,
-                onPressed: canRetry
-                    ? () {
-                        if (hasLessonId) {
-                          widget.onOpenLesson(lesson.id);
-                        } else {
-                          unawaited(widget.onStartLesson());
-                        }
-                      }
-                    : null,
+                onPressed: canLaunch ? launchLesson : null,
               ),
             ),
             const SizedBox(width: 8),
@@ -632,6 +711,7 @@ final class _RecentLessonItemState() extends State<_RecentLessonItem> {
 
 final class const _LearnHeroSection({
   required final LearnReady state,
+  required final ValueListenable<Duration?> heartCountdownListenable,
   required final VoidCallback onStartLesson,
   required final VoidCallback onRefillHearts,
   required final VoidCallback onPracticeVocabForHeart,
@@ -641,17 +721,12 @@ final class const _LearnHeroSection({
     final l10n = context.l10n;
     final user = state.user;
     final hasHearts = user.isPremium || user.hearts > 0;
-    final remaining = state.nextHeartRemaining;
     final goalXp = user.dailyGoalXp > 0 ? user.dailyGoalXp : 1;
     final dailyProgress = (user.dailyXpEarned / goalXp).clamp(0.0, 1.0);
     final disableAnimations = MediaQuery.disableAnimationsOf(context);
     final viewportHeight = MediaQuery.sizeOf(context).height;
     final isCompactViewport = viewportHeight < 640;
     final isShortViewport = viewportHeight < 720;
-    final countdownText =
-        !user.isPremium && user.hearts < 5 && remaining != null
-        ? l10n.countdownMinutes(formatCountdown(remaining))
-        : null;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -758,16 +833,27 @@ final class const _LearnHeroSection({
                         textAlign: TextAlign.center,
                         style: AppTypography.h2,
                       ),
-                      if (!user.isPremium && remaining != null) ...[
-                        const SizedBox(height: 6),
-                        Text(
-                          l10n.learnHeartsEmptyCountdown(
-                            formatCountdown(remaining),
-                          ),
-                          textAlign: TextAlign.center,
-                          style: AppTypography.tabular(AppTypography.subtitle),
+                      if (!user.isPremium)
+                        ValueListenableBuilder<Duration?>(
+                          valueListenable: heartCountdownListenable,
+                          builder: (context, remaining, _) {
+                            if (remaining == null) {
+                              return const SizedBox.shrink();
+                            }
+                            return Padding(
+                              padding: const EdgeInsets.only(top: 6),
+                              child: Text(
+                                l10n.learnHeartsEmptyCountdown(
+                                  formatCountdown(remaining),
+                                ),
+                                textAlign: TextAlign.center,
+                                style: AppTypography.tabular(
+                                  AppTypography.subtitle,
+                                ),
+                              ),
+                            );
+                          },
                         ),
-                      ],
                       const SizedBox(height: 20),
                       PrimaryPillButton(
                         label: l10n.learnRefillHeartsButton,
@@ -819,18 +905,27 @@ final class const _LearnHeroSection({
               alignment: WrapAlignment.center,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                ResourceStatusPill(
-                  leading: EditorialResourceIcon.heart(
-                    size: 16,
-                    depleted: !user.isPremium && user.hearts == 0,
-                  ),
-                  text: user.isPremium
-                      ? '∞'
-                      : l10n.learnHeartsValue(user.hearts, 5),
-                  secondaryText: countdownText,
-                  accentColor: !user.isPremium && user.hearts <= 1
-                      ? SemanticCluster.coral.accent
-                      : null,
+                ValueListenableBuilder<Duration?>(
+                  valueListenable: heartCountdownListenable,
+                  builder: (context, remaining, _) {
+                    final countdownText =
+                        !user.isPremium && user.hearts < 5 && remaining != null
+                        ? l10n.countdownMinutes(formatCountdown(remaining))
+                        : null;
+                    return ResourceStatusPill(
+                      leading: EditorialResourceIcon.heart(
+                        size: 16,
+                        depleted: !user.isPremium && user.hearts == 0,
+                      ),
+                      text: user.isPremium
+                          ? '∞'
+                          : l10n.learnHeartsValue(user.hearts, 5),
+                      secondaryText: countdownText,
+                      accentColor: !user.isPremium && user.hearts <= 1
+                          ? SemanticCluster.coral.accent
+                          : null,
+                    );
+                  },
                 ),
                 ResourceStatusPill(
                   leading: const EditorialResourceIcon.gem(size: 16),

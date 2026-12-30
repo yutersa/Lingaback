@@ -123,9 +123,11 @@ final class const BorderlessAuraTextField({
     required double sigma,
     required double opacity,
   }) {
-    final painted = Opacity(
+    final painted = SemanticGlyph(
+      cluster: cluster,
+      shape: glyph,
+      size: size,
       opacity: opacity.clamp(0.0, 1.0),
-      child: SemanticGlyph(cluster: cluster, shape: glyph, size: size),
     );
     final rotated = angle == 0
         ? painted
@@ -193,23 +195,23 @@ final class const BorderlessAuraTextField({
               alignment: Alignment.center,
               children: [
                 if (glyph != null)
-                  IgnorePointer(
-                    child: animateFlip
-                        ? _buildGlyph(
-                            glyph: glyph,
-                            size: heroGlyphSize,
-                            angle: 0,
-                            sigma: _settledSigma,
-                            opacity: _settledOpacity,
-                          )
-                        : Opacity(
-                            opacity: 0.16,
-                            child: SemanticGlyph(
+                  RepaintBoundary(
+                    child: IgnorePointer(
+                      child: animateFlip
+                          ? _buildGlyph(
+                              glyph: glyph,
+                              size: heroGlyphSize,
+                              angle: 0,
+                              sigma: _settledSigma,
+                              opacity: _settledOpacity,
+                            )
+                          : SemanticGlyph(
                               cluster: cluster,
                               shape: glyph,
                               size: 88,
+                              opacity: 0.16,
                             ),
-                          ),
+                    ),
                   ),
                 field,
               ],
@@ -237,20 +239,29 @@ final class const BorderlessAuraTextField({
               final opacity =
                   _initialOpacity -
                   ((_initialOpacity - _settledOpacity) * flipT);
+              final resolvedTarget = target ?? field;
 
               return Stack(
                 alignment: Alignment.center,
                 children: [
-                  IgnorePointer(
-                    child: _buildGlyph(
-                      glyph: glyph,
-                      size: heroGlyphSize,
-                      angle: angle,
-                      sigma: sigma,
-                      opacity: opacity,
+                  RepaintBoundary(
+                    child: IgnorePointer(
+                      child: _buildGlyph(
+                        glyph: glyph,
+                        size: heroGlyphSize,
+                        angle: angle,
+                        sigma: sigma,
+                        opacity: opacity,
+                      ),
                     ),
                   ),
-                  Opacity(opacity: textT.clamp(0.0, 1.0), child: target),
+                  if (textT >= 1.0)
+                    resolvedTarget
+                  else
+                    Opacity(
+                      opacity: textT.clamp(0.0, 1.0),
+                      child: resolvedTarget,
+                    ),
                 ],
               );
             },

@@ -7,6 +7,7 @@ import 'package:lingua_math_core/lingua_math_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yazykoved_mobile/core/error/error_banner_presenter.dart';
 import 'package:yazykoved_mobile/core/l10n/l10n_extension.dart';
+import 'package:yazykoved_mobile/core/router/app_router.dart';
 import 'package:yazykoved_mobile/core/router/app_routes.dart';
 import 'package:yazykoved_mobile/core/theme/design_system.dart';
 import 'package:yazykoved_mobile/core/utils/ru_formatters.dart';
@@ -17,11 +18,52 @@ import 'package:yazykoved_mobile/features/league/presentation/league_state.dart'
 import 'package:yazykoved_mobile/features/sync/presentation/sync_status_banner.dart';
 import 'package:yazykoved_mobile/l10n/generated/app_localizations.dart';
 
-final class const LeaguePage({super.key}) extends StatelessWidget {
+final class const LeaguePage({super.key}) extends StatefulWidget {
+  @override
+  State<LeaguePage> createState() => _LeaguePageState();
+}
+
+final class _LeaguePageState()
+    extends State<LeaguePage>
+    with WidgetsBindingObserver {
+  bool _isTabActive = true;
+  bool _isAppResumed = true;
+
+  @override
+  void initState() {
+    super.initState();
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    _isAppResumed = lifecycle == null || lifecycle == AppLifecycleState.resumed;
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _isTabActive = ShellTabScope.isTabActive(context, 2);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final resumed = state == AppLifecycleState.resumed;
+    if (_isAppResumed != resumed) {
+      setState(() {
+        _isAppResumed = resumed;
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final topInset = MediaQuery.paddingOf(context).top;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
+    final isTickerActive = _isTabActive && _isAppResumed;
 
     return BlocListener<LeagueCubit, LeagueState>(
       listenWhen: (previous, current) {
@@ -101,6 +143,7 @@ final class const LeaguePage({super.key}) extends StatelessWidget {
                                 loaded.dashboard.leagueUnavailable,
                             currentUserId: loaded.dashboard.currentUserId,
                             nowUtc: loaded.nowUtc,
+                            isActive: isTickerActive,
                           ),
                         ],
                       ),
@@ -133,7 +176,8 @@ final class const LeaguePage({super.key}) extends StatelessWidget {
                                     context.l10n.leagueRotatingLine3,
                                   ],
                                   baseStyle: AppTypography.h1,
-                                  period: state is LeagueLoaded
+                                  period:
+                                      state is LeagueLoaded && isTickerActive
                                       ? const Duration(seconds: 4)
                                       : null,
                                   textAlign: TextAlign.start,
@@ -497,6 +541,7 @@ final class const _LeagueStandingsSection({
   required final bool leagueUnavailable,
   required final String? currentUserId,
   required final DateTime nowUtc,
+  final bool isActive = true,
 }) extends StatelessWidget {
   String _tierTitle(AppLocalizations l10n, ContractLeagueTier tier) =>
       switch (tier) {
@@ -585,27 +630,34 @@ final class const _LeagueStandingsSection({
             padding: EdgeInsets.zero,
             child: Stack(
               children: [
-                const Positioned.fill(child: _AmbientReactionSilhouettes()),
-                const Positioned.fill(
+                Positioned.fill(
+                  child: _AmbientReactionSilhouettes(isActive: isActive),
+                ),
+                Positioned.fill(
                   child: Align(
                     alignment: Alignment.centerRight,
                     child: FractionallySizedBox(
                       widthFactor: 0.36,
                       heightFactor: 1,
                       child: Padding(
-                        padding: EdgeInsets.all(6),
+                        padding: const EdgeInsets.all(6),
                         child: ClipRRect(
-                          borderRadius: BorderRadius.all(
+                          borderRadius: const BorderRadius.all(
                             Radius.circular(AppRadii.card),
                           ),
-                          child: FloatingCelebrationGlyphs(
-                            cluster: SemanticCluster.amber,
-                            shape: SemanticGlyphShape.crown,
-                            count: 8,
-                            fullScreen: true,
-                            repeat: true,
-                            maxOpacity: 0.24,
-                            maxGlyphSize: 22,
+                          child: TickerMode(
+                            enabled:
+                                isActive &&
+                                TickerMode.valuesOf(context).enabled,
+                            child: const FloatingCelebrationGlyphs(
+                              cluster: SemanticCluster.amber,
+                              shape: SemanticGlyphShape.crown,
+                              count: 8,
+                              fullScreen: true,
+                              repeat: true,
+                              maxOpacity: 0.24,
+                              maxGlyphSize: 22,
+                            ),
                           ),
                         ),
                       ),
@@ -773,7 +825,8 @@ final class const _SupportBubbleSpec({
   required final double? staticTop,
 });
 
-final class const _AmbientReactionSilhouettes() extends StatefulWidget {
+final class const _AmbientReactionSilhouettes({final bool isActive = true})
+    extends StatefulWidget {
   @override
   State<_AmbientReactionSilhouettes> createState() =>
       _AmbientReactionSilhouettesState();
@@ -853,9 +906,20 @@ final class _AmbientReactionSilhouettesState()
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final disableAnimations = MediaQuery.disableAnimationsOf(context);
-    _disableAnimations = disableAnimations;
-    if (disableAnimations) {
+    _disableAnimations = MediaQuery.disableAnimationsOf(context);
+    _syncAnimation();
+  }
+
+  @override
+  void didUpdateWidget(covariant _AmbientReactionSilhouettes oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.isActive != widget.isActive) {
+      _syncAnimation();
+    }
+  }
+
+  void _syncAnimation() {
+    if (_disableAnimations || !widget.isActive) {
       _controller.stop();
       return;
     }

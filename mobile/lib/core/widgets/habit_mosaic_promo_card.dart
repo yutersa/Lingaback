@@ -305,64 +305,75 @@ final class _HabitMosaicPromoCardState()
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,
               children: [
-                ClipRect(
-                  child: SizedBox(
-                    height: stageHeight,
-                    child: AnimatedBuilder(
-                      animation: _controller,
-                      builder: (context, _) {
-                        final total = _controller.value;
-                        final dropT = (total / 0.285).clamp(0.0, 1.0);
-                        final zoomT = ((total - 0.61) / 0.39).clamp(0.0, 1.0);
-                        final curvedDrop = Curves.easeOutCubic.transform(dropT);
-                        final curvedZoom = Curves.easeInOutCubic.transform(
-                          zoomT,
-                        );
-                        final scaleY = dropT < 0.7
-                            ? 1.18 - 0.18 * (dropT / 0.7)
-                            : (dropT < 0.9
-                                  ? 0.84 + 0.16 * ((dropT - 0.7) / 0.2)
-                                  : 1.0);
-                        final scaleX = dropT < 0.7
-                            ? 0.88 + 0.12 * (dropT / 0.7)
-                            : (dropT < 0.9
-                                  ? 1.16 - 0.16 * ((dropT - 0.7) / 0.2)
-                                  : 1.0);
-                        final dropOffsetY = -56.0 * (1 - curvedDrop);
-                        final circleSize =
-                            startCircleSize +
-                            (endCircleSize - startCircleSize) * curvedZoom;
-                        final glyphSize =
-                            startGlyphSize +
-                            (endGlyphSize - startGlyphSize) * curvedZoom;
-                        final activeDot = _resolveActiveDot(safeDotCount);
-                        final slideIndex = activeDot;
-                        final (focusCluster, focusShape) =
-                            focusSlides[slideIndex % focusSlides.length];
-                        final clusterShift = slideIndex % mosaicClusters.length;
-                        final shapeShift = slideIndex;
+                RepaintBoundary(
+                  child: ClipRect(
+                    child: SizedBox(
+                      height: stageHeight,
+                      child: AnimatedBuilder(
+                        animation: _controller,
+                        builder: (context, _) {
+                          final total = _controller.value;
+                          final dropT = (total / 0.285).clamp(0.0, 1.0);
+                          final zoomT = ((total - 0.61) / 0.39).clamp(0.0, 1.0);
+                          final curvedDrop = Curves.easeOutCubic.transform(
+                            dropT,
+                          );
+                          final curvedZoom = Curves.easeInOutCubic.transform(
+                            zoomT,
+                          );
+                          final scaleY = dropT < 0.7
+                              ? 1.18 - 0.18 * (dropT / 0.7)
+                              : (dropT < 0.9
+                                    ? 0.84 + 0.16 * ((dropT - 0.7) / 0.2)
+                                    : 1.0);
+                          final scaleX = dropT < 0.7
+                              ? 0.88 + 0.12 * (dropT / 0.7)
+                              : (dropT < 0.9
+                                    ? 1.16 - 0.16 * ((dropT - 0.7) / 0.2)
+                                    : 1.0);
+                          final dropOffsetY = -56.0 * (1 - curvedDrop);
+                          final circleSize =
+                              startCircleSize +
+                              (endCircleSize - startCircleSize) * curvedZoom;
+                          final glyphSize =
+                              startGlyphSize +
+                              (endGlyphSize - startGlyphSize) * curvedZoom;
+                          final activeDot = _resolveActiveDot(safeDotCount);
+                          final slideIndex = activeDot;
+                          final (focusCluster, focusShape) =
+                              focusSlides[slideIndex % focusSlides.length];
+                          final clusterShift =
+                              slideIndex % mosaicClusters.length;
+                          final shapeShift = slideIndex;
 
-                        return Stack(
-                          alignment: Alignment.center,
-                          children: [
-                            if (zoomT > 0)
-                              Opacity(
-                                opacity: curvedZoom,
-                                child: Transform.scale(
+                          return Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              if (zoomT > 0)
+                                Transform.scale(
                                   scale: 1 + 0.14 * (1 - curvedZoom),
                                   child: ShaderMask(
                                     blendMode: BlendMode.dstIn,
-                                    shaderCallback: (bounds) =>
-                                        const RadialGradient(
-                                          radius: 0.56,
-                                          colors: <Color>[
-                                            Color(0xFFFFFFFF),
-                                            Color(0xD9FFFFFF),
-                                            Color(0x52FFFFFF),
-                                            Color(0x00FFFFFF),
-                                          ],
-                                          stops: <double>[0.0, 0.46, 0.78, 1.0],
-                                        ).createShader(bounds),
+                                    shaderCallback: (bounds) => RadialGradient(
+                                      radius: 0.56,
+                                      colors: <Color>[
+                                        const Color(0xFFFFFFFF)
+                                            .withValues(alpha: curvedZoom),
+                                        const Color(
+                                          0xFFFFFFFF,
+                                        ).withValues(alpha: 0.851 * curvedZoom),
+                                        const Color(
+                                          0xFFFFFFFF,
+                                        ).withValues(alpha: 0.322 * curvedZoom),
+                                        const Color(0x00FFFFFF),
+                                      ],
+                                      stops: const <double>[
+                                        0.0,
+                                        0.46,
+                                        0.78,
+                                        1.0,
+                                      ],
+                                    ).createShader(bounds),
                                     child: Padding(
                                       padding: const EdgeInsets.symmetric(
                                         horizontal: 16,
@@ -423,25 +434,22 @@ final class _HabitMosaicPromoCardState()
                                     ),
                                   ),
                                 ),
-                              ),
-                            Transform.translate(
-                              offset: Offset(
-                                0,
-                                dropOffsetY + (curvedZoom * -16),
-                              ),
-                              child: Transform.scale(
-                                scaleX: scaleX,
-                                scaleY: scaleY,
-                                child: DecoratedBox(
-                                  decoration: const BoxDecoration(
-                                    color: AppColors.surfaceElevated,
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: SizedBox.square(
-                                    dimension: circleSize,
-                                    child: Center(
-                                      child: Opacity(
-                                        opacity: curvedDrop,
+                              Transform.translate(
+                                offset: Offset(
+                                  0,
+                                  dropOffsetY + (curvedZoom * -16),
+                                ),
+                                child: Transform.scale(
+                                  scaleX: scaleX,
+                                  scaleY: scaleY,
+                                  child: DecoratedBox(
+                                    decoration: const BoxDecoration(
+                                      color: AppColors.surfaceElevated,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: SizedBox.square(
+                                      dimension: circleSize,
+                                      child: Center(
                                         child: AnimatedSwitcher(
                                           duration: disableAnimations
                                               ? Duration.zero
@@ -451,6 +459,7 @@ final class _HabitMosaicPromoCardState()
                                             cluster: focusCluster,
                                             shape: focusShape,
                                             size: glyphSize,
+                                            opacity: curvedDrop,
                                           ),
                                         ),
                                       ),
@@ -458,30 +467,30 @@ final class _HabitMosaicPromoCardState()
                                   ),
                                 ),
                               ),
-                            ),
-                            const Positioned(
-                              left: 0,
-                              right: 0,
-                              bottom: 0,
-                              height: 56,
-                              child: IgnorePointer(
-                                child: DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      begin: Alignment.topCenter,
-                                      end: Alignment.bottomCenter,
-                                      colors: <Color>[
-                                        Color(0x00121212),
-                                        AppColors.surfacePrimary,
-                                      ],
+                              const Positioned(
+                                left: 0,
+                                right: 0,
+                                bottom: 0,
+                                height: 56,
+                                child: IgnorePointer(
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment.topCenter,
+                                        end: Alignment.bottomCenter,
+                                        colors: <Color>[
+                                          Color(0x00121212),
+                                          AppColors.surfacePrimary,
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                          ],
-                        );
-                      },
+                            ],
+                          );
+                        },
+                      ),
                     ),
                   ),
                 ),
@@ -548,9 +557,25 @@ final class const _MosaicTile({
   required final bool disableAnimations,
 }) extends StatelessWidget {
   @override
-  Widget build(BuildContext context) => AnimatedOpacity(
-    duration: disableAnimations ? Duration.zero : AppMotion.chipTransition,
-    opacity: dimmed ? 0.45 : 1,
-    child: SemanticGlyph(cluster: cluster, shape: shape, size: 24),
-  );
+  Widget build(BuildContext context) {
+    final targetOpacity = dimmed ? 0.45 : 1.0;
+    if (disableAnimations) {
+      return SemanticGlyph(
+        cluster: cluster,
+        shape: shape,
+        size: 24,
+        opacity: targetOpacity,
+      );
+    }
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(end: targetOpacity),
+      duration: AppMotion.chipTransition,
+      builder: (context, opacity, _) => SemanticGlyph(
+        cluster: cluster,
+        shape: shape,
+        size: 24,
+        opacity: opacity,
+      ),
+    );
+  }
 }

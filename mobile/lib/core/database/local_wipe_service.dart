@@ -46,7 +46,7 @@ final class const LocalWipeService({
       return;
     }
     try {
-      await db.customStatement('VACUUM;');
+      await db.customStatement('PRAGMA optimize;');
     } on Object {
       return;
     }

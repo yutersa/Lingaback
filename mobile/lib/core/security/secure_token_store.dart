@@ -27,12 +27,27 @@ final class SecureTokenStore({
 
   final FlutterSecureStorage _storage = storage ?? const FlutterSecureStorage();
   final UuidV7 _uuidGenerator = uuidGenerator ?? UuidV7();
+  String? _cachedAccessToken;
+  bool _accessTokenLoaded = false;
+  String? _cachedRefreshToken;
+  bool _refreshTokenLoaded = false;
   String? _cachedDeviceFingerprint;
+  int _tokenEpoch = 0;
 
   @override
   Future<String?> readAccessToken() async {
+    if (_accessTokenLoaded) {
+      return _cachedAccessToken;
+    }
+    final epoch = _tokenEpoch;
     try {
-      return await _storage.read(key: accessTokenKey);
+      final token = await _storage.read(key: accessTokenKey);
+      if (epoch == _tokenEpoch) {
+        _cachedAccessToken = token;
+        _accessTokenLoaded = true;
+        return token;
+      }
+      return _cachedAccessToken;
     } on PlatformException {
       return null;
     }
@@ -40,8 +55,18 @@ final class SecureTokenStore({
 
   @override
   Future<String?> readRefreshToken() async {
+    if (_refreshTokenLoaded) {
+      return _cachedRefreshToken;
+    }
+    final epoch = _tokenEpoch;
     try {
-      return await _storage.read(key: refreshTokenKey);
+      final token = await _storage.read(key: refreshTokenKey);
+      if (epoch == _tokenEpoch) {
+        _cachedRefreshToken = token;
+        _refreshTokenLoaded = true;
+        return token;
+      }
+      return _cachedRefreshToken;
     } on PlatformException {
       return null;
     }
@@ -81,10 +106,19 @@ final class SecureTokenStore({
     required String accessToken,
     required String refreshToken,
   }) async {
+    _tokenEpoch += 1;
     try {
       await _storage.write(key: accessTokenKey, value: accessToken);
       await _storage.write(key: refreshTokenKey, value: refreshToken);
+      _cachedAccessToken = accessToken;
+      _accessTokenLoaded = true;
+      _cachedRefreshToken = refreshToken;
+      _refreshTokenLoaded = true;
     } on PlatformException {
+      _cachedAccessToken = null;
+      _accessTokenLoaded = false;
+      _cachedRefreshToken = null;
+      _refreshTokenLoaded = false;
       try {
         await _storage.delete(key: accessTokenKey);
         await _storage.delete(key: refreshTokenKey);
@@ -96,6 +130,11 @@ final class SecureTokenStore({
 
   @override
   Future<void> clearTokens({bool clearDeviceFingerprint = false}) async {
+    _tokenEpoch += 1;
+    _cachedAccessToken = null;
+    _accessTokenLoaded = true;
+    _cachedRefreshToken = null;
+    _refreshTokenLoaded = true;
     if (clearDeviceFingerprint) {
       _cachedDeviceFingerprint = null;
     }
@@ -106,6 +145,8 @@ final class SecureTokenStore({
         await _storage.delete(key: deviceFingerprintKey);
       }
     } on PlatformException {
+      _accessTokenLoaded = false;
+      _refreshTokenLoaded = false;
       return;
     }
   }

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:yazykoved_mobile/core/error/app_failure.dart';
 import 'package:yazykoved_mobile/core/error/result.dart';
@@ -19,6 +20,9 @@ final class LearnCubit(
   static const Duration _regenInterval = Duration(hours: 4);
 
   final DateTime Function() _nowUtcProvider = nowUtcProvider ?? _defaultNowUtc;
+  final ValueNotifier<Duration?> _heartCountdown = ValueNotifier<Duration?>(
+    null,
+  );
 
   Timer? _countdownTimer;
   DateTime? _nextHeartTargetUtc;
@@ -28,9 +32,47 @@ final class LearnCubit(
   String? _pendingShopRefillKey;
   bool _isRefreshingRegen = false;
   bool _autoRegenPaused = false;
+  bool _tickerActive = true;
   int _epoch = 0;
 
   static DateTime _defaultNowUtc() => DateTime.timestamp();
+
+  ValueListenable<Duration?> get nextHeartRemainingListenable =>
+      _heartCountdown;
+
+  void setTickerActive(bool active) {
+    if (_tickerActive == active || isClosed) {
+      return;
+    }
+    _tickerActive = active;
+    if (!active) {
+      _stopCountdownTimer();
+      return;
+    }
+    final current = state;
+    if (current is! LearnReady || current.user.isPremium) {
+      return;
+    }
+    final remaining = _computeRemaining(
+      current.user.hearts,
+      _nextHeartTargetUtc,
+    );
+    _heartCountdown.value = remaining;
+    if (remaining == null) {
+      _stopCountdownTimer();
+      return;
+    }
+    if (remaining <= Duration.zero) {
+      if (!_autoRegenPaused && !_isRefreshingRegen) {
+        unawaited(_triggerAutoRegen());
+      }
+      return;
+    }
+    _syncCountdownTimer(
+      hearts: current.user.hearts,
+      targetUtc: _nextHeartTargetUtc,
+    );
+  }
 
   Future<void> load({bool silent = false}) async {
     final epoch = ++_epoch;
@@ -38,6 +80,7 @@ final class LearnCubit(
     _autoRegenPaused = false;
     _stopCountdownTimer();
     if (!silent) {
+      _heartCountdown.value = null;
       emit(const LearnLoading());
     }
     final regenKey = _pendingRegenKey ??= _uuidV7.generate();
@@ -56,6 +99,7 @@ final class LearnCubit(
         final remaining = value.user.isPremium
             ? null
             : _computeRemaining(value.user.hearts, _nextHeartTargetUtc);
+        _heartCountdown.value = remaining;
         emit(
           LearnReady(
             user: value.user,
@@ -76,6 +120,7 @@ final class LearnCubit(
       case Err(:final failure):
         _stopCountdownTimer();
         if (!silent || state is! LearnReady) {
+          _heartCountdown.value = null;
           emit(LearnError(failure));
         }
     }
@@ -153,6 +198,7 @@ final class LearnCubit(
         _nextHeartTargetUtc = null;
         _autoRegenPaused = false;
         _stopCountdownTimer();
+        _heartCountdown.value = null;
         final latest = state;
         if (latest is LearnReady) {
           emit(
@@ -190,7 +236,10 @@ final class LearnCubit(
     required DateTime? targetUtc,
   }) {
     _stopCountdownTimer();
-    if (hearts >= 5 || targetUtc == null || _autoRegenPaused) {
+    if (!_tickerActive ||
+        hearts >= 5 ||
+        targetUtc == null ||
+        _autoRegenPaused) {
       return;
     }
     _countdownTimer = Timer.periodic(
@@ -200,7 +249,7 @@ final class LearnCubit(
   }
 
   void _onCountdownTick() {
-    if (isClosed || _autoRegenPaused) {
+    if (isClosed || _autoRegenPaused || !_tickerActive) {
       _stopCountdownTimer();
       return;
     }
@@ -218,17 +267,15 @@ final class LearnCubit(
     );
     if (remaining == null) {
       _stopCountdownTimer();
-      emit(current.copyWith(clearNextHeartRemaining: true));
+      _heartCountdown.value = null;
       return;
     }
     if (remaining <= Duration.zero) {
-      if (current.nextHeartRemaining != Duration.zero) {
-        emit(current.copyWith(nextHeartRemaining: Duration.zero));
-      }
+      _heartCountdown.value = Duration.zero;
       unawaited(_triggerAutoRegen());
       return;
     }
-    emit(current.copyWith(nextHeartRemaining: remaining));
+    _heartCountdown.value = remaining;
   }
 
   Future<void> _triggerAutoRegen() async {
@@ -260,6 +307,7 @@ final class LearnCubit(
           if (value.hearts >= 5) {
             _nextHeartTargetUtc = null;
             _stopCountdownTimer();
+            _heartCountdown.value = null;
             emit(
               current.copyWith(
                 user: current.user.copyWith(
@@ -283,6 +331,7 @@ final class LearnCubit(
             _autoRegenPaused = true;
             _nextHeartTargetUtc = nextTarget;
             _stopCountdownTimer();
+            _heartCountdown.value = nextTarget == null ? null : Duration.zero;
             emit(
               current.copyWith(
                 user: current.user.copyWith(
@@ -298,6 +347,7 @@ final class LearnCubit(
           }
           _nextHeartTargetUtc = nextTarget;
           final remaining = nextTarget.difference(nowUtc);
+          _heartCountdown.value = remaining;
           emit(
             current.copyWith(
               user: current.user.copyWith(
@@ -308,6 +358,7 @@ final class LearnCubit(
               nextHeartRemaining: remaining,
             ),
           );
+          _syncCountdownTimer(hearts: value.hearts, targetUtc: nextTarget);
       }
     } finally {
       if (_epoch == epoch) {
@@ -333,6 +384,7 @@ final class LearnCubit(
   @override
   Future<void> close() {
     _stopCountdownTimer();
+    _heartCountdown.dispose();
     return super.close();
   }
 }

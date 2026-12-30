@@ -334,6 +334,7 @@ final class const RecentLessonEntry({
   required final int xpEarned,
   required final double accuracyRatio,
   required final DateTime completedAtUtc,
+  final bool isCompleted = true,
 }) {
   bool sameValues(RecentLessonEntry other) =>
       identical(this, other) ||
@@ -341,10 +342,17 @@ final class const RecentLessonEntry({
           topicTitle == other.topicTitle &&
           xpEarned == other.xpEarned &&
           accuracyRatio == other.accuracyRatio &&
-          completedAtUtc == other.completedAtUtc;
+          completedAtUtc == other.completedAtUtc &&
+          isCompleted == other.isCompleted;
 
-  int get valueHashCode =>
-      Object.hash(id, topicTitle, xpEarned, accuracyRatio, completedAtUtc);
+  int get valueHashCode => Object.hash(
+    id,
+    topicTitle,
+    xpEarned,
+    accuracyRatio,
+    completedAtUtc,
+    isCompleted,
+  );
 }
 
 final class const LearnDashboardData({
