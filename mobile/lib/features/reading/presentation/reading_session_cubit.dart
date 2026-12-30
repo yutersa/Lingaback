@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:yazykoved_mobile/core/error/result.dart';
 import 'package:yazykoved_mobile/core/utils/uuid_v7.dart';
@@ -14,9 +15,15 @@ final class ReadingSessionCubit(
 ) extends Cubit<ReadingSessionState> {
   this : super(const ReadingSessionLoading());
 
+  static const Duration draftSaveDebounce = Duration(milliseconds: 600);
+
+  final ValueNotifier<int> _elapsedSecondsNotifier = ValueNotifier<int>(0);
   Timer? _countdownTimer;
+  Timer? _draftSaveTimer;
   Duration _initialDuration = const Duration(minutes: 20);
   int _elapsedSeconds = 0;
+  int _lastPersistedElapsedSeconds = 0;
+  bool _hasPendingDraftWrite = false;
   String? _passageId;
   String? _pendingStartKey;
   String? _pendingSubmitKey;
@@ -24,15 +31,31 @@ final class ReadingSessionCubit(
   int? _pendingSubmitDurationSeconds;
   int _epoch = 0;
 
+  ValueListenable<int> get elapsedSecondsListenable => _elapsedSecondsNotifier;
+
+  Duration remainingForElapsed(int elapsedSeconds) {
+    final elapsed = Duration(seconds: math.max(0, elapsedSeconds));
+    return elapsed >= _initialDuration
+        ? Duration.zero
+        : _initialDuration - elapsed;
+  }
+
   void _clearPendingSubmit() {
     _pendingSubmitKey = null;
     _pendingSubmitAnswers = null;
     _pendingSubmitDurationSeconds = null;
   }
 
+  void _cancelDraftSaveTimer() {
+    _draftSaveTimer?.cancel();
+    _draftSaveTimer = null;
+  }
+
   Future<void> load(String passageId) async {
     final epoch = ++_epoch;
     _stopTimer();
+    _cancelDraftSaveTimer();
+    _hasPendingDraftWrite = false;
     _clearPendingSubmit();
     _passageId = passageId;
     emit(const ReadingSessionLoading());
@@ -89,6 +112,7 @@ final class ReadingSessionCubit(
           initialAnswers: const {},
           initialElapsedSeconds: 0,
         );
+        _lastPersistedElapsedSeconds = 0;
         unawaited(
           _repository.saveLocalDraft(
             passageId: passageId,
@@ -113,26 +137,42 @@ final class ReadingSessionCubit(
     final targetMinutes = math.max(session.passage.estimatedMinutes, 1);
     _initialDuration = Duration(minutes: targetMinutes);
     _elapsedSeconds = math.max(0, initialElapsedSeconds);
-    final elapsed = Duration(seconds: _elapsedSeconds);
-    final remaining = elapsed >= _initialDuration
-        ? Duration.zero
-        : _initialDuration - elapsed;
+    _lastPersistedElapsedSeconds = _elapsedSeconds;
+    _elapsedSecondsNotifier.value = _elapsedSeconds;
     emit(
       ReadingSessionActive(
         session: session,
         answersByQuestionId: Map<String, List<String>>.unmodifiable(
           initialAnswers,
         ),
-        remaining: remaining,
+        remaining: remainingForElapsed(_elapsedSeconds),
       ),
     );
     _startTimer();
   }
 
+  void setTimerPaused(bool paused) {
+    if (paused) {
+      unawaited(pauseSession());
+    } else {
+      resumeSession();
+    }
+  }
+
   Future<void> pauseSession() async {
     _stopTimer();
     if (state case final ReadingSessionActive active) {
-      await _persistActiveDraft(active);
+      final syncedRemaining = remainingForElapsed(_elapsedSeconds);
+      final targetState = active.remaining == syncedRemaining
+          ? active
+          : active.copyWith(remaining: syncedRemaining);
+      if (!isClosed && active.remaining != syncedRemaining) {
+        emit(targetState);
+      }
+      await _flushPendingDraft(force: true, overrideState: targetState);
+    } else {
+      _cancelDraftSaveTimer();
+      _hasPendingDraftWrite = false;
     }
   }
 
@@ -146,13 +186,45 @@ final class ReadingSessionCubit(
     }
   }
 
+  void _scheduleDraftSave() {
+    _hasPendingDraftWrite = true;
+    _cancelDraftSaveTimer();
+    _draftSaveTimer = Timer(draftSaveDebounce, () {
+      _draftSaveTimer = null;
+      unawaited(_flushPendingDraft());
+    });
+  }
+
+  Future<void> _flushPendingDraft({
+    bool force = false,
+    ReadingSessionActive? overrideState,
+  }) async {
+    _cancelDraftSaveTimer();
+    if (!force && !_hasPendingDraftWrite) {
+      return;
+    }
+    _hasPendingDraftWrite = false;
+    final target =
+        overrideState ??
+        switch (state) {
+          final ReadingSessionActive active => active,
+          _ => null,
+        };
+    if (target == null) {
+      return;
+    }
+    await _persistActiveDraft(target);
+  }
+
   Future<void> _persistActiveDraft(ReadingSessionActive active) async {
     final passageId = _passageId ?? active.session.passage.id;
+    final elapsedToSave = _elapsedSeconds;
+    _lastPersistedElapsedSeconds = elapsedToSave;
     await _repository.saveLocalDraft(
       passageId: passageId,
       sessionId: active.session.id,
       answersByQuestionId: active.answersByQuestionId,
-      elapsedSeconds: _elapsedSeconds,
+      elapsedSeconds: elapsedToSave,
     );
   }
 
@@ -169,9 +241,10 @@ final class ReadingSessionCubit(
     next[questionId] = List<String>.unmodifiable([option]);
     final nextState = current.copyWith(
       answersByQuestionId: Map<String, List<String>>.unmodifiable(next),
+      remaining: remainingForElapsed(_elapsedSeconds),
     );
     emit(nextState);
-    unawaited(_persistActiveDraft(nextState));
+    _scheduleDraftSave();
   }
 
   void toggleMultiOption(String questionId, String option) {
@@ -190,9 +263,10 @@ final class ReadingSessionCubit(
     next[questionId] = List<String>.unmodifiable(selected);
     final nextState = current.copyWith(
       answersByQuestionId: Map<String, List<String>>.unmodifiable(next),
+      remaining: remainingForElapsed(_elapsedSeconds),
     );
     emit(nextState);
-    unawaited(_persistActiveDraft(nextState));
+    _scheduleDraftSave();
   }
 
   void setTextAnswer(String questionId, String value) {
@@ -208,9 +282,10 @@ final class ReadingSessionCubit(
     next[questionId] = List<String>.unmodifiable([value]);
     final nextState = current.copyWith(
       answersByQuestionId: Map<String, List<String>>.unmodifiable(next),
+      remaining: remainingForElapsed(_elapsedSeconds),
     );
     emit(nextState);
-    unawaited(_persistActiveDraft(nextState));
+    _scheduleDraftSave();
   }
 
   Future<void> submit() async {
@@ -218,11 +293,17 @@ final class ReadingSessionCubit(
     if (current is! ReadingSessionActive || current.isSubmitting) {
       return;
     }
+    await _flushPendingDraft(overrideState: current);
+    if (isClosed) {
+      return;
+    }
     final key = _pendingSubmitKey ??= _uuidV7.generate();
     final List<ReadingAnswerSubmission> submissions;
     final int durationSeconds;
-    if ((_pendingSubmitAnswers, _pendingSubmitDurationSeconds)
-        case (final frozenAnswers?, final frozenDuration?)) {
+    if ((_pendingSubmitAnswers, _pendingSubmitDurationSeconds) case (
+      final frozenAnswers?,
+      final frozenDuration?,
+    )) {
       submissions = frozenAnswers;
       durationSeconds = frozenDuration;
     } else {
@@ -231,8 +312,7 @@ final class ReadingSessionCubit(
         for (final question in group.questions) {
           final values = [
             for (final raw
-                in current.answersByQuestionId[question.id] ??
-                    const <String>[])
+                in current.answersByQuestionId[question.id] ?? const <String>[])
               if (raw.trim().isNotEmpty) raw.trim(),
           ];
           if (group.selectionMode == 'multiple') {
@@ -263,7 +343,13 @@ final class ReadingSessionCubit(
       _pendingSubmitDurationSeconds = durationSeconds;
     }
 
-    emit(current.copyWith(isSubmitting: true, clearBannerFailure: true));
+    emit(
+      current.copyWith(
+        isSubmitting: true,
+        remaining: remainingForElapsed(_elapsedSeconds),
+        clearBannerFailure: true,
+      ),
+    );
 
     final result = await _repository.submitAnswers(
       sessionId: current.session.id,
@@ -279,6 +365,8 @@ final class ReadingSessionCubit(
       case Ok(:final value):
         _clearPendingSubmit();
         _stopTimer();
+        _cancelDraftSaveTimer();
+        _hasPendingDraftWrite = false;
         emit(
           ReadingSessionCompleted(
             session: value,
@@ -330,17 +418,11 @@ final class ReadingSessionCubit(
       }
       if (_elapsedSeconds < 7200) {
         _elapsedSeconds++;
+        _elapsedSecondsNotifier.value = _elapsedSeconds;
       }
-      if (current.remaining <= Duration.zero) {
-        if (_elapsedSeconds >= 7200) {
-          _stopTimer();
-        }
-        return;
+      if (_elapsedSeconds >= 7200) {
+        _stopTimer();
       }
-      final nextRemaining = current.remaining > const Duration(seconds: 1)
-          ? current.remaining - const Duration(seconds: 1)
-          : Duration.zero;
-      emit(current.copyWith(remaining: nextRemaining));
     });
   }
 
@@ -352,9 +434,15 @@ final class ReadingSessionCubit(
   @override
   Future<void> close() {
     _stopTimer();
+    _cancelDraftSaveTimer();
     if (state case final ReadingSessionActive active) {
-      unawaited(_persistActiveDraft(active));
+      if (_hasPendingDraftWrite ||
+          _elapsedSeconds != _lastPersistedElapsedSeconds) {
+        _hasPendingDraftWrite = false;
+        unawaited(_persistActiveDraft(active));
+      }
     }
+    _elapsedSecondsNotifier.dispose();
     return super.close();
   }
 }

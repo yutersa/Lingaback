@@ -1574,4 +1574,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vocabPosPhrase => 'phr.';
+
+  @override
+  String get vocabSearchHint => 'Search words and translations';
+
+  @override
+  String get vocabSearchEmpty => 'No matching words found';
+
+  @override
+  String get vocabEditAction => 'Edit';
+
+  @override
+  String get vocabEditWordTitle => 'Edit word';
+
+  @override
+  String get vocabDeleteAction => 'Delete';
+
+  @override
+  String get vocabDeleteConfirmTitle => 'Delete word?';
+
+  @override
+  String vocabDeleteConfirmBody(String word) {
+    return '“$word” and its review history will be deleted.';
+  }
+
+  @override
+  String get readingEmptySubmitTitle => 'Submit without answers?';
+
+  @override
+  String get readingEmptySubmitBody =>
+      'You haven\'t answered any questions yet. Submit anyway?';
+
+  @override
+  String get readingEmptySubmitConfirm => 'Submit anyway';
+
+  @override
+  String readingReviewYourAnswer(String answer) {
+    return 'Your answer: $answer';
+  }
+
+  @override
+  String get readingReviewNoAnswer => 'No answer';
+
+  @override
+  String readingReviewExpectedAnswer(String answer) {
+    return 'Correct answer: $answer';
+  }
 }

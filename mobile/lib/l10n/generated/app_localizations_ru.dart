@@ -1594,4 +1594,50 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get vocabPosPhrase => 'фраза';
+
+  @override
+  String get vocabSearchHint => 'Поиск по словам и переводу';
+
+  @override
+  String get vocabSearchEmpty => 'По запросу ничего не найдено';
+
+  @override
+  String get vocabEditAction => 'Изменить';
+
+  @override
+  String get vocabEditWordTitle => 'Редактировать слово';
+
+  @override
+  String get vocabDeleteAction => 'Удалить';
+
+  @override
+  String get vocabDeleteConfirmTitle => 'Удалить слово?';
+
+  @override
+  String vocabDeleteConfirmBody(String word) {
+    return 'Слово «$word» и его история повторений будут удалены.';
+  }
+
+  @override
+  String get readingEmptySubmitTitle => 'Отправить без ответов?';
+
+  @override
+  String get readingEmptySubmitBody =>
+      'Вы пока не ответили ни на один вопрос. Всё равно завершить проверку?';
+
+  @override
+  String get readingEmptySubmitConfirm => 'Отправить';
+
+  @override
+  String readingReviewYourAnswer(String answer) {
+    return 'Ваш ответ: $answer';
+  }
+
+  @override
+  String get readingReviewNoAnswer => 'Нет ответа';
+
+  @override
+  String readingReviewExpectedAnswer(String answer) {
+    return 'Правильный ответ: $answer';
+  }
 }

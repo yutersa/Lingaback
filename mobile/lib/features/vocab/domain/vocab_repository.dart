@@ -21,3 +21,19 @@ abstract interface class VocabRepository() {
     required String idempotencyKey,
   });
 }
+
+abstract interface class VocabCrudPort() {
+  Future<Result<VocabItemDomainModel, AppFailure>> updateWord({
+    required String vocabId,
+    String? word,
+    String? translation,
+    String? contextSentence,
+    bool clearContextSentence = false,
+    required String idempotencyKey,
+  });
+
+  Future<Result<void, AppFailure>> deleteWord({
+    required String vocabId,
+    required String idempotencyKey,
+  });
+}

@@ -934,5 +934,39 @@
   "vocabPosPrep": "предл.",
   "vocabPosConj": "союз",
   "vocabPosPron": "мест.",
-  "vocabPosPhrase": "фраза"
+  "vocabPosPhrase": "фраза",
+  "vocabSearchHint": "Поиск по словам и переводу",
+  "vocabSearchEmpty": "По запросу ничего не найдено",
+  "vocabEditAction": "Изменить",
+  "vocabEditWordTitle": "Редактировать слово",
+  "vocabDeleteAction": "Удалить",
+  "vocabDeleteConfirmTitle": "Удалить слово?",
+  "vocabDeleteConfirmBody": "Слово «{word}» и его история повторений будут удалены.",
+  "@vocabDeleteConfirmBody": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "readingEmptySubmitTitle": "Отправить без ответов?",
+  "readingEmptySubmitBody": "Вы пока не ответили ни на один вопрос. Всё равно завершить проверку?",
+  "readingEmptySubmitConfirm": "Отправить",
+  "readingReviewYourAnswer": "Ваш ответ: {answer}",
+  "@readingReviewYourAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "readingReviewNoAnswer": "Нет ответа",
+  "readingReviewExpectedAnswer": "Правильный ответ: {answer}",
+  "@readingReviewExpectedAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  }
 }

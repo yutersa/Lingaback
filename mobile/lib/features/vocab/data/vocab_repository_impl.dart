@@ -20,7 +20,7 @@ final class VocabRepositoryImpl(
   required final TokenStore tokenStore,
   UuidV7? uuidV7,
   DateTime Function()? nowUtcProvider,
-}) implements VocabRepository {
+}) implements VocabRepository, VocabCrudPort {
   final UuidV7 _uuidV7 = uuidV7 ?? UuidV7();
   final DateTime Function() _nowUtcProvider = nowUtcProvider ?? _defaultNowUtc;
 
@@ -39,7 +39,14 @@ final class VocabRepositoryImpl(
           return Ok(value);
         }
         if (dueOnly) {
-          return Ok(value);
+          final mergedDue = await _mergeDueWithPendingLocal(
+            userId: userContext.userId,
+            serverDueItems: value.items,
+            nowUtc: _nowUtcProvider(),
+          );
+          return Ok(
+            VocabListSnapshot(items: mergedDue, total: mergedDue.length),
+          );
         }
         final merged = await _localDataSource.mergeAndSaveServerItems(
           userId: userContext.userId,
@@ -65,6 +72,100 @@ final class VocabRepositoryImpl(
         }
         return Ok(snapshot);
     }
+  }
+
+  Future<List<VocabItemDomainModel>> _mergeDueWithPendingLocal({
+    required String userId,
+    required List<VocabItemDomainModel> serverDueItems,
+    required DateTime nowUtc,
+  }) async {
+    final pendingItems = await _localDataSource.readPendingItems(userId);
+    if (pendingItems.isEmpty) {
+      return serverDueItems;
+    }
+
+    final serverByWord = <String, VocabItemDomainModel>{
+      for (final item in serverDueItems) item.word.trim().toLowerCase(): item,
+    };
+    final serverById = <String, VocabItemDomainModel>{
+      for (final item in serverDueItems) item.id: item,
+    };
+
+    final alignedPendingByWord = <String, VocabItemDomainModel>{};
+    for (final local in pendingItems) {
+      final lowerWord = local.word.trim().toLowerCase();
+      final aligned = switch (serverByWord[lowerWord]) {
+        final serverMatch? => local.copyWith(id: serverMatch.id),
+        null => local,
+      };
+      final existing = alignedPendingByWord[lowerWord];
+      final alignedUpdated = aligned.updatedAtUtc;
+      final existingUpdated = existing?.updatedAtUtc;
+      if (existing == null ||
+          (alignedUpdated != null &&
+              (existingUpdated == null ||
+                  alignedUpdated.isAfter(existingUpdated)))) {
+        alignedPendingByWord[lowerWord] = aligned;
+      }
+    }
+    final alignedPending = List<VocabItemDomainModel>.unmodifiable(
+      alignedPendingByWord.values,
+    );
+    final pendingById = <String, VocabItemDomainModel>{
+      for (final item in alignedPending) item.id: item,
+    };
+
+    final merged = const CrdtStateMerger().mergeVocabItems(
+      localItems: alignedPending,
+      remoteItems: serverDueItems,
+    );
+
+    final dueItems = <VocabItemDomainModel>[];
+    for (final rawItem in merged) {
+      final item =
+          rawItem.contextSentence == null &&
+              pendingById[rawItem.id]?.contextSentence != null
+          ? rawItem.copyWith(
+              contextSentence: pendingById[rawItem.id]?.contextSentence,
+            )
+          : rawItem;
+      final localPending = pendingById[item.id];
+      final serverMatch = serverById[item.id];
+      final localWon =
+          localPending != null &&
+          VocabLocalDataSource.isLocalPendingWinner(
+            local: localPending,
+            merged: item,
+            server: serverMatch,
+          );
+      if (localWon) {
+        if (VocabListSnapshot.isDue(item, nowUtc)) {
+          dueItems.add(item);
+        }
+      } else {
+        dueItems.add(item);
+      }
+    }
+
+    dueItems.sort((a, b) {
+      final aDate = a.nextReviewDateUtc;
+      final bDate = b.nextReviewDateUtc;
+      if (aDate == null && bDate == null) {
+        return a.word.toLowerCase().compareTo(b.word.toLowerCase());
+      }
+      if (aDate == null) {
+        return -1;
+      }
+      if (bDate == null) {
+        return 1;
+      }
+      final cmp = aDate.compareTo(bDate);
+      if (cmp != 0) {
+        return cmp;
+      }
+      return a.word.toLowerCase().compareTo(b.word.toLowerCase());
+    });
+    return List<VocabItemDomainModel>.unmodifiable(dueItems);
   }
 
   @override
@@ -99,7 +200,9 @@ final class VocabRepositoryImpl(
           await _localDataSource.upsertItem(
             persistedItem,
             syncStatus: 'synced',
-            updatedAtMs: nowUtc.millisecondsSinceEpoch,
+            updatedAtMs:
+                persistedItem.updatedAtUtc?.toUtc().millisecondsSinceEpoch ??
+                nowUtc.millisecondsSinceEpoch,
           );
         }
         return Ok(
@@ -148,6 +251,7 @@ final class VocabRepositoryImpl(
           difficultyFsrs: 5.0,
           consecutiveFailures: 0,
           isLeech: false,
+          updatedAtUtc: nowUtc,
         );
 
         await _localDataSource.upsertItem(
@@ -167,6 +271,75 @@ final class VocabRepositoryImpl(
           },
         );
         return Ok(VocabCreateOutcome(item: localItem, stagedOffline: true));
+    }
+  }
+
+  @override
+  Future<Result<VocabItemDomainModel, AppFailure>> updateWord({
+    required String vocabId,
+    String? word,
+    String? translation,
+    String? contextSentence,
+    bool clearContextSentence = false,
+    required String idempotencyKey,
+  }) async {
+    final trimmedWord = word?.trim();
+    final trimmedTranslation = translation?.trim();
+    final rawContext = contextSentence?.trim();
+    final normalizedContext = rawContext != null && rawContext.isNotEmpty
+        ? (rawContext.length > 500 ? rawContext.substring(0, 500) : rawContext)
+        : null;
+
+    final remoteResult = await _remoteDataSource.updateVocab(
+      vocabId: vocabId,
+      word: trimmedWord,
+      translation: trimmedTranslation,
+      contextSentence: clearContextSentence ? null : normalizedContext,
+      clearContextSentence: clearContextSentence,
+      idempotencyKey: idempotencyKey,
+    );
+    final userContext = await _localDataSource.readUserSrsContext();
+    final nowUtc = _nowUtcProvider();
+
+    switch (remoteResult) {
+      case Ok(:final value):
+        if (userContext != null) {
+          await _localDataSource.updateLocalWord(
+            value,
+            syncStatus: 'synced',
+            updatedAtMs:
+                value.updatedAtUtc?.toUtc().millisecondsSinceEpoch ??
+                nowUtc.millisecondsSinceEpoch,
+          );
+        }
+        return Ok(value);
+      case Err(:final failure):
+        return Err(failure);
+    }
+  }
+
+  @override
+  Future<Result<void, AppFailure>> deleteWord({
+    required String vocabId,
+    required String idempotencyKey,
+  }) async {
+    final remoteResult = await _remoteDataSource.deleteVocab(
+      vocabId: vocabId,
+      idempotencyKey: idempotencyKey,
+    );
+    final userContext = await _localDataSource.readUserSrsContext();
+
+    switch (remoteResult) {
+      case Ok():
+        if (userContext != null) {
+          await _localDataSource.deleteLocalWord(
+            userId: userContext.userId,
+            vocabId: vocabId,
+          );
+        }
+        return const Ok<void, AppFailure>(null);
+      case Err(:final failure):
+        return Err(failure);
     }
   }
 
@@ -196,7 +369,9 @@ final class VocabRepositoryImpl(
           await _localDataSource.upsertItem(
             mergedItem,
             syncStatus: 'synced',
-            updatedAtMs: nowUtc.millisecondsSinceEpoch,
+            updatedAtMs:
+                mergedItem.updatedAtUtc?.toUtc().millisecondsSinceEpoch ??
+                nowUtc.millisecondsSinceEpoch,
           );
           if (value.xpAwarded > 0 || value.hearts != null) {
             await _localDataSource.applyReviewRewards(
@@ -308,6 +483,7 @@ final class VocabRepositoryImpl(
           : 2.5,
       nextReviewDateUtc: (scheduled.nextReviewDateUtc ?? reviewTimeUtc).toUtc(),
       lastReviewedAtUtc: (scheduled.lastReviewedAtUtc ?? reviewTimeUtc).toUtc(),
+      updatedAtUtc: reviewTimeUtc.toUtc(),
     );
   }
 }

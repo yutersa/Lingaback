@@ -1437,6 +1437,9 @@ void main() {
         );
 
         await tester.tap(find.text('Проверить ответы'));
+        await tester.pumpAndSettle();
+        expect(find.text('Отправить без ответов?'), findsOneWidget);
+        await tester.tap(find.text('Отправить'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 50));
 

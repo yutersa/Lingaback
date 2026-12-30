@@ -205,9 +205,9 @@ final class _ReadingSessionPageState()
       case AppLifecycleState.hidden:
       case AppLifecycleState.detached:
         _stopParagraphAudio();
-        unawaited(cubit.pauseSession());
+        cubit.setTimerPaused(true);
       case AppLifecycleState.resumed:
-        cubit.resumeSession();
+        cubit.setTimerPaused(false);
     }
   }
 
@@ -237,6 +237,27 @@ final class _ReadingSessionPageState()
     } else {
       context.go(AppRoutes.reading);
     }
+  }
+
+  Future<void> _handleSubmit(
+    BuildContext context,
+    ReadingSessionActive active,
+  ) async {
+    final cubit = context.read<ReadingSessionCubit>();
+    if (active.answeredCount == 0 && active.totalQuestionCount > 0) {
+      final l10n = context.l10n;
+      final confirmed = await EditorialConfirmDialog.show(
+        context: context,
+        title: l10n.readingEmptySubmitTitle,
+        body: l10n.readingEmptySubmitBody,
+        confirmLabel: l10n.readingEmptySubmitConfirm,
+        cancelLabel: l10n.profileCancelAction,
+      );
+      if (confirmed != true || !context.mounted) {
+        return;
+      }
+    }
+    await cubit.submit();
   }
 
   TextEditingController _controllerFor(String questionId, String initial) =>
@@ -327,13 +348,23 @@ final class _ReadingSessionPageState()
                               ),
                             ),
                             const SizedBox(width: 8),
-                            ResourceStatusPill(
-                              icon: AppIcons.clock,
-                              text: formatCountdown(active.remaining),
-                              accentColor:
-                                  active.remaining <= const Duration(minutes: 2)
-                                  ? SemanticCluster.coral.accent
-                                  : null,
+                            ValueListenableBuilder<int>(
+                              valueListenable: context
+                                  .read<ReadingSessionCubit>()
+                                  .elapsedSecondsListenable,
+                              builder: (context, elapsedSeconds, _) {
+                                final remaining = context
+                                    .read<ReadingSessionCubit>()
+                                    .remainingForElapsed(elapsedSeconds);
+                                return ResourceStatusPill(
+                                  icon: AppIcons.clock,
+                                  text: formatCountdown(remaining),
+                                  accentColor:
+                                      remaining <= const Duration(minutes: 2)
+                                      ? SemanticCluster.coral.accent
+                                      : null,
+                                );
+                              },
                             ),
                           ],
                         ],
@@ -465,9 +496,8 @@ final class _ReadingSessionPageState()
                             questionsChild: _ActiveQuestionsPane(
                               state: active,
                               controllerFor: _controllerFor,
-                              onSubmit: () => unawaited(
-                                context.read<ReadingSessionCubit>().submit(),
-                              ),
+                              onSubmit: () =>
+                                  unawaited(_handleSubmit(context, active)),
                             ),
                           ),
                         ),
@@ -1729,7 +1759,20 @@ final class const _EvaluationCard({
     final l10n = context.l10n;
     final evaluationSnapshot = evaluation;
     final isCorrect = evaluationSnapshot?.isCorrect ?? false;
-    final correctText = evaluationSnapshot?.correctAnswer ?? '';
+    final cleanedUserAnswers = [
+      for (final raw in evaluationSnapshot?.userAnswers ?? const <String>[])
+        if (raw.trim().isNotEmpty) raw.trim(),
+    ];
+    final hasUserAnswer = cleanedUserAnswers.isNotEmpty;
+    final userAnswerText = hasUserAnswer
+        ? cleanedUserAnswers.join(', ')
+        : l10n.readingReviewNoAnswer;
+    final rawCorrect = evaluationSnapshot?.correctAnswer.trim() ?? '';
+    final fallbackCorrect = [
+      for (final raw in evaluationSnapshot?.correctAnswers ?? const <String>[])
+        if (raw.trim().isNotEmpty) raw.trim(),
+    ].join(', ');
+    final expectedText = rawCorrect.isNotEmpty ? rawCorrect : fallbackCorrect;
     final explanation = evaluationSnapshot?.explanation;
     final location = evaluationSnapshot?.locationInText;
     final cluster = isCorrect ? SemanticCluster.mint : SemanticCluster.coral;
@@ -1757,10 +1800,18 @@ final class const _EvaluationCard({
               ),
             ],
           ),
-          if (correctText.isNotEmpty) ...[
-            const SizedBox(height: 10),
+          const SizedBox(height: 10),
+          Text(
+            l10n.readingReviewYourAnswer(userAnswerText),
+            style: AppTypography.meta.copyWith(
+              color: hasUserAnswer ? cluster.accent : AppColors.inkSecondary,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          if (expectedText.isNotEmpty) ...[
+            const SizedBox(height: 4),
             Text(
-              l10n.readingCorrectAnswerLabel(correctText),
+              l10n.readingReviewExpectedAnswer(expectedText),
               style: AppTypography.meta.copyWith(
                 color: AppColors.inkBodySoft,
                 fontWeight: FontWeight.w600,

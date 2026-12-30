@@ -104,6 +104,52 @@ final class VocabRemoteDataSource(final ApiClient _apiClient) {
     },
   );
 
+  Future<Result<VocabItemDomainModel, AppFailure>> updateVocab({
+    required String vocabId,
+    String? word,
+    String? translation,
+    String? contextSentence,
+    bool clearContextSentence = false,
+    required String idempotencyKey,
+  }) {
+    final trimmedWord = word?.trim();
+    final trimmedTranslation = translation?.trim();
+    final trimmedContext = contextSentence?.trim();
+    return _apiClient.patch<VocabItemDomainModel>(
+      '/api/v1/vocab/$vocabId',
+      data: <String, Object?>{
+        if (trimmedWord != null && trimmedWord.isNotEmpty) 'word': trimmedWord,
+        if (trimmedTranslation != null && trimmedTranslation.isNotEmpty)
+          'translation': trimmedTranslation,
+        if (clearContextSentence)
+          'clear_context_sentence': true
+        else if (trimmedContext != null && trimmedContext.isNotEmpty)
+          'context_sentence': trimmedContext,
+      },
+      extra: <String, Object?>{
+        IdempotencyKeyInterceptor.extraKey: idempotencyKey,
+      },
+      decoder: (data) {
+        final map = _asJsonMap(data);
+        if (map == null) {
+          return Err(AppFailure.validation());
+        }
+        return vocabItemFromJson(map);
+      },
+    );
+  }
+
+  Future<Result<void, AppFailure>> deleteVocab({
+    required String vocabId,
+    required String idempotencyKey,
+  }) => _apiClient.delete<void>(
+    '/api/v1/vocab/$vocabId',
+    extra: <String, Object?>{
+      IdempotencyKeyInterceptor.extraKey: idempotencyKey,
+    },
+    decoder: (_) => const Ok<void, AppFailure>(null),
+  );
+
   Future<Result<VocabLookupResult, AppFailure>> lookupTranslations({
     required String query,
     String? contextSentence,

@@ -32,22 +32,38 @@ final class VocabLocalDataSource(
     );
   }
 
-  Future<bool> hasWord(String userId, String word) async {
-    final normalized = word.trim().toLowerCase();
-    final rows = await _db
-        .customSelect(
-          '''
+  Future<bool> hasWord(String userId, String word, {String? excludeId}) async {
+    final normalized = word.trim();
+    final rows = excludeId == null
+        ? await _db
+              .customSelect(
+                '''
       SELECT 1
       FROM local_vocab_items
-      WHERE user_id = ? AND LOWER(TRIM(word)) = ?
+      WHERE user_id = ? AND LOWER(word) = LOWER(?)
       LIMIT 1;
       ''',
-          variables: [
-            Variable.withString(userId),
-            Variable.withString(normalized),
-          ],
-        )
-        .get();
+                variables: [
+                  Variable.withString(userId),
+                  Variable.withString(normalized),
+                ],
+              )
+              .get()
+        : await _db
+              .customSelect(
+                '''
+      SELECT 1
+      FROM local_vocab_items
+      WHERE user_id = ? AND LOWER(word) = LOWER(?) AND id <> ?
+      LIMIT 1;
+      ''',
+                variables: [
+                  Variable.withString(userId),
+                  Variable.withString(normalized),
+                  Variable.withString(excludeId),
+                ],
+              )
+              .get();
     return rows.isNotEmpty;
   }
 
@@ -85,10 +101,11 @@ final class VocabLocalDataSource(
         consecutive_failures,
         is_leech,
         last_reviewed_at_ms,
-        next_review_at_ms
+        next_review_at_ms,
+        updated_at_ms
       FROM local_vocab_items
       WHERE user_id = ?
-      ORDER BY next_review_at_ms ASC, word ASC;
+      ORDER BY next_review_at_ms ASC, LOWER(word) ASC;
       ''',
           variables: [Variable.withString(userId)],
         )
@@ -115,7 +132,8 @@ final class VocabLocalDataSource(
         consecutive_failures,
         is_leech,
         last_reviewed_at_ms,
-        next_review_at_ms
+        next_review_at_ms,
+        updated_at_ms
       FROM local_vocab_items
       WHERE user_id = ? AND sync_status = 'pending'
       ORDER BY updated_at_ms ASC;
@@ -181,16 +199,58 @@ final class VocabLocalDataSource(
     required String syncStatus,
     required int updatedAtMs,
   }) async {
+    final normalizedWord = _normalizeWord(item.word);
     await _db.transaction(() async {
       await _db.customStatement(
-        'DELETE FROM local_vocab_items WHERE user_id = ? AND LOWER(TRIM(word)) = LOWER(TRIM(?)) AND id <> ?;',
-        [item.userId, item.word, item.id],
+        'DELETE FROM local_vocab_items WHERE user_id = ? AND LOWER(word) = LOWER(?) AND id <> ?;',
+        [item.userId, normalizedWord, item.id],
       );
       await _insertOrUpdateRow(
         item,
         syncStatus: syncStatus,
         updatedAtMs: updatedAtMs,
       );
+    });
+  }
+
+  Future<void> updateLocalWord(
+    VocabItemDomainModel item, {
+    required String syncStatus,
+    required int updatedAtMs,
+  }) async {
+    final normalizedWord = _normalizeWord(item.word);
+    await _db.transaction(() async {
+      await _db.customStatement(
+        'DELETE FROM local_vocab_items WHERE user_id = ? AND LOWER(word) = LOWER(?) AND id <> ?;',
+        [item.userId, normalizedWord, item.id],
+      );
+      await _insertOrUpdateRow(
+        item,
+        syncStatus: syncStatus,
+        updatedAtMs: updatedAtMs,
+        overwriteContextSentence: true,
+      );
+    });
+  }
+
+  Future<void> deleteLocalWord({
+    required String userId,
+    required String vocabId,
+    String? word,
+  }) async {
+    final trimmedWord = word?.trim();
+    await _db.transaction(() async {
+      if (trimmedWord != null && trimmedWord.isNotEmpty) {
+        await _db.customStatement(
+          'DELETE FROM local_vocab_items WHERE user_id = ? AND (id = ? OR LOWER(word) = LOWER(?));',
+          [userId, vocabId, trimmedWord],
+        );
+      } else {
+        await _db.customStatement(
+          'DELETE FROM local_vocab_items WHERE user_id = ? AND id = ?;',
+          [userId, vocabId],
+        );
+      }
     });
   }
 
@@ -201,17 +261,28 @@ final class VocabLocalDataSource(
     final nowMs = _nowMsProvider();
     final pendingItems = await readPendingItems(userId);
     final serverByWord = <String, VocabItemDomainModel>{
-      for (final item in serverItems) item.word.trim().toLowerCase(): item,
+      for (final item in serverItems)
+        _normalizeWord(item.word).toLowerCase(): item,
+    };
+    final serverById = <String, VocabItemDomainModel>{
+      for (final item in serverItems) item.id: item,
     };
 
-    final alignedPending = <VocabItemDomainModel>[
-      for (final local in pendingItems)
-        switch (serverByWord[local.word.trim().toLowerCase()]) {
-          final serverMatch? => local.copyWith(id: serverMatch.id),
-          null => local,
-        },
-    ];
-    final pendingIds = <String>{for (final item in alignedPending) item.id};
+    final alignedPendingByWord = <String, VocabItemDomainModel>{};
+    for (final local in pendingItems) {
+      final lowerWord = _normalizeWord(local.word).toLowerCase();
+      final aligned = switch (serverByWord[lowerWord]) {
+        final serverMatch? => local.copyWith(id: serverMatch.id),
+        null => local,
+      };
+      final existing = alignedPendingByWord[lowerWord];
+      if (existing == null || _isNewerVocabItem(aligned, existing)) {
+        alignedPendingByWord[lowerWord] = aligned;
+      }
+    }
+    final alignedPending = List<VocabItemDomainModel>.unmodifiable(
+      alignedPendingByWord.values,
+    );
 
     final merged = const CrdtStateMerger().mergeVocabItems(
       localItems: alignedPending,
@@ -222,14 +293,22 @@ final class VocabLocalDataSource(
       for (final item in alignedPending) item.id: item,
     };
 
-    final normalizedMerged = <VocabItemDomainModel>[
-      for (final item in merged)
-        if (item.contextSentence == null &&
-            pendingById[item.id]?.contextSentence != null)
-          item.copyWith(contextSentence: pendingById[item.id]?.contextSentence)
-        else
-          item,
-    ];
+    final deduplicatedByWord = <String, VocabItemDomainModel>{};
+    for (final rawItem in merged) {
+      final item =
+          rawItem.contextSentence == null &&
+              pendingById[rawItem.id]?.contextSentence != null
+          ? rawItem.copyWith(
+              contextSentence: pendingById[rawItem.id]?.contextSentence,
+            )
+          : rawItem;
+      final lowerWord = _normalizeWord(item.word).toLowerCase();
+      final existing = deduplicatedByWord[lowerWord];
+      if (existing == null || _isNewerVocabItem(item, existing)) {
+        deduplicatedByWord[lowerWord] = item;
+      }
+    }
+    final normalizedMerged = deduplicatedByWord.values.toList(growable: false);
 
     await _db.transaction(() async {
       await _db.customStatement(
@@ -239,15 +318,21 @@ final class VocabLocalDataSource(
 
       for (final item in normalizedMerged) {
         final localPending = pendingById[item.id];
+        final serverMatch = serverById[item.id];
         final isStillPending =
-            pendingIds.contains(item.id) &&
             localPending != null &&
-            localPending.lastReviewedAtUtc == item.lastReviewedAtUtc &&
-            localPending.repetition == item.repetition;
+            isLocalPendingWinner(
+              local: localPending,
+              merged: item,
+              server: serverMatch,
+            );
+        final itemUpdatedAtMs =
+            item.updatedAtUtc?.toUtc().millisecondsSinceEpoch ?? nowMs;
         await _insertOrUpdateRow(
           item,
           syncStatus: isStillPending ? 'pending' : 'synced',
-          updatedAtMs: nowMs,
+          updatedAtMs: itemUpdatedAtMs,
+          overwriteContextSentence: true,
         );
       }
     });
@@ -262,15 +347,86 @@ final class VocabLocalDataSource(
             return cmp;
           }
         }
-        return a.word.compareTo(b.word);
+        return a.word.toLowerCase().compareTo(b.word.toLowerCase());
       });
     return List<VocabItemDomainModel>.unmodifiable(sorted);
+  }
+
+  static bool isLocalPendingWinner({
+    required VocabItemDomainModel local,
+    required VocabItemDomainModel merged,
+    required VocabItemDomainModel? server,
+  }) {
+    if (server == null) {
+      return true;
+    }
+    if (local.lastReviewedAtUtc != merged.lastReviewedAtUtc ||
+        local.repetition != merged.repetition) {
+      return false;
+    }
+    final localReview = local.lastReviewedAtUtc;
+    final serverReview = server.lastReviewedAtUtc;
+    if (localReview != null &&
+        (serverReview == null || localReview.isAfter(serverReview))) {
+      return true;
+    }
+    if (serverReview != null &&
+        (localReview == null || serverReview.isAfter(localReview))) {
+      return false;
+    }
+    final localUpdated = local.updatedAtUtc;
+    final serverUpdated = server.updatedAtUtc;
+    if (localUpdated != null && serverUpdated != null) {
+      return localUpdated.isAfter(serverUpdated);
+    }
+    return local.repetition > server.repetition;
+  }
+
+  static bool _isNewerVocabItem(
+    VocabItemDomainModel candidate,
+    VocabItemDomainModel current,
+  ) {
+    final cReview = candidate.lastReviewedAtUtc;
+    final curReview = current.lastReviewedAtUtc;
+    if (cReview != null && curReview != null) {
+      if (cReview.isAfter(curReview)) {
+        return true;
+      }
+      if (curReview.isAfter(cReview)) {
+        return false;
+      }
+    } else if (cReview != null) {
+      return true;
+    } else if (curReview != null) {
+      return false;
+    }
+    final cUpdated = candidate.updatedAtUtc;
+    final curUpdated = current.updatedAtUtc;
+    if (cUpdated != null && curUpdated != null) {
+      if (cUpdated.isAfter(curUpdated)) {
+        return true;
+      }
+      if (curUpdated.isAfter(cUpdated)) {
+        return false;
+      }
+    } else if (cUpdated != null) {
+      return true;
+    } else if (curUpdated != null) {
+      return false;
+    }
+    return candidate.repetition >= current.repetition;
+  }
+
+  static String _normalizeWord(String word) {
+    final trimmed = word.trim();
+    return trimmed.isEmpty ? word : trimmed;
   }
 
   Future<void> _insertOrUpdateRow(
     VocabItemDomainModel item, {
     required String syncStatus,
     required int updatedAtMs,
+    bool overwriteContextSentence = false,
   }) async {
     final safeStability = item.stability.isFinite && item.stability > 0.0
         ? item.stability
@@ -290,6 +446,9 @@ final class VocabLocalDataSource(
     final contextSentence = trimmedContext != null && trimmedContext.isNotEmpty
         ? trimmedContext
         : null;
+    final contextClause = overwriteContextSentence
+        ? 'context_sentence = excluded.context_sentence,'
+        : 'context_sentence = COALESCE(excluded.context_sentence, local_vocab_items.context_sentence),';
 
     await _db.customStatement(
       '''
@@ -315,7 +474,7 @@ final class VocabLocalDataSource(
       ON CONFLICT(id) DO UPDATE SET
         word = excluded.word,
         translation = excluded.translation,
-        context_sentence = COALESCE(excluded.context_sentence, local_vocab_items.context_sentence),
+        $contextClause
         stability = excluded.stability,
         difficulty_fsrs = excluded.difficulty_fsrs,
         easiness_factor = excluded.easiness_factor,
@@ -332,7 +491,7 @@ final class VocabLocalDataSource(
       [
         item.id,
         item.userId,
-        item.word,
+        _normalizeWord(item.word),
         item.translation,
         contextSentence,
         safeStability,
@@ -357,6 +516,7 @@ final class VocabLocalDataSource(
     final ef = row.read<double>('easiness_factor');
     final lastReviewedMs = row.readNullable<int>('last_reviewed_at_ms');
     final nextReviewMs = row.read<int>('next_review_at_ms');
+    final updatedAtMs = row.read<int>('updated_at_ms');
     final rawContext = row.readNullable<String>('context_sentence')?.trim();
 
     return VocabItemDomainModel(
@@ -382,6 +542,10 @@ final class VocabLocalDataSource(
       lastReviewedAtUtc: lastReviewedMs == null
           ? null
           : DateTime.fromMillisecondsSinceEpoch(lastReviewedMs, isUtc: true),
+      updatedAtUtc: DateTime.fromMillisecondsSinceEpoch(
+        updatedAtMs,
+        isUtc: true,
+      ),
     );
   }
 }

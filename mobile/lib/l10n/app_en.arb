@@ -560,5 +560,39 @@
   "vocabPosPrep": "prep.",
   "vocabPosConj": "conj.",
   "vocabPosPron": "pron.",
-  "vocabPosPhrase": "phr."
+  "vocabPosPhrase": "phr.",
+  "vocabSearchHint": "Search words and translations",
+  "vocabSearchEmpty": "No matching words found",
+  "vocabEditAction": "Edit",
+  "vocabEditWordTitle": "Edit word",
+  "vocabDeleteAction": "Delete",
+  "vocabDeleteConfirmTitle": "Delete word?",
+  "vocabDeleteConfirmBody": "“{word}” and its review history will be deleted.",
+  "@vocabDeleteConfirmBody": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "readingEmptySubmitTitle": "Submit without answers?",
+  "readingEmptySubmitBody": "You haven't answered any questions yet. Submit anyway?",
+  "readingEmptySubmitConfirm": "Submit anyway",
+  "readingReviewYourAnswer": "Your answer: {answer}",
+  "@readingReviewYourAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "readingReviewNoAnswer": "No answer",
+  "readingReviewExpectedAnswer": "Correct answer: {answer}",
+  "@readingReviewExpectedAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  }
 }

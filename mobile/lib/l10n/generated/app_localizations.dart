@@ -2722,6 +2722,84 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'фраза'**
   String get vocabPosPhrase;
+
+  /// No description provided for @vocabSearchHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поиск по словам и переводу'**
+  String get vocabSearchHint;
+
+  /// No description provided for @vocabSearchEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'По запросу ничего не найдено'**
+  String get vocabSearchEmpty;
+
+  /// No description provided for @vocabEditAction.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить'**
+  String get vocabEditAction;
+
+  /// No description provided for @vocabEditWordTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Редактировать слово'**
+  String get vocabEditWordTitle;
+
+  /// No description provided for @vocabDeleteAction.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить'**
+  String get vocabDeleteAction;
+
+  /// No description provided for @vocabDeleteConfirmTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить слово?'**
+  String get vocabDeleteConfirmTitle;
+
+  /// No description provided for @vocabDeleteConfirmBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Слово «{word}» и его история повторений будут удалены.'**
+  String vocabDeleteConfirmBody(String word);
+
+  /// No description provided for @readingEmptySubmitTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправить без ответов?'**
+  String get readingEmptySubmitTitle;
+
+  /// No description provided for @readingEmptySubmitBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вы пока не ответили ни на один вопрос. Всё равно завершить проверку?'**
+  String get readingEmptySubmitBody;
+
+  /// No description provided for @readingEmptySubmitConfirm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправить'**
+  String get readingEmptySubmitConfirm;
+
+  /// No description provided for @readingReviewYourAnswer.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ваш ответ: {answer}'**
+  String readingReviewYourAnswer(String answer);
+
+  /// No description provided for @readingReviewNoAnswer.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет ответа'**
+  String get readingReviewNoAnswer;
+
+  /// No description provided for @readingReviewExpectedAnswer.
+  ///
+  /// In ru, this message translates to:
+  /// **'Правильный ответ: {answer}'**
+  String readingReviewExpectedAnswer(String answer);
 }
 
 class _AppLocalizationsDelegate

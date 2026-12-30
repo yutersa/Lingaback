@@ -21,7 +21,6 @@ final class const ReadingListPage({super.key}) extends StatelessWidget {
     'business',
     'culture',
     'science',
-    'technology',
   ];
 
   String _interestLabel(AppLocalizations l10n, String code) => switch (code) {
