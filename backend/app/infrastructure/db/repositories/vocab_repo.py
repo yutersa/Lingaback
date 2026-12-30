@@ -53,8 +53,11 @@ _SQL_GET_BY_LOWER_WORDS: Final[str] = (
     "SELECT id, user_id, word, translation, context_sentence, stability, difficulty_fsrs, "
     "easiness_factor, interval_days, repetition, lapse_count, consecutive_failures, is_leech, "
     "last_reviewed_at, next_review_at, updated_at "
-    "FROM vocab_items WHERE user_id = $1 AND LOWER(word) = ANY($2::varchar[])"
+    "FROM vocab_items WHERE user_id = $1 AND LOWER(word) = ANY($2::varchar[]) "
+    "ORDER BY id ASC"
 )
+
+_SQL_GET_BY_LOWER_WORDS_LOCK: Final[str] = f"{_SQL_GET_BY_LOWER_WORDS} FOR UPDATE"
 
 _SQL_INSERT_ITEM: Final[str] = (
     "INSERT INTO vocab_items (id, user_id, word, translation, context_sentence) "
@@ -62,6 +65,19 @@ _SQL_INSERT_ITEM: Final[str] = (
     "RETURNING id, user_id, word, translation, context_sentence, stability, difficulty_fsrs, "
     "easiness_factor, interval_days, repetition, lapse_count, consecutive_failures, is_leech, "
     "last_reviewed_at, next_review_at, updated_at"
+)
+
+_SQL_UPDATE_ITEM: Final[str] = (
+    "UPDATE vocab_items "
+    "SET word = $3, translation = $4, context_sentence = $5, updated_at = $6 "
+    "WHERE user_id = $1 AND id = $2 "
+    "RETURNING id, user_id, word, translation, context_sentence, stability, difficulty_fsrs, "
+    "easiness_factor, interval_days, repetition, lapse_count, consecutive_failures, is_leech, "
+    "last_reviewed_at, next_review_at, updated_at"
+)
+
+_SQL_DELETE_ITEM: Final[str] = (
+    "DELETE FROM vocab_items WHERE user_id = $1 AND id = $2 RETURNING id"
 )
 
 _SQL_UPDATE_REVIEW: Final[str] = (
@@ -214,10 +230,12 @@ async def get_vocab_items_by_lower_words(
     *,
     user_id: UUID,
     lower_words: Sequence[str],
+    for_update: bool = True,
 ) -> dict[str, VocabRow]:
     if not lower_words:
         return {}
-    rows = await conn.fetch(_SQL_GET_BY_LOWER_WORDS, user_id, list(lower_words))
+    query = _SQL_GET_BY_LOWER_WORDS_LOCK if for_update else _SQL_GET_BY_LOWER_WORDS
+    rows = await conn.fetch(query, user_id, list(lower_words))
     result: dict[str, VocabRow] = {}
     for record in rows:
         mapped = _map_vocab(record)
@@ -283,6 +301,42 @@ async def create_vocab_item(
     if row is None:
         raise RuntimeError("INSERT INTO vocab_items returned no row")
     return _map_vocab(row)
+
+
+async def update_vocab_item(
+    conn: DbConnection,
+    *,
+    user_id: UUID,
+    vocab_id: UUID,
+    word: str,
+    translation: str,
+    context_sentence: str | None,
+    updated_at: datetime | None = None,
+) -> VocabRow | None:
+    timestamp = updated_at if updated_at is not None else datetime.now(UTC)
+    try:
+        row = await conn.fetchrow(
+            _SQL_UPDATE_ITEM,
+            user_id,
+            vocab_id,
+            word,
+            translation,
+            context_sentence,
+            timestamp,
+        )
+    except asyncpg.UniqueViolationError as exc:
+        raise CatalogException("VOCAB_ALREADY_EXISTS") from exc
+    return _map_vocab(row) if row is not None else None
+
+
+async def delete_vocab_item(
+    conn: DbConnection,
+    *,
+    user_id: UUID,
+    vocab_id: UUID,
+) -> bool:
+    deleted: object = await conn.fetchval(_SQL_DELETE_ITEM, user_id, vocab_id)
+    return deleted is not None
 
 
 async def update_vocab_review_state(

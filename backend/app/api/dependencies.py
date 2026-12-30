@@ -4,6 +4,7 @@ import hmac
 import ipaddress
 import time
 from collections.abc import AsyncIterator
+from functools import lru_cache
 from typing import Annotated, Final, cast
 from uuid import UUID
 
@@ -51,7 +52,8 @@ def _parse_ip(raw: str | None) -> IpAddress | None:
         return None
 
 
-def _parse_trusted_networks(items: tuple[str, ...]) -> tuple[IpNetwork, ...]:
+@lru_cache(maxsize=16)
+def parse_trusted_networks(items: tuple[str, ...]) -> tuple[IpNetwork, ...]:
     networks: list[IpNetwork] = []
     for item in items:
         cleaned = item.strip()
@@ -148,7 +150,7 @@ def request_client_context(request: Request) -> ClientContext:
     settings = get_settings(request)
     raw_peer = request.client.host if request.client is not None and request.client.host else None
     peer_ip = _parse_ip(raw_peer)
-    trusted = _parse_trusted_networks(settings.trusted_proxy_ips)
+    trusted = parse_trusted_networks(settings.trusted_proxy_ips)
     ip_address = str(peer_ip) if peer_ip is not None else None
     if peer_ip is not None and _is_trusted_ip(peer_ip, trusted):
         forwarded = request.headers.get("X-Forwarded-For")

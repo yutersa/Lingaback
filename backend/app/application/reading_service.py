@@ -299,7 +299,18 @@ async def list_reading_passages(
     cefr_level: CefrLevel | None = None,
     exclude_missing_media: bool = True,
 ) -> ReadingPassageListResponse:
-    passages, groups_meta = await reading_repo.list_passages_with_meta(conn)
+    interest_filter = (
+        interest.strip().lower() if interest is not None and interest.strip() else None
+    )
+    cefr_filter = cefr_level.value if cefr_level is not None else None
+    if interest_filter is None and cefr_filter is None:
+        passages, groups_meta = await reading_repo.list_passages_with_meta(conn)
+    else:
+        passages, groups_meta = await reading_repo.list_passages_with_meta(
+            conn,
+            interest=interest_filter,
+            cefr_level=cefr_filter,
+        )
     ready_counts: dict[str, int] = {}
     total_counts: dict[str, int] = {}
     has_unavailable: dict[str, bool] = {}
@@ -310,9 +321,6 @@ async def list_reading_passages(
         else:
             has_unavailable[passage_id] = True
 
-    interest_filter = (
-        interest.strip().lower() if interest is not None and interest.strip() else None
-    )
     summaries: list[ReadingPassageSummary] = []
     for p in passages:
         ready_q = ready_counts.get(p.id, 0)

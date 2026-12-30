@@ -34,6 +34,7 @@ from app.infrastructure.dictionary import (
 from app.schemas.common import SrsAlgorithmMode
 from app.schemas.vocab import (
     CreateVocabItemRequest,
+    UpdateVocabItemRequest,
     VocabItemResponse,
     VocabListResponse,
     VocabLookupResponse,
@@ -195,6 +196,100 @@ async def create_vocab_item(
         ttl_seconds=settings.idempotency_receipt_ttl_seconds,
     )
     return replay.value
+
+
+async def update_vocab_item(
+    conn: DbConnection,
+    *,
+    settings: Settings,
+    principal: Principal,
+    vocab_id: UUID,
+    request_body: UpdateVocabItemRequest,
+    mutation_key: UUID,
+) -> VocabItemResponse:
+    async def _execute() -> VocabItemResponse:
+        now = datetime.now(UTC)
+        existing = await vocab_repo.get_vocab_item(
+            conn,
+            user_id=principal.user_id,
+            vocab_id=vocab_id,
+            for_update=True,
+        )
+        if existing is None:
+            raise CatalogException("VOCAB_NOT_FOUND")
+        next_word = request_body.word if request_body.word is not None else existing.word
+        next_translation = (
+            request_body.translation
+            if request_body.translation is not None
+            else existing.translation
+        )
+        if request_body.clear_context_sentence:
+            next_context: str | None = None
+        elif request_body.context_sentence is not None:
+            next_context = request_body.context_sentence
+        else:
+            next_context = existing.context_sentence
+        updated = await vocab_repo.update_vocab_item(
+            conn,
+            user_id=principal.user_id,
+            vocab_id=vocab_id,
+            word=next_word,
+            translation=next_translation,
+            context_sentence=next_context,
+            updated_at=now,
+        )
+        if updated is None:
+            raise CatalogException("VOCAB_NOT_FOUND")
+        return build_vocab_response(updated)
+
+    payload: dict[str, object] = {
+        "vocab_id": str(vocab_id),
+        **request_body.model_dump(mode="json"),
+    }
+    replay = await replay_mutation(
+        conn,
+        scope=f"user:{principal.user_id}:vocab:update:{vocab_id}",
+        key=mutation_key,
+        operation="updateVocabItem",
+        payload=payload,
+        execute=_execute,
+        encode=encode_model,
+        decode=model_decoder(VocabItemResponse),
+        user_id=principal.user_id,
+        ttl_seconds=settings.idempotency_receipt_ttl_seconds,
+    )
+    return replay.value
+
+
+async def delete_vocab_item(
+    conn: DbConnection,
+    *,
+    settings: Settings,
+    principal: Principal,
+    vocab_id: UUID,
+    mutation_key: UUID,
+) -> None:
+    async def _execute() -> None:
+        deleted = await vocab_repo.delete_vocab_item(
+            conn,
+            user_id=principal.user_id,
+            vocab_id=vocab_id,
+        )
+        if not deleted:
+            raise CatalogException("VOCAB_NOT_FOUND")
+
+    await replay_mutation(
+        conn,
+        scope=f"user:{principal.user_id}:vocab:delete:{vocab_id}",
+        key=mutation_key,
+        operation="deleteVocabItem",
+        payload={"vocab_id": str(vocab_id)},
+        execute=_execute,
+        encode=lambda _: b"",
+        decode=lambda _: None,
+        user_id=principal.user_id,
+        ttl_seconds=settings.idempotency_receipt_ttl_seconds,
+    )
 
 
 async def _apply_vocab_practice_rewards(

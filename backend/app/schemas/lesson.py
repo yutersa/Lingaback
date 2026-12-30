@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -82,7 +82,10 @@ class LessonPronunciationRequest(BaseModel):
 
     accuracy_score: int = Field(ge=0, le=100)
     transcript: str | None = Field(default=None, max_length=500)
-    mispronounced_phonemes: list[str] = Field(default_factory=list, max_length=64)
+    mispronounced_phonemes: list[Annotated[str, Field(max_length=32)]] = Field(
+        default_factory=list,
+        max_length=64,
+    )
     is_silent_or_noise: bool | None = None
 
 

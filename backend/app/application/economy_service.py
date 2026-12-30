@@ -186,6 +186,7 @@ async def _resolve_or_rotate_active_league(
     now: datetime,
     allow_fresh_bronze: bool,
 ) -> LeagueRow | None:
+    await league_repo.lock_user_league_rotation(conn, user_id=user_id)
     league = await league_repo.get_user_active_league(conn, user_id=user_id, now=now)
     if league is not None:
         return league
@@ -264,16 +265,6 @@ async def add_xp_to_user_league(
         user_id=user_id,
         xp_delta=xp_earned,
         activity_at=now,
-    )
-    participants = await league_repo.list_league_participants(conn, league_id=league.id)
-    ranked = rank_league_participants(
-        participants,
-        promotion_xp_threshold=league.promotion_xp_threshold,
-    )
-    await league_repo.update_participant_ranks(
-        conn,
-        league_id=league.id,
-        rankings=[(row.user_id, rank, zone.value) for row, rank, zone in ranked],
     )
 
 

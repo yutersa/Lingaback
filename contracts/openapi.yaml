@@ -358,6 +358,56 @@ paths:
         '429':
           $ref: '#/components/responses/TooManyRequestsError'
 
+  /api/v1/vocab/{vocab_id}:
+    patch:
+      tags: [Vocab]
+      operationId: updateVocabItem
+      summary: Update word, translation, or context sentence of a vocabulary item
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKeyHeader'
+        - $ref: '#/components/parameters/VocabIdPathParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateVocabItemRequest'
+      responses:
+        '200':
+          description: Vocabulary item updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VocabItemResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntityError'
+    delete:
+      tags: [Vocab]
+      operationId: deleteVocabItem
+      summary: Delete a vocabulary item from the user SRS deck
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKeyHeader'
+        - $ref: '#/components/parameters/VocabIdPathParam'
+      responses:
+        '204':
+          description: Vocabulary item deleted
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+
   /api/v1/vocab/{vocab_id}/review:
     post:
       tags: [Vocab]
@@ -1778,6 +1828,25 @@ components:
           type: [string, 'null']
           maxLength: 500
 
+    UpdateVocabItemRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        word:
+          type: [string, 'null']
+          minLength: 1
+          maxLength: 120
+        translation:
+          type: [string, 'null']
+          minLength: 1
+          maxLength: 200
+        context_sentence:
+          type: [string, 'null']
+          maxLength: 500
+        clear_context_sentence:
+          type: boolean
+          default: false
+
     VocabItemResponse:
       type: object
       required:
@@ -2285,6 +2354,7 @@ components:
           maxItems: 64
           items:
             type: string
+            maxLength: 32
           default: []
         is_silent_or_noise:
           type: [boolean, 'null']
@@ -2769,9 +2839,10 @@ components:
         answers:
           anyOf:
             - type: array
+              maxItems: 20
               items:
                 type: string
-                maxLength: 500
+                maxLength: 200
             - type: 'null'
 
     SubmitReadingAnswersRequest:

@@ -43,8 +43,13 @@ from app.schemas.auth import (
 from app.schemas.common import AuthProvider
 
 _PASSWORD_HASHER = PasswordHasher()
-_DUMMY_PASSWORD_HASH: Final[str] = _PASSWORD_HASHER.hash("yazykoved-dummy-constant-time-check")
-_ARGON2_SEMAPHORE: Final[asyncio.Semaphore] = asyncio.Semaphore(4)
+_DUMMY_ARGON2_PARTS: Final[tuple[str, ...]] = (
+    "$argon2id$v=19$m=65536,t=3,p=4$",
+    "p9YsWXjcFuf+0iEk86XnDw$",
+    "6j9NypzAsgoF0OLhwuxuUeK6XiyNmNTy10T/WGzD0GQ",
+)
+_DUMMY_PASSWORD_HASH: Final[str] = "".join(_DUMMY_ARGON2_PARTS)
+_PASSWORD_HASH_SEMAPHORE: Final[asyncio.Semaphore] = asyncio.Semaphore(2)
 
 
 @dataclass(frozen=True, slots=True)
@@ -68,12 +73,12 @@ def decode_registered_receipt(raw: bytes) -> RegisteredUserReceipt:
 
 
 async def hash_password_async(plain_password: str) -> str:
-    async with _ARGON2_SEMAPHORE:
+    async with _PASSWORD_HASH_SEMAPHORE:
         return await asyncio.to_thread(_PASSWORD_HASHER.hash, plain_password)
 
 
 async def verify_password_async(password_hash: str, plain_password: str) -> None:
-    async with _ARGON2_SEMAPHORE:
+    async with _PASSWORD_HASH_SEMAPHORE:
         await asyncio.to_thread(_verify_password, password_hash, plain_password)
 
 

@@ -1,8 +1,8 @@
 from datetime import datetime
-from typing import Literal
+from typing import Literal, Self
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from app.schemas.common import SrsAlgorithmMode
 
@@ -26,6 +26,41 @@ class CreateVocabItemRequest(BaseModel):
             return value
         stripped = value.strip()
         return stripped if stripped else None
+
+
+class UpdateVocabItemRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    word: str | None = Field(default=None, min_length=1, max_length=120)
+    translation: str | None = Field(default=None, min_length=1, max_length=200)
+    context_sentence: str | None = Field(default=None, max_length=500)
+    clear_context_sentence: bool = False
+
+    @field_validator("word", "translation", mode="before")
+    @classmethod
+    def _strip_fields(cls, value: object) -> object:
+        return value.strip() if isinstance(value, str) else value
+
+    @field_validator("context_sentence", mode="before")
+    @classmethod
+    def _normalize_context_sentence(cls, value: object) -> object:
+        if not isinstance(value, str):
+            return value
+        stripped = value.strip()
+        return stripped if stripped else None
+
+    @model_validator(mode="after")
+    def _validate_has_changes(self) -> Self:
+        if self.clear_context_sentence and self.context_sentence is not None:
+            raise ValueError("context_sentence cannot be set when clear_context_sentence is true")
+        if (
+            self.word is None
+            and self.translation is None
+            and self.context_sentence is None
+            and not self.clear_context_sentence
+        ):
+            raise ValueError("at least one update field must be provided")
+        return self
 
 
 class VocabItemResponse(BaseModel):

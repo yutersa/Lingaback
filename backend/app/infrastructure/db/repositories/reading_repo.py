@@ -47,6 +47,22 @@ class SessionPresetRow:
 
 
 @dataclass(frozen=True, slots=True)
+class ReadingPassageSummaryRow:
+    id: str
+    source_test_id: str
+    passage_number: int
+    title: str
+    subtitle: str
+    word_count: int
+    estimated_minutes: int
+    primary_interest: str
+    interest_codes: tuple[str, ...]
+    subtopics: tuple[str, ...]
+    cefr_level: str
+    difficulty_elo: int
+
+
+@dataclass(frozen=True, slots=True)
 class ReadingPassageRow:
     id: str
     source_test_id: str
@@ -130,6 +146,23 @@ def _map_preset(record: asyncpg.Record) -> SessionPresetRow:
         interest_codes=req_str_tuple(record, "interest_codes"),
         target_duration_minutes=req_int(record, "target_duration_minutes"),
         selection_config=req_json_dict(record, "selection_config"),
+    )
+
+
+def _map_passage_summary(record: asyncpg.Record) -> ReadingPassageSummaryRow:
+    return ReadingPassageSummaryRow(
+        id=req_str(record, "id"),
+        source_test_id=req_str(record, "source_test_id"),
+        passage_number=req_int(record, "passage_number"),
+        title=req_str(record, "title"),
+        subtitle=req_str(record, "subtitle"),
+        word_count=req_int(record, "word_count"),
+        estimated_minutes=req_int(record, "estimated_minutes"),
+        primary_interest=req_str(record, "primary_interest"),
+        interest_codes=req_str_tuple(record, "interest_codes"),
+        subtopics=req_str_tuple(record, "subtopics"),
+        cefr_level=req_str(record, "cefr_level"),
+        difficulty_elo=req_int(record, "difficulty_elo"),
     )
 
 
@@ -218,14 +251,32 @@ async def get_session_preset(conn: DbConnection, preset_id: str) -> SessionPrese
     return _map_preset(row) if row is not None else None
 
 
-async def _list_reading_passages(conn: DbConnection) -> tuple[ReadingPassageRow, ...]:
-    rows = await conn.fetch(
-        "SELECT id, source_test_id, passage_number, title, subtitle, text, paragraphs, "
-        "word_count, estimated_minutes, primary_interest, interest_codes, subtopics, "
-        "cefr_level::text AS cefr_level, difficulty_elo "
-        "FROM reading_passages ORDER BY cefr_level ASC, id ASC"
+_SQL_LIST_PASSAGES_SUMMARY: Final[str] = (
+    "SELECT id, source_test_id, passage_number, title, subtitle, "
+    "word_count, estimated_minutes, primary_interest, interest_codes, subtopics, "
+    "cefr_level::text AS cefr_level, difficulty_elo "
+    "FROM reading_passages "
+    "WHERE ($1::cefr_level IS NULL OR cefr_level = $1::cefr_level) "
+    "AND ($2::text IS NULL OR LOWER(primary_interest) = $2 "
+    "OR EXISTS ("
+    "SELECT 1 FROM jsonb_array_elements_text(interest_codes) AS code "
+    "WHERE LOWER(code) = $2"
+    ")) "
+    "ORDER BY cefr_level ASC, id ASC"
+)
+
+
+async def _list_reading_passages_summary(
+    conn: DbConnection,
+    *,
+    interest: str | None = None,
+    cefr_level: str | None = None,
+) -> tuple[ReadingPassageSummaryRow, ...]:
+    cleaned_interest = (
+        interest.strip().lower() if interest is not None and interest.strip() else None
     )
-    return tuple(_map_passage(row) for row in rows)
+    rows = await conn.fetch(_SQL_LIST_PASSAGES_SUMMARY, cefr_level, cleaned_interest)
+    return tuple(_map_passage_summary(row) for row in rows)
 
 
 async def _get_reading_passage(conn: DbConnection, passage_id: str) -> ReadingPassageRow | None:
@@ -283,8 +334,15 @@ async def _list_questions_for_groups(
 
 async def list_passages_with_meta(
     conn: DbConnection,
-) -> tuple[tuple[ReadingPassageRow, ...], tuple[tuple[str, str, int], ...]]:
-    passages = await _list_reading_passages(conn)
+    *,
+    interest: str | None = None,
+    cefr_level: str | None = None,
+) -> tuple[tuple[ReadingPassageSummaryRow, ...], tuple[tuple[str, str, int], ...]]:
+    passages = await _list_reading_passages_summary(
+        conn,
+        interest=interest,
+        cefr_level=cefr_level,
+    )
     groups_meta = await _list_all_groups_meta(conn)
     return passages, groups_meta
 

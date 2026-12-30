@@ -12,7 +12,6 @@ WORKDIR /app
 
 COPY backend/pyproject.toml backend/uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project --no-editable \
-    && find /app/.venv -type d -name '__pycache__' -exec rm -rf {} + \
     && find /app/.venv -type f -name '*.so' -exec sh -c 'command -v strip >/dev/null 2>&1 && strip --strip-unneeded "$1" || true' _ {} \;
 
 FROM python:3.15-slim AS migrations

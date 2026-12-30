@@ -1,7 +1,7 @@
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, Depends, Query, Response, status
 
 from app.api.dependencies import (
     AppSettings,
@@ -13,6 +13,7 @@ from app.api.dependencies import (
 from app.application import vocab_service
 from app.schemas.vocab import (
     CreateVocabItemRequest,
+    UpdateVocabItemRequest,
     VocabItemResponse,
     VocabListResponse,
     VocabLookupResponse,
@@ -88,6 +89,53 @@ async def lookup_vocab_translations_route(
         query=q,
         context=context,
     )
+
+
+@router.patch(
+    "/{vocab_id}",
+    status_code=status.HTTP_200_OK,
+    operation_id="updateVocabItem",
+    response_model=VocabItemResponse,
+)
+async def update_vocab_item_route(
+    vocab_id: UUID,
+    body: UpdateVocabItemRequest,
+    conn: Db,
+    settings: AppSettings,
+    principal: AuthUser,
+    mutation_key: MutationKey,
+) -> VocabItemResponse:
+    return await vocab_service.update_vocab_item(
+        conn,
+        settings=settings,
+        principal=principal,
+        vocab_id=vocab_id,
+        request_body=body,
+        mutation_key=mutation_key,
+    )
+
+
+@router.delete(
+    "/{vocab_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    operation_id="deleteVocabItem",
+    response_class=Response,
+)
+async def delete_vocab_item_route(
+    vocab_id: UUID,
+    conn: Db,
+    settings: AppSettings,
+    principal: AuthUser,
+    mutation_key: MutationKey,
+) -> Response:
+    await vocab_service.delete_vocab_item(
+        conn,
+        settings=settings,
+        principal=principal,
+        vocab_id=vocab_id,
+        mutation_key=mutation_key,
+    )
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.post(

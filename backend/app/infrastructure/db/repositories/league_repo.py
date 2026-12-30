@@ -170,6 +170,17 @@ async def _ensure_user_in_league(
     return _map_participant(row)
 
 
+async def lock_user_league_rotation(
+    conn: DbConnection,
+    *,
+    user_id: UUID,
+) -> None:
+    await conn.execute(
+        "SELECT pg_advisory_xact_lock(hashtext($1))",
+        f"league_user:{user_id}",
+    )
+
+
 async def join_active_league(
     conn: DbConnection,
     *,
@@ -264,9 +275,18 @@ async def update_participant_ranks(
 ) -> None:
     if not rankings:
         return
-    await conn.executemany(
-        "UPDATE league_participants "
-        "SET rank = $3, zone = $4::league_zone "
-        "WHERE league_id = $1 AND user_id = $2",
-        [(league_id, user_id, rank, zone) for user_id, rank, zone in rankings],
+    sorted_rankings = sorted(rankings, key=lambda item: item[0])
+    user_ids = [user_id for user_id, _, _ in sorted_rankings]
+    ranks = [rank for _, rank, _ in sorted_rankings]
+    zones = [zone for _, _, zone in sorted_rankings]
+    await conn.execute(
+        "UPDATE league_participants AS lp "
+        "SET rank = u.rank, zone = u.zone::league_zone "
+        "FROM unnest($2::uuid[], $3::smallint[], $4::text[]) "
+        "AS u(user_id, rank, zone) "
+        "WHERE lp.league_id = $1 AND lp.user_id = u.user_id",
+        league_id,
+        user_ids,
+        ranks,
+        zones,
     )

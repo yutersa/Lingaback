@@ -1,17 +1,19 @@
 import asyncio
 import contextlib
 import logging
-from collections.abc import AsyncGenerator, Awaitable, Callable
+from collections.abc import AsyncGenerator, Callable
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from typing import Final, Literal, cast
 
-from fastapi import FastAPI, Request, Response
+from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict
+from starlette.datastructures import Headers, MutableHeaders
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app.api.dependencies import AppSettings, get_database_pool
 from app.api.errors import (
@@ -38,6 +40,132 @@ from app.infrastructure.push import FcmClient
 
 _LOGGER = logging.getLogger("yazykoved.api")
 _READINESS_TIMEOUT_SECONDS: Final[float] = 5.0
+MAX_REQUEST_BODY_BYTES: Final[int] = 524_288
+
+
+class _RequestBodyTooLargeError(Exception):
+    pass
+
+
+def _payload_too_large_response(request: Request) -> JSONResponse:
+    trace_id = request_trace_id(request)
+    body = ErrorResponse(
+        error_code="PAYLOAD_TOO_LARGE",
+        message="Request body exceeds maximum allowed size",
+        details=[],
+        trace_id=trace_id,
+        timestamp=datetime.now(UTC),
+    )
+    return JSONResponse(
+        status_code=413,
+        content=body.model_dump(mode="json"),
+        headers={REQUEST_ID_HEADER: trace_id},
+    )
+
+
+async def _payload_too_large_exception_handler(
+    request: Request,
+    exc: Exception,
+) -> JSONResponse:
+    del exc
+    return _payload_too_large_response(request)
+
+
+def _content_length_exceeds(scope: Scope, max_body_bytes: int) -> bool:
+    for raw_val in Headers(scope=scope).getlist("content-length"):
+        try:
+            if int(raw_val.strip()) > max_body_bytes:
+                return True
+        except ValueError:
+            continue
+    return False
+
+
+def _request_chunk_length(message: Message) -> int:
+    if message["type"] != "http.request":
+        return 0
+    chunk: object = message.get("body", b"")
+    return len(chunk) if isinstance(chunk, (bytes, bytearray)) else 0
+
+
+class _RequestBodyLimitMiddleware:
+    def __init__(
+        self,
+        app: ASGIApp,
+        *,
+        max_body_bytes: int = MAX_REQUEST_BODY_BYTES,
+    ) -> None:
+        self._app = app
+        self._max_body_bytes = max_body_bytes
+
+    def _wrap_receive(self, receive: Receive) -> Receive:
+        received_bytes = 0
+        limit = self._max_body_bytes
+
+        async def _limited_receive() -> Message:
+            nonlocal received_bytes
+            message = await receive()
+            received_bytes += _request_chunk_length(message)
+            if received_bytes > limit:
+                raise _RequestBodyTooLargeError()
+            return message
+
+        return _limited_receive
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self._app(scope, receive, send)
+            return
+        if _content_length_exceeds(scope, self._max_body_bytes):
+            response = _payload_too_large_response(Request(scope))
+            await response(scope, receive, send)
+            return
+
+        response_started = False
+
+        async def _tracked_send(message: Message) -> None:
+            nonlocal response_started
+            if message["type"] == "http.response.start":
+                response_started = True
+            await send(message)
+
+        try:
+            await self._app(scope, self._wrap_receive(receive), _tracked_send)
+        except _RequestBodyTooLargeError:
+            if response_started:
+                raise
+            response = _payload_too_large_response(Request(scope))
+            await response(scope, receive, send)
+
+
+class _SecurityHeadersMiddleware:
+    def __init__(self, app: ASGIApp, *, enable_hsts: bool) -> None:
+        self._app = app
+        self._enable_hsts = enable_hsts
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self._app(scope, receive, send)
+            return
+        request = Request(scope)
+        trace_id = request_trace_id(request)
+        path = str(scope.get("path", ""))
+
+        async def _send_with_headers(message: Message) -> None:
+            if message["type"] == "http.response.start":
+                headers = MutableHeaders(scope=message)
+                headers[REQUEST_ID_HEADER] = trace_id
+                headers["X-Content-Type-Options"] = "nosniff"
+                headers["Referrer-Policy"] = "no-referrer"
+                if self._enable_hsts:
+                    headers["Strict-Transport-Security"] = (
+                        "max-age=31536000; includeSubDomains"
+                    )
+                if path.startswith("/api/v1/auth/"):
+                    headers["Cache-Control"] = "no-store"
+            await send(message)
+
+        await self._app(scope, receive, _send_with_headers)
 
 
 class HealthStatusResponse(BaseModel):
@@ -74,6 +202,8 @@ async def _validation_exception_handler(request: Request, exc: Exception) -> JSO
 
 
 async def _http_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+    if isinstance(exc.__cause__, _RequestBodyTooLargeError):
+        return _payload_too_large_response(request)
     if isinstance(exc, StarletteHTTPException):
         if exc.status_code == 403:
             trace_id = request_trace_id(request)
@@ -232,6 +362,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
 
     app.add_middleware(
+        _RequestBodyLimitMiddleware,
+        max_body_bytes=MAX_REQUEST_BODY_BYTES,
+    )
+    app.add_middleware(
         CORSMiddleware,
         allow_origins=list(base_settings.cors_allowed_origins),
         allow_credentials=base_settings.cors_allow_credentials,
@@ -239,19 +373,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_headers=list(base_settings.cors_allow_headers),
         expose_headers=[REQUEST_ID_HEADER],
     )
+    app.add_middleware(
+        _SecurityHeadersMiddleware,
+        enable_hsts=is_prod,
+    )
 
-    @app.middleware("http")
-    async def _request_id_middleware(
-        request: Request,
-        call_next: Callable[[Request], Awaitable[Response]],
-    ) -> Response:
-        trace_id = request_trace_id(request)
-        response = await call_next(request)
-        response.headers[REQUEST_ID_HEADER] = trace_id
-        if request.url.path.startswith("/api/v1/auth/"):
-            response.headers["Cache-Control"] = "no-store"
-        return response
-
+    app.add_exception_handler(_RequestBodyTooLargeError, _payload_too_large_exception_handler)
     app.add_exception_handler(CatalogException, catalog_exception_handler)
     app.add_exception_handler(RequestValidationError, _validation_exception_handler)
     app.add_exception_handler(StarletteHTTPException, _http_exception_handler)

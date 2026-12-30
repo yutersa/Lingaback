@@ -1,10 +1,11 @@
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Final
 from uuid import UUID, uuid7
 
 import asyncpg
 
+from app.errors import CatalogException
 from app.infrastructure.db.pool import DbConnection
 from app.infrastructure.db.repositories.row_codec import (
     opt_datetime,
@@ -168,6 +169,25 @@ async def revoke_sessions(
     raise ValueError("revoke_sessions requires session_id or family_id")
 
 
+async def purge_expired_refresh_sessions(
+    conn: DbConnection,
+    *,
+    now: datetime,
+    limit: int = 500,
+) -> int:
+    rows = await conn.fetch(
+        "DELETE FROM auth_refresh_sessions "
+        "WHERE id IN ("
+        "SELECT id FROM auth_refresh_sessions "
+        "WHERE expires_at <= $1 "
+        "ORDER BY expires_at ASC LIMIT $2"
+        ") RETURNING id",
+        now,
+        limit,
+    )
+    return len(rows)
+
+
 async def issue_refresh_session(
     conn: DbConnection,
     *,
@@ -180,6 +200,7 @@ async def issue_refresh_session(
     ip_address: str | None = None,
     session_id: UUID | None = None,
     replace_session_id: UUID | None = None,
+    now: datetime | None = None,
 ) -> RefreshSessionRow:
     created = await _insert_session(
         conn,
@@ -197,6 +218,11 @@ async def issue_refresh_session(
             "UPDATE auth_refresh_sessions SET revoked_at = NOW(), replaced_by = $2 WHERE id = $1",
             replace_session_id,
             created.id,
+        )
+    if (created.id.int & 0x3F) == 0:
+        await purge_expired_refresh_sessions(
+            conn,
+            now=now if now is not None else datetime.now(UTC),
         )
     return created
 
@@ -247,21 +273,64 @@ async def upsert_auth_identity(
     provider_subject: str,
     provider_email: str | None,
 ) -> AuthIdentityRow:
-    row = await conn.fetchrow(
-        "INSERT INTO user_auth_identities "
-        "(id, user_id, provider, provider_subject, provider_email) "
-        "VALUES ($1, $2, $3::auth_provider, $4, $5) "
-        "ON CONFLICT (provider, provider_subject) "
-        "DO UPDATE SET provider_email = COALESCE(EXCLUDED.provider_email, "
-        "user_auth_identities.provider_email) "
-        "RETURNING id, user_id, provider::text AS provider, provider_subject, "
-        "provider_email, created_at",
-        uuid7(),
+    existing = await conn.fetchrow(
+        "SELECT id, user_id, provider::text AS provider, provider_subject, "
+        "provider_email, created_at "
+        "FROM user_auth_identities "
+        "WHERE user_id = $1 AND provider = $2::auth_provider "
+        "FOR UPDATE",
         user_id,
         provider,
-        provider_subject,
-        provider_email,
     )
+    if existing is not None:
+        try:
+            updated = await conn.fetchrow(
+                "UPDATE user_auth_identities "
+                "SET provider_subject = $3, "
+                "provider_email = COALESCE($4, provider_email) "
+                "WHERE user_id = $1 AND provider = $2::auth_provider "
+                "RETURNING id, user_id, provider::text AS provider, provider_subject, "
+                "provider_email, created_at",
+                user_id,
+                provider,
+                provider_subject,
+                provider_email,
+            )
+        except asyncpg.UniqueViolationError as exc:
+            raise CatalogException("AUTH_EMAIL_ALREADY_EXISTS") from exc
+        if updated is None:
+            raise RuntimeError("UPDATE user_auth_identities returned no row")
+        return _map_identity(updated)
+    try:
+        async with conn.transaction():
+            row = await conn.fetchrow(
+                "INSERT INTO user_auth_identities "
+                "(id, user_id, provider, provider_subject, provider_email) "
+                "VALUES ($1, $2, $3::auth_provider, $4, $5) "
+                "ON CONFLICT (provider, provider_subject) "
+                "DO UPDATE SET provider_email = COALESCE(EXCLUDED.provider_email, "
+                "user_auth_identities.provider_email) "
+                "RETURNING id, user_id, provider::text AS provider, provider_subject, "
+                "provider_email, created_at",
+                uuid7(),
+                user_id,
+                provider,
+                provider_subject,
+                provider_email,
+            )
+    except asyncpg.UniqueViolationError:
+        row = await conn.fetchrow(
+            "UPDATE user_auth_identities "
+            "SET provider_subject = $3, "
+            "provider_email = COALESCE($4, provider_email) "
+            "WHERE user_id = $1 AND provider = $2::auth_provider "
+            "RETURNING id, user_id, provider::text AS provider, provider_subject, "
+            "provider_email, created_at",
+            user_id,
+            provider,
+            provider_subject,
+            provider_email,
+        )
     if row is None:
         raise RuntimeError("UPSERT INTO user_auth_identities returned no row")
     return _map_identity(row)

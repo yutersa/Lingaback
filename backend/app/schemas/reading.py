@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -109,7 +109,10 @@ class ReadingAnswerInput(BaseModel):
 
     question_id: str = Field(min_length=1, max_length=64)
     answer: str = Field(default="", max_length=500)
-    answers: list[str] | None = None
+    answers: list[Annotated[str, Field(max_length=200)]] | None = Field(
+        default=None,
+        max_length=20,
+    )
 
 
 class SubmitReadingAnswersRequest(BaseModel):
