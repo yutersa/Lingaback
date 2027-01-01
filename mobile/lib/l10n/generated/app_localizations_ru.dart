@@ -1545,6 +1545,12 @@ class AppLocalizationsRu extends AppLocalizations {
       'Уведомления о серии и словах к повторению';
 
   @override
+  String get profileOfflineAudioTitle => 'Озвучка и оффлайн';
+
+  @override
+  String get profileOfflineAudioReady => 'Готово';
+
+  @override
   String get lessonOfflineBanner =>
       'Оффлайн-урок: прогресс синхронизируется при появлении сети';
 

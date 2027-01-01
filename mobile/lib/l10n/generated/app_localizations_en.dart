@@ -1525,6 +1525,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Alerts for streak protection and due words';
 
   @override
+  String get profileOfflineAudioTitle => 'Voice & offline';
+
+  @override
+  String get profileOfflineAudioReady => 'Ready';
+
+  @override
   String get lessonOfflineBanner =>
       'Offline lesson: progress will sync when online';
 

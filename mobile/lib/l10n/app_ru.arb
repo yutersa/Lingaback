@@ -903,6 +903,8 @@
   "profileOfflinePackUpdated": "Оффлайн-пак обновлён",
   "profileNotificationsTitle": "Напоминания о занятиях",
   "profileNotificationsSubtitle": "Уведомления о серии и словах к повторению",
+  "profileOfflineAudioTitle": "Озвучка и оффлайн",
+  "profileOfflineAudioReady": "Готово",
   "lessonOfflineBanner": "Оффлайн-урок: прогресс синхронизируется при появлении сети",
   "syncOfflinePackAvailable": "Без сети · доступно {exercises} заданий и {passages} текстов",
   "@syncOfflinePackAvailable": {

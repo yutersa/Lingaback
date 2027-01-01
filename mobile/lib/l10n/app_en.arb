@@ -529,6 +529,8 @@
   "profileOfflinePackUpdated": "Offline pack updated",
   "profileNotificationsTitle": "Study reminders",
   "profileNotificationsSubtitle": "Alerts for streak protection and due words",
+  "profileOfflineAudioTitle": "Voice & offline",
+  "profileOfflineAudioReady": "Ready",
   "lessonOfflineBanner": "Offline lesson: progress will sync when online",
   "syncOfflinePackAvailable": "Offline · {exercises} exercises and {passages} passages ready",
   "@syncOfflinePackAvailable": {

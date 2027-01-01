@@ -25,3 +25,4 @@
   - Static & tests (at phase/task completion): `make verify-mobile-static`, `make verify-mobile-tests`, `make verify-core-tests`
 - **No comments/docstrings** in authored Python, SQL, `.drift`, or Dart code.
 - **Autonomous repo:** Keep all imports inside `Lingaback/` (`lingua_math_core` lives at `packages/lingua_math_core`). Never edit external directories.
+- **Wireless Android install (no manual IP/port):** run `powershell -ExecutionPolicy Bypass -File scripts/adb_phone.ps1 -Install -Launch` (auto-discovers paired Vivo `V2405A` via ADB mDNS `_adb-tls-connect._tcp` in ~1–2s, syncs `YAZYKOVED_ADB_TARGET` User env var, installs the release APK, and launches the app).

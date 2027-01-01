@@ -491,6 +491,90 @@ void main() {
       expect(syncRepo.currentStatus.cachedPassageCount, 1);
     });
 
+    test('SyncRepositoryImpl.downloadOfflinePack avoids permanent offline latch on transient timeout', () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      final nowUtc = DateTime.utc(2026, 6, 1, 10);
+      await _seedUserProfile(db, nowMs: nowUtc.millisecondsSinceEpoch);
+
+      var attempt = 0;
+      final adapter = _FakeHttpAdapter((options, _) async {
+        if (options.path == '/api/v1/sync/offline-pack') {
+          attempt += 1;
+          if (attempt == 1) {
+            throw DioException(
+              requestOptions: options,
+              type: DioExceptionType.receiveTimeout,
+            );
+          }
+          return _jsonResponse(200, <String, Object?>{
+            'generated_at': nowUtc.toIso8601String(),
+            'exercises': <Object?>[
+              <String, Object?>{
+                'id': 'pack-retry-ex-1',
+                'exercise_type': 'multiple_choice',
+                'topic': 'daily',
+                'question': 'Choose translation',
+                'correct_answer': 'книга',
+                'acceptable_answers': const <Object?>[],
+                'distractors': const <Object?>['книга', 'стол'],
+                'difficulty_elo': 1000,
+                'cefr_level': 'A1',
+              },
+            ],
+            'reading_passages': const <Object?>[],
+          });
+        }
+        return _jsonResponse(404, const <String, Object?>{});
+      });
+
+      final tokenStore = InMemoryTokenStore(
+        accessToken: 'jwt-1',
+        deviceFingerprint: 'dev-offline-pack-retry',
+      );
+      final apiClient = ApiClient(
+        baseUrl: 'https://api.yazykoved.ru',
+        tokenStore: tokenStore,
+        errorCatalogRegistry: ErrorCatalogRegistry.fromJsonString('[]'),
+        httpClientAdapter: adapter,
+        onForceLogout: () async {},
+      );
+      addTearDown(apiClient.dio.close);
+
+      final connectivity = _FakeConnectivityMonitor();
+      addTearDown(connectivity.dispose);
+      final outbox = OutboxDispatcher(
+        db: db,
+        transport: ApiOutboxTransport(apiClient),
+      );
+      addTearDown(outbox.dispose);
+
+      final syncRepo = SyncRepositoryImpl(
+        remoteDataSource: SyncRemoteDataSource(apiClient),
+        localDataSource: SyncLocalDataSource(
+          db,
+          nowMsProvider: () => nowUtc.millisecondsSinceEpoch,
+        ),
+        outboxDispatcher: outbox,
+        connectivityMonitor: connectivity,
+        tokenStore: tokenStore,
+      );
+      addTearDown(syncRepo.dispose);
+
+      await syncRepo.start();
+      final first = await syncRepo.downloadOfflinePack();
+      expect(first, isA<Err<OfflinePackStats, AppFailure>>());
+      expect(syncRepo.currentStatus.isOffline, isFalse);
+
+      final second = await syncRepo.downloadOfflinePack();
+      final stats = switch (second) {
+        Ok(:final value) => value,
+        Err(:final failure) => fail('Expected retry Ok, got $failure'),
+      };
+      expect(stats.cachedExerciseCount, 1);
+      expect(attempt, 2);
+    });
+
     testWidgets(
       'SyncStatusBanner displays offline pack counts when offline with cached pack',
       (WidgetTester tester) async {

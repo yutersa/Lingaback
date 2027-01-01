@@ -410,4 +410,32 @@ abstract final class const AppIcons._() {
     fontPackage: _package,
     matchTextDirection: true,
   );
+
+  static const IconData cloudArrowDown = IconData(
+    0xe1ac,
+    fontFamily: _regular,
+    fontPackage: _package,
+    matchTextDirection: true,
+  );
+
+  static const IconData waveform = IconData(
+    0xe802,
+    fontFamily: _regular,
+    fontPackage: _package,
+    matchTextDirection: true,
+  );
+
+  static const IconData wifiHigh = IconData(
+    0xe4ea,
+    fontFamily: _regular,
+    fontPackage: _package,
+    matchTextDirection: true,
+  );
+
+  static const IconData downloadSimple = IconData(
+    0xe20c,
+    fontFamily: _regular,
+    fontPackage: _package,
+    matchTextDirection: true,
+  );
 }

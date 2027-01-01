@@ -2633,6 +2633,18 @@ abstract class AppLocalizations {
   /// **'Уведомления о серии и словах к повторению'**
   String get profileNotificationsSubtitle;
 
+  /// No description provided for @profileOfflineAudioTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Озвучка и оффлайн'**
+  String get profileOfflineAudioTitle;
+
+  /// No description provided for @profileOfflineAudioReady.
+  ///
+  /// In ru, this message translates to:
+  /// **'Готово'**
+  String get profileOfflineAudioReady;
+
   /// No description provided for @lessonOfflineBanner.
   ///
   /// In ru, this message translates to:

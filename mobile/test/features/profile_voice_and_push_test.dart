@@ -823,12 +823,39 @@ void main() {
         findsOneWidget,
       );
 
-      await tester.scrollUntilVisible(find.text('Скачать голос'), 200);
+      await tester.scrollUntilVisible(find.text('Озвучка и оффлайн'), 200);
       await Scrollable.ensureVisible(
-        tester.element(find.text('Скачать голос')),
+        tester.element(find.text('Озвучка и оффлайн')),
         alignment: 0.5,
       );
       await tester.pumpAndSettle();
+      expect(find.text('Озвучка и оффлайн'), findsOneWidget);
+      expect(find.text('Скачать голос'), findsNothing);
+      expect(find.text('Обновить оффлайн-пак'), findsNothing);
+
+      await tester.scrollUntilVisible(find.text('Напоминания о занятиях'), 200);
+      await Scrollable.ensureVisible(
+        tester.element(find.text('Напоминания о занятиях')),
+        alignment: 0.5,
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Уведомления о серии и словах к повторению'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Напоминания о занятиях'));
+      await tester.pumpAndSettle();
+      expect(await store.readNotificationsEnabled(), isFalse);
+      expect(push.enabledCalls, <bool>[false]);
+
+      await Scrollable.ensureVisible(
+        tester.element(find.text('Озвучка и оффлайн')),
+        alignment: 0.5,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Озвучка и оффлайн'));
+      await tester.pumpAndSettle();
+
       expect(find.text('Озвучка и оффлайн-голос'), findsOneWidget);
       expect(
         find.text('Оффлайн-голос не загружен (используется системный)'),
@@ -879,21 +906,6 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Оффлайн-пак обновлён'), findsOneWidget);
-
-      await tester.scrollUntilVisible(find.text('Напоминания о занятиях'), 200);
-      await Scrollable.ensureVisible(
-        tester.element(find.text('Напоминания о занятиях')),
-        alignment: 0.5,
-      );
-      await tester.pumpAndSettle();
-      expect(
-        find.text('Уведомления о серии и словах к повторению'),
-        findsOneWidget,
-      );
-      await tester.tap(find.text('Напоминания о занятиях'));
-      await tester.pumpAndSettle();
-      expect(await store.readNotificationsEnabled(), isFalse);
-      expect(push.enabledCalls, <bool>[false]);
     },
   );
 

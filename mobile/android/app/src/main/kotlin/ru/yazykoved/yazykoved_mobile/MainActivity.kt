@@ -705,11 +705,12 @@ class MainActivity : FlutterActivity() {
                 }
                 created.play()
 
+                val isJobActive = currentCoroutineContext().isActive
                 synchronized(phononLock) {
                     if (
                         phononTts !== tts ||
                         phononGeneration.get() != myGeneration ||
-                        !currentCoroutineContext().isActive
+                        !isJobActive
                     ) {
                         postSuccessOnce(replied, result, true)
                         return@launch

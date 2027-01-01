@@ -121,8 +121,13 @@ final class SyncRepositoryImpl({
     int readingLimit = 5,
   }) async {
     if (!_isOnline) {
-      await _refreshStatus();
-      return Err(AppFailure.networkOffline());
+      final probeOnline = await connectivityMonitor.checkOnline();
+      if (!probeOnline) {
+        await _refreshStatus();
+        return Err(AppFailure.networkOffline());
+      }
+      _isOnline = true;
+      outboxDispatcher.setOnline(true);
     }
     final result = await remoteDataSource.fetchOfflinePack(
       exerciseLimit: exerciseLimit,
@@ -136,8 +141,11 @@ final class SyncRepositoryImpl({
         return Ok(stats);
       case Err(:final failure):
         if (failure.errorCode == 'NETWORK_OFFLINE') {
-          _isOnline = false;
-          outboxDispatcher.setOnline(false);
+          final stillOnline = await connectivityMonitor.checkOnline();
+          if (!stillOnline) {
+            _isOnline = false;
+            outboxDispatcher.setOnline(false);
+          }
           await _refreshStatus();
         }
         return Err(failure);
@@ -162,8 +170,13 @@ final class SyncRepositoryImpl({
     String? idempotencyKey,
   }) async {
     if (!_isOnline) {
-      await _refreshStatus();
-      return Err(AppFailure.networkOffline());
+      final probeOnline = await connectivityMonitor.checkOnline();
+      if (!probeOnline) {
+        await _refreshStatus();
+        return Err(AppFailure.networkOffline());
+      }
+      _isOnline = true;
+      outboxDispatcher.setOnline(true);
     }
 
     _isSyncing = true;
@@ -244,8 +257,11 @@ final class SyncRepositoryImpl({
           }
 
           if (failure.errorCode == 'NETWORK_OFFLINE') {
-            _isOnline = false;
-            outboxDispatcher.setOnline(false);
+            final stillOnline = await connectivityMonitor.checkOnline();
+            if (!stillOnline) {
+              _isOnline = false;
+              outboxDispatcher.setOnline(false);
+            }
           } else if (failure.clientAction != ClientAction.queueRetry &&
               !failure.retryable) {
             _pendingBatchIdempotencyKey = null;
