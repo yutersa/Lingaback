@@ -24,6 +24,7 @@ from app.application.runtime import (
 )
 from app.config import Settings, load_settings
 from app.errors import CatalogException, ErrorDetailItem
+from app.infrastructure.email import BrevoEmailClient, EmailSenderProtocol
 from app.infrastructure.push import FcmClient
 
 _POOL_RECOVERY_COOLDOWN_SECONDS: Final[float] = 5.0
@@ -336,6 +337,23 @@ def get_fcm_client(request: Request) -> FcmClient:
     created = FcmClient(get_settings(request))
     request.app.state.fcm_client = created
     return created
+
+
+def get_email_sender(request: Request) -> EmailSenderProtocol:
+    sender: object = getattr(request.app.state, "email_sender", None)
+    if sender is not None and hasattr(sender, "send_otp_email"):
+        return cast("EmailSenderProtocol", sender)
+    created = BrevoEmailClient(get_settings(request))
+    request.app.state.email_sender = created
+    return created
+
+
+def require_email_otp_enabled(settings: AppSettings) -> None:
+    if not settings.is_email_otp_ready:
+        raise CatalogException("AUTH_EMAIL_OTP_DISABLED")
+
+
+EmailSenderDep = Annotated[EmailSenderProtocol, Depends(get_email_sender)]
 
 
 FcmClientDep = Annotated[FcmClient, Depends(get_fcm_client)]

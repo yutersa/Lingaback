@@ -6,10 +6,16 @@ extension AppTypography on TextStyle {
   static const String sansFontFamily = 'Inter';
   static const String fontFamily = sansFontFamily;
 
+  static const List<FontVariation> _w400 = [FontVariation.weight(400)];
+  static const List<FontVariation> _w500 = [FontVariation.weight(500)];
+  static const List<FontVariation> _w600 = [FontVariation.weight(600)];
+  static const List<FontVariation> _w700 = [FontVariation.weight(700)];
+
   static const TextStyle h1 = TextStyle(
     fontFamily: serifFontFamily,
     fontSize: 32,
     fontWeight: FontWeight.w500,
+    fontVariations: _w500,
     height: 1.08,
     letterSpacing: -0.5,
     color: AppColors.inkPrimary,
@@ -19,6 +25,7 @@ extension AppTypography on TextStyle {
     fontFamily: serifFontFamily,
     fontSize: 32,
     fontWeight: FontWeight.w600,
+    fontVariations: _w600,
     height: 1.08,
     letterSpacing: -0.5,
     color: AppColors.inkPrimary,
@@ -28,6 +35,7 @@ extension AppTypography on TextStyle {
     fontFamily: serifFontFamily,
     fontSize: 24,
     fontWeight: FontWeight.w500,
+    fontVariations: _w500,
     height: 1.12,
     color: AppColors.inkPrimary,
   );
@@ -36,6 +44,7 @@ extension AppTypography on TextStyle {
     fontFamily: serifFontFamily,
     fontSize: 24,
     fontWeight: FontWeight.w600,
+    fontVariations: _w600,
     height: 1.12,
     color: AppColors.inkPrimary,
   );
@@ -44,6 +53,7 @@ extension AppTypography on TextStyle {
     fontFamily: serifFontFamily,
     fontSize: 18,
     fontWeight: FontWeight.w600,
+    fontVariations: _w600,
     height: 1.12,
     color: AppColors.inkOnLight,
   );
@@ -52,6 +62,7 @@ extension AppTypography on TextStyle {
     fontFamily: sansFontFamily,
     fontSize: 15,
     fontWeight: FontWeight.w400,
+    fontVariations: _w400,
     height: 1.35,
     color: AppColors.inkSecondary,
   );
@@ -60,6 +71,7 @@ extension AppTypography on TextStyle {
     fontFamily: sansFontFamily,
     fontSize: 16,
     fontWeight: FontWeight.w500,
+    fontVariations: _w500,
     height: 1.3,
     color: AppColors.inkPrimary,
   );
@@ -68,6 +80,7 @@ extension AppTypography on TextStyle {
     fontFamily: sansFontFamily,
     fontSize: 16,
     fontWeight: FontWeight.w600,
+    fontVariations: _w600,
     height: 1.2,
     color: AppColors.inkOnPureWhite,
   );
@@ -76,6 +89,7 @@ extension AppTypography on TextStyle {
     fontFamily: sansFontFamily,
     fontSize: 11,
     fontWeight: FontWeight.w700,
+    fontVariations: _w700,
     height: 1.2,
     letterSpacing: 0.9,
     color: AppColors.inkPrimary,
@@ -85,6 +99,7 @@ extension AppTypography on TextStyle {
     fontFamily: sansFontFamily,
     fontSize: 12,
     fontWeight: FontWeight.w400,
+    fontVariations: _w400,
     height: 1.35,
     color: AppColors.inkSecondary,
   );
@@ -93,6 +108,7 @@ extension AppTypography on TextStyle {
     fontFamily: sansFontFamily,
     fontSize: 14,
     fontWeight: FontWeight.w500,
+    fontVariations: _w500,
     height: 1.35,
     color: AppColors.inkLink,
   );
@@ -104,6 +120,7 @@ extension AppTypography on TextStyle {
     fontFamily: sansFontFamily,
     fontSize: 17,
     fontWeight: FontWeight.w600,
+    fontVariations: _w600,
     height: 22 / 17,
     color: AppColors.inkPrimary,
   );
@@ -112,6 +129,7 @@ extension AppTypography on TextStyle {
     fontFamily: sansFontFamily,
     fontSize: 15,
     fontWeight: FontWeight.w400,
+    fontVariations: _w400,
     height: 1.35,
     color: AppColors.inkPrimary,
   );
@@ -120,6 +138,7 @@ extension AppTypography on TextStyle {
     fontFamily: sansFontFamily,
     fontSize: 15,
     fontWeight: FontWeight.w600,
+    fontVariations: _w600,
     height: 1.35,
     color: AppColors.inkPrimary,
   );
@@ -128,6 +147,7 @@ extension AppTypography on TextStyle {
     fontFamily: sansFontFamily,
     fontSize: 13,
     fontWeight: FontWeight.w400,
+    fontVariations: _w400,
     height: 1.35,
     color: AppColors.inkSecondary,
   );
@@ -136,6 +156,7 @@ extension AppTypography on TextStyle {
     fontFamily: sansFontFamily,
     fontSize: 11,
     fontWeight: FontWeight.w600,
+    fontVariations: _w600,
     height: 14 / 11,
     color: AppColors.inkSecondary,
   );

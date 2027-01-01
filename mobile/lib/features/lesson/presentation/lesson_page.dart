@@ -13,6 +13,8 @@ import 'package:yazykoved_mobile/core/speech/speech_synthesizer.dart';
 import 'package:yazykoved_mobile/core/theme/design_system.dart';
 import 'package:yazykoved_mobile/core/utils/ru_formatters.dart';
 import 'package:yazykoved_mobile/core/utils/wire_mappers.dart';
+import 'package:yazykoved_mobile/features/feedback/domain/content_feedback_models.dart';
+import 'package:yazykoved_mobile/features/feedback/presentation/content_report_sheet.dart';
 import 'package:yazykoved_mobile/features/lesson/domain/lesson_models.dart';
 import 'package:yazykoved_mobile/features/lesson/presentation/lesson_cubit.dart';
 import 'package:yazykoved_mobile/features/lesson/presentation/lesson_state.dart';
@@ -359,6 +361,18 @@ final class const _LessonActiveView({
               comboStreak: session.comboStreak,
               cluster: cluster,
               onClose: onClose,
+              onReport: exercise == null
+                  ? null
+                  : () {
+                      AppHaptics.lightTap();
+                      unawaited(
+                        ContentReportSheet.show(
+                          context,
+                          contentKind: ContentReportKind.exercise,
+                          contentId: exercise.id,
+                        ),
+                      );
+                    },
             ),
             if (session.isOffline)
               Padding(
@@ -618,6 +632,7 @@ final class const _LessonTopBar({
   required final int comboStreak,
   required final SemanticCluster cluster,
   required final VoidCallback onClose,
+  final VoidCallback? onReport,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -669,6 +684,16 @@ final class const _LessonTopBar({
                 ? SemanticCluster.coral.accent
                 : null,
           ),
+          if (onReport case final reportCallback?) ...[
+            const SizedBox(width: 8),
+            DarkUtilityIconButton(
+              icon: AppIcons.flag,
+              size: 38,
+              tooltip: l10n.reportContentTooltip,
+              semanticsLabel: l10n.reportContentTooltip,
+              onPressed: reportCallback,
+            ),
+          ],
         ],
       ),
     );

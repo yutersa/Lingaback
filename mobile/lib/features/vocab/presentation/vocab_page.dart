@@ -7,11 +7,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:yazykoved_mobile/core/error/error_banner_presenter.dart';
 import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/l10n/l10n_extension.dart';
+import 'package:yazykoved_mobile/core/platform/android_platform_bridge.dart';
 import 'package:yazykoved_mobile/core/router/app_routes.dart';
 import 'package:yazykoved_mobile/core/speech/speech_synthesizer.dart';
 import 'package:yazykoved_mobile/core/theme/design_system.dart';
 import 'package:yazykoved_mobile/core/utils/ru_formatters.dart';
 import 'package:yazykoved_mobile/features/sync/presentation/sync_status_banner.dart';
+import 'package:yazykoved_mobile/features/vocab/domain/vocab_export_formatter.dart';
 import 'package:yazykoved_mobile/features/vocab/domain/vocab_lookup_models.dart';
 import 'package:yazykoved_mobile/features/vocab/domain/vocab_lookup_repository.dart';
 import 'package:yazykoved_mobile/features/vocab/domain/vocab_models.dart';
@@ -147,6 +149,65 @@ final class _VocabPageState() extends State<VocabPage> {
     }
   }
 
+  Future<void> _openWordPacks(BuildContext context) async {
+    AppHaptics.lightTap();
+    final cubit = context.read<VocabCubit>();
+    await context.push(AppRoutes.vocabPacks);
+    if (context.mounted) {
+      unawaited(cubit.load(silent: true));
+    }
+  }
+
+  Future<void> _openExportSheet(
+    BuildContext context,
+    List<VocabItemDomainModel> items,
+  ) async {
+    if (items.isEmpty) {
+      return;
+    }
+    AppHaptics.lightTap();
+    AndroidPlatformBridge? bridge;
+    try {
+      bridge = context.read<AndroidPlatformBridge>();
+    } on Object {
+      bridge = null;
+    }
+    await showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      backgroundColor: AppColors.surfaceElevated,
+      barrierColor: AppColors.scrimBarrier,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadii.modal),
+        ),
+      ),
+      builder: (sheetContext) => _VocabExportSheet(
+        itemCount: items.length,
+        onExport: (format) async {
+          Navigator.of(sheetContext).pop();
+          final content = VocabExportFormatter.format(items, format);
+          if (bridge == null) {
+            return;
+          }
+          final ok = await bridge.shareTextFile(
+            fileName: format.fileName,
+            mimeType: format.mimeType,
+            content: content,
+            subject: context.mounted
+                ? context.l10n.vocabExportSheetTitle
+                : null,
+          );
+          if (ok) {
+            AppHaptics.success();
+          } else {
+            AppHaptics.error();
+          }
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final topInset = MediaQuery.paddingOf(context).top;
@@ -229,14 +290,35 @@ final class _VocabPageState() extends State<VocabPage> {
                       ),
                       const SizedBox(width: 12),
                       BlocBuilder<VocabCubit, VocabState>(
-                        builder: (context, state) => DarkUtilityIconButton(
-                          icon: AppIcons.plus,
-                          size: 44,
-                          tooltip: context.l10n.vocabAddWordTooltip,
-                          semanticsLabel: context.l10n.vocabAddWordTooltip,
-                          onPressed: state is VocabLoaded
-                              ? () => unawaited(_openWordSheet(context))
-                              : null,
+                        builder: (context, state) => Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (state case final VocabLoaded loaded
+                                when loaded.snapshot.items.isNotEmpty) ...[
+                              DarkUtilityIconButton(
+                                icon: AppIcons.exportIcon,
+                                size: 44,
+                                tooltip: context.l10n.vocabExportTooltip,
+                                semanticsLabel: context.l10n.vocabExportTooltip,
+                                onPressed: () => unawaited(
+                                  _openExportSheet(
+                                    context,
+                                    loaded.snapshot.items,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                            ],
+                            DarkUtilityIconButton(
+                              icon: AppIcons.plus,
+                              size: 44,
+                              tooltip: context.l10n.vocabAddWordTooltip,
+                              semanticsLabel: context.l10n.vocabAddWordTooltip,
+                              onPressed: state is VocabLoaded
+                                  ? () => unawaited(_openWordSheet(context))
+                                  : null,
+                            ),
+                          ],
                         ),
                       ),
                     ],
@@ -291,6 +373,12 @@ final class _VocabPageState() extends State<VocabPage> {
                   _VocabFilterBar(
                     selected: loaded.selectedFilter,
                     onSelected: cubit.selectFilter,
+                  ),
+                  const SizedBox(height: 12),
+                  _WordPacksEntryCard(
+                    title: context.l10n.vocabPacksRowTitle,
+                    subtitle: context.l10n.vocabPacksRowSubtitle,
+                    onTap: () => unawaited(_openWordPacks(context)),
                   ),
                   if (loaded.dueCount > 0) ...[
                     const SizedBox(height: 16),
@@ -1171,4 +1259,177 @@ final class _WordFormSheetState() extends State<_WordFormSheet> {
       ),
     );
   }
+}
+
+final class const _WordPacksEntryCard({
+  required final String title,
+  required final String subtitle,
+  required final VoidCallback onTap,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: title,
+    child: Material(
+      color: AppColors.surfacePrimary,
+      borderRadius: BorderRadius.circular(AppRadii.actionRow),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          child: Row(
+            children: [
+              DecoratedBox(
+                decoration: const BoxDecoration(
+                  color: AppColors.surfaceMattePill,
+                  shape: BoxShape.circle,
+                ),
+                child: SizedBox.square(
+                  dimension: 40,
+                  child: Icon(
+                    AppIcons.stack,
+                    size: 19,
+                    color: SemanticCluster.amber.accent,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.rowTitle,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.meta,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 10),
+              const Icon(
+                AppIcons.arrowRight,
+                size: 18,
+                color: AppColors.inkArrow,
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+final class const _VocabExportSheet({
+  required final int itemCount,
+  required final ValueChanged<VocabExportFormat> onExport,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
+
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20, 14, 20, bottomInset + 24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Center(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: AppColors.trackInactive,
+                borderRadius: BorderRadius.circular(2),
+              ),
+              child: const SizedBox(width: 36, height: 4),
+            ),
+          ),
+          const SizedBox(height: 18),
+          Text(l10n.vocabExportSheetTitle, style: AppTypography.h2),
+          const SizedBox(height: 6),
+          Text(
+            l10n.vocabExportSheetSubtitle(itemCount),
+            style: AppTypography.subtitle,
+          ),
+          const SizedBox(height: 18),
+          _VocabExportOptionTile(
+            icon: AppIcons.article,
+            accentColor: SemanticCluster.mint.accent,
+            title: l10n.vocabExportCsvTitle,
+            subtitle: l10n.vocabExportCsvSubtitle,
+            onTap: () => onExport(VocabExportFormat.csv),
+          ),
+          const SizedBox(height: 10),
+          _VocabExportOptionTile(
+            icon: AppIcons.cards,
+            accentColor: SemanticCluster.sky.accent,
+            title: l10n.vocabExportAnkiTitle,
+            subtitle: l10n.vocabExportAnkiSubtitle,
+            onTap: () => onExport(VocabExportFormat.ankiTsv),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+final class const _VocabExportOptionTile({
+  required final IconData icon,
+  required final Color accentColor,
+  required final String title,
+  required final String subtitle,
+  required final VoidCallback onTap,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Material(
+    color: AppColors.surfacePrimary,
+    borderRadius: BorderRadius.circular(AppRadii.actionRow),
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Row(
+          children: [
+            DecoratedBox(
+              decoration: const BoxDecoration(
+                color: AppColors.surfaceMattePill,
+                shape: BoxShape.circle,
+              ),
+              child: SizedBox.square(
+                dimension: 40,
+                child: Icon(icon, size: 19, color: accentColor),
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: AppTypography.rowTitle),
+                  const SizedBox(height: 2),
+                  Text(subtitle, style: AppTypography.meta),
+                ],
+              ),
+            ),
+            const SizedBox(width: 10),
+            const Icon(
+              AppIcons.arrowRight,
+              size: 18,
+              color: AppColors.inkArrow,
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }

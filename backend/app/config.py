@@ -74,6 +74,7 @@ class RuntimeSettings(BaseSettings):
         "db_statement_cache_size",
         "firebase_project_id",
         "vk_oauth_client_id",
+        "email_from_address",
         mode="before",
     )
     @classmethod
@@ -91,6 +92,14 @@ class RuntimeSettings(BaseSettings):
     vk_oauth_client_id: str | None = None
     vk_oauth_client_secret: SecretStr = Field(default=SecretStr(""))
     vk_oauth_allowed_redirect_uris: Annotated[tuple[str, ...], NoDecode] = ()
+    email_otp_enabled: bool = False
+    brevo_api_key: SecretStr = Field(default=SecretStr(""))
+    brevo_api_url: str = "https://api.brevo.com/v3/smtp/email"
+    email_from_address: str | None = None
+    email_from_name: str = "Языковед"
+    email_otp_ttl_seconds: int = Field(default=600, ge=60, le=3600)
+    email_otp_cooldown_seconds: int = Field(default=60, ge=5, le=600)
+    email_otp_max_attempts: int = Field(default=5, ge=1, le=20)
 
     @field_validator(
         "google_oauth_client_ids",
@@ -138,6 +147,14 @@ class Settings(BrowserSettings, RuntimeSettings):
         if self.db_pool_min_size > self.db_pool_max_size:
             raise ValueError("db_pool_min_size must be less than or equal to db_pool_max_size")
         return self
+
+    @property
+    def is_email_otp_ready(self) -> bool:
+        return (
+            self.email_otp_enabled
+            and bool(self.brevo_api_key.get_secret_value().strip())
+            and bool((self.email_from_address or "").strip())
+        )
 
     @property
     def effective_migration_database_url(self) -> str:

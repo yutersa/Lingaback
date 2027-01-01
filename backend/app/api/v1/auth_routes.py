@@ -5,6 +5,7 @@ from app.api.dependencies import (
     AuthUser,
     Db,
     DbPoolDep,
+    EmailSenderDep,
     MutationKey,
     SignedAccess,
     enforce_rate_limit_key,
@@ -12,14 +13,20 @@ from app.api.dependencies import (
     limit_refresh_requests,
     limit_register_requests,
     request_client_context,
+    require_email_otp_enabled,
 )
-from app.application import auth_service
+from app.application import auth_service, email_otp_service
 from app.schemas.auth import (
     AuthSessionResponse,
+    EmailOtpRequestResponse,
+    EmailVerificationConfirmRequest,
+    EmailVerificationConfirmResponse,
     LoginRequest,
     LogoutRequest,
     OAuthLoginRequest,
     OAuthSessionResponse,
+    PasswordResetConfirmRequest,
+    PasswordResetRequest,
     RegisterRequest,
     TokenRefreshRequest,
     UpdateProfileRequest,
@@ -191,5 +198,116 @@ async def delete_current_user_route(
         settings=settings,
         principal=access.principal,
         mutation_key=mutation_key,
+    )
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.post(
+    "/verify-email/request",
+    status_code=status.HTTP_200_OK,
+    operation_id="requestEmailVerification",
+    response_model=EmailOtpRequestResponse,
+    dependencies=[Depends(limit_login_requests), Depends(require_email_otp_enabled)],
+)
+async def request_email_verification_route(
+    request: Request,
+    pool: DbPoolDep,
+    settings: AppSettings,
+    principal: AuthUser,
+    email_sender: EmailSenderDep,
+) -> EmailOtpRequestResponse:
+    await enforce_rate_limit_key(
+        request,
+        key=f"auth_verify_email_req:{principal.user_id}",
+        max_requests=settings.rate_limit_login_max,
+        use_auth_limiter=True,
+    )
+    return await email_otp_service.request_email_verification(
+        pool,
+        settings=settings,
+        principal=principal,
+        email_sender=email_sender,
+    )
+
+
+@router.post(
+    "/verify-email/confirm",
+    status_code=status.HTTP_200_OK,
+    operation_id="confirmEmailVerification",
+    response_model=EmailVerificationConfirmResponse,
+    dependencies=[Depends(limit_login_requests), Depends(require_email_otp_enabled)],
+)
+async def confirm_email_verification_route(
+    request: Request,
+    body: EmailVerificationConfirmRequest,
+    conn: Db,
+    settings: AppSettings,
+    principal: AuthUser,
+) -> EmailVerificationConfirmResponse:
+    await enforce_rate_limit_key(
+        request,
+        key=f"auth_verify_email_confirm:{principal.user_id}",
+        max_requests=settings.rate_limit_login_max,
+        use_auth_limiter=True,
+    )
+    return await email_otp_service.confirm_email_verification(
+        conn,
+        settings=settings,
+        principal=principal,
+        request_body=body,
+    )
+
+
+@router.post(
+    "/password-reset/request",
+    status_code=status.HTTP_200_OK,
+    operation_id="requestPasswordReset",
+    response_model=EmailOtpRequestResponse,
+    dependencies=[Depends(limit_login_requests), Depends(require_email_otp_enabled)],
+)
+async def request_password_reset_route(
+    request: Request,
+    body: PasswordResetRequest,
+    pool: DbPoolDep,
+    settings: AppSettings,
+    email_sender: EmailSenderDep,
+) -> EmailOtpRequestResponse:
+    await enforce_rate_limit_key(
+        request,
+        key=f"auth_pw_reset_req:{str(body.email).strip().lower()}",
+        max_requests=settings.rate_limit_login_max,
+        use_auth_limiter=True,
+    )
+    return await email_otp_service.request_password_reset(
+        pool,
+        settings=settings,
+        request_body=body,
+        email_sender=email_sender,
+    )
+
+
+@router.post(
+    "/password-reset/confirm",
+    status_code=status.HTTP_204_NO_CONTENT,
+    operation_id="confirmPasswordReset",
+    response_class=Response,
+    dependencies=[Depends(limit_login_requests), Depends(require_email_otp_enabled)],
+)
+async def confirm_password_reset_route(
+    request: Request,
+    body: PasswordResetConfirmRequest,
+    pool: DbPoolDep,
+    settings: AppSettings,
+) -> Response:
+    await enforce_rate_limit_key(
+        request,
+        key=f"auth_pw_reset_confirm:{str(body.email).strip().lower()}",
+        max_requests=settings.rate_limit_login_max,
+        use_auth_limiter=True,
+    )
+    await email_otp_service.confirm_password_reset(
+        pool,
+        settings=settings,
+        request_body=body,
     )
     return Response(status_code=status.HTTP_204_NO_CONTENT)

@@ -165,6 +165,37 @@ _SQL_RESET_AUTH_AND_VERIFY_EMAIL: Final[str] = (
     "vocab_practice_date, vocab_reviews_today, vocab_hearts_earned_today"
 )
 
+_SQL_MARK_EMAIL_VERIFIED: Final[str] = (
+    "UPDATE users "
+    "SET email_verified_at = COALESCE(email_verified_at, $2), "
+    "updated_at = NOW() "
+    "WHERE id = $1 "
+    "RETURNING id, email, password_hash, display_name, native_language, target_language, "
+    "current_level::text AS current_level, elo_rating, calibration_exercises_completed, "
+    "hearts, last_heart_regen_at, gems, total_xp, daily_xp_earned, daily_goal_xp, "
+    "current_streak, longest_streak, last_activity_date, streak_freezes, "
+    "subscription_tier::text AS subscription_tier, "
+    "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at, "
+    "email_verified_at, timezone_updated_at, last_streak_push_date, last_srs_push_date, "
+    "vocab_practice_date, vocab_reviews_today, vocab_hearts_earned_today"
+)
+
+_SQL_UPDATE_CREDENTIAL_AND_VERIFY_EMAIL: Final[str] = (
+    "UPDATE users "
+    "SET password_hash = $2, "
+    "email_verified_at = COALESCE(email_verified_at, $3), "
+    "updated_at = NOW() "
+    "WHERE id = $1 "
+    "RETURNING id, email, password_hash, display_name, native_language, target_language, "
+    "current_level::text AS current_level, elo_rating, calibration_exercises_completed, "
+    "hearts, last_heart_regen_at, gems, total_xp, daily_xp_earned, daily_goal_xp, "
+    "current_streak, longest_streak, last_activity_date, streak_freezes, "
+    "subscription_tier::text AS subscription_tier, "
+    "preferred_session_mode::text AS preferred_session_mode, timezone, created_at, updated_at, "
+    "email_verified_at, timezone_updated_at, last_streak_push_date, last_srs_push_date, "
+    "vocab_practice_date, vocab_reviews_today, vocab_hearts_earned_today"
+)
+
 
 @dataclass(frozen=True, slots=True)
 class UserRow:
@@ -374,6 +405,32 @@ async def clear_password_and_verify_email(
     verified_at: datetime,
 ) -> UserRow | None:
     row = await conn.fetchrow(_SQL_RESET_AUTH_AND_VERIFY_EMAIL, user_id, verified_at)
+    return _map_user(row) if row is not None else None
+
+
+async def mark_user_email_verified(
+    conn: DbConnection,
+    *,
+    user_id: UUID,
+    verified_at: datetime,
+) -> UserRow | None:
+    row = await conn.fetchrow(_SQL_MARK_EMAIL_VERIFIED, user_id, verified_at)
+    return _map_user(row) if row is not None else None
+
+
+async def update_user_password_and_verify_email(
+    conn: DbConnection,
+    *,
+    user_id: UUID,
+    password_hash: str,
+    verified_at: datetime,
+) -> UserRow | None:
+    row = await conn.fetchrow(
+        _SQL_UPDATE_CREDENTIAL_AND_VERIFY_EMAIL,
+        user_id,
+        password_hash,
+        verified_at,
+    )
     return _map_user(row) if row is not None else None
 
 

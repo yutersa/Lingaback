@@ -8,7 +8,11 @@ plugins {
 
 if (file("google-services.json").isFile) {
     apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "com.google.firebase.crashlytics")
 }
+
+val uploadCrashlyticsMapping =
+    (project.findProperty("uploadCrashlyticsMapping") as String?)?.toBoolean() == true
 
 val keystoreProperties = Properties().apply {
     val propsFile = rootProject.file("key.properties")
@@ -94,6 +98,10 @@ gradle.taskGraph.whenReady {
             "Release signing is not configured. Provide android/key.properties or KEYSTORE_FILE/KEYSTORE_PASSWORD/KEY_ALIAS/KEY_PASSWORD."
         )
     }
+}
+
+tasks.matching { it.name.startsWith("uploadCrashlyticsMappingFile") }.configureEach {
+    onlyIf { hasReleaseSigning || uploadCrashlyticsMapping }
 }
 
 kotlin {

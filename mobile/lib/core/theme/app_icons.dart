@@ -438,4 +438,88 @@ abstract final class const AppIcons._() {
     fontPackage: _package,
     matchTextDirection: true,
   );
+
+  static const IconData chartBar = IconData(
+    0xe150,
+    fontFamily: _regular,
+    fontPackage: _package,
+    matchTextDirection: true,
+  );
+
+  static const IconData chartLineUp = IconData(
+    0xe156,
+    fontFamily: _regular,
+    fontPackage: _package,
+    matchTextDirection: true,
+  );
+
+  static const IconData stack = IconData(
+    0xe466,
+    fontFamily: _regular,
+    fontPackage: _package,
+    matchTextDirection: true,
+  );
+
+  static const IconData clipboardText = IconData(
+    0xe198,
+    fontFamily: _regular,
+    fontPackage: _package,
+    matchTextDirection: true,
+  );
+
+  static const IconData sparkle = IconData(
+    0xe6a2,
+    fontFamily: _regular,
+    fontPackage: _package,
+    matchTextDirection: true,
+  );
+
+  static const IconData textAa = IconData(
+    0xe6ee,
+    fontFamily: _regular,
+    fontPackage: _package,
+    matchTextDirection: true,
+  );
+
+  static const IconData deviceMobile = IconData(
+    0xe1e0,
+    fontFamily: _regular,
+    fontPackage: _package,
+    matchTextDirection: true,
+  );
+
+  static const IconData notePencil = IconData(
+    0xe34c,
+    fontFamily: _regular,
+    fontPackage: _package,
+    matchTextDirection: true,
+  );
+
+  static const IconData folderSimple = IconData(
+    0xe25a,
+    fontFamily: _regular,
+    fontPackage: _package,
+    matchTextDirection: true,
+  );
+
+  static const IconData rocketLaunch = IconData(
+    0xe3fe,
+    fontFamily: _regular,
+    fontPackage: _package,
+    matchTextDirection: true,
+  );
+
+  static const IconData compass = IconData(
+    0xe1c8,
+    fontFamily: _regular,
+    fontPackage: _package,
+    matchTextDirection: true,
+  );
+
+  static const IconData flag = IconData(
+    0xe244,
+    fontFamily: _regular,
+    fontPackage: _package,
+    matchTextDirection: true,
+  );
 }

@@ -8,6 +8,7 @@ import 'package:yazykoved_mobile/core/theme/design_system.dart';
 final class const OnboardingPage({
   required final OnboardingStore onboardingStore,
   required final VoidCallback onFinished,
+  final VoidCallback? onStartGuestTrial,
   final bool skipSplash = false,
   super.key,
 }) extends StatefulWidget {
@@ -332,6 +333,27 @@ final class _OnboardingPageState()
                                                 : _handleCompletePressed,
                                           ),
                                           const SizedBox(height: 4),
+                                          if (_pageIndex == _slideCount - 1 &&
+                                              widget.onStartGuestTrial != null)
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 20,
+                                                    vertical: 4,
+                                                  ),
+                                              child: SecondaryGhostPillButton(
+                                                key: const ValueKey<String>(
+                                                  'onboarding-guest-trial-button',
+                                                ),
+                                                label: l10n
+                                                    .authTryGuestLessonButton,
+                                                onPressed: () {
+                                                  _slideController.stop();
+                                                  widget.onStartGuestTrial
+                                                      ?.call();
+                                                },
+                                              ),
+                                            ),
                                           Padding(
                                             padding: const EdgeInsets.symmetric(
                                               horizontal: 20,

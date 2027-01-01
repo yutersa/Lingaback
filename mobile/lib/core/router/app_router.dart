@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:yazykoved_mobile/core/platform/android_platform_bridge.dart';
 import 'package:yazykoved_mobile/core/push/push_notification_service.dart';
 import 'package:yazykoved_mobile/core/router/app_bottom_nav_bar.dart';
 import 'package:yazykoved_mobile/core/router/app_routes.dart';
@@ -30,21 +31,31 @@ import 'package:yazykoved_mobile/features/placement/domain/placement_repository.
 import 'package:yazykoved_mobile/features/placement/presentation/placement_cubit.dart';
 import 'package:yazykoved_mobile/features/placement/presentation/placement_page.dart';
 import 'package:yazykoved_mobile/features/profile/domain/profile_repository.dart';
+import 'package:yazykoved_mobile/features/profile/domain/progress_stats_repository.dart';
 import 'package:yazykoved_mobile/features/profile/presentation/ledger_cubit.dart';
 import 'package:yazykoved_mobile/features/profile/presentation/ledger_page.dart';
 import 'package:yazykoved_mobile/features/profile/presentation/profile_cubit.dart';
 import 'package:yazykoved_mobile/features/profile/presentation/profile_page.dart';
+import 'package:yazykoved_mobile/features/profile/presentation/progress_stats_cubit.dart';
+import 'package:yazykoved_mobile/features/profile/presentation/progress_stats_page.dart';
+import 'package:yazykoved_mobile/features/reading/domain/custom_reading_models.dart';
 import 'package:yazykoved_mobile/features/reading/domain/reading_repository.dart';
+import 'package:yazykoved_mobile/features/reading/presentation/custom_reader_cubit.dart';
+import 'package:yazykoved_mobile/features/reading/presentation/custom_reader_page.dart';
 import 'package:yazykoved_mobile/features/reading/presentation/reading_list_cubit.dart';
 import 'package:yazykoved_mobile/features/reading/presentation/reading_list_page.dart';
 import 'package:yazykoved_mobile/features/reading/presentation/reading_session_cubit.dart';
 import 'package:yazykoved_mobile/features/reading/presentation/reading_session_page.dart';
 import 'package:yazykoved_mobile/features/sync/domain/sync_repository.dart';
+import 'package:yazykoved_mobile/features/trial/domain/guest_trial_models.dart';
+import 'package:yazykoved_mobile/features/trial/presentation/guest_trial_page.dart';
 import 'package:yazykoved_mobile/features/vocab/domain/vocab_repository.dart';
 import 'package:yazykoved_mobile/features/vocab/presentation/vocab_cubit.dart';
 import 'package:yazykoved_mobile/features/vocab/presentation/vocab_page.dart';
 import 'package:yazykoved_mobile/features/vocab/presentation/vocab_review_cubit.dart';
 import 'package:yazykoved_mobile/features/vocab/presentation/vocab_review_page.dart';
+import 'package:yazykoved_mobile/features/vocab/presentation/word_packs_cubit.dart';
+import 'package:yazykoved_mobile/features/vocab/presentation/word_packs_page.dart';
 
 final class AuthSessionNotifier({
   bool initialAuthenticated = false,
@@ -96,6 +107,7 @@ final class AppRouter({
   required final AuthSessionNotifier authSessionNotifier,
   final OnboardingStore? onboardingStore,
   final VocabGuideStore? vocabGuideStore,
+  final GuestTrialStore? guestTrialStore,
   final String initialLocation = AppRoutes.learn,
   GlobalKey<NavigatorState>? rootNavigatorKey,
   final SpeechSynthesizer? speechSynthesizer,
@@ -107,6 +119,8 @@ final class AppRouter({
       onboardingStore ?? InMemoryOnboardingStore();
   final VocabGuideStore _vocabGuideStore =
       vocabGuideStore ?? InMemoryVocabGuideStore();
+  final GuestTrialStore _guestTrialStore =
+      guestTrialStore ?? InMemoryGuestTrialStore();
   final SpeechSynthesizer? _speechSynthesizer = speechSynthesizer;
   final SpeechRecognizer? _speechRecognizer = speechRecognizer;
 
@@ -117,7 +131,11 @@ final class AppRouter({
     redirect: (context, state) {
       final isOnboardingRoute = state.matchedLocation == AppRoutes.onboarding;
       final isAuthRoute = state.matchedLocation == AppRoutes.auth;
+      final isTrialRoute = state.matchedLocation == AppRoutes.trial;
       if (!authSessionNotifier.isAuthenticated) {
+        if (isTrialRoute) {
+          return null;
+        }
         if (!authSessionNotifier.onboardingCompleted) {
           return isOnboardingRoute ? null : AppRoutes.onboarding;
         }
@@ -126,7 +144,7 @@ final class AppRouter({
         }
         return null;
       }
-      if (isAuthRoute || isOnboardingRoute) {
+      if (isAuthRoute || isOnboardingRoute || isTrialRoute) {
         return authSessionNotifier.openPlacement
             ? AppRoutes.placement
             : AppRoutes.learn;
@@ -239,6 +257,11 @@ final class AppRouter({
         builder: (context, state) => OnboardingPage(
           onboardingStore: _onboardingStore,
           onFinished: authSessionNotifier.markOnboardingCompleted,
+          onStartGuestTrial: () {
+            unawaited(_onboardingStore.markCompleted());
+            authSessionNotifier.markOnboardingCompleted();
+            _router.go(AppRoutes.trial);
+          },
         ),
       ),
       GoRoute(
@@ -250,7 +273,27 @@ final class AppRouter({
             sessionCoordinator: context.read<AuthSessionCoordinator>(),
             uuidV7: context.read<UuidV7>(),
           ),
-          child: const AuthPage(),
+          child: AuthPage(
+            guestTrialStore: _guestTrialStore,
+            onStartGuestTrial: () => unawaited(_router.push(AppRoutes.trial)),
+          ),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: AppRoutes.trial,
+        builder: (context, state) => GuestTrialPage(
+          speechSynthesizer:
+              _speechSynthesizer ?? context.read<SpeechSynthesizer>(),
+          trialStore: _guestTrialStore,
+          onSaveProgress: () {
+            authSessionNotifier.markOnboardingCompleted();
+            _router.go(AppRoutes.auth);
+          },
+          onExit: () {
+            authSessionNotifier.markOnboardingCompleted();
+            _router.go(AppRoutes.auth);
+          },
         ),
       ),
       GoRoute(
@@ -315,6 +358,20 @@ final class AppRouter({
       ),
       GoRoute(
         parentNavigatorKey: _rootNavigatorKey,
+        path: AppRoutes.vocabPacks,
+        builder: (context, state) => BlocProvider<WordPacksCubit>(
+          create: (context) => WordPacksCubit(
+            context.read<VocabRepository>(),
+            context.read<UuidV7>(),
+          ),
+          child: WordPacksPage(
+            speechSynthesizer:
+                _speechSynthesizer ?? context.read<SpeechSynthesizer>(),
+          ),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
         path: AppRoutes.profileLedger,
         builder: (context, state) => BlocProvider<LedgerCubit>(
           create: (context) {
@@ -323,6 +380,20 @@ final class AppRouter({
             return cubit;
           },
           child: const LedgerPage(),
+        ),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: AppRoutes.profileStats,
+        builder: (context, state) => BlocProvider<ProgressStatsCubit>(
+          create: (context) {
+            final cubit = ProgressStatsCubit(
+              context.read<ProgressStatsRepository>(),
+            );
+            unawaited(cubit.load());
+            return cubit;
+          },
+          child: const ProgressStatsPage(),
         ),
       ),
       GoRoute(
@@ -336,6 +407,27 @@ final class AppRouter({
           },
           child: const ReadingListPage(),
         ),
+      ),
+      GoRoute(
+        parentNavigatorKey: _rootNavigatorKey,
+        path: AppRoutes.readingCustom,
+        builder: (context, state) {
+          final initialText = switch (state.extra) {
+            final String text when text.trim().isNotEmpty => text,
+            _ => null,
+          };
+          return BlocProvider<CustomReaderCubit>(
+            create: (context) => CustomReaderCubit(
+              context.read<CustomReadingStore>(),
+              context.read<UuidV7>(),
+              initialText: initialText,
+            ),
+            child: CustomReaderPage(
+              speechSynthesizer:
+                  _speechSynthesizer ?? context.read<SpeechSynthesizer>(),
+            ),
+          );
+        },
       ),
       GoRoute(
         parentNavigatorKey: _rootNavigatorKey,
@@ -377,6 +469,25 @@ final class AppRouter({
         return false;
     }
     return true;
+  }
+
+  bool handleExternalAction(ExternalLaunchAction action) {
+    if (!authSessionNotifier.isAuthenticated) {
+      return false;
+    }
+    switch (action) {
+      case OpenMiniReaderAction(:final text):
+        unawaited(_router.push(AppRoutes.readingCustom, extra: text));
+        return true;
+      case OpenRouteAction(:final route):
+        if (route == AppRoutes.readingCustom ||
+            route == AppRoutes.vocabPacks ||
+            route == AppRoutes.profileStats) {
+          unawaited(_router.push(route));
+          return true;
+        }
+        return handlePushRoute(route);
+    }
   }
 }
 

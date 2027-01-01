@@ -6,6 +6,7 @@ import 'package:yazykoved_mobile/core/theme/app_typography.dart';
 extension AppTheme on ThemeData {
   static ThemeData get dark => ThemeData(
     brightness: Brightness.dark,
+    splashFactory: InkRipple.splashFactory,
     scaffoldBackgroundColor: AppColors.canvas,
     fontFamily: AppTypography.sansFontFamily,
     colorScheme: const ColorScheme.dark(

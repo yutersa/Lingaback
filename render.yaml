@@ -47,3 +47,11 @@ services:
         sync: false
       - key: YANDEX_DICTIONARY_API_KEY
         sync: false
+      - key: EMAIL_OTP_ENABLED
+        value: "false"
+      - key: BREVO_API_KEY
+        sync: false
+      - key: EMAIL_FROM_ADDRESS
+        sync: false
+      - key: EMAIL_FROM_NAME
+        value: Языковед

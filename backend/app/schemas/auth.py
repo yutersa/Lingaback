@@ -178,3 +178,50 @@ class OAuthLoginRequest(BaseModel):
 
 class OAuthSessionResponse(AuthSessionResponse):
     is_new_user: bool = False
+
+
+class EmailOtpRequestResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    sent: bool
+    already_verified: bool = False
+    expires_in_seconds: int = Field(ge=0)
+    cooldown_seconds: int = Field(ge=0)
+
+
+class EmailVerificationConfirmRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    code: str = Field(pattern=r"^\d{6}$")
+
+    @field_validator("code", mode="before")
+    @classmethod
+    def _strip_code(cls, value: object) -> object:
+        return _strip_required(value)
+
+
+class EmailVerificationConfirmResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    verified: bool
+    email_verified_at: datetime
+    user: UserProfileResponse
+
+
+class PasswordResetRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    email: EmailStr = Field(max_length=255)
+
+
+class PasswordResetConfirmRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    email: EmailStr = Field(max_length=255)
+    code: str = Field(pattern=r"^\d{6}$")
+    new_password: str = Field(min_length=8, max_length=128)
+
+    @field_validator("code", mode="before")
+    @classmethod
+    def _strip_reset_code(cls, value: object) -> object:
+        return _strip_required(value)

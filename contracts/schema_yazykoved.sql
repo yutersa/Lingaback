@@ -571,6 +571,42 @@ CREATE TABLE reading_session_answers (
 CREATE INDEX idx_reading_session_answers_question
     ON reading_session_answers (question_id);
 
+CREATE TABLE IF NOT EXISTS auth_email_otp_codes (
+    id UUID PRIMARY KEY DEFAULT uuidv7(),
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    email VARCHAR(255) NOT NULL,
+    purpose VARCHAR(32) NOT NULL CHECK (purpose IN ('verify_email', 'reset_password')),
+    code_hash BYTEA NOT NULL,
+    attempt_count SMALLINT NOT NULL DEFAULT 0 CHECK (attempt_count >= 0),
+    max_attempts SMALLINT NOT NULL DEFAULT 5 CHECK (max_attempts > 0),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    expires_at TIMESTAMPTZ NOT NULL,
+    consumed_at TIMESTAMPTZ,
+    CHECK (expires_at > created_at)
+);
+
+CREATE INDEX IF NOT EXISTS idx_auth_email_otp_user_purpose_created
+    ON auth_email_otp_codes (user_id, purpose, created_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_auth_email_otp_expires
+    ON auth_email_otp_codes (expires_at);
+
+CREATE TABLE IF NOT EXISTS content_error_reports (
+    id UUID PRIMARY KEY DEFAULT uuidv7(),
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    content_kind VARCHAR(32) NOT NULL CHECK (content_kind IN ('exercise', 'reading_passage', 'reading_question')),
+    content_id VARCHAR(128) NOT NULL,
+    reason VARCHAR(32) NOT NULL CHECK (reason IN ('typo', 'wrong_answer', 'audio_issue', 'unclear_prompt', 'other')),
+    comment TEXT NOT NULL DEFAULT '',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_content_error_reports_content
+    ON content_error_reports (content_kind, content_id, created_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_content_error_reports_user_created
+    ON content_error_reports (user_id, created_at DESC);
+
 CREATE SCHEMA IF NOT EXISTS backend_internal;
 
 CREATE TABLE IF NOT EXISTS backend_internal.mutation_receipts (

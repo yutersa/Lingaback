@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:yazykoved_mobile/core/di/app_dependencies.dart';
 import 'package:yazykoved_mobile/core/error/error_banner_presenter.dart';
 import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
+import 'package:yazykoved_mobile/core/platform/android_platform_bridge.dart';
 import 'package:yazykoved_mobile/core/push/push_notification_service.dart';
+import 'package:yazykoved_mobile/core/router/app_routes.dart';
 import 'package:yazykoved_mobile/core/security/voice_preference_store.dart';
 import 'package:yazykoved_mobile/core/speech/speech_recognizer.dart';
 import 'package:yazykoved_mobile/core/speech/speech_synthesizer.dart';
@@ -16,14 +18,18 @@ import 'package:yazykoved_mobile/core/theme/app_typography.dart';
 import 'package:yazykoved_mobile/core/utils/uuid_v7.dart';
 import 'package:yazykoved_mobile/features/auth/domain/auth_models.dart';
 import 'package:yazykoved_mobile/features/auth/domain/auth_repository.dart';
+import 'package:yazykoved_mobile/features/feedback/domain/content_feedback_models.dart';
 import 'package:yazykoved_mobile/features/league/domain/league_repository.dart';
 import 'package:yazykoved_mobile/features/learn/domain/learn_repository.dart';
 import 'package:yazykoved_mobile/features/lesson/domain/lesson_repository.dart';
 import 'package:yazykoved_mobile/features/placement/domain/placement_repository.dart';
 import 'package:yazykoved_mobile/features/profile/domain/profile_repository.dart';
+import 'package:yazykoved_mobile/features/profile/domain/progress_stats_repository.dart';
+import 'package:yazykoved_mobile/features/reading/domain/custom_reading_models.dart';
 import 'package:yazykoved_mobile/features/reading/domain/reading_repository.dart';
 import 'package:yazykoved_mobile/features/sync/domain/sync_repository.dart';
 import 'package:yazykoved_mobile/features/sync/presentation/sync_cubit.dart';
+import 'package:yazykoved_mobile/features/trial/domain/guest_trial_models.dart';
 import 'package:yazykoved_mobile/features/vocab/domain/vocab_lookup_repository.dart';
 import 'package:yazykoved_mobile/features/vocab/domain/vocab_repository.dart';
 import 'package:yazykoved_mobile/l10n/generated/app_localizations.dart';
@@ -37,10 +43,14 @@ final class const YazykovedApp({
   State<YazykovedApp> createState() => _YazykovedAppState();
 }
 
-final class _YazykovedAppState() extends State<YazykovedApp> {
+final class _YazykovedAppState()
+    extends State<YazykovedApp>
+    with WidgetsBindingObserver {
   final ValueNotifier<IncomingPushNotification?> _activePushBanner =
       ValueNotifier<IncomingPushNotification?>(null);
   StreamSubscription<IncomingPushNotification>? _foregroundPushSub;
+  StreamSubscription<ExternalLaunchAction>? _externalActionSub;
+  ExternalLaunchAction? _pendingExternalAction;
   Timer? _pushBannerTimer;
 
   void _bindPush(AppDependencies dependencies) {
@@ -49,6 +59,11 @@ final class _YazykovedAppState() extends State<YazykovedApp> {
     );
     _foregroundPushSub = dependencies.pushNotificationService.foregroundMessages
         .listen(_handleForegroundPush, onError: (Object _) {});
+    _externalActionSub = dependencies.platformBridge.actions.listen(
+      _handleExternalAction,
+      onError: (Object _) {},
+    );
+    dependencies.authSessionNotifier.addListener(_handleAuthSessionChanged);
   }
 
   void _unbindPush(AppDependencies dependencies) {
@@ -56,7 +71,66 @@ final class _YazykovedAppState() extends State<YazykovedApp> {
     _pushBannerTimer = null;
     unawaited(_foregroundPushSub?.cancel());
     _foregroundPushSub = null;
+    unawaited(_externalActionSub?.cancel());
+    _externalActionSub = null;
+    dependencies.authSessionNotifier.removeListener(_handleAuthSessionChanged);
     dependencies.pushNotificationService.setOnNotificationTap(null);
+  }
+
+  void _handleAuthSessionChanged() {
+    if (!mounted) {
+      return;
+    }
+    if (widget.dependencies.authSessionNotifier.isAuthenticated) {
+      unawaited(_syncPlatformBridge());
+    }
+  }
+
+  void _handleExternalAction(ExternalLaunchAction action) {
+    if (!mounted) {
+      return;
+    }
+    final handled = widget.dependencies.appRouter.handleExternalAction(action);
+    if (!handled) {
+      _pendingExternalAction = action;
+    }
+  }
+
+  Future<void> _syncPlatformBridge() async {
+    final dependencies = widget.dependencies;
+    final pending = _pendingExternalAction;
+    if (pending != null && dependencies.authSessionNotifier.isAuthenticated) {
+      _pendingExternalAction = null;
+      dependencies.appRouter.handleExternalAction(pending);
+    }
+    final initial = await dependencies.platformBridge.consumeInitialAction();
+    if (!mounted) {
+      return;
+    }
+    if (initial != null) {
+      _handleExternalAction(initial);
+    }
+    final savedCount = await dependencies.drainExternalCapturedWords();
+    if (!mounted) {
+      return;
+    }
+    if (savedCount > 0) {
+      final localeCode =
+          WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+      final l10n = lookupAppLocalizations(
+        Locale(localeCode == 'ru' ? 'ru' : 'en'),
+      );
+      _handleForegroundPush(
+        IncomingPushNotification(
+          title: l10n.externalWordsSyncedNotice(savedCount),
+          body: '',
+          route: AppRoutes.vocab,
+        ),
+      );
+    }
+    final localeCode =
+        WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+    await dependencies.syncHomeWidget(localeCode: localeCode);
   }
 
   void _handleForegroundPush(IncomingPushNotification notification) {
@@ -89,7 +163,20 @@ final class _YazykovedAppState() extends State<YazykovedApp> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _bindPush(widget.dependencies);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        unawaited(_syncPlatformBridge());
+      }
+    });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && mounted) {
+      unawaited(_syncPlatformBridge());
+    }
   }
 
   @override
@@ -104,6 +191,7 @@ final class _YazykovedAppState() extends State<YazykovedApp> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _unbindPush(widget.dependencies);
     _activePushBanner.dispose();
     super.dispose();
@@ -141,8 +229,23 @@ final class _YazykovedAppState() extends State<YazykovedApp> {
         RepositoryProvider<ProfileRepository>.value(
           value: dependencies.profileRepository,
         ),
+        RepositoryProvider<ProgressStatsRepository>.value(
+          value: dependencies.progressStatsRepository,
+        ),
         RepositoryProvider<ReadingRepository>.value(
           value: dependencies.readingRepository,
+        ),
+        RepositoryProvider<CustomReadingStore>.value(
+          value: dependencies.customReadingStore,
+        ),
+        RepositoryProvider<GuestTrialStore>.value(
+          value: dependencies.guestTrialStore,
+        ),
+        RepositoryProvider<AndroidPlatformBridge>.value(
+          value: dependencies.platformBridge,
+        ),
+        RepositoryProvider<ContentFeedbackRepository>.value(
+          value: dependencies.contentFeedbackRepository,
         ),
         RepositoryProvider<AuthSessionCoordinator>.value(
           value: dependencies.authSessionCoordinator,

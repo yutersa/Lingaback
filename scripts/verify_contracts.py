@@ -23,6 +23,8 @@ EXPECTED_PUBLIC_TABLES: Final[frozenset[str]] = frozenset(
     {
         "users",
         "auth_refresh_sessions",
+        "auth_email_otp_codes",
+        "content_error_reports",
         "user_interests",
         "user_auth_identities",
         "user_push_devices",
@@ -191,13 +193,17 @@ IDEMPOTENCY_EXEMPT_OPERATIONS: Final[frozenset[str]] = frozenset(
         "oauthLogin",
         "refreshAccessToken",
         "logoutSession",
+        "requestEmailVerification",
+        "confirmEmailVerification",
+        "requestPasswordReset",
+        "confirmPasswordReset",
     }
 )
 
 HTTP_METHODS: Final[frozenset[str]] = frozenset({"get", "post", "put", "patch", "delete"})
 MUTATING_METHODS: Final[frozenset[str]] = frozenset({"post", "put", "patch", "delete"})
-EXPECTED_OPENAPI_PATHS: Final[int] = 42
-EXPECTED_OPENAPI_OPERATIONS: Final[int] = 46
+EXPECTED_OPENAPI_PATHS: Final[int] = 47
+EXPECTED_OPENAPI_OPERATIONS: Final[int] = 51
 MIN_ERROR_CODES: Final[int] = 41
 REQUIRED_ERROR_FIELDS: Final[frozenset[str]] = frozenset(
     {

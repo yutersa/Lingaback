@@ -9,8 +9,10 @@ import 'package:yazykoved_mobile/core/database/outbox_transport.dart';
 import 'package:yazykoved_mobile/core/dictionary/offline_dictionary_service.dart';
 import 'package:yazykoved_mobile/core/error/error_banner_presenter.dart';
 import 'package:yazykoved_mobile/core/error/error_catalog_registry.dart';
+import 'package:yazykoved_mobile/core/error/result.dart';
 import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/network/api_client.dart';
+import 'package:yazykoved_mobile/core/platform/android_platform_bridge.dart';
 import 'package:yazykoved_mobile/core/push/push_notification_service.dart';
 import 'package:yazykoved_mobile/core/router/app_router.dart';
 import 'package:yazykoved_mobile/core/security/haptics_preference_store.dart';
@@ -21,11 +23,14 @@ import 'package:yazykoved_mobile/core/security/voice_preference_store.dart';
 import 'package:yazykoved_mobile/core/speech/speech_recognizer.dart';
 import 'package:yazykoved_mobile/core/speech/speech_synthesizer.dart';
 import 'package:yazykoved_mobile/core/utils/uuid_v7.dart';
+import 'package:yazykoved_mobile/core/utils/wire_mappers.dart';
 import 'package:yazykoved_mobile/features/auth/data/auth_local_data_source.dart';
 import 'package:yazykoved_mobile/features/auth/data/auth_remote_data_source.dart';
 import 'package:yazykoved_mobile/features/auth/data/auth_repository_impl.dart';
 import 'package:yazykoved_mobile/features/auth/domain/auth_models.dart';
 import 'package:yazykoved_mobile/features/auth/domain/auth_repository.dart';
+import 'package:yazykoved_mobile/features/feedback/data/content_feedback_repository_impl.dart';
+import 'package:yazykoved_mobile/features/feedback/domain/content_feedback_models.dart';
 import 'package:yazykoved_mobile/features/league/data/league_local_data_source.dart';
 import 'package:yazykoved_mobile/features/league/data/league_remote_data_source.dart';
 import 'package:yazykoved_mobile/features/league/data/league_repository_impl.dart';
@@ -44,16 +49,23 @@ import 'package:yazykoved_mobile/features/placement/domain/placement_repository.
 import 'package:yazykoved_mobile/features/profile/data/profile_local_data_source.dart';
 import 'package:yazykoved_mobile/features/profile/data/profile_remote_data_source.dart';
 import 'package:yazykoved_mobile/features/profile/data/profile_repository_impl.dart';
+import 'package:yazykoved_mobile/features/profile/data/progress_stats_repository_impl.dart';
 import 'package:yazykoved_mobile/features/profile/domain/profile_repository.dart';
+import 'package:yazykoved_mobile/features/profile/domain/progress_stats_models.dart';
+import 'package:yazykoved_mobile/features/profile/domain/progress_stats_repository.dart';
+import 'package:yazykoved_mobile/features/reading/data/custom_reading_store.dart';
 import 'package:yazykoved_mobile/features/reading/data/reading_local_data_source.dart';
 import 'package:yazykoved_mobile/features/reading/data/reading_remote_data_source.dart';
 import 'package:yazykoved_mobile/features/reading/data/reading_repository_impl.dart';
+import 'package:yazykoved_mobile/features/reading/domain/custom_reading_models.dart';
 import 'package:yazykoved_mobile/features/reading/domain/reading_repository.dart';
 import 'package:yazykoved_mobile/features/sync/data/connectivity_monitor.dart';
 import 'package:yazykoved_mobile/features/sync/data/sync_local_data_source.dart';
 import 'package:yazykoved_mobile/features/sync/data/sync_remote_data_source.dart';
 import 'package:yazykoved_mobile/features/sync/data/sync_repository_impl.dart';
 import 'package:yazykoved_mobile/features/sync/domain/sync_repository.dart';
+import 'package:yazykoved_mobile/features/trial/data/secure_guest_trial_store.dart';
+import 'package:yazykoved_mobile/features/trial/domain/guest_trial_models.dart';
 import 'package:yazykoved_mobile/features/vocab/data/hybrid_vocab_lookup_repository.dart';
 import 'package:yazykoved_mobile/features/vocab/data/vocab_local_data_source.dart';
 import 'package:yazykoved_mobile/features/vocab/data/vocab_remote_data_source.dart';
@@ -91,6 +103,7 @@ final class AppDependencies._({
   required final VoicePreferenceStore voicePreferenceStore,
   required final SocialAuthService socialAuthService,
   required final PushNotificationService pushNotificationService,
+  required final AndroidPlatformBridge platformBridge,
   required final ConnectivityMonitor connectivityMonitor,
   required final AuthRepository authRepository,
   required final PlacementRepository placementRepository,
@@ -101,7 +114,11 @@ final class AppDependencies._({
   required final VocabLookupRepository vocabLookupRepository,
   required final LeagueRepository leagueRepository,
   required final ProfileRepository profileRepository,
+  required final ProgressStatsRepository progressStatsRepository,
   required final ReadingRepository readingRepository,
+  required final CustomReadingStore customReadingStore,
+  required final GuestTrialStore guestTrialStore,
+  required final ContentFeedbackRepository contentFeedbackRepository,
   required final AppRouter appRouter,
 }) {
   Future<void>? _disposeFuture;
@@ -119,6 +136,7 @@ final class AppDependencies._({
     SpeechRecognizer? speechRecognizer,
     SocialAuthService? socialAuthService,
     PushNotificationService? pushNotificationService,
+    AndroidPlatformBridge? platformBridge,
     ConnectivityMonitor? connectivityMonitor,
     AuthRepository? authRepository,
     PlacementRepository? placementRepository,
@@ -129,7 +147,11 @@ final class AppDependencies._({
     VocabLookupRepository? vocabLookupRepository,
     LeagueRepository? leagueRepository,
     ProfileRepository? profileRepository,
+    ProgressStatsRepository? progressStatsRepository,
     ReadingRepository? readingRepository,
+    CustomReadingStore? customReadingStore,
+    GuestTrialStore? guestTrialStore,
+    ContentFeedbackRepository? contentFeedbackRepository,
     bool startOutbox = true,
   }) async {
     final resolvedTokenStore = tokenStore ?? SecureTokenStore();
@@ -273,6 +295,27 @@ final class AppDependencies._({
                 voicePreferenceStore: resolvedVoicePreferenceStore,
               )
             : const NoopPushNotificationService());
+    final resolvedPlatformBridge =
+        platformBridge ??
+        (isProductionDefaults
+            ? MethodChannelAndroidPlatformBridge()
+            : const NoopAndroidPlatformBridge());
+    final resolvedCustomReadingStore =
+        customReadingStore ??
+        (isProductionDefaults
+            ? FileCustomReadingStore()
+            : InMemoryCustomReadingStore());
+    final resolvedGuestTrialStore =
+        guestTrialStore ??
+        (isProductionDefaults
+            ? SecureGuestTrialStore()
+            : InMemoryGuestTrialStore());
+    final resolvedProgressStatsRepository =
+        progressStatsRepository ??
+        ProgressStatsRepositoryImpl(resolvedDatabase);
+    final resolvedContentFeedbackRepository =
+        contentFeedbackRepository ??
+        ContentFeedbackRepositoryImpl(resolvedApiClient);
     final authSessionCoordinator = _RouterAuthSessionCoordinator(
       authSessionNotifier,
     );
@@ -286,6 +329,7 @@ final class AppDependencies._({
           uuidV7: uuidV7,
           socialAuthService: resolvedSocialAuthService,
           onAuthenticated: () async {
+            unawaited(resolvedGuestTrialStore.clear());
             if (startOutbox) {
               unawaited(() async {
                 try {
@@ -387,6 +431,7 @@ final class AppDependencies._({
       authSessionNotifier: authSessionNotifier,
       onboardingStore: resolvedOnboardingStore,
       vocabGuideStore: resolvedVocabGuideStore,
+      guestTrialStore: resolvedGuestTrialStore,
       speechSynthesizer: resolvedSpeechSynthesizer,
       speechRecognizer: resolvedSpeechRecognizer,
     );
@@ -422,6 +467,7 @@ final class AppDependencies._({
       voicePreferenceStore: resolvedVoicePreferenceStore,
       socialAuthService: resolvedSocialAuthService,
       pushNotificationService: resolvedPushNotificationService,
+      platformBridge: resolvedPlatformBridge,
       connectivityMonitor: resolvedConnectivityMonitor,
       authRepository: resolvedAuthRepository,
       placementRepository: resolvedPlacementRepository,
@@ -432,9 +478,68 @@ final class AppDependencies._({
       vocabLookupRepository: resolvedVocabLookupRepository,
       leagueRepository: resolvedLeagueRepository,
       profileRepository: resolvedProfileRepository,
+      progressStatsRepository: resolvedProgressStatsRepository,
       readingRepository: resolvedReadingRepository,
+      customReadingStore: resolvedCustomReadingStore,
+      guestTrialStore: resolvedGuestTrialStore,
+      contentFeedbackRepository: resolvedContentFeedbackRepository,
       appRouter: appRouter,
     );
+  }
+
+  Future<void> syncHomeWidget({String localeCode = 'ru'}) async {
+    if (!authSessionNotifier.isAuthenticated) {
+      return;
+    }
+    try {
+      final result = await progressStatsRepository.loadStats(
+        period: ProgressPeriod.days30,
+      );
+      if (result case Ok(value: final stats)) {
+        await platformBridge.updateHomeWidget(
+          HomeWidgetSnapshot(
+            cefrLevel: cefrToWire(stats.currentLevel),
+            currentStreak: stats.currentStreak,
+            dailyXpEarned: stats.dailyXpEarned,
+            dailyGoalXp: stats.dailyGoalXp,
+            dueVocabCount: stats.vocab.dueNowCount,
+            localeCode: localeCode,
+          ),
+        );
+      }
+    } on Object {
+      return;
+    }
+  }
+
+  Future<int> drainExternalCapturedWords() async {
+    if (!authSessionNotifier.isAuthenticated) {
+      return 0;
+    }
+    try {
+      final pending = await platformBridge.drainCapturedWords();
+      if (pending.isEmpty) {
+        return 0;
+      }
+      var saved = 0;
+      for (final item in pending) {
+        final result = await vocabRepository.addWord(
+          word: item.word,
+          translation: item.translation,
+          contextSentence: item.contextSentence,
+          idempotencyKey: uuidV7.generate(),
+        );
+        if (result.isOk) {
+          saved++;
+        }
+      }
+      if (saved > 0) {
+        unawaited(syncHomeWidget());
+      }
+      return saved;
+    } on Object {
+      return 0;
+    }
   }
 
   Future<void> dispose() => _disposeFuture ??= _performDispose();
@@ -446,6 +551,7 @@ final class AppDependencies._({
     await speechSynthesizer.dispose();
     await speechRecognizer.dispose();
     await pushNotificationService.dispose();
+    platformBridge.dispose();
     appRouter.router.dispose();
     errorBannerController.dispose();
     authSessionNotifier.dispose();

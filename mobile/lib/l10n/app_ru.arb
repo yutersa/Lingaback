@@ -970,5 +970,214 @@
         "type": "String"
       }
     }
-  }
+  },
+  "readingCustomImportCardTitle": "Свой текст",
+  "readingCustomImportCardSubtitle": "Вставьте статью, письмо или песню — тапайте по словам и слушайте абзацы",
+  "readingCustomPageTitle": "Свой текст",
+  "readingCustomTitleHint": "Название текста (необязательно)",
+  "readingCustomBodyHint": "Вставьте английский текст сюда или отправьте его через «Поделиться» из любого приложения…",
+  "readingCustomPasteButton": "Вставить",
+  "readingCustomClearButton": "Очистить",
+  "readingCustomStartReadingButton": "Открыть для чтения",
+  "readingCustomEditButton": "Изменить текст",
+  "readingCustomRecentTitle": "Недавние тексты",
+  "readingCustomEmptyTextError": "Введите или вставьте текст на английском",
+  "readingCustomWordCount": "{count} слов",
+  "@readingCustomWordCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "readingCustomUntitled": "Без названия",
+  "readingCustomDeleteAction": "Удалить текст",
+  "vocabPacksRowTitle": "Наборы слов",
+  "vocabPacksRowSubtitle": "Готовые подборки по темам в один тап",
+  "vocabPacksPageTitle": "Наборы слов",
+  "vocabPacksPageSubtitle": "Выберите тему и отметьте слова, которые хотите выучить",
+  "vocabPacksWordCount": "{count} слов",
+  "@vocabPacksWordCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vocabPacksSelectAll": "Выбрать все",
+  "vocabPacksDeselectAll": "Снять выбор",
+  "vocabPacksAlreadySaved": "Уже в словаре",
+  "vocabPacksAddSelectedAction": "Добавить в словарь ({count})",
+  "@vocabPacksAddSelectedAction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vocabPacksAllSavedLabel": "Все слова уже в словаре",
+  "vocabPacksAddedNotice": "Добавлено в словарь: {count}",
+  "@vocabPacksAddedNotice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vocabPackTravelTitle": "Аэропорт и путешествия",
+  "vocabPackTravelDesc": "Билеты, пересадки, отель и общение в поездке",
+  "vocabPackItTitle": "IT и собеседование",
+  "vocabPackItDesc": "Рабочие задачи, обсуждение решений и интервью",
+  "vocabPackPhrasalTitle": "Повседневные фразовые глаголы",
+  "vocabPackPhrasalDesc": "Живые связки, которые звучат в речи каждый день",
+  "vocabPackFalseFriendsTitle": "Ложные друзья переводчика",
+  "vocabPackFalseFriendsDesc": "Знакомые на вид слова с неожиданным значением",
+  "vocabPackWorkTitle": "Работа и переписка",
+  "vocabPackWorkDesc": "Деловые письма, созвоны, дедлайны и договорённости",
+  "vocabPackSpokenTitle": "Живая разговорная речь",
+  "vocabPackSpokenDesc": "Реакции, связки и точные выражения для свободной речи",
+  "profileStatsRowTitle": "Мой прогресс",
+  "profileStatsRowSubtitle": "{level} · серия {streak} дн. · {words} слов",
+  "@profileStatsRowSubtitle": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "streak": {
+        "type": "int"
+      },
+      "words": {
+        "type": "int"
+      }
+    }
+  },
+  "progressStatsTitle": "Мой прогресс",
+  "progressStatsPeriod30d": "30 дн",
+  "progressStatsPeriod90d": "90 дн",
+  "progressStatsPeriodAll": "Всё",
+  "progressStatsLevelLabel": "Текущий уровень",
+  "progressStatsTotalXpLabel": "Всего XP",
+  "progressStatsCurrentStreakLabel": "Текущая серия",
+  "progressStatsBestStreakLabel": "Лучшая серия",
+  "progressStatsHeatmapTitle": "Активность",
+  "progressStatsHeatmapSubtitle": "Активных дней: {days}",
+  "@progressStatsHeatmapSubtitle": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "progressStatsHeatmapLess": "Меньше",
+  "progressStatsHeatmapMore": "Больше",
+  "progressStatsVocabTitle": "Рост словаря",
+  "progressStatsVocabTotal": "{count} слов",
+  "@progressStatsVocabTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressStatsVocabMastered": "Закреплено",
+  "progressStatsVocabLearning": "В повторении",
+  "progressStatsVocabNew": "Новые",
+  "progressStatsVocabDue": "К повторению сегодня: {count}",
+  "@progressStatsVocabDue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressStatsSkillsTitle": "Карта навыков",
+  "progressStatsSkillGrammar": "Грамматика",
+  "progressStatsSkillVocab": "Словарь",
+  "progressStatsSkillReading": "Чтение",
+  "progressStatsSkillListening": "Аудирование",
+  "progressStatsSkillSpeaking": "Речь",
+  "progressStatsEmptyHint": "Пройдите первый урок или добавьте слова, чтобы здесь появилась динамика",
+  "profileWidgetRowTitle": "Виджет на главный экран",
+  "profileWidgetRowSubtitle": "Серия, дневная цель и быстрый старт урока",
+  "profileWidgetPinnedNotice": "Запрос на добавление виджета отправлен",
+  "profileWidgetUnsupportedNotice": "Добавьте виджет «Языковед» через меню виджетов на рабочем столе",
+  "externalWordsSyncedNotice": "Добавлено из меню выделения: {count}",
+  "@externalWordsSyncedNotice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "authTryGuestLessonButton": "Попробовать урок без регистрации",
+  "authGuestTrialCompletedBanner": "Пробный урок пройден (+{xp} XP, ориентир {level}). Войдите, чтобы сохранить результат.",
+  "@authGuestTrialCompletedBanner": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "trialBadgeLabel": "ПРОБНЫЙ УРОК",
+  "trialStepCounter": "Задание {current} из {total}",
+  "@trialStepCounter": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "trialCheckAction": "Проверить",
+  "trialContinueAction": "Далее",
+  "trialCorrectTitle": "Верно!",
+  "trialTypoTitle": "Почти идеально — есть небольшая опечатка",
+  "trialIncorrectTitle": "Не совсем так",
+  "trialCorrectAnswerLabel": "Правильный вариант: {answer}",
+  "@trialCorrectAnswerLabel": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "trialCompletedTitle": "Отличное начало",
+  "trialCompletedSubtitle": "Вы прошли пробный урок. Войдите в аккаунт, чтобы продолжить обучение и не потерять прогресс.",
+  "trialAccuracyMetric": "Точность",
+  "trialEstimatedLevelMetric": "Ориентир",
+  "trialXpMetric": "Опыт",
+  "trialSaveProgressCta": "Сохранить прогресс",
+  "trialBackToAuthAction": "Вернуться ко входу",
+  "vocabExportTooltip": "Экспорт словаря",
+  "vocabExportSheetTitle": "Экспорт словаря",
+  "vocabExportSheetSubtitle": "Сохраните {count} слов в удобном формате",
+  "@vocabExportSheetSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vocabExportCsvTitle": "Таблица CSV",
+  "vocabExportCsvSubtitle": "Открывается в Excel, Google Sheets и Numbers",
+  "vocabExportAnkiTitle": "Колода Anki (.tsv)",
+  "vocabExportAnkiSubtitle": "Готовый файл для импорта в Anki и AnkiDroid",
+  "vocabExportSuccessNotice": "Файл готов к отправке",
+  "vocabExportFailedNotice": "Не удалось экспортировать словарь",
+  "reportContentTooltip": "Сообщить об ошибке",
+  "reportContentSheetTitle": "Сообщить об ошибке",
+  "reportContentSheetSubtitle": "Подскажите, что не так с этим заданием — мы исправим",
+  "reportReasonTypo": "Опечатка в тексте",
+  "reportReasonWrongAnswer": "Неверный правильный ответ",
+  "reportReasonAudio": "Проблема с озвучкой",
+  "reportReasonUnclear": "Непонятная формулировка",
+  "reportReasonOther": "Другое",
+  "reportCommentHint": "Комментарий (необязательно)",
+  "reportSubmitAction": "Отправить",
+  "reportSubmittedNotice": "Спасибо! Сообщение отправлено"
 }

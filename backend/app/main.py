@@ -36,6 +36,7 @@ from app.application.runtime import (
 )
 from app.config import Settings, load_settings
 from app.errors import CatalogException, ErrorDetailItem, ErrorResponse, load_catalog
+from app.infrastructure.email import BrevoEmailClient
 from app.infrastructure.push import FcmClient
 
 _LOGGER = logging.getLogger("yazykoved.api")
@@ -270,6 +271,7 @@ def _build_lifespan(
         app.state.settings = active_settings
         app.state.error_catalog = load_catalog(active_settings.error_catalog_path)
         app.state.fcm_client = FcmClient(active_settings)
+        app.state.email_sender = BrevoEmailClient(active_settings)
         app.state.rate_limiter = SlidingWindowRateLimiter(
             max_keys=active_settings.rate_limit_max_keys,
         )
@@ -303,6 +305,9 @@ def _build_lifespan(
                 scheduler_task.cancel()
                 with contextlib.suppress(asyncio.CancelledError):
                     await scheduler_task
+            email_sender: object = getattr(app.state, "email_sender", None)
+            if isinstance(email_sender, BrevoEmailClient):
+                await email_sender.aclose()
             active_pool: object = getattr(app.state, "db_pool", None)
             await close_database_pool(active_pool)
             app.state.db_pool = None
@@ -353,6 +358,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = base_settings
     app.state.fcm_client = FcmClient(base_settings)
+    app.state.email_sender = BrevoEmailClient(base_settings)
     app.state.db_pool = None
     app.state.db_pool_lock = asyncio.Lock()
     app.state.db_pool_last_attempt = 0.0

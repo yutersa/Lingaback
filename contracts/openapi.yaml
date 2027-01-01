@@ -261,6 +261,139 @@ paths:
         '409':
           $ref: '#/components/responses/ConflictError'
 
+  /api/v1/auth/verify-email/request:
+    post:
+      tags: [Auth]
+      operationId: requestEmailVerification
+      summary: Send a 6-digit email verification code via transactional email provider
+      responses:
+        '200':
+          description: Verification code sent or email already verified
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmailOtpRequestResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '429':
+          $ref: '#/components/responses/TooManyRequestsError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailableError'
+
+  /api/v1/auth/verify-email/confirm:
+    post:
+      tags: [Auth]
+      operationId: confirmEmailVerification
+      summary: Confirm the authenticated user email using a 6-digit OTP code
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmailVerificationConfirmRequest'
+      responses:
+        '200':
+          description: Email verified
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmailVerificationConfirmResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntityError'
+        '429':
+          $ref: '#/components/responses/TooManyRequestsError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailableError'
+
+  /api/v1/auth/password-reset/request:
+    post:
+      tags: [Auth]
+      operationId: requestPasswordReset
+      summary: Request a 6-digit password reset code sent to the account email
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordResetRequest'
+      responses:
+        '200':
+          description: Password reset code accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmailOtpRequestResponse'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntityError'
+        '429':
+          $ref: '#/components/responses/TooManyRequestsError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailableError'
+
+  /api/v1/auth/password-reset/confirm:
+    post:
+      tags: [Auth]
+      operationId: confirmPasswordReset
+      summary: Set a new password using a 6-digit email OTP code and revoke all sessions
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordResetConfirmRequest'
+      responses:
+        '204':
+          description: Password updated and active sessions revoked
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntityError'
+        '429':
+          $ref: '#/components/responses/TooManyRequestsError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailableError'
+
+  /api/v1/feedback/content-report:
+    post:
+      tags: [Feedback]
+      operationId: reportContentError
+      summary: Report a typo, wrong answer, audio issue, or unclear prompt in a lesson or reading item
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKeyHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContentErrorReportRequest'
+      responses:
+        '201':
+          description: Content error report recorded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContentErrorReportResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntityError'
+        '429':
+          $ref: '#/components/responses/TooManyRequestsError'
+
   /api/v1/vocab:
     get:
       tags: [Vocab]
@@ -1749,6 +1882,108 @@ components:
           $ref: '#/components/schemas/UserProfileResponse'
         is_new_user:
           type: boolean
+
+    EmailOtpRequestResponse:
+      type: object
+      required: [sent, already_verified, expires_in_seconds, cooldown_seconds]
+      properties:
+        sent:
+          type: boolean
+        already_verified:
+          type: boolean
+        expires_in_seconds:
+          type: integer
+          minimum: 0
+        cooldown_seconds:
+          type: integer
+          minimum: 0
+
+    EmailVerificationConfirmRequest:
+      type: object
+      required: [code]
+      properties:
+        code:
+          type: string
+          pattern: '^\d{6}$'
+
+    EmailVerificationConfirmResponse:
+      type: object
+      required: [verified, email_verified_at, user]
+      properties:
+        verified:
+          type: boolean
+        email_verified_at:
+          type: string
+          format: date-time
+        user:
+          $ref: '#/components/schemas/UserProfileResponse'
+
+    PasswordResetRequest:
+      type: object
+      required: [email]
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 255
+
+    PasswordResetConfirmRequest:
+      type: object
+      required: [email, code, new_password]
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 255
+        code:
+          type: string
+          pattern: '^\d{6}$'
+        new_password:
+          type: string
+          minLength: 8
+          maxLength: 128
+
+    ContentReportKind:
+      type: string
+      enum: [exercise, reading_passage, reading_question]
+
+    ContentReportReason:
+      type: string
+      enum: [typo, wrong_answer, audio_issue, unclear_prompt, other]
+
+    ContentErrorReportRequest:
+      type: object
+      required: [content_kind, content_id, reason]
+      properties:
+        content_kind:
+          $ref: '#/components/schemas/ContentReportKind'
+        content_id:
+          type: string
+          minLength: 1
+          maxLength: 128
+        reason:
+          $ref: '#/components/schemas/ContentReportReason'
+        comment:
+          type: string
+          maxLength: 500
+          default: ''
+
+    ContentErrorReportResponse:
+      type: object
+      required: [id, content_kind, content_id, reason, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        content_kind:
+          $ref: '#/components/schemas/ContentReportKind'
+        content_id:
+          type: string
+        reason:
+          $ref: '#/components/schemas/ContentReportReason'
+        created_at:
+          type: string
+          format: date-time
 
     RegisterPushDeviceRequest:
       type: object

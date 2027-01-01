@@ -3,15 +3,19 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yazykoved_mobile/core/error/error_banner_presenter.dart';
+import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/l10n/l10n_extension.dart';
 import 'package:yazykoved_mobile/core/theme/design_system.dart';
 import 'package:yazykoved_mobile/features/auth/domain/auth_models.dart';
 import 'package:yazykoved_mobile/features/auth/presentation/auth_cubit.dart';
 import 'package:yazykoved_mobile/features/auth/presentation/auth_state.dart';
+import 'package:yazykoved_mobile/features/trial/domain/guest_trial_models.dart';
 
 final class const AuthPage({
   final ErrorBannerController? errorBannerController,
   final bool? showVkAuth,
+  final GuestTrialStore? guestTrialStore,
+  final VoidCallback? onStartGuestTrial,
   super.key,
 }) extends StatefulWidget {
   static const bool _vkAuthEnabledByEnv = bool.fromEnvironment(
@@ -26,6 +30,32 @@ final class _AuthPageState() extends State<AuthPage> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _displayNameController = TextEditingController();
+  GuestTrialResult? _lastTrialResult;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_loadTrialResult());
+  }
+
+  Future<void> _loadTrialResult() async {
+    GuestTrialStore? store = widget.guestTrialStore;
+    if (store == null) {
+      try {
+        store = context.read<GuestTrialStore>();
+      } on Object {
+        store = null;
+      }
+    }
+    if (store == null) {
+      return;
+    }
+    final result = await store.readLastResult();
+    if (!mounted || result == null) {
+      return;
+    }
+    setState(() => _lastTrialResult = result);
+  }
 
   late final Listenable _formControllersListenable = Listenable.merge([
     _emailController,
@@ -186,6 +216,47 @@ final class _AuthPageState() extends State<AuthPage> {
                               l10n.authSubtitle,
                               style: AppTypography.subtitle,
                             ),
+                            if (_lastTrialResult case final trialResult?) ...[
+                              const SizedBox(height: 16),
+                              DecoratedBox(
+                                key: const ValueKey<String>(
+                                  'auth-guest-trial-banner',
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.successTint,
+                                  borderRadius: BorderRadius.circular(
+                                    AppRadii.actionRow,
+                                  ),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 14,
+                                    vertical: 12,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      const Icon(
+                                        AppIcons.checkCircle,
+                                        size: 18,
+                                        color: AppColors.success,
+                                      ),
+                                      const SizedBox(width: 10),
+                                      Expanded(
+                                        child: Text(
+                                          l10n.authGuestTrialCompletedBanner(
+                                            trialResult.xpEarned,
+                                            trialResult.estimatedCefr,
+                                          ),
+                                          style: AppTypography.caption.copyWith(
+                                            color: AppColors.inkBodySoft,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
                           ],
                         ),
                       ),
@@ -402,6 +473,22 @@ final class _AuthPageState() extends State<AuthPage> {
                                           OAuthProviderKind.vk,
                                         ),
                                       ),
+                              ),
+                            ],
+                            if (widget.onStartGuestTrial
+                                case final onStartTrial?) ...[
+                              const SizedBox(height: 10),
+                              SecondaryGhostPillButton(
+                                key: const ValueKey<String>(
+                                  'auth-guest-trial-button',
+                                ),
+                                label: l10n.authTryGuestLessonButton,
+                                onPressed: form.isSubmitting
+                                    ? null
+                                    : () {
+                                        AppHaptics.lightTap();
+                                        onStartTrial();
+                                      },
                               ),
                             ],
                           ],

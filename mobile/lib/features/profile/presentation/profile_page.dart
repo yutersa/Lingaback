@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:yazykoved_mobile/core/error/error_banner_presenter.dart';
 import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/l10n/l10n_extension.dart';
+import 'package:yazykoved_mobile/core/platform/android_platform_bridge.dart';
 import 'package:yazykoved_mobile/core/router/app_routes.dart';
 import 'package:yazykoved_mobile/core/theme/design_system.dart';
 import 'package:yazykoved_mobile/core/utils/ru_formatters.dart';
@@ -25,6 +26,50 @@ final class const ProfilePage({super.key}) extends StatefulWidget {
 
 final class _ProfilePageState() extends State<ProfilePage> {
   bool _isDeleting = false;
+  String? _widgetNoticeMessage;
+
+  Future<void> _requestPinHomeWidget(
+    BuildContext context,
+    ProfileSnapshot profile,
+  ) async {
+    AppHaptics.lightTap();
+    final l10n = context.l10n;
+    final localeCode =
+        Localizations.maybeLocaleOf(context)?.languageCode ?? 'ru';
+    AndroidPlatformBridge? bridge;
+    try {
+      bridge = context.read<AndroidPlatformBridge>();
+    } on Object {
+      bridge = null;
+    }
+    if (bridge == null) {
+      if (mounted) {
+        setState(
+          () => _widgetNoticeMessage = l10n.profileWidgetUnsupportedNotice,
+        );
+      }
+      return;
+    }
+    await bridge.updateHomeWidget(
+      HomeWidgetSnapshot(
+        cefrLevel: cefrToWire(profile.user.currentLevel),
+        currentStreak: profile.user.currentStreak,
+        dailyXpEarned: profile.user.dailyXpEarned,
+        dailyGoalXp: profile.user.dailyGoalXp,
+        dueVocabCount: 0,
+        localeCode: localeCode,
+      ),
+    );
+    final pinned = await bridge.requestPinHomeWidget();
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _widgetNoticeMessage = pinned
+          ? l10n.profileWidgetPinnedNotice
+          : l10n.profileWidgetUnsupportedNotice;
+    });
+  }
 
   Future<void> _confirmLogout(BuildContext context) async {
     final l10n = context.l10n;
@@ -62,7 +107,10 @@ final class _ProfilePageState() extends State<ProfilePage> {
 
   String? _offlineAudioTrailing(BuildContext context, ProfileLoaded loaded) {
     if (loaded.voiceStatus == ProfileVoiceStatus.downloading) {
-      final percent = (loaded.voiceDownloadProgress * 100).round().clamp(0, 100);
+      final percent = (loaded.voiceDownloadProgress * 100).round().clamp(
+        0,
+        100,
+      );
       return '$percent%';
     }
     if (loaded.voiceStatus == ProfileVoiceStatus.ready &&
@@ -162,6 +210,11 @@ final class _ProfilePageState() extends State<ProfilePage> {
                                       ?.languageCode ??
                                   'ru',
                             ),
+                        widgetNoticeMessage: _widgetNoticeMessage,
+                        onOpenStats: () {
+                          AppHaptics.lightTap();
+                          unawaited(context.push(AppRoutes.profileStats));
+                        },
                         onOpenLedger: () =>
                             unawaited(context.push(AppRoutes.profileLedger)),
                         onOpenOfflineAudio: () {
@@ -175,10 +228,13 @@ final class _ProfilePageState() extends State<ProfilePage> {
                             ),
                           );
                         },
+                        onPinHomeWidget: () => unawaited(
+                          _requestPinHomeWidget(context, loaded.profile),
+                        ),
                         onToggleNotifications: (next) => unawaited(
-                          context
-                              .read<ProfileCubit>()
-                              .setNotificationsEnabled(next),
+                          context.read<ProfileCubit>().setNotificationsEnabled(
+                            next,
+                          ),
                         ),
                         onSelectDailyGoal: (goal) => unawaited(
                           context.read<ProfileCubit>().selectDailyGoalXp(goal),
@@ -400,8 +456,11 @@ final class const _SettingsSection({
   required final bool notificationsEnabled,
   required final String? offlineAudioTrailingText,
   required final String? interestsNoticeMessage,
+  required final String? widgetNoticeMessage,
+  required final VoidCallback onOpenStats,
   required final VoidCallback onOpenLedger,
   required final VoidCallback onOpenOfflineAudio,
+  required final VoidCallback onPinHomeWidget,
   required final ValueChanged<bool> onToggleNotifications,
   required final ValueChanged<int> onSelectDailyGoal,
   required final ValueChanged<String> onToggleInterest,
@@ -441,6 +500,12 @@ final class const _SettingsSection({
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SettingsListRow.navigation(
+          leadingIcon: AppIcons.chartBar,
+          title: l10n.profileStatsRowTitle,
+          trailingText: cefrToWire(user.currentLevel),
+          onTap: isBusy ? null : onOpenStats,
+        ),
+        SettingsListRow.navigation(
           leading: const EditorialResourceIcon.gem(size: 20),
           title: l10n.profileLedgerTitle,
           trailingText: formatNumber(user.gems),
@@ -452,6 +517,33 @@ final class const _SettingsSection({
           trailingText: offlineAudioTrailingText,
           onTap: isBusy ? null : onOpenOfflineAudio,
         ),
+        SettingsListRow.navigation(
+          leadingIcon: AppIcons.deviceMobile,
+          title: l10n.profileWidgetRowTitle,
+          onTap: isBusy ? null : onPinHomeWidget,
+        ),
+        if (widgetNoticeMessage case final String notice)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: AppColors.surfaceMattePill,
+                borderRadius: BorderRadius.circular(AppRadii.actionRow),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 10,
+                ),
+                child: Text(
+                  notice,
+                  style: AppTypography.caption.copyWith(
+                    color: AppColors.inkBodySoft,
+                  ),
+                ),
+              ),
+            ),
+          ),
         ValueListenableBuilder<bool>(
           valueListenable: AppHaptics.enabledListenable,
           builder: (context, hapticsEnabled, _) => SettingsListRow.toggle(

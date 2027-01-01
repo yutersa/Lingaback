@@ -2812,6 +2812,642 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Правильный ответ: {answer}'**
   String readingReviewExpectedAnswer(String answer);
+
+  /// No description provided for @readingCustomImportCardTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Свой текст'**
+  String get readingCustomImportCardTitle;
+
+  /// No description provided for @readingCustomImportCardSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вставьте статью, письмо или песню — тапайте по словам и слушайте абзацы'**
+  String get readingCustomImportCardSubtitle;
+
+  /// No description provided for @readingCustomPageTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Свой текст'**
+  String get readingCustomPageTitle;
+
+  /// No description provided for @readingCustomTitleHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название текста (необязательно)'**
+  String get readingCustomTitleHint;
+
+  /// No description provided for @readingCustomBodyHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вставьте английский текст сюда или отправьте его через «Поделиться» из любого приложения…'**
+  String get readingCustomBodyHint;
+
+  /// No description provided for @readingCustomPasteButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вставить'**
+  String get readingCustomPasteButton;
+
+  /// No description provided for @readingCustomClearButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'Очистить'**
+  String get readingCustomClearButton;
+
+  /// No description provided for @readingCustomStartReadingButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'Открыть для чтения'**
+  String get readingCustomStartReadingButton;
+
+  /// No description provided for @readingCustomEditButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить текст'**
+  String get readingCustomEditButton;
+
+  /// No description provided for @readingCustomRecentTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Недавние тексты'**
+  String get readingCustomRecentTitle;
+
+  /// No description provided for @readingCustomEmptyTextError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите или вставьте текст на английском'**
+  String get readingCustomEmptyTextError;
+
+  /// No description provided for @readingCustomWordCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count} слов'**
+  String readingCustomWordCount(int count);
+
+  /// No description provided for @readingCustomUntitled.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без названия'**
+  String get readingCustomUntitled;
+
+  /// No description provided for @readingCustomDeleteAction.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить текст'**
+  String get readingCustomDeleteAction;
+
+  /// No description provided for @vocabPacksRowTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Наборы слов'**
+  String get vocabPacksRowTitle;
+
+  /// No description provided for @vocabPacksRowSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Готовые подборки по темам в один тап'**
+  String get vocabPacksRowSubtitle;
+
+  /// No description provided for @vocabPacksPageTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Наборы слов'**
+  String get vocabPacksPageTitle;
+
+  /// No description provided for @vocabPacksPageSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите тему и отметьте слова, которые хотите выучить'**
+  String get vocabPacksPageSubtitle;
+
+  /// No description provided for @vocabPacksWordCount.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count} слов'**
+  String vocabPacksWordCount(int count);
+
+  /// No description provided for @vocabPacksSelectAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбрать все'**
+  String get vocabPacksSelectAll;
+
+  /// No description provided for @vocabPacksDeselectAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Снять выбор'**
+  String get vocabPacksDeselectAll;
+
+  /// No description provided for @vocabPacksAlreadySaved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Уже в словаре'**
+  String get vocabPacksAlreadySaved;
+
+  /// No description provided for @vocabPacksAddSelectedAction.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить в словарь ({count})'**
+  String vocabPacksAddSelectedAction(int count);
+
+  /// No description provided for @vocabPacksAllSavedLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все слова уже в словаре'**
+  String get vocabPacksAllSavedLabel;
+
+  /// No description provided for @vocabPacksAddedNotice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавлено в словарь: {count}'**
+  String vocabPacksAddedNotice(int count);
+
+  /// No description provided for @vocabPackTravelTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Аэропорт и путешествия'**
+  String get vocabPackTravelTitle;
+
+  /// No description provided for @vocabPackTravelDesc.
+  ///
+  /// In ru, this message translates to:
+  /// **'Билеты, пересадки, отель и общение в поездке'**
+  String get vocabPackTravelDesc;
+
+  /// No description provided for @vocabPackItTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'IT и собеседование'**
+  String get vocabPackItTitle;
+
+  /// No description provided for @vocabPackItDesc.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рабочие задачи, обсуждение решений и интервью'**
+  String get vocabPackItDesc;
+
+  /// No description provided for @vocabPackPhrasalTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Повседневные фразовые глаголы'**
+  String get vocabPackPhrasalTitle;
+
+  /// No description provided for @vocabPackPhrasalDesc.
+  ///
+  /// In ru, this message translates to:
+  /// **'Живые связки, которые звучат в речи каждый день'**
+  String get vocabPackPhrasalDesc;
+
+  /// No description provided for @vocabPackFalseFriendsTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ложные друзья переводчика'**
+  String get vocabPackFalseFriendsTitle;
+
+  /// No description provided for @vocabPackFalseFriendsDesc.
+  ///
+  /// In ru, this message translates to:
+  /// **'Знакомые на вид слова с неожиданным значением'**
+  String get vocabPackFalseFriendsDesc;
+
+  /// No description provided for @vocabPackWorkTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Работа и переписка'**
+  String get vocabPackWorkTitle;
+
+  /// No description provided for @vocabPackWorkDesc.
+  ///
+  /// In ru, this message translates to:
+  /// **'Деловые письма, созвоны, дедлайны и договорённости'**
+  String get vocabPackWorkDesc;
+
+  /// No description provided for @vocabPackSpokenTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Живая разговорная речь'**
+  String get vocabPackSpokenTitle;
+
+  /// No description provided for @vocabPackSpokenDesc.
+  ///
+  /// In ru, this message translates to:
+  /// **'Реакции, связки и точные выражения для свободной речи'**
+  String get vocabPackSpokenDesc;
+
+  /// No description provided for @profileStatsRowTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мой прогресс'**
+  String get profileStatsRowTitle;
+
+  /// No description provided for @profileStatsRowSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'{level} · серия {streak} дн. · {words} слов'**
+  String profileStatsRowSubtitle(String level, int streak, int words);
+
+  /// No description provided for @progressStatsTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мой прогресс'**
+  String get progressStatsTitle;
+
+  /// No description provided for @progressStatsPeriod30d.
+  ///
+  /// In ru, this message translates to:
+  /// **'30 дн'**
+  String get progressStatsPeriod30d;
+
+  /// No description provided for @progressStatsPeriod90d.
+  ///
+  /// In ru, this message translates to:
+  /// **'90 дн'**
+  String get progressStatsPeriod90d;
+
+  /// No description provided for @progressStatsPeriodAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Всё'**
+  String get progressStatsPeriodAll;
+
+  /// No description provided for @progressStatsLevelLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Текущий уровень'**
+  String get progressStatsLevelLabel;
+
+  /// No description provided for @progressStatsTotalXpLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Всего XP'**
+  String get progressStatsTotalXpLabel;
+
+  /// No description provided for @progressStatsCurrentStreakLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Текущая серия'**
+  String get progressStatsCurrentStreakLabel;
+
+  /// No description provided for @progressStatsBestStreakLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Лучшая серия'**
+  String get progressStatsBestStreakLabel;
+
+  /// No description provided for @progressStatsHeatmapTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Активность'**
+  String get progressStatsHeatmapTitle;
+
+  /// No description provided for @progressStatsHeatmapSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Активных дней: {days}'**
+  String progressStatsHeatmapSubtitle(int days);
+
+  /// No description provided for @progressStatsHeatmapLess.
+  ///
+  /// In ru, this message translates to:
+  /// **'Меньше'**
+  String get progressStatsHeatmapLess;
+
+  /// No description provided for @progressStatsHeatmapMore.
+  ///
+  /// In ru, this message translates to:
+  /// **'Больше'**
+  String get progressStatsHeatmapMore;
+
+  /// No description provided for @progressStatsVocabTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рост словаря'**
+  String get progressStatsVocabTitle;
+
+  /// No description provided for @progressStatsVocabTotal.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count} слов'**
+  String progressStatsVocabTotal(int count);
+
+  /// No description provided for @progressStatsVocabMastered.
+  ///
+  /// In ru, this message translates to:
+  /// **'Закреплено'**
+  String get progressStatsVocabMastered;
+
+  /// No description provided for @progressStatsVocabLearning.
+  ///
+  /// In ru, this message translates to:
+  /// **'В повторении'**
+  String get progressStatsVocabLearning;
+
+  /// No description provided for @progressStatsVocabNew.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новые'**
+  String get progressStatsVocabNew;
+
+  /// No description provided for @progressStatsVocabDue.
+  ///
+  /// In ru, this message translates to:
+  /// **'К повторению сегодня: {count}'**
+  String progressStatsVocabDue(int count);
+
+  /// No description provided for @progressStatsSkillsTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Карта навыков'**
+  String get progressStatsSkillsTitle;
+
+  /// No description provided for @progressStatsSkillGrammar.
+  ///
+  /// In ru, this message translates to:
+  /// **'Грамматика'**
+  String get progressStatsSkillGrammar;
+
+  /// No description provided for @progressStatsSkillVocab.
+  ///
+  /// In ru, this message translates to:
+  /// **'Словарь'**
+  String get progressStatsSkillVocab;
+
+  /// No description provided for @progressStatsSkillReading.
+  ///
+  /// In ru, this message translates to:
+  /// **'Чтение'**
+  String get progressStatsSkillReading;
+
+  /// No description provided for @progressStatsSkillListening.
+  ///
+  /// In ru, this message translates to:
+  /// **'Аудирование'**
+  String get progressStatsSkillListening;
+
+  /// No description provided for @progressStatsSkillSpeaking.
+  ///
+  /// In ru, this message translates to:
+  /// **'Речь'**
+  String get progressStatsSkillSpeaking;
+
+  /// No description provided for @progressStatsEmptyHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пройдите первый урок или добавьте слова, чтобы здесь появилась динамика'**
+  String get progressStatsEmptyHint;
+
+  /// No description provided for @profileWidgetRowTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Виджет на главный экран'**
+  String get profileWidgetRowTitle;
+
+  /// No description provided for @profileWidgetRowSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Серия, дневная цель и быстрый старт урока'**
+  String get profileWidgetRowSubtitle;
+
+  /// No description provided for @profileWidgetPinnedNotice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запрос на добавление виджета отправлен'**
+  String get profileWidgetPinnedNotice;
+
+  /// No description provided for @profileWidgetUnsupportedNotice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавьте виджет «Языковед» через меню виджетов на рабочем столе'**
+  String get profileWidgetUnsupportedNotice;
+
+  /// No description provided for @externalWordsSyncedNotice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавлено из меню выделения: {count}'**
+  String externalWordsSyncedNotice(int count);
+
+  /// No description provided for @authTryGuestLessonButton.
+  ///
+  /// In ru, this message translates to:
+  /// **'Попробовать урок без регистрации'**
+  String get authTryGuestLessonButton;
+
+  /// No description provided for @authGuestTrialCompletedBanner.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пробный урок пройден (+{xp} XP, ориентир {level}). Войдите, чтобы сохранить результат.'**
+  String authGuestTrialCompletedBanner(int xp, String level);
+
+  /// No description provided for @trialBadgeLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'ПРОБНЫЙ УРОК'**
+  String get trialBadgeLabel;
+
+  /// No description provided for @trialStepCounter.
+  ///
+  /// In ru, this message translates to:
+  /// **'Задание {current} из {total}'**
+  String trialStepCounter(int current, int total);
+
+  /// No description provided for @trialCheckAction.
+  ///
+  /// In ru, this message translates to:
+  /// **'Проверить'**
+  String get trialCheckAction;
+
+  /// No description provided for @trialContinueAction.
+  ///
+  /// In ru, this message translates to:
+  /// **'Далее'**
+  String get trialContinueAction;
+
+  /// No description provided for @trialCorrectTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Верно!'**
+  String get trialCorrectTitle;
+
+  /// No description provided for @trialTypoTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Почти идеально — есть небольшая опечатка'**
+  String get trialTypoTitle;
+
+  /// No description provided for @trialIncorrectTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не совсем так'**
+  String get trialIncorrectTitle;
+
+  /// No description provided for @trialCorrectAnswerLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Правильный вариант: {answer}'**
+  String trialCorrectAnswerLabel(String answer);
+
+  /// No description provided for @trialCompletedTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отличное начало'**
+  String get trialCompletedTitle;
+
+  /// No description provided for @trialCompletedSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вы прошли пробный урок. Войдите в аккаунт, чтобы продолжить обучение и не потерять прогресс.'**
+  String get trialCompletedSubtitle;
+
+  /// No description provided for @trialAccuracyMetric.
+  ///
+  /// In ru, this message translates to:
+  /// **'Точность'**
+  String get trialAccuracyMetric;
+
+  /// No description provided for @trialEstimatedLevelMetric.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ориентир'**
+  String get trialEstimatedLevelMetric;
+
+  /// No description provided for @trialXpMetric.
+  ///
+  /// In ru, this message translates to:
+  /// **'Опыт'**
+  String get trialXpMetric;
+
+  /// No description provided for @trialSaveProgressCta.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранить прогресс'**
+  String get trialSaveProgressCta;
+
+  /// No description provided for @trialBackToAuthAction.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вернуться ко входу'**
+  String get trialBackToAuthAction;
+
+  /// No description provided for @vocabExportTooltip.
+  ///
+  /// In ru, this message translates to:
+  /// **'Экспорт словаря'**
+  String get vocabExportTooltip;
+
+  /// No description provided for @vocabExportSheetTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Экспорт словаря'**
+  String get vocabExportSheetTitle;
+
+  /// No description provided for @vocabExportSheetSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохраните {count} слов в удобном формате'**
+  String vocabExportSheetSubtitle(int count);
+
+  /// No description provided for @vocabExportCsvTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Таблица CSV'**
+  String get vocabExportCsvTitle;
+
+  /// No description provided for @vocabExportCsvSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Открывается в Excel, Google Sheets и Numbers'**
+  String get vocabExportCsvSubtitle;
+
+  /// No description provided for @vocabExportAnkiTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Колода Anki (.tsv)'**
+  String get vocabExportAnkiTitle;
+
+  /// No description provided for @vocabExportAnkiSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Готовый файл для импорта в Anki и AnkiDroid'**
+  String get vocabExportAnkiSubtitle;
+
+  /// No description provided for @vocabExportSuccessNotice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Файл готов к отправке'**
+  String get vocabExportSuccessNotice;
+
+  /// No description provided for @vocabExportFailedNotice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось экспортировать словарь'**
+  String get vocabExportFailedNotice;
+
+  /// No description provided for @reportContentTooltip.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сообщить об ошибке'**
+  String get reportContentTooltip;
+
+  /// No description provided for @reportContentSheetTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сообщить об ошибке'**
+  String get reportContentSheetTitle;
+
+  /// No description provided for @reportContentSheetSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подскажите, что не так с этим заданием — мы исправим'**
+  String get reportContentSheetSubtitle;
+
+  /// No description provided for @reportReasonTypo.
+  ///
+  /// In ru, this message translates to:
+  /// **'Опечатка в тексте'**
+  String get reportReasonTypo;
+
+  /// No description provided for @reportReasonWrongAnswer.
+  ///
+  /// In ru, this message translates to:
+  /// **'Неверный правильный ответ'**
+  String get reportReasonWrongAnswer;
+
+  /// No description provided for @reportReasonAudio.
+  ///
+  /// In ru, this message translates to:
+  /// **'Проблема с озвучкой'**
+  String get reportReasonAudio;
+
+  /// No description provided for @reportReasonUnclear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Непонятная формулировка'**
+  String get reportReasonUnclear;
+
+  /// No description provided for @reportReasonOther.
+  ///
+  /// In ru, this message translates to:
+  /// **'Другое'**
+  String get reportReasonOther;
+
+  /// No description provided for @reportCommentHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Комментарий (необязательно)'**
+  String get reportCommentHint;
+
+  /// No description provided for @reportSubmitAction.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправить'**
+  String get reportSubmitAction;
+
+  /// No description provided for @reportSubmittedNotice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Спасибо! Сообщение отправлено'**
+  String get reportSubmittedNotice;
 }
 
 class _AppLocalizationsDelegate

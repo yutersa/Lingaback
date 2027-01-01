@@ -1646,4 +1646,365 @@ class AppLocalizationsRu extends AppLocalizations {
   String readingReviewExpectedAnswer(String answer) {
     return 'Правильный ответ: $answer';
   }
+
+  @override
+  String get readingCustomImportCardTitle => 'Свой текст';
+
+  @override
+  String get readingCustomImportCardSubtitle =>
+      'Вставьте статью, письмо или песню — тапайте по словам и слушайте абзацы';
+
+  @override
+  String get readingCustomPageTitle => 'Свой текст';
+
+  @override
+  String get readingCustomTitleHint => 'Название текста (необязательно)';
+
+  @override
+  String get readingCustomBodyHint =>
+      'Вставьте английский текст сюда или отправьте его через «Поделиться» из любого приложения…';
+
+  @override
+  String get readingCustomPasteButton => 'Вставить';
+
+  @override
+  String get readingCustomClearButton => 'Очистить';
+
+  @override
+  String get readingCustomStartReadingButton => 'Открыть для чтения';
+
+  @override
+  String get readingCustomEditButton => 'Изменить текст';
+
+  @override
+  String get readingCustomRecentTitle => 'Недавние тексты';
+
+  @override
+  String get readingCustomEmptyTextError =>
+      'Введите или вставьте текст на английском';
+
+  @override
+  String readingCustomWordCount(int count) {
+    return '$count слов';
+  }
+
+  @override
+  String get readingCustomUntitled => 'Без названия';
+
+  @override
+  String get readingCustomDeleteAction => 'Удалить текст';
+
+  @override
+  String get vocabPacksRowTitle => 'Наборы слов';
+
+  @override
+  String get vocabPacksRowSubtitle => 'Готовые подборки по темам в один тап';
+
+  @override
+  String get vocabPacksPageTitle => 'Наборы слов';
+
+  @override
+  String get vocabPacksPageSubtitle =>
+      'Выберите тему и отметьте слова, которые хотите выучить';
+
+  @override
+  String vocabPacksWordCount(int count) {
+    return '$count слов';
+  }
+
+  @override
+  String get vocabPacksSelectAll => 'Выбрать все';
+
+  @override
+  String get vocabPacksDeselectAll => 'Снять выбор';
+
+  @override
+  String get vocabPacksAlreadySaved => 'Уже в словаре';
+
+  @override
+  String vocabPacksAddSelectedAction(int count) {
+    return 'Добавить в словарь ($count)';
+  }
+
+  @override
+  String get vocabPacksAllSavedLabel => 'Все слова уже в словаре';
+
+  @override
+  String vocabPacksAddedNotice(int count) {
+    return 'Добавлено в словарь: $count';
+  }
+
+  @override
+  String get vocabPackTravelTitle => 'Аэропорт и путешествия';
+
+  @override
+  String get vocabPackTravelDesc =>
+      'Билеты, пересадки, отель и общение в поездке';
+
+  @override
+  String get vocabPackItTitle => 'IT и собеседование';
+
+  @override
+  String get vocabPackItDesc => 'Рабочие задачи, обсуждение решений и интервью';
+
+  @override
+  String get vocabPackPhrasalTitle => 'Повседневные фразовые глаголы';
+
+  @override
+  String get vocabPackPhrasalDesc =>
+      'Живые связки, которые звучат в речи каждый день';
+
+  @override
+  String get vocabPackFalseFriendsTitle => 'Ложные друзья переводчика';
+
+  @override
+  String get vocabPackFalseFriendsDesc =>
+      'Знакомые на вид слова с неожиданным значением';
+
+  @override
+  String get vocabPackWorkTitle => 'Работа и переписка';
+
+  @override
+  String get vocabPackWorkDesc =>
+      'Деловые письма, созвоны, дедлайны и договорённости';
+
+  @override
+  String get vocabPackSpokenTitle => 'Живая разговорная речь';
+
+  @override
+  String get vocabPackSpokenDesc =>
+      'Реакции, связки и точные выражения для свободной речи';
+
+  @override
+  String get profileStatsRowTitle => 'Мой прогресс';
+
+  @override
+  String profileStatsRowSubtitle(String level, int streak, int words) {
+    return '$level · серия $streak дн. · $words слов';
+  }
+
+  @override
+  String get progressStatsTitle => 'Мой прогресс';
+
+  @override
+  String get progressStatsPeriod30d => '30 дн';
+
+  @override
+  String get progressStatsPeriod90d => '90 дн';
+
+  @override
+  String get progressStatsPeriodAll => 'Всё';
+
+  @override
+  String get progressStatsLevelLabel => 'Текущий уровень';
+
+  @override
+  String get progressStatsTotalXpLabel => 'Всего XP';
+
+  @override
+  String get progressStatsCurrentStreakLabel => 'Текущая серия';
+
+  @override
+  String get progressStatsBestStreakLabel => 'Лучшая серия';
+
+  @override
+  String get progressStatsHeatmapTitle => 'Активность';
+
+  @override
+  String progressStatsHeatmapSubtitle(int days) {
+    return 'Активных дней: $days';
+  }
+
+  @override
+  String get progressStatsHeatmapLess => 'Меньше';
+
+  @override
+  String get progressStatsHeatmapMore => 'Больше';
+
+  @override
+  String get progressStatsVocabTitle => 'Рост словаря';
+
+  @override
+  String progressStatsVocabTotal(int count) {
+    return '$count слов';
+  }
+
+  @override
+  String get progressStatsVocabMastered => 'Закреплено';
+
+  @override
+  String get progressStatsVocabLearning => 'В повторении';
+
+  @override
+  String get progressStatsVocabNew => 'Новые';
+
+  @override
+  String progressStatsVocabDue(int count) {
+    return 'К повторению сегодня: $count';
+  }
+
+  @override
+  String get progressStatsSkillsTitle => 'Карта навыков';
+
+  @override
+  String get progressStatsSkillGrammar => 'Грамматика';
+
+  @override
+  String get progressStatsSkillVocab => 'Словарь';
+
+  @override
+  String get progressStatsSkillReading => 'Чтение';
+
+  @override
+  String get progressStatsSkillListening => 'Аудирование';
+
+  @override
+  String get progressStatsSkillSpeaking => 'Речь';
+
+  @override
+  String get progressStatsEmptyHint =>
+      'Пройдите первый урок или добавьте слова, чтобы здесь появилась динамика';
+
+  @override
+  String get profileWidgetRowTitle => 'Виджет на главный экран';
+
+  @override
+  String get profileWidgetRowSubtitle =>
+      'Серия, дневная цель и быстрый старт урока';
+
+  @override
+  String get profileWidgetPinnedNotice =>
+      'Запрос на добавление виджета отправлен';
+
+  @override
+  String get profileWidgetUnsupportedNotice =>
+      'Добавьте виджет «Языковед» через меню виджетов на рабочем столе';
+
+  @override
+  String externalWordsSyncedNotice(int count) {
+    return 'Добавлено из меню выделения: $count';
+  }
+
+  @override
+  String get authTryGuestLessonButton => 'Попробовать урок без регистрации';
+
+  @override
+  String authGuestTrialCompletedBanner(int xp, String level) {
+    return 'Пробный урок пройден (+$xp XP, ориентир $level). Войдите, чтобы сохранить результат.';
+  }
+
+  @override
+  String get trialBadgeLabel => 'ПРОБНЫЙ УРОК';
+
+  @override
+  String trialStepCounter(int current, int total) {
+    return 'Задание $current из $total';
+  }
+
+  @override
+  String get trialCheckAction => 'Проверить';
+
+  @override
+  String get trialContinueAction => 'Далее';
+
+  @override
+  String get trialCorrectTitle => 'Верно!';
+
+  @override
+  String get trialTypoTitle => 'Почти идеально — есть небольшая опечатка';
+
+  @override
+  String get trialIncorrectTitle => 'Не совсем так';
+
+  @override
+  String trialCorrectAnswerLabel(String answer) {
+    return 'Правильный вариант: $answer';
+  }
+
+  @override
+  String get trialCompletedTitle => 'Отличное начало';
+
+  @override
+  String get trialCompletedSubtitle =>
+      'Вы прошли пробный урок. Войдите в аккаунт, чтобы продолжить обучение и не потерять прогресс.';
+
+  @override
+  String get trialAccuracyMetric => 'Точность';
+
+  @override
+  String get trialEstimatedLevelMetric => 'Ориентир';
+
+  @override
+  String get trialXpMetric => 'Опыт';
+
+  @override
+  String get trialSaveProgressCta => 'Сохранить прогресс';
+
+  @override
+  String get trialBackToAuthAction => 'Вернуться ко входу';
+
+  @override
+  String get vocabExportTooltip => 'Экспорт словаря';
+
+  @override
+  String get vocabExportSheetTitle => 'Экспорт словаря';
+
+  @override
+  String vocabExportSheetSubtitle(int count) {
+    return 'Сохраните $count слов в удобном формате';
+  }
+
+  @override
+  String get vocabExportCsvTitle => 'Таблица CSV';
+
+  @override
+  String get vocabExportCsvSubtitle =>
+      'Открывается в Excel, Google Sheets и Numbers';
+
+  @override
+  String get vocabExportAnkiTitle => 'Колода Anki (.tsv)';
+
+  @override
+  String get vocabExportAnkiSubtitle =>
+      'Готовый файл для импорта в Anki и AnkiDroid';
+
+  @override
+  String get vocabExportSuccessNotice => 'Файл готов к отправке';
+
+  @override
+  String get vocabExportFailedNotice => 'Не удалось экспортировать словарь';
+
+  @override
+  String get reportContentTooltip => 'Сообщить об ошибке';
+
+  @override
+  String get reportContentSheetTitle => 'Сообщить об ошибке';
+
+  @override
+  String get reportContentSheetSubtitle =>
+      'Подскажите, что не так с этим заданием — мы исправим';
+
+  @override
+  String get reportReasonTypo => 'Опечатка в тексте';
+
+  @override
+  String get reportReasonWrongAnswer => 'Неверный правильный ответ';
+
+  @override
+  String get reportReasonAudio => 'Проблема с озвучкой';
+
+  @override
+  String get reportReasonUnclear => 'Непонятная формулировка';
+
+  @override
+  String get reportReasonOther => 'Другое';
+
+  @override
+  String get reportCommentHint => 'Комментарий (необязательно)';
+
+  @override
+  String get reportSubmitAction => 'Отправить';
+
+  @override
+  String get reportSubmittedNotice => 'Спасибо! Сообщение отправлено';
 }

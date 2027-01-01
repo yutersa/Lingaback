@@ -210,6 +210,46 @@
       "ui_message_ru": "Вход через этот сервис временно недоступен. Используйте почту или Google.",
       "ui_message_en": "Sign-in with this provider is temporarily unavailable. Use email or Google."
     },
+    "AUTH_EMAIL_OTP_DISABLED": {
+      "code": "AUTH_EMAIL_OTP_DISABLED",
+      "http_status": 503,
+      "domain": "auth",
+      "retryable": false,
+      "client_action": "show_banner",
+      "description_en": "Email verification and password reset codes are disabled on this server deployment.",
+      "ui_message_ru": "Подтверждение почты и сброс пароля временно отключены.",
+      "ui_message_en": "Email verification and password reset are temporarily unavailable."
+    },
+    "AUTH_EMAIL_OTP_COOLDOWN": {
+      "code": "AUTH_EMAIL_OTP_COOLDOWN",
+      "http_status": 429,
+      "domain": "auth",
+      "retryable": true,
+      "client_action": "show_banner",
+      "description_en": "An email verification or password reset code was already requested within the cooldown window.",
+      "ui_message_ru": "Код уже отправлен. Подождите минуту перед повторным запросом.",
+      "ui_message_en": "A code was recently sent. Wait a minute before requesting another."
+    },
+    "AUTH_EMAIL_OTP_INVALID": {
+      "code": "AUTH_EMAIL_OTP_INVALID",
+      "http_status": 400,
+      "domain": "auth",
+      "retryable": false,
+      "client_action": "show_inline",
+      "description_en": "Submitted email verification or password reset code is invalid, expired, or exhausted.",
+      "ui_message_ru": "Неверный или устаревший код. Запросите новый и попробуйте снова.",
+      "ui_message_en": "The code is invalid or expired. Request a new code and try again."
+    },
+    "AUTH_EMAIL_DELIVERY_FAILED": {
+      "code": "AUTH_EMAIL_DELIVERY_FAILED",
+      "http_status": 502,
+      "domain": "auth",
+      "retryable": true,
+      "client_action": "show_banner",
+      "description_en": "Transactional email provider failed to deliver the one-time code.",
+      "ui_message_ru": "Не удалось отправить письмо с кодом. Попробуйте позже.",
+      "ui_message_en": "Could not send the verification email. Please try again later."
+    },
     "VOCAB_NOT_FOUND": {
       "code": "VOCAB_NOT_FOUND",
       "http_status": 404,

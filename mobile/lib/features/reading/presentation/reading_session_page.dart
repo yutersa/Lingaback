@@ -15,6 +15,8 @@ import 'package:yazykoved_mobile/core/speech/speech_synthesizer.dart';
 import 'package:yazykoved_mobile/core/theme/design_system.dart';
 import 'package:yazykoved_mobile/core/utils/ru_formatters.dart';
 import 'package:yazykoved_mobile/core/utils/uuid_v7.dart';
+import 'package:yazykoved_mobile/features/feedback/domain/content_feedback_models.dart';
+import 'package:yazykoved_mobile/features/feedback/presentation/content_report_sheet.dart';
 import 'package:yazykoved_mobile/features/reading/domain/reading_models.dart';
 import 'package:yazykoved_mobile/features/reading/domain/reading_text_utils.dart';
 import 'package:yazykoved_mobile/features/reading/presentation/reading_session_cubit.dart';
@@ -363,6 +365,24 @@ final class _ReadingSessionPageState()
                                       remaining <= const Duration(minutes: 2)
                                       ? SemanticCluster.coral.accent
                                       : null,
+                                );
+                              },
+                            ),
+                            const SizedBox(width: 8),
+                            DarkUtilityIconButton(
+                              icon: AppIcons.flag,
+                              size: 38,
+                              tooltip: l10n.reportContentTooltip,
+                              semanticsLabel: l10n.reportContentTooltip,
+                              onPressed: () {
+                                AppHaptics.lightTap();
+                                unawaited(
+                                  ContentReportSheet.show(
+                                    context,
+                                    contentKind:
+                                        ContentReportKind.readingPassage,
+                                    contentId: widget.passageId,
+                                  ),
                                 );
                               },
                             ),

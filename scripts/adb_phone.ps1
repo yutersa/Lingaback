@@ -1,6 +1,6 @@
 param(
     [string]$Model = 'V2405A',
-    [int]$TimeoutSec = 8,
+    [int]$TimeoutSec = 15,
     [string]$Fallback = '',
     [switch]$Install,
     [string]$Apk = '',

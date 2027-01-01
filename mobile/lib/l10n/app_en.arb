@@ -596,5 +596,214 @@
         "type": "String"
       }
     }
-  }
+  },
+  "readingCustomImportCardTitle": "Your own text",
+  "readingCustomImportCardSubtitle": "Paste an article, email, or song — tap words to save and listen aloud",
+  "readingCustomPageTitle": "Mini Reader",
+  "readingCustomTitleHint": "Title (optional)",
+  "readingCustomBodyHint": "Paste English text here or send it via Share from any app…",
+  "readingCustomPasteButton": "Paste",
+  "readingCustomClearButton": "Clear",
+  "readingCustomStartReadingButton": "Open reader",
+  "readingCustomEditButton": "Edit text",
+  "readingCustomRecentTitle": "Recent texts",
+  "readingCustomEmptyTextError": "Enter or paste some English text",
+  "readingCustomWordCount": "{count} words",
+  "@readingCustomWordCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "readingCustomUntitled": "Untitled",
+  "readingCustomDeleteAction": "Delete text",
+  "vocabPacksRowTitle": "Word packs",
+  "vocabPacksRowSubtitle": "Curated topic bundles in one tap",
+  "vocabPacksPageTitle": "Word packs",
+  "vocabPacksPageSubtitle": "Pick a topic and select the words you want to learn",
+  "vocabPacksWordCount": "{count} words",
+  "@vocabPacksWordCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vocabPacksSelectAll": "Select all",
+  "vocabPacksDeselectAll": "Deselect all",
+  "vocabPacksAlreadySaved": "In vocabulary",
+  "vocabPacksAddSelectedAction": "Add to vocabulary ({count})",
+  "@vocabPacksAddSelectedAction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vocabPacksAllSavedLabel": "All words already saved",
+  "vocabPacksAddedNotice": "Added to vocabulary: {count}",
+  "@vocabPacksAddedNotice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vocabPackTravelTitle": "Airport & Travel",
+  "vocabPackTravelDesc": "Flights, layovers, hotels, and getting around",
+  "vocabPackItTitle": "Tech & Interviews",
+  "vocabPackItDesc": "Engineering discussions, projects, and interviews",
+  "vocabPackPhrasalTitle": "Everyday Phrasal Verbs",
+  "vocabPackPhrasalDesc": "Natural verb combinations used in daily speech",
+  "vocabPackFalseFriendsTitle": "False Friends",
+  "vocabPackFalseFriendsDesc": "Familiar-looking words with surprising meanings",
+  "vocabPackWorkTitle": "Work & Email",
+  "vocabPackWorkDesc": "Emails, calls, deadlines, and agreements",
+  "vocabPackSpokenTitle": "Natural Conversation",
+  "vocabPackSpokenDesc": "Reactions, transitions, and natural everyday idioms",
+  "profileStatsRowTitle": "My progress",
+  "profileStatsRowSubtitle": "{level} · {streak}-day streak · {words} words",
+  "@profileStatsRowSubtitle": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "streak": {
+        "type": "int"
+      },
+      "words": {
+        "type": "int"
+      }
+    }
+  },
+  "progressStatsTitle": "My progress",
+  "progressStatsPeriod30d": "30d",
+  "progressStatsPeriod90d": "90d",
+  "progressStatsPeriodAll": "All",
+  "progressStatsLevelLabel": "Current level",
+  "progressStatsTotalXpLabel": "Total XP",
+  "progressStatsCurrentStreakLabel": "Current streak",
+  "progressStatsBestStreakLabel": "Best streak",
+  "progressStatsHeatmapTitle": "Activity",
+  "progressStatsHeatmapSubtitle": "Active days: {days}",
+  "@progressStatsHeatmapSubtitle": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "progressStatsHeatmapLess": "Less",
+  "progressStatsHeatmapMore": "More",
+  "progressStatsVocabTitle": "Vocabulary growth",
+  "progressStatsVocabTotal": "{count} words",
+  "@progressStatsVocabTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressStatsVocabMastered": "Mastered",
+  "progressStatsVocabLearning": "In review",
+  "progressStatsVocabNew": "New",
+  "progressStatsVocabDue": "Due today: {count}",
+  "@progressStatsVocabDue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressStatsSkillsTitle": "Skills overview",
+  "progressStatsSkillGrammar": "Grammar",
+  "progressStatsSkillVocab": "Vocabulary",
+  "progressStatsSkillReading": "Reading",
+  "progressStatsSkillListening": "Listening",
+  "progressStatsSkillSpeaking": "Speaking",
+  "progressStatsEmptyHint": "Complete your first lesson or add words to see your progress here",
+  "profileWidgetRowTitle": "Home screen widget",
+  "profileWidgetRowSubtitle": "Streak, daily goal, and quick lesson start",
+  "profileWidgetPinnedNotice": "Widget pin request sent",
+  "profileWidgetUnsupportedNotice": "Add the Yazykoved widget from your home screen widget picker",
+  "externalWordsSyncedNotice": "Saved from text selection: {count}",
+  "@externalWordsSyncedNotice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "authTryGuestLessonButton": "Try a lesson without signing up",
+  "authGuestTrialCompletedBanner": "Trial lesson finished (+{xp} XP, est. {level}). Sign in to save your progress.",
+  "@authGuestTrialCompletedBanner": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "trialBadgeLabel": "TRIAL LESSON",
+  "trialStepCounter": "Exercise {current} of {total}",
+  "@trialStepCounter": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "trialCheckAction": "Check",
+  "trialContinueAction": "Continue",
+  "trialCorrectTitle": "Correct!",
+  "trialTypoTitle": "Almost exact — tiny typo",
+  "trialIncorrectTitle": "Not quite",
+  "trialCorrectAnswerLabel": "Correct answer: {answer}",
+  "@trialCorrectAnswerLabel": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "trialCompletedTitle": "Great start",
+  "trialCompletedSubtitle": "You finished the trial lesson. Sign in to continue learning and keep your progress.",
+  "trialAccuracyMetric": "Accuracy",
+  "trialEstimatedLevelMetric": "Starting level",
+  "trialXpMetric": "XP earned",
+  "trialSaveProgressCta": "Save progress",
+  "trialBackToAuthAction": "Back to sign in",
+  "vocabExportTooltip": "Export vocabulary",
+  "vocabExportSheetTitle": "Export vocabulary",
+  "vocabExportSheetSubtitle": "Save {count} words in your preferred format",
+  "@vocabExportSheetSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vocabExportCsvTitle": "CSV spreadsheet",
+  "vocabExportCsvSubtitle": "Opens in Excel, Google Sheets, and Numbers",
+  "vocabExportAnkiTitle": "Anki deck (.tsv)",
+  "vocabExportAnkiSubtitle": "Ready to import into Anki and AnkiDroid",
+  "vocabExportSuccessNotice": "Export file ready to share",
+  "vocabExportFailedNotice": "Could not export vocabulary",
+  "reportContentTooltip": "Report an issue",
+  "reportContentSheetTitle": "Report an issue",
+  "reportContentSheetSubtitle": "Tell us what went wrong with this item so we can fix it",
+  "reportReasonTypo": "Typo in text",
+  "reportReasonWrongAnswer": "Wrong answer key",
+  "reportReasonAudio": "Audio issue",
+  "reportReasonUnclear": "Unclear prompt",
+  "reportReasonOther": "Other",
+  "reportCommentHint": "Comment (optional)",
+  "reportSubmitAction": "Send report",
+  "reportSubmittedNotice": "Thanks! Report submitted"
 }

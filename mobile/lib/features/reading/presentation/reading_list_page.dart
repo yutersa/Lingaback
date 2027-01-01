@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yazykoved_mobile/core/error/error_banner_presenter.dart';
+import 'package:yazykoved_mobile/core/haptics/app_haptics.dart';
 import 'package:yazykoved_mobile/core/l10n/l10n_extension.dart';
 import 'package:yazykoved_mobile/core/router/app_routes.dart';
 import 'package:yazykoved_mobile/core/theme/design_system.dart';
@@ -102,6 +103,19 @@ final class const ReadingListPage({super.key}) extends StatelessWidget {
                             const Padding(
                               padding: EdgeInsets.symmetric(horizontal: 20),
                               child: SyncStatusBanner(),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                              child: _CustomImportActionCard(
+                                title: l10n.readingCustomImportCardTitle,
+                                subtitle: l10n.readingCustomImportCardSubtitle,
+                                onTap: () {
+                                  AppHaptics.lightTap();
+                                  unawaited(
+                                    context.push(AppRoutes.readingCustom),
+                                  );
+                                },
+                              ),
                             ),
                             SingleChildScrollView(
                               scrollDirection: Axis.horizontal,
@@ -205,6 +219,17 @@ final class const ReadingListPage({super.key}) extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: AppTypography.h1,
                           ),
+                        ),
+                        const SizedBox(width: 12),
+                        DarkUtilityIconButton(
+                          icon: AppIcons.notePencil,
+                          size: 42,
+                          tooltip: l10n.readingCustomImportCardTitle,
+                          semanticsLabel: l10n.readingCustomImportCardTitle,
+                          onPressed: () {
+                            AppHaptics.lightTap();
+                            unawaited(context.push(AppRoutes.readingCustom));
+                          },
                         ),
                       ],
                     ),
@@ -442,6 +467,74 @@ final class const _ReadingErrorView({
                 label: context.l10n.actionRetry,
                 margin: EdgeInsets.zero,
                 onPressed: onRetry,
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+final class const _CustomImportActionCard({
+  required final String title,
+  required final String subtitle,
+  required final VoidCallback onTap,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: title,
+    child: Material(
+      color: AppColors.surfacePrimary,
+      borderRadius: BorderRadius.circular(AppRadii.actionRow),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          child: Row(
+            children: [
+              DecoratedBox(
+                decoration: const BoxDecoration(
+                  color: AppColors.surfaceMattePill,
+                  shape: BoxShape.circle,
+                ),
+                child: SizedBox.square(
+                  dimension: 40,
+                  child: Icon(
+                    AppIcons.notePencil,
+                    size: 19,
+                    color: SemanticCluster.sky.accent,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.rowTitle,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.meta,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 10),
+              const Icon(
+                AppIcons.arrowRight,
+                size: 18,
+                color: AppColors.inkArrow,
               ),
             ],
           ),

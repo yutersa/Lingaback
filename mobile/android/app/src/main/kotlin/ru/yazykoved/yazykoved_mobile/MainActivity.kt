@@ -20,6 +20,7 @@ import android.provider.Settings
 import android.system.Os
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import com.google.mlkit.genai.common.DownloadStatus
 import com.google.mlkit.genai.common.FeatureStatus
 import com.google.mlkit.genai.texttospeech.SpeechSynthesis
@@ -50,16 +51,107 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import org.json.JSONArray
+import org.json.JSONObject
 
 class MainActivity : FlutterActivity() {
     companion object {
         private const val TTS_CHANNEL_NAME = "yazykoved/mlkit_genai_tts"
         private const val PERMISSIONS_CHANNEL_NAME = "yazykoved/permissions"
         private const val HAPTICS_CHANNEL_NAME = "yazykoved/haptics"
+        private const val PLATFORM_BRIDGE_CHANNEL_NAME = "yazykoved/platform_bridge"
         private const val REQUEST_RECORD_AUDIO_CODE = 4401
         private const val DEFAULT_LOCALE = "en-US"
         private const val PHONON_SAMPLE_RATE = 24000
         private const val PHONON_IDLE_UNLOAD_MS = 180_000L
+
+        const val PLATFORM_PREFS_NAME = "yazykoved_platform_bridge"
+        const val KEY_PENDING_CAPTURED_WORDS = "pending_captured_words"
+        const val KEY_WIDGET_CEFR_LEVEL = "widget_cefr_level"
+        const val KEY_WIDGET_CURRENT_STREAK = "widget_current_streak"
+        const val KEY_WIDGET_DAILY_XP_EARNED = "widget_daily_xp_earned"
+        const val KEY_WIDGET_DAILY_GOAL_XP = "widget_daily_goal_xp"
+        const val KEY_WIDGET_DUE_VOCAB_COUNT = "widget_due_vocab_count"
+        const val KEY_WIDGET_LOCALE_CODE = "widget_locale_code"
+        const val EXTRA_MINI_READER_TEXT = "ru.yazykoved.extra.MINI_READER_TEXT"
+        const val EXTRA_TARGET_ROUTE = "ru.yazykoved.extra.TARGET_ROUTE"
+        const val ACTION_OPEN_MINI_READER = "ru.yazykoved.action.OPEN_MINI_READER"
+        const val ACTION_OPEN_ROUTE = "ru.yazykoved.action.OPEN_ROUTE"
+
+        private val capturedWordsLock = Any()
+
+        fun appendCapturedWord(
+            context: Context,
+            id: String,
+            word: String,
+            translation: String,
+            contextSentence: String?,
+        ) {
+            synchronized(capturedWordsLock) {
+                val prefs = context.applicationContext.getSharedPreferences(
+                    PLATFORM_PREFS_NAME,
+                    Context.MODE_PRIVATE,
+                )
+                val existingRaw = prefs.getString(KEY_PENDING_CAPTURED_WORDS, null)
+                val array = if (existingRaw.isNullOrBlank()) {
+                    JSONArray()
+                } else {
+                    runCatching { JSONArray(existingRaw) }.getOrElse { JSONArray() }
+                }
+                val item = JSONObject().apply {
+                    put("id", id)
+                    put("word", word)
+                    put("translation", translation)
+                    if (!contextSentence.isNullOrBlank()) {
+                        put("contextSentence", contextSentence)
+                    } else {
+                        put("contextSentence", JSONObject.NULL)
+                    }
+                }
+                array.put(item)
+                prefs.edit().putString(KEY_PENDING_CAPTURED_WORDS, array.toString()).commit()
+            }
+        }
+
+        fun drainCapturedWords(context: Context): List<Map<String, Any?>> {
+            val raw = synchronized(capturedWordsLock) {
+                val prefs = context.applicationContext.getSharedPreferences(
+                    PLATFORM_PREFS_NAME,
+                    Context.MODE_PRIVATE,
+                )
+                val stored = prefs.getString(KEY_PENDING_CAPTURED_WORDS, null)
+                prefs.edit().remove(KEY_PENDING_CAPTURED_WORDS).commit()
+                stored
+            }
+            if (raw.isNullOrBlank()) {
+                return emptyList()
+            }
+            val array = runCatching { JSONArray(raw) }.getOrNull() ?: return emptyList()
+            val results = ArrayList<Map<String, Any?>>(array.length())
+            for (index in 0 until array.length()) {
+                val obj = array.optJSONObject(index) ?: continue
+                val id = obj.optString("id", "").trim()
+                val word = obj.optString("word", "").trim()
+                val translation = obj.optString("translation", "").trim()
+                if (id.isEmpty() || word.isEmpty() || translation.isEmpty()) {
+                    continue
+                }
+                val contextSentence = if (obj.isNull("contextSentence")) {
+                    null
+                } else {
+                    obj.optString("contextSentence", "").trim().ifEmpty { null }
+                }
+                results.add(
+                    mapOf(
+                        "id" to id,
+                        "word" to word,
+                        "translation" to translation,
+                        "contextSentence" to contextSentence,
+                    ),
+                )
+            }
+            return results
+        }
     }
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -74,6 +166,8 @@ class MainActivity : FlutterActivity() {
     private var ttsChannel: MethodChannel? = null
     private var permissionsChannel: MethodChannel? = null
     private var hapticsChannel: MethodChannel? = null
+    private var platformBridgeChannel: MethodChannel? = null
+    private var pendingExternalAction: Map<String, String>? = null
     private var pendingRecordAudioResult: MethodChannel.Result? = null
     private var pendingRecordAudioStatusMode: Boolean = false
     private var synthesizer: SpeechSynthesizer? = null
@@ -133,6 +227,68 @@ class MainActivity : FlutterActivity() {
             }
         }
         hapticsChannel = vibChannel
+
+        if (pendingExternalAction == null) {
+            pendingExternalAction = extractExternalAction(intent)
+            if (pendingExternalAction != null) {
+                clearExternalActionExtras(intent)
+            }
+        }
+
+        val bridgeChannel = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            PLATFORM_BRIDGE_CHANNEL_NAME,
+        )
+        bridgeChannel.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "consumeInitialAction" -> {
+                    val action = pendingExternalAction ?: extractExternalAction(intent)?.also {
+                        clearExternalActionExtras(intent)
+                    }
+                    pendingExternalAction = null
+                    result.success(action)
+                }
+                "drainCapturedWords" -> result.success(drainCapturedWords(this))
+                "updateHomeWidget" -> handleUpdateHomeWidget(call, result)
+                "requestPinHomeWidget" -> result.success(YazykovedHomeWidgetProvider.requestPin(this))
+                "shareTextFile" -> handleShareTextFile(call, result)
+                else -> result.notImplemented()
+            }
+        }
+        platformBridgeChannel = bridgeChannel
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        val action = extractExternalAction(intent) ?: return
+        clearExternalActionExtras(intent)
+        val channel = platformBridgeChannel
+        if (channel != null) {
+            mainHandler.post {
+                channel.invokeMethod(
+                    "onExternalAction",
+                    action,
+                    object : MethodChannel.Result {
+                        override fun success(result: Any?) = Unit
+
+                        override fun error(
+                            errorCode: String,
+                            errorMessage: String?,
+                            errorDetails: Any?,
+                        ) {
+                            pendingExternalAction = action
+                        }
+
+                        override fun notImplemented() {
+                            pendingExternalAction = action
+                        }
+                    },
+                )
+            }
+        } else {
+            pendingExternalAction = action
+        }
     }
 
     override fun onTrimMemory(level: Int) {
@@ -185,6 +341,8 @@ class MainActivity : FlutterActivity() {
         permissionsChannel = null
         hapticsChannel?.setMethodCallHandler(null)
         hapticsChannel = null
+        platformBridgeChannel?.setMethodCallHandler(null)
+        platformBridgeChannel = null
         super.onDestroy()
     }
 
@@ -994,6 +1152,101 @@ class MainActivity : FlutterActivity() {
     ) {
         if (replied.compareAndSet(false, true)) {
             mainHandler.post { result.success(value) }
+        }
+    }
+
+    private fun handleUpdateHomeWidget(call: MethodCall, result: MethodChannel.Result) {
+        val cefrLevel = call.argument<String>("cefrLevel")
+            ?.trim()
+            ?.takeIf { it.isNotEmpty() }
+            ?: "A1"
+        val currentStreak = (call.argument<Number>("currentStreak")?.toInt() ?: 0).coerceAtLeast(0)
+        val dailyXpEarned = (call.argument<Number>("dailyXpEarned")?.toInt() ?: 0).coerceAtLeast(0)
+        val dailyGoalXp = (call.argument<Number>("dailyGoalXp")?.toInt() ?: 50).coerceAtLeast(1)
+        val dueVocabCount = (call.argument<Number>("dueVocabCount")?.toInt() ?: 0).coerceAtLeast(0)
+        val localeCode = call.argument<String>("localeCode")?.trim().orEmpty()
+
+        getSharedPreferences(PLATFORM_PREFS_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .putString(KEY_WIDGET_CEFR_LEVEL, cefrLevel)
+            .putInt(KEY_WIDGET_CURRENT_STREAK, currentStreak)
+            .putInt(KEY_WIDGET_DAILY_XP_EARNED, dailyXpEarned)
+            .putInt(KEY_WIDGET_DAILY_GOAL_XP, dailyGoalXp)
+            .putInt(KEY_WIDGET_DUE_VOCAB_COUNT, dueVocabCount)
+            .putString(KEY_WIDGET_LOCALE_CODE, localeCode)
+            .apply()
+
+        YazykovedHomeWidgetProvider.updateAll(this)
+        result.success(null)
+    }
+
+    private fun handleShareTextFile(call: MethodCall, result: MethodChannel.Result) {
+        val rawName = call.argument<String>("fileName")?.trim().orEmpty()
+        val safeName = rawName.replace(Regex("[^A-Za-z0-9._-]"), "_")
+            .takeIf { it.isNotEmpty() && !it.startsWith(".") }
+            ?: "yazykoved_export.txt"
+        val mimeType = call.argument<String>("mimeType")?.trim()
+            ?.takeIf { it.isNotEmpty() }
+            ?: "text/plain"
+        val content = call.argument<String>("content") ?: ""
+        val subject = call.argument<String>("subject")?.trim().orEmpty()
+        try {
+            val exportsDir = File(cacheDir, "exports")
+            if (!exportsDir.exists()) {
+                exportsDir.mkdirs()
+            }
+            val outFile = File(exportsDir, safeName)
+            outFile.writeText(content, Charsets.UTF_8)
+            val authority = "${applicationContext.packageName}.fileprovider"
+            val uri = FileProvider.getUriForFile(this, authority, outFile)
+            val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                type = mimeType
+                putExtra(Intent.EXTRA_STREAM, uri)
+                if (subject.isNotEmpty()) {
+                    putExtra(Intent.EXTRA_SUBJECT, subject)
+                }
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            val chooser = Intent.createChooser(shareIntent, subject.ifEmpty { safeName })
+            startActivity(chooser)
+            result.success(true)
+        } catch (_: Throwable) {
+            result.success(false)
+        }
+    }
+
+    private fun extractExternalAction(source: Intent?): Map<String, String>? {
+        if (source == null) {
+            return null
+        }
+        val miniReaderText = source.getStringExtra(EXTRA_MINI_READER_TEXT)?.trim().orEmpty()
+        if (miniReaderText.isNotEmpty()) {
+            return mapOf("type" to "mini_reader", "text" to miniReaderText)
+        }
+        val targetRoute = source.getStringExtra(EXTRA_TARGET_ROUTE)?.trim().orEmpty()
+        if (targetRoute.isNotEmpty()) {
+            return mapOf("type" to "route", "route" to targetRoute)
+        }
+        if (source.action == Intent.ACTION_SEND && source.type?.startsWith("text/") == true) {
+            val sharedText = source.getCharSequenceExtra(Intent.EXTRA_TEXT)
+                ?.toString()
+                ?.trim()
+                .orEmpty()
+            if (sharedText.isNotEmpty()) {
+                return mapOf("type" to "mini_reader", "text" to sharedText)
+            }
+        }
+        return null
+    }
+
+    private fun clearExternalActionExtras(source: Intent?) {
+        if (source == null) {
+            return
+        }
+        source.removeExtra(EXTRA_MINI_READER_TEXT)
+        source.removeExtra(EXTRA_TARGET_ROUTE)
+        if (source.action == Intent.ACTION_SEND) {
+            source.removeExtra(Intent.EXTRA_TEXT)
         }
     }
 

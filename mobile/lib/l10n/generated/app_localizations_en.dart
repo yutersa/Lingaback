@@ -1626,4 +1626,363 @@ class AppLocalizationsEn extends AppLocalizations {
   String readingReviewExpectedAnswer(String answer) {
     return 'Correct answer: $answer';
   }
+
+  @override
+  String get readingCustomImportCardTitle => 'Your own text';
+
+  @override
+  String get readingCustomImportCardSubtitle =>
+      'Paste an article, email, or song — tap words to save and listen aloud';
+
+  @override
+  String get readingCustomPageTitle => 'Mini Reader';
+
+  @override
+  String get readingCustomTitleHint => 'Title (optional)';
+
+  @override
+  String get readingCustomBodyHint =>
+      'Paste English text here or send it via Share from any app…';
+
+  @override
+  String get readingCustomPasteButton => 'Paste';
+
+  @override
+  String get readingCustomClearButton => 'Clear';
+
+  @override
+  String get readingCustomStartReadingButton => 'Open reader';
+
+  @override
+  String get readingCustomEditButton => 'Edit text';
+
+  @override
+  String get readingCustomRecentTitle => 'Recent texts';
+
+  @override
+  String get readingCustomEmptyTextError => 'Enter or paste some English text';
+
+  @override
+  String readingCustomWordCount(int count) {
+    return '$count words';
+  }
+
+  @override
+  String get readingCustomUntitled => 'Untitled';
+
+  @override
+  String get readingCustomDeleteAction => 'Delete text';
+
+  @override
+  String get vocabPacksRowTitle => 'Word packs';
+
+  @override
+  String get vocabPacksRowSubtitle => 'Curated topic bundles in one tap';
+
+  @override
+  String get vocabPacksPageTitle => 'Word packs';
+
+  @override
+  String get vocabPacksPageSubtitle =>
+      'Pick a topic and select the words you want to learn';
+
+  @override
+  String vocabPacksWordCount(int count) {
+    return '$count words';
+  }
+
+  @override
+  String get vocabPacksSelectAll => 'Select all';
+
+  @override
+  String get vocabPacksDeselectAll => 'Deselect all';
+
+  @override
+  String get vocabPacksAlreadySaved => 'In vocabulary';
+
+  @override
+  String vocabPacksAddSelectedAction(int count) {
+    return 'Add to vocabulary ($count)';
+  }
+
+  @override
+  String get vocabPacksAllSavedLabel => 'All words already saved';
+
+  @override
+  String vocabPacksAddedNotice(int count) {
+    return 'Added to vocabulary: $count';
+  }
+
+  @override
+  String get vocabPackTravelTitle => 'Airport & Travel';
+
+  @override
+  String get vocabPackTravelDesc =>
+      'Flights, layovers, hotels, and getting around';
+
+  @override
+  String get vocabPackItTitle => 'Tech & Interviews';
+
+  @override
+  String get vocabPackItDesc =>
+      'Engineering discussions, projects, and interviews';
+
+  @override
+  String get vocabPackPhrasalTitle => 'Everyday Phrasal Verbs';
+
+  @override
+  String get vocabPackPhrasalDesc =>
+      'Natural verb combinations used in daily speech';
+
+  @override
+  String get vocabPackFalseFriendsTitle => 'False Friends';
+
+  @override
+  String get vocabPackFalseFriendsDesc =>
+      'Familiar-looking words with surprising meanings';
+
+  @override
+  String get vocabPackWorkTitle => 'Work & Email';
+
+  @override
+  String get vocabPackWorkDesc => 'Emails, calls, deadlines, and agreements';
+
+  @override
+  String get vocabPackSpokenTitle => 'Natural Conversation';
+
+  @override
+  String get vocabPackSpokenDesc =>
+      'Reactions, transitions, and natural everyday idioms';
+
+  @override
+  String get profileStatsRowTitle => 'My progress';
+
+  @override
+  String profileStatsRowSubtitle(String level, int streak, int words) {
+    return '$level · $streak-day streak · $words words';
+  }
+
+  @override
+  String get progressStatsTitle => 'My progress';
+
+  @override
+  String get progressStatsPeriod30d => '30d';
+
+  @override
+  String get progressStatsPeriod90d => '90d';
+
+  @override
+  String get progressStatsPeriodAll => 'All';
+
+  @override
+  String get progressStatsLevelLabel => 'Current level';
+
+  @override
+  String get progressStatsTotalXpLabel => 'Total XP';
+
+  @override
+  String get progressStatsCurrentStreakLabel => 'Current streak';
+
+  @override
+  String get progressStatsBestStreakLabel => 'Best streak';
+
+  @override
+  String get progressStatsHeatmapTitle => 'Activity';
+
+  @override
+  String progressStatsHeatmapSubtitle(int days) {
+    return 'Active days: $days';
+  }
+
+  @override
+  String get progressStatsHeatmapLess => 'Less';
+
+  @override
+  String get progressStatsHeatmapMore => 'More';
+
+  @override
+  String get progressStatsVocabTitle => 'Vocabulary growth';
+
+  @override
+  String progressStatsVocabTotal(int count) {
+    return '$count words';
+  }
+
+  @override
+  String get progressStatsVocabMastered => 'Mastered';
+
+  @override
+  String get progressStatsVocabLearning => 'In review';
+
+  @override
+  String get progressStatsVocabNew => 'New';
+
+  @override
+  String progressStatsVocabDue(int count) {
+    return 'Due today: $count';
+  }
+
+  @override
+  String get progressStatsSkillsTitle => 'Skills overview';
+
+  @override
+  String get progressStatsSkillGrammar => 'Grammar';
+
+  @override
+  String get progressStatsSkillVocab => 'Vocabulary';
+
+  @override
+  String get progressStatsSkillReading => 'Reading';
+
+  @override
+  String get progressStatsSkillListening => 'Listening';
+
+  @override
+  String get progressStatsSkillSpeaking => 'Speaking';
+
+  @override
+  String get progressStatsEmptyHint =>
+      'Complete your first lesson or add words to see your progress here';
+
+  @override
+  String get profileWidgetRowTitle => 'Home screen widget';
+
+  @override
+  String get profileWidgetRowSubtitle =>
+      'Streak, daily goal, and quick lesson start';
+
+  @override
+  String get profileWidgetPinnedNotice => 'Widget pin request sent';
+
+  @override
+  String get profileWidgetUnsupportedNotice =>
+      'Add the Yazykoved widget from your home screen widget picker';
+
+  @override
+  String externalWordsSyncedNotice(int count) {
+    return 'Saved from text selection: $count';
+  }
+
+  @override
+  String get authTryGuestLessonButton => 'Try a lesson without signing up';
+
+  @override
+  String authGuestTrialCompletedBanner(int xp, String level) {
+    return 'Trial lesson finished (+$xp XP, est. $level). Sign in to save your progress.';
+  }
+
+  @override
+  String get trialBadgeLabel => 'TRIAL LESSON';
+
+  @override
+  String trialStepCounter(int current, int total) {
+    return 'Exercise $current of $total';
+  }
+
+  @override
+  String get trialCheckAction => 'Check';
+
+  @override
+  String get trialContinueAction => 'Continue';
+
+  @override
+  String get trialCorrectTitle => 'Correct!';
+
+  @override
+  String get trialTypoTitle => 'Almost exact — tiny typo';
+
+  @override
+  String get trialIncorrectTitle => 'Not quite';
+
+  @override
+  String trialCorrectAnswerLabel(String answer) {
+    return 'Correct answer: $answer';
+  }
+
+  @override
+  String get trialCompletedTitle => 'Great start';
+
+  @override
+  String get trialCompletedSubtitle =>
+      'You finished the trial lesson. Sign in to continue learning and keep your progress.';
+
+  @override
+  String get trialAccuracyMetric => 'Accuracy';
+
+  @override
+  String get trialEstimatedLevelMetric => 'Starting level';
+
+  @override
+  String get trialXpMetric => 'XP earned';
+
+  @override
+  String get trialSaveProgressCta => 'Save progress';
+
+  @override
+  String get trialBackToAuthAction => 'Back to sign in';
+
+  @override
+  String get vocabExportTooltip => 'Export vocabulary';
+
+  @override
+  String get vocabExportSheetTitle => 'Export vocabulary';
+
+  @override
+  String vocabExportSheetSubtitle(int count) {
+    return 'Save $count words in your preferred format';
+  }
+
+  @override
+  String get vocabExportCsvTitle => 'CSV spreadsheet';
+
+  @override
+  String get vocabExportCsvSubtitle =>
+      'Opens in Excel, Google Sheets, and Numbers';
+
+  @override
+  String get vocabExportAnkiTitle => 'Anki deck (.tsv)';
+
+  @override
+  String get vocabExportAnkiSubtitle =>
+      'Ready to import into Anki and AnkiDroid';
+
+  @override
+  String get vocabExportSuccessNotice => 'Export file ready to share';
+
+  @override
+  String get vocabExportFailedNotice => 'Could not export vocabulary';
+
+  @override
+  String get reportContentTooltip => 'Report an issue';
+
+  @override
+  String get reportContentSheetTitle => 'Report an issue';
+
+  @override
+  String get reportContentSheetSubtitle =>
+      'Tell us what went wrong with this item so we can fix it';
+
+  @override
+  String get reportReasonTypo => 'Typo in text';
+
+  @override
+  String get reportReasonWrongAnswer => 'Wrong answer key';
+
+  @override
+  String get reportReasonAudio => 'Audio issue';
+
+  @override
+  String get reportReasonUnclear => 'Unclear prompt';
+
+  @override
+  String get reportReasonOther => 'Other';
+
+  @override
+  String get reportCommentHint => 'Comment (optional)';
+
+  @override
+  String get reportSubmitAction => 'Send report';
+
+  @override
+  String get reportSubmittedNotice => 'Thanks! Report submitted';
 }
