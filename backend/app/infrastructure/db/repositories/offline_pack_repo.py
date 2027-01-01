@@ -47,13 +47,15 @@ _SQL_FETCH_EXERCISES_BY_IDS: Final[str] = (
 )
 
 _SQL_FETCH_PLAYABLE_PASSAGES: Final[str] = (
-    "SELECT DISTINCT p.id, p.source_test_id, p.passage_number, p.title, p.subtitle, p.text, "
+    "SELECT p.id, p.source_test_id, p.passage_number, p.title, p.subtitle, p.text, "
     "p.paragraphs, p.word_count, p.estimated_minutes, p.primary_interest, p.interest_codes, "
     "p.subtopics, p.cefr_level::text AS cefr_level, p.difficulty_elo "
     "FROM reading_passages p "
-    "JOIN reading_question_groups g ON g.passage_id = p.id "
-    "JOIN reading_questions q ON q.group_id = g.id "
-    "WHERE g.media_status IN ('ready', 'not_required') "
+    "WHERE EXISTS ("
+    "    SELECT 1 FROM reading_question_groups g "
+    "    JOIN reading_questions q ON q.group_id = g.id "
+    "    WHERE g.passage_id = p.id AND g.media_status IN ('ready', 'not_required')"
+    ") "
     "ORDER BY p.cefr_level ASC, p.id ASC"
 )
 

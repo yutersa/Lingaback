@@ -1995,3 +1995,10 @@ async def test_crdt_sync_skips_completed_foreign_and_mismatched_reading_sessions
     assert raced_resp.merged_xp_delta == 0
     assert harness.ledger_entries == []
     assert "ielts-01-p1" not in harness.rewarded_passages
+
+
+def test_fetch_playable_passages_sql_avoids_distinct_order_by_mismatch() -> None:
+    sql = offline_pack_repo._SQL_FETCH_PLAYABLE_PASSAGES
+    assert "SELECT DISTINCT" not in sql
+    assert "WHERE EXISTS" in sql
+    assert "ORDER BY p.cefr_level ASC, p.id ASC" in sql
